@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>ช่วยเพื่อน KS</title>
+  <title>ภารกิจเพิ่มเพื่อน KS</title>
   <meta name="theme-color" content="#1757D6">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
@@ -99,13 +99,18 @@
 
     .top h1 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
+      line-height: 1.2;
       font-weight: 700;
+      text-wrap: balance;
+      word-break: keep-all;
       flex: 1;
       min-width: 0;
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis
+      display: -webkit-box;
+      /* ชื่อยาว → ขึ้นบรรทัดใหม่ได้ไม่เกิน 2 บรรทัด */
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical
     }
 
     .seg {
@@ -457,7 +462,8 @@
       padding: 0 1px
     }
 
-    .howto .hs:not(:last-child)::after { /* เส้นเชื่อมระหว่างขั้น */
+    .howto .hs:not(:last-child)::after {
+      /* เส้นเชื่อมระหว่างขั้น */
       content: '';
       position: absolute;
       top: 10px;
@@ -480,7 +486,8 @@
       justify-content: center
     }
 
-    .howto .hs.opt b { /* ขั้นที่ไม่บังคับ: วงกลมเส้นประ */
+    .howto .hs.opt b {
+      /* ขั้นที่ไม่บังคับ: วงกลมเส้นประ */
       background: #fff;
       color: var(--pr);
       border: 1.5px dashed var(--pr)
@@ -519,7 +526,8 @@
     }
 
     .ftabs {
-      position: sticky; /* ค้างไว้ใต้แถบสีฟ้าตอนเลื่อนลง */
+      position: sticky;
+      /* ค้างไว้ใต้แถบสีฟ้าตอนเลื่อนลง */
       top: calc(var(--top-h, 52px) + 6px);
       z-index: 15;
       box-shadow: 0 0 0 6px var(--bg), 0 6px 12px -4px rgba(15, 30, 54, .12);
@@ -1173,7 +1181,7 @@
 
   <header class="top">
     <button class="back" id="back" hidden onclick="goBack()" aria-label="Back">‹</button>
-    <h1 data-i18n="appTitle">ช่วยเพื่อน KS 🌊</h1>
+    <h1 data-i18n="appTitle">ภารกิจเพิ่มเพื่อน KS</h1>
     <div class="seg">
       <button id="tab-codes" class="on" onclick="tab('codes')" data-i18n="tabCodes">โค้ดเพื่อน</button>
       <button id="tab-guide" onclick="tab('guide')" data-i18n="tabGuide">วิธีใช้</button>
@@ -1190,13 +1198,21 @@
     <section class="screen" id="s-name">
       <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
         <div class="av" id="resumeAv"></div>
-        <div class="rm"><div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div>
-          <div class="rp"><div class="bar"><i id="resumeBar"></i></div><span id="resumeProg"></span></div></div>
+        <div class="rm">
+          <div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div>
+          <div class="rn" id="resumeName"></div>
+          <div class="rp">
+            <div class="bar"><i id="resumeBar"></i></div><span id="resumeProg"></span>
+          </div>
+        </div>
         <span class="mebtn solid" data-i18n="resumeGo">เข้าใช้งาน</span>
       </div>
-      <div class="sec"><h3 id="nAll"></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
+      <div class="sec">
+        <h3 id="nAll"></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
+      </div>
       <div class="list">
-        <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search"></div>
+        <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ"
+            data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search"></div>
         <div id="members"></div>
       </div>
       <div class="card newcard" id="newcard">
@@ -1220,15 +1236,16 @@
           <div class="fl" style="margin-top:12px" data-i18n="yourCode">โค้ดของคุณ</div>
         </div>
         <div id="curWrap" hidden>
-          <div style="font-size:12px;color:var(--mut)"><span data-i18n="currentCode">โค้ดปัจจุบัน</span> · <span id="curHits"></span></div>
+          <div style="font-size:12px;color:var(--mut)"><span data-i18n="currentCode">โค้ดปัจจุบัน</span> · <span
+              id="curHits"></span></div>
           <div class="codebox" id="curCode"></div>
           <div style="font-size:12px;color:var(--mut);margin:12px 0 4px" data-i18n="newCode">โค้ดใหม่</div>
         </div>
         <textarea id="codeInput" placeholder="วางโค้ดที่คัดลอกมาจากแอป Kuaishou" data-i18n-ph="codePh"></textarea>
         <div class="err" id="regErr"></div>
         <button class="btn" id="regBtn" onclick="submitCode()">บันทึก</button>
-        <div style="text-align:right;margin-top:6px"><button class="lnk"
-            onclick="tab('guide')" data-i18n="howFind">หาโค้ดของตัวเองยังไง?</button></div>
+        <div style="text-align:right;margin-top:6px"><button class="lnk" onclick="tab('guide')"
+            data-i18n="howFind">หาโค้ดของตัวเองยังไง?</button></div>
         <div class="hist" id="histWrap" hidden>
           <h3 data-i18n="oldCodes">โค้ดเก่าที่เก็บไว้</h3>
           <div id="histList"></div>
@@ -1243,8 +1260,8 @@
           <div class="av" id="meAv"></div>
           <div style="flex:1;min-width:0">
             <div class="nm" id="meName"></div>
-            <button class="lnk" style="padding:0;font-size:12px;font-weight:500;color:var(--mut)"
-              onclick="changeName()" data-i18n="changeName">เปลี่ยนชื่อ</button>
+            <button class="lnk" style="padding:0;font-size:12px;font-weight:500;color:var(--mut)" onclick="changeName()"
+              data-i18n="changeName">เปลี่ยนชื่อ</button>
           </div>
           <button class="chip" onclick="editCode()" data-i18n="myCode">โค้ดของฉัน</button>
         </div>
@@ -1276,14 +1293,17 @@
       <div class="howto">
         <div class="hs"><b>1</b><span data-i18n-html="h1">กด<br><em>คัดลอก</em></span></div>
         <div class="hs"><b>2</b><span data-i18n-html="h2">เปิดแอป<br>Kuaishou</span></div>
-        <div class="hs opt"><b>3</b><span><strong>Allow Paste</strong><br><small class="pill" data-i18n="iosOnly">เฉพาะ iPhone</small></span></div>
+        <div class="hs opt"><b>3</b><span><strong>Allow Paste</strong><br><small class="pill" data-i18n="iosOnly">เฉพาะ
+              iPhone</small></span></div>
         <div class="hs"><b>4</b><span data-i18n-html="h4">รอโหลด<br>หน้าแอป</span></div>
         <div class="hs ok"><b>✓</b><span data-i18n-html="h5">คัดลอกโค้ด<br>เพื่อนสำเร็จ</span></div>
       </div>
       <div id="ftanchor"></div>
       <div class="ftabs">
-        <button id="ft-todo" class="on" onclick="ftab('todo', true)"><span data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></button>
-        <button id="ft-done" onclick="ftab('done', true)"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n" id="nDone">0</span></button>
+        <button id="ft-todo" class="on" onclick="ftab('todo', true)"><span
+            data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></button>
+        <button id="ft-done" onclick="ftab('done', true)"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n"
+            id="nDone">0</span></button>
       </div>
       <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
       <div class="list" id="todo"></div>
@@ -1298,7 +1318,8 @@
         <div class="gimg"><img src="images/guide-copy.webp" alt="วิธีคัดลอกโค้ดของตัวเอง" loading="lazy"
             onclick="zoom(this)"></div>
         <ol class="steps">
-          <li><span data-i18n="g1">ในแอป Kuaishou ค้นหา</span> <span class="kw">小团大战 <button onclick="copyKw(this)" data-i18n="copy">คัดลอก</button></span></li>
+          <li><span data-i18n="g1">ในแอป Kuaishou ค้นหา</span> <span class="kw">小团大战 <button onclick="copyKw(this)"
+                data-i18n="copy">คัดลอก</button></span></li>
           <li data-i18n-html="g2">หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b></li>
           <li data-i18n-html="g3">หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b></li>
           <li data-i18n-html="g4">กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้</li>
@@ -1313,9 +1334,11 @@
           <li data-i18n-html="u1">แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด</li>
           <li data-i18n="u2">เปิดแอป Kuaishou</li>
           <li data-i18n-html="u3">iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง</li>
-          <li data-i18n-html="u4">รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง ไม่ต้องติ๊ก)</li>
+          <li data-i18n-html="u4">รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง
+            ไม่ต้องติ๊ก)</li>
         </ol>
-        <div class="note" data-i18n="note">ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ
+        <div class="note" data-i18n="note">ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร
+          แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ
           และรวมโค้ดให้ช่วยกันสะดวก</div>
       </div>
     </section>
@@ -1341,7 +1364,7 @@
     const LIMIT = 10; // ถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
 
     // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
-    const API = 'https://script.google.com/macros/s/AKfycbwLoDdsTealN5yf82a1uZ1Q8zamVmK_PRfFk1IxZKjGRSa2fudwMXBAH64MDSxRtym63Q/exec';
+    const API = 'https://script.google.com/macros/s/AKfycbxPUpZ2VLLFbG0mdFItXIfMmlt6BZ47DuXcweBShLTR8nI-a2GNcEGwFbnA2_CXnSjZgg/exec';
 
     const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
     let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
@@ -1360,7 +1383,7 @@
     /* ---------- ภาษา (ไทย / English / 中文) ---------- */
     const I18N = {
       th: {
-        appTitle: 'ช่วยเพื่อน KS 🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
+        appTitle: 'ภารกิจเพิ่มเพื่อน KS', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
         addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
         searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
         h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', iosOnly: 'เฉพาะ iPhone', h4: 'รอโหลด<br>หน้าแอป', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
@@ -1396,7 +1419,7 @@
         manualT: 'คัดลอกเองอีกนิด', manualS: 'เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"', done: 'เสร็จแล้ว'
       },
       en: {
-        appTitle: 'Help Friends KS 🌊', tabCodes: 'Codes', tabGuide: 'Guide',
+        appTitle: 'KS Friend Mission', tabCodes: 'Codes', tabGuide: 'Guide',
         addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
         searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
         h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Wait for<br>the app', h5: 'Friend\'s<br>code used',
@@ -1432,7 +1455,7 @@
         manualT: 'Copy it manually', manualS: 'This device blocked automatic copying. Long-press the text and choose "Copy".', done: 'Done'
       },
       zh: {
-        appTitle: '互助 KS 🌊', tabCodes: '好友口令', tabGuide: '使用说明',
+        appTitle: 'KS 加好友任务', tabCodes: '好友口令', tabGuide: '使用说明',
         addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
         searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
         h1: '点击<br><em>复制</em>', h2: '打开<br>快手', iosOnly: '仅 iPhone', h4: '等待快手<br>加载完成', h5: '好友口令<br>使用成功',
@@ -1541,7 +1564,7 @@
       syncState = state || syncState;
       const txt = syncState === 'busy' ? tr('syncBusy')
         : syncState === 'fail' ? '↻ ' + tr('syncRetry')
-        : at ? '↻ ' + tr('sync') + ' ' + hhmm(at) : '↻ ' + tr('sync');
+          : at ? '↻ ' + tr('sync') + ' ' + hhmm(at) : '↻ ' + tr('sync');
       document.querySelectorAll('.ref[onclick^="refresh"]').forEach(b => b.textContent = txt);
     }
     function queue() { return readJSON('ks_queue') || []; }
