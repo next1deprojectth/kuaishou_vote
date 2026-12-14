@@ -374,6 +374,138 @@
       margin: 0 0 10px
     }
 
+    .who {
+      border: 1.5px solid #BBD3FA
+    }
+
+    .search.big {
+      font-size: 17px;
+      padding: 13px 14px;
+      margin: 4px 0 0;
+      border: 2px solid var(--pr);
+      background: #fff
+    }
+
+    .sbox {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .sbox .search {
+      margin: 0;
+      background: #F4F7FC;
+      border: 1.5px solid var(--line);
+      font-size: 16px
+    }
+
+    .sbox .search:focus {
+      border-color: var(--pr);
+      background: #fff
+    }
+
+    #members .row:first-child {
+      border-top: 0
+    }
+
+    .mebtn {
+      flex: none;
+      border: 1.5px solid var(--pr);
+      color: var(--pr);
+      background: #fff;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer
+    }
+
+    .mebtn.solid {
+      background: var(--pr);
+      color: #fff
+    }
+
+    .newcard {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px
+    }
+
+    .ftabs {
+      display: flex;
+      background: #E3ECFA;
+      border-radius: 12px;
+      padding: 4px;
+      margin: 14px 0 0
+    }
+
+    .ftabs button {
+      flex: 1;
+      border: 0;
+      background: none;
+      border-radius: 9px;
+      padding: 9px 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mut);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap
+    }
+
+    .ftabs button.on {
+      background: #fff;
+      color: var(--pr);
+      box-shadow: 0 1px 3px rgba(15, 30, 54, .12)
+    }
+
+    .ftabs button .n {
+      margin: 0
+    }
+
+    #ft-done.on {
+      color: var(--ok)
+    }
+
+    #ft-done.on .n {
+      background: var(--okbg);
+      color: var(--ok)
+    }
+
+    .ftbar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 4px 4px 4px
+    }
+
+    .more {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: #FAFCFF;
+      color: var(--pr);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px
+    }
+
+    .addq {
+      display: block;
+      width: calc(100% - 24px);
+      margin: 10px 12px 14px
+    }
+
+    mark {
+      background: #FFE98A;
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 1px
+    }
+
     .addbtn {
       margin-top: 0;
       font-size: 16px;
@@ -382,13 +514,14 @@
 
     .resume {
       display: flex;
+      margin-bottom: 2px;
       align-items: center;
       gap: 10px;
       background: var(--card);
       border: 1.5px solid #BBD3FA;
       border-radius: 14px;
       padding: 10px 12px;
-      margin-top: 10px;
+      margin-top: 0;
       cursor: pointer
     }
 
@@ -523,7 +656,8 @@
       color: var(--mut)
     }
 
-    .sec .n {
+    .sec .n,
+    .ftabs .n {
       display: inline-block;
       min-width: 20px;
       text-align: center;
@@ -928,18 +1062,25 @@
   </header>
 
   <div class="wrap">
-    <!-- 1. หน้าแรก: รายชื่อสมาชิก -->
+    <!-- 1. หน้าแรก: เลือกชื่อของตัวเอง -->
     <section class="screen" id="s-name">
-      <button class="btn addbtn" onclick="openNew()" data-i18n="addMember">＋ เพิ่มสมาชิกใหม่</button>
       <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
         <div class="av" id="resumeAv"></div>
         <div class="rm"><div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div></div>
-        <span class="chev">›</span>
+        <span class="mebtn solid" data-i18n="resumeGo">เข้าใช้งาน</span>
       </div>
-      <div class="sec"><h3><span data-i18n="allMembers">สมาชิกทั้งหมด</span><span class="n" id="nAll">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
-      <input id="search" class="search" type="search" placeholder="🔍 ค้นหาชื่อ" data-i18n-ph="searchPh" autocomplete="off">
-      <div class="list" id="members"></div>
-      <p class="tip" data-i18n-html="tipHome">แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b></p>
+      <div class="sec"><h3><span data-i18n="pickMine">เลือกชื่อของคุณ</span><span class="n" id="nAll">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
+      <div class="list">
+        <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search"></div>
+        <div id="members"></div>
+      </div>
+      <div class="card newcard" id="newcard">
+        <div class="rm">
+          <div class="rn" data-i18n="notListedT">ไม่มีชื่อคุณในรายการ?</div>
+          <div class="rs" data-i18n="notListedS">เพิ่มชื่อ X และโค้ดของคุณ</div>
+        </div>
+        <button class="mebtn" onclick="openNew()" data-i18n="addNameBtn">＋ เพิ่มชื่อของฉัน</button>
+      </div>
     </section>
 
     <!-- 2. วางโค้ด / เปลี่ยนโค้ด -->
@@ -1007,14 +1148,13 @@
         <button onclick="editCode()" data-i18n="pasteNew">วางโค้ดใหม่</button>
       </div>
 
-      <div class="sec">
-        <h3><span data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
+      <div class="ftabs">
+        <button id="ft-todo" class="on" onclick="ftab('todo')"><span data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></button>
+        <button id="ft-done" onclick="ftab('done')"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n" id="nDone">0</span></button>
       </div>
+      <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
       <div class="list" id="todo"></div>
-      <div class="sec">
-        <h3><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n" id="nDone">0</span></h3>
-      </div>
-      <div class="list" id="done"></div>
+      <div class="list" id="done" style="display:none"></div>
     </section>
 
     <!-- วิธีใช้ -->
@@ -1089,7 +1229,9 @@
       th: {
         appTitle: 'ช่วยเพื่อน KS 🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
         addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
-        searchPh: '🔍 ค้นหาชื่อ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
+        searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
+        loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อ X และโค้ดของคุณ',
+        addNameBtn: '＋ เพิ่มชื่อของฉัน', addNamed: '＋ เพิ่ม “{n}” เป็นสมาชิกใหม่', notFound2: 'ไม่พบชื่อ “{n}” ในรายการ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
         nameX: 'ชื่อใน X', nameHelp: 'ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน',
         yourCode: 'โค้ดของคุณ', currentCode: 'โค้ดปัจจุบัน', newCode: 'โค้ดใหม่', codePh: 'วางโค้ดที่คัดลอกมาจากแอป Kuaishou',
         howFind: 'หาโค้ดของตัวเองยังไง?', oldCodes: 'โค้ดเก่าที่เก็บไว้', changeName: 'เปลี่ยนชื่อ', myCode: 'โค้ดของฉัน',
@@ -1122,7 +1264,9 @@
       en: {
         appTitle: 'Help Friends KS 🌊', tabCodes: 'Codes', tabGuide: 'Guide',
         addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
-        searchPh: '🔍 Search name', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
+        searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
+        loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your X name and code',
+        addNameBtn: '＋ Add my name', addNamed: '＋ Add “{n}” as a new member', notFound2: 'No member named “{n}”', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
         nameX: 'Your X name', nameHelp: 'This name appears in the list on the first page. Tap it next time to sign in.',
         yourCode: 'Your code', currentCode: 'Current code', newCode: 'New code', codePh: 'Paste the code you copied from Kuaishou',
         howFind: 'How do I find my code?', oldCodes: 'Previous codes', changeName: 'Change name', myCode: 'My code',
@@ -1155,7 +1299,9 @@
       zh: {
         appTitle: '互助 KS 🌊', tabCodes: '好友口令', tabGuide: '使用说明',
         addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
-        searchPh: '🔍 搜索名字', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
+        searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
+        loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的 X 用户名和口令',
+        addNameBtn: '＋ 添加我的名字', addNamed: '＋ 添加“{n}”为新成员', notFound2: '找不到“{n}”', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
         nameX: 'X 用户名', nameHelp: '这个名字会显示在首页名单里，下次点它即可进入。',
         yourCode: '你的口令', currentCode: '当前口令', newCode: '新口令', codePh: '粘贴从快手复制的口令',
         howFind: '怎么找到自己的口令？', oldCodes: '旧口令', changeName: '切换名字', myCode: '我的口令',
@@ -1307,28 +1453,56 @@
 
     /* ---------- 1. หน้าแรก: รายชื่อสมาชิก ---------- */
     function remembered() { return new URLSearchParams(location.search).get('me') || read('ks_me') || ''; }
+    /* ---------- แสดงทีละหน้า (load more) ---------- */
+    const PAGE = 20;
+    const lim = { home: PAGE, todo: PAGE, done: PAGE };
+    function moreBtn(k, left) { return left > 0 ? `<button class="more" onclick="more('${k}')">${tr('loadMore', { n: left })}</button>` : ''; }
+    let fTab = 'todo';
+    function ftab(k) { // แถบ ยังไม่ได้คัดลอก / คัดลอกแล้ว
+      fTab = k;
+      $('ft-todo').classList.toggle('on', k === 'todo');
+      $('ft-done').classList.toggle('on', k === 'done');
+      $('todo').style.display = k === 'todo' ? 'block' : 'none';
+      $('done').style.display = k === 'done' ? 'block' : 'none';
+    }
+    function more(k) { lim[k] += PAGE; k === 'home' ? renderMembers() : render(); }
+
     function renderMembers() {
-      const q = norm($('search').value);
+      const raw = $('search').value.trim(), q = norm(raw);
       const all = DATA.users;
       $('nAll').textContent = all.length;
       const r = findUser(remembered());
       $('resume').style.display = r && !q ? 'flex' : 'none';
       if (r) { $('resume').dataset.n = r.name; $('resumeName').textContent = r.name; $('resumeAv').textContent = r.name.trim().charAt(0).toUpperCase(); }
-      const list = all.filter(u => !q || norm(u.name).includes(q));
       if (!all.length) {
         $('members').innerHTML = `<div class="empty">${lastRefresh ? tr('noMembers') : (loadFailed ? tr('loadFail') : tr('loadingMembers'))}</div>`;
         return;
       }
-      $('members').innerHTML = list.length ? list.map(u => {
+      const list = all.filter(u => !q || norm(u.name).includes(q));
+      $('newcard').style.display = list.length ? 'flex' : 'none'; // ค้นไม่เจอ → มีปุ่มเพิ่มชื่ออยู่แล้วด้านบน ไม่ต้องซ้ำ
+      const hl = name => { // ไฮไลต์ส่วนที่ตรงกับคำค้น
+        if (!q) return esc(name);
+        const i = norm(name).indexOf(q), t = String(name).trim();
+        return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      };
+      $('members').innerHTML = list.length ? list.slice(0, lim.home).map(u => {
         const n = DATA.hits[norm(u.name)] || 0;
         return `<div class="row mrow" data-n="${esc(u.name)}" onclick="pick(this.dataset.n)">
           <div class="av">${initial(u.name)}</div>
-          <div class="rm"><div class="rn">${esc(u.name)}</div><div class="rs">${tr('copiedTimes', { n })}</div></div>
-          <span class="chev">›</span>
+          <div class="rm"><div class="rn">${hl(u.name)}</div><div class="rs">${tr('copiedTimes', { n })}</div></div>
+          <span class="mebtn">${tr('itsMe')}</span>
         </div>`;
-      }).join('') : '<div class="empty">' + tr('notFound') + '</div>';
+      }).join('') + moreBtn('home', list.length - lim.home) : `<div class="empty">${tr('notFound2', { n: esc(raw) })}</div>
+        <button class="btn addq" onclick="openNew()">${tr('addNamed', { n: esc(raw) })}</button>`;
     }
-    $('search').addEventListener('input', renderMembers);
+
+    $('search').addEventListener('input', () => { lim.home = PAGE; renderMembers(); });
+    $('search').addEventListener('keydown', e => { // Enter: เจอชื่อเดียว → เข้าเลย, ไม่เจอ → เพิ่มชื่อใหม่
+      if (e.key !== 'Enter') return;
+      const q = norm($('search').value); if (!q) return;
+      const exact = findUser(q), list = DATA.users.filter(u => norm(u.name).includes(q));
+      if (exact) pick(exact.name); else if (list.length === 1) pick(list[0].name); else if (!list.length) openNew();
+    });
     function pick(name) {
       save('ks_me', name);
       try { history.replaceState(null, '', '?me=' + encodeURIComponent(name)); } catch (e) { }
@@ -1399,7 +1573,7 @@
     $('codeInput').addEventListener('input', () => $('regErr').textContent = '');
 
     /* ---------- 3. รายชื่อเพื่อน ---------- */
-    function enter(name) { ME = name; render(); show('s-list'); }
+    function enter(name) { ME = name; lim.todo = PAGE; lim.done = PAGE; ftab('todo'); render(); show('s-list'); }
     function copiedAt(f) { // คัดลอกโค้ด "ปัจจุบัน" ของเพื่อนแล้วหรือยัง
       const k = key(ME, f.name);
       return (k in DATA.copies && DATA.copies[k] >= (f.upd || 0)) ? DATA.copies[k] : null;
@@ -1425,7 +1599,7 @@
       $('nTodo').textContent = todo.length;
       $('nDone').textContent = done.length;
 
-      $('todo').innerHTML = todo.length ? todo.map(({ f }) => {
+      $('todo').innerHTML = todo.length ? todo.slice(0, lim.todo).map(({ f }) => {
         const renewed = key(ME, f.name) in DATA.copies; // เคยคัดลอกโค้ดเก่าไปแล้ว
         return `
     <div class="row" data-n="${esc(norm(f.name))}">
@@ -1433,14 +1607,14 @@
       <div class="rm"><div class="rn">${esc(f.name)}${renewed ? ' <span class="new">' + tr('newBadge') + '</span>' : ''}</div><div class="rs">${renewed ? tr('renewedS') : esc(f.code)}</div></div>
       <button class="cp" onclick="copyFriend(this)">${tr('copy')}</button>
     </div>`;
-      }).join('') : `<div class="empty">${friends.length ? tr('allDone') : tr('noFriends')}</div>`;
+      }).join('') + moreBtn('todo', todo.length - lim.todo) : `<div class="empty">${friends.length ? tr('allDone') : tr('noFriends')}</div>`;
 
-      $('done').innerHTML = done.length ? done.map(({ f, t }) => `
+      $('done').innerHTML = done.length ? done.slice(0, lim.done).map(({ f, t }) => `
     <div class="row done" data-n="${esc(norm(f.name))}">
       <div class="av">✓</div>
       <div class="rm"><div class="rn">${esc(f.name)}</div><div class="rs ok">${tr('copiedH')}${t ? ' · ' + when(t) : ''}</div></div>
       <button class="cp ghost" onclick="copyFriend(this)">${tr('again')}</button>
-    </div>`).join('') : '<div class="empty">' + tr('noneCopied') + '</div>';
+    </div>`).join('') + moreBtn('done', done.length - lim.done) : '<div class="empty">' + tr('noneCopied') + '</div>';
     }
 
     function copyFriend(btn) {
