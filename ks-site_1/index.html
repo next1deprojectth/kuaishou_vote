@@ -346,6 +346,75 @@
       margin: 0 0 10px
     }
 
+    .addbtn {
+      margin-top: 0;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(31, 111, 235, .25)
+    }
+
+    .resume {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1.5px solid #BBD3FA;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      cursor: pointer
+    }
+
+    .resume .av {
+      background: var(--pr);
+      color: #fff
+    }
+
+    .rl {
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    .chev {
+      font-size: 22px;
+      color: #A9B6C8;
+      flex: none;
+      padding-left: 4px
+    }
+
+    .search {
+      margin-bottom: 8px;
+      padding: 9px 12px;
+      font-size: 15px;
+      background: var(--card)
+    }
+
+    .mrow {
+      cursor: pointer
+    }
+
+    .mrow:active {
+      background: var(--prbg)
+    }
+
+    .tip {
+      text-align: center;
+      color: var(--mut);
+      font-size: 12px;
+      margin: 12px 0 0
+    }
+
+    .fl {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 5px
+    }
+
+    .fh {
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 5px
+    }
+
     .prog {
       display: flex;
       align-items: center;
@@ -826,17 +895,18 @@
   </header>
 
   <div class="wrap">
-    <!-- 1. ใส่ชื่อ -->
+    <!-- 1. หน้าแรก: รายชื่อสมาชิก -->
     <section class="screen" id="s-name">
-      <div class="card">
-        <h2>คุณชื่ออะไร</h2>
-        <p class="sub">ใช้ชื่อใน X (กรอกชื่อเดิมถ้าเคยกรอกแล้ว)</p>
-        <div class="hint" id="nameHint" style="display:none">ชื่อนี้คือชื่อที่ใช้เข้าใช้งานในหน้าแรก
-          ถ้าพิมพ์ชื่อที่ยังไม่มีในระบบ จะเป็นการลงทะเบียนชื่อใหม่</div>
-        <input id="nameInput" autocomplete="nickname" placeholder="ชื่อใน X" enterkeyhint="go">
-        <div class="err" id="nameErr"></div>
-        <button class="btn" id="nameBtn" onclick="submitName()">ต่อไป</button>
+      <button class="btn addbtn" onclick="openNew()">＋ เพิ่มสมาชิกใหม่</button>
+      <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
+        <div class="av" id="resumeAv"></div>
+        <div class="rm"><div class="rl">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div></div>
+        <span class="chev">›</span>
       </div>
+      <div class="sec"><h3>สมาชิกทั้งหมด<span class="n" id="nAll">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
+      <input id="search" class="search" type="search" placeholder="🔍 ค้นหาชื่อ" autocomplete="off">
+      <div class="list" id="members"></div>
+      <p class="tip">แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b></p>
     </section>
 
     <!-- 2. วางโค้ด / เปลี่ยนโค้ด -->
@@ -844,6 +914,12 @@
       <div class="card">
         <h2 id="regTitle">ยินดีต้อนรับ</h2>
         <p class="sub" id="regSub"></p>
+        <div id="nameWrap" style="display:none">
+          <div class="fl">ชื่อใน X</div>
+          <input id="regName" autocomplete="nickname" placeholder="ชื่อใน X">
+          <div class="fh">ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน</div>
+          <div class="fl" style="margin-top:12px">โค้ดของคุณ</div>
+        </div>
         <div id="curWrap" hidden>
           <div style="font-size:12px;color:var(--mut)">โค้ดปัจจุบัน · <span id="curHits"></span></div>
           <div class="codebox" id="curCode"></div>
@@ -899,8 +975,7 @@
       </div>
 
       <div class="sec">
-        <h3>ยังไม่ได้คัดลอก<span class="n" id="nTodo">0</span></h3><button class="ref" onclick="refresh(true)">↻
-          อัปเดต</button>
+        <h3>ยังไม่ได้คัดลอก<span class="n" id="nTodo">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
       </div>
       <div class="list" id="todo"></div>
       <div class="sec">
@@ -960,7 +1035,7 @@
     const LIMIT = 10; // ถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
 
     // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
-    const API = 'https://script.google.com/macros/s/AKfycby4oQjMW-aJaioaumatEc7Ksv2J-CtILOtGxS3HSbhTFMyhohwS9H0AHUoYXmhwA58Jlg/exec';
+    const API = 'https://script.google.com/macros/s/AKfycbwLoDdsTealN5yf82a1uZ1Q8zamVmK_PRfFk1IxZKjGRSa2fudwMXBAH64MDSxRtym63Q/exec';
 
     const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
     let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
@@ -996,10 +1071,51 @@
       if (!j.ok) throw new Error(j.error || 'error');
       return j;
     }
-    function setData(d) { DATA = Object.assign({}, EMPTY, d); save('ks_data', JSON.stringify(DATA)); lastRefresh = Date.now(); }
+    /* ---------- แคชในเครื่อง ----------
+       เปิดเว็บ → แสดงข้อมูลล่าสุดที่จำไว้ทันที แล้วค่อยดึงข้อมูลใหม่มาแทนเบื้องหลัง
+       ks_data    = ข้อมูลล่าสุด, ks_data_at = เวลาที่ดึงมา
+       ks_queue   = การคัดลอกที่ยังส่งไม่สำเร็จ (เน็ตหลุด) → ส่งใหม่อัตโนมัติ */
+    function setData(d) {
+      DATA = Object.assign({}, EMPTY, d);
+      applyQueue();
+      save('ks_data', JSON.stringify(DATA));
+      save('ks_data_at', String(Date.now()));
+      lastRefresh = Date.now();
+    }
+    function hhmm(t) { return new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
+    function syncLabel(state) {
+      const at = Number(read('ks_data_at')) || 0;
+      const txt = state === 'busy' ? 'กำลังอัปเดต…'
+        : state === 'fail' ? '↻ ลองใหม่'
+        : at ? '↻ อัปเดต ' + hhmm(at) : '↻ อัปเดต';
+      document.querySelectorAll('.ref[onclick^="refresh"]').forEach(b => b.textContent = txt);
+    }
+    function queue() { return readJSON('ks_queue') || []; }
+    function applyQueue() { // การคัดลอกที่ยังค้างส่ง ให้แสดงเป็น "คัดลอกแล้ว" ไว้ก่อน
+      queue().forEach(q => {
+        const k = key(q.who, q.target);
+        if (!(k in DATA.copies) || DATA.copies[k] < q.t) { DATA.copies[k] = q.t; DATA.hits[norm(q.target)] = (DATA.hits[norm(q.target)] || 0) + 1; }
+      });
+    }
+    let flushing = false;
+    async function flushQueue() {
+      if (flushing || !queue().length) return;
+      flushing = true;
+      for (const q of queue()) {
+        try { await api('copy', { who: q.who, target: q.target }); save('ks_queue', JSON.stringify(queue().filter(x => x.t !== q.t))); }
+        catch (e) { break; }
+      }
+      flushing = false;
+    }
+    window.addEventListener('online', () => { flushQueue(); refresh(false); });
+
+    let loadFailed = false;
     let dataReady = fetchData();
     function fetchData() {
-      return api('data').then(j => { setData(j.data); render(); return true; }).catch(() => false);
+      syncLabel('busy');
+      return api('data').then(j => {
+        loadFailed = false; setData(j.data); render(); renderMembers(); syncLabel('ok'); flushQueue(); return true;
+      }).catch(() => { loadFailed = true; renderMembers(); syncLabel('fail'); return false; });
     }
 
     /* ---------- หน้าจอ ---------- */
@@ -1017,40 +1133,53 @@
       show(t === 'guide' ? 's-guide' : lastMain);
     }
 
-    /* ---------- 1. ใส่ชื่อ ---------- */
-    async function submitName() {
-      const n = $('nameInput').value.trim();
-      if (!n) { $('nameErr').textContent = 'ใส่ชื่อก่อนนะ'; return; }
-      save('ks_me', n);
-      try { history.replaceState(null, '', '?me=' + encodeURIComponent(n)); } catch (e) { }
-      let u = findUser(n);
-      if (u) return enter(u.name);
-      // ไม่เจอในข้อมูลที่จำไว้ → รอข้อมูลล่าสุดก่อน (อาจเพิ่งลงทะเบียนจากเครื่องอื่น)
-      const btn = $('nameBtn'); btn.disabled = true; btn.textContent = 'กำลังโหลด…'; loading(true);
-      await dataReady;
-      if (!lastRefresh) { dataReady = fetchData(); await dataReady; }
-      btn.disabled = false; btn.textContent = 'ต่อไป'; loading(false);
-      if (!lastRefresh) { $('nameErr').textContent = 'โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
-      u = findUser(n);
-      u ? enter(u.name) : openReg('new', n);
+    /* ---------- 1. หน้าแรก: รายชื่อสมาชิก ---------- */
+    function remembered() { return new URLSearchParams(location.search).get('me') || read('ks_me') || ''; }
+    function renderMembers() {
+      const q = norm($('search').value);
+      const all = DATA.users;
+      $('nAll').textContent = all.length;
+      const r = findUser(remembered());
+      $('resume').style.display = r && !q ? 'flex' : 'none';
+      if (r) { $('resume').dataset.n = r.name; $('resumeName').textContent = r.name; $('resumeAv').textContent = r.name.trim().charAt(0).toUpperCase(); }
+      const list = all.filter(u => !q || norm(u.name).includes(q));
+      if (!all.length) {
+        $('members').innerHTML = `<div class="empty">${lastRefresh ? 'ยังไม่มีสมาชิก กด เพิ่มสมาชิกใหม่ ได้เลย' : (loadFailed ? 'โหลดรายชื่อไม่สำเร็จ แตะ ↻ อัปเดต' : 'กำลังโหลดรายชื่อ…')}</div>`;
+        return;
+      }
+      $('members').innerHTML = list.length ? list.map(u => {
+        const n = DATA.hits[norm(u.name)] || 0;
+        return `<div class="row mrow" data-n="${esc(u.name)}" onclick="pick(this.dataset.n)">
+          <div class="av">${initial(u.name)}</div>
+          <div class="rm"><div class="rn">${esc(u.name)}</div><div class="rs">เพื่อนคัดลอกแล้ว ${n} ครั้ง</div></div>
+          <span class="chev">›</span>
+        </div>`;
+      }).join('') : '<div class="empty">ไม่พบชื่อนี้ ลองกด เพิ่มสมาชิกใหม่</div>';
     }
-    $('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
-    $('nameInput').addEventListener('input', () => $('nameErr').textContent = '');
-    function changeName() {
-      $('nameInput').value = ME || '';
-      $('nameHint').style.display = 'block';
-      show('s-name');
-      $('nameInput').focus(); $('nameInput').select();
+    $('search').addEventListener('input', renderMembers);
+    function pick(name) {
+      save('ks_me', name);
+      try { history.replaceState(null, '', '?me=' + encodeURIComponent(name)); } catch (e) { }
+      $('search').value = '';
+      enter(name);
     }
+    function changeName() { renderMembers(); show('s-name'); }
+    function openNew() {
+      openReg('new', '');
+      $('regName').value = $('search').value.trim();
+      setTimeout(() => $('regName').focus(), 50);
+    }
+    $('regName').addEventListener('input', () => $('regErr').textContent = '');
 
     /* ---------- 2. วางโค้ด / เปลี่ยนโค้ด ---------- */
     function openReg(mode, name) {
       regMode = mode; pendingName = name;
       const u = findUser(name), edit = mode === 'edit';
-      $('regTitle').textContent = edit ? 'โค้ดของฉัน' : 'ยินดีต้อนรับ ' + name;
+      $('regTitle').textContent = edit ? 'โค้ดของฉัน' : 'เพิ่มสมาชิกใหม่';
+      $('nameWrap').style.display = edit ? 'none' : 'block';
       $('regSub').textContent = edit
         ? 'วางโค้ดใหม่เมื่อโค้ดเดิมถูกใช้เยอะแล้ว เพื่อน ๆ จะเห็นว่าคุณเปลี่ยนโค้ดใหม่'
-        : 'ยังไม่มีโค้ดของคุณในระบบ วางโค้ดเพื่อให้เพื่อน ๆ ช่วยได้';
+        : 'ใส่ชื่อและวางโค้ดของคุณ เพื่อให้เพื่อน ๆ ช่วยคัดลอกได้';
       $('curWrap').hidden = !(edit && u);
       if (edit && u) { $('curCode').textContent = u.code; $('curHits').textContent = 'ถูกคัดลอก ' + (DATA.hits[norm(name)] || 0) + ' ครั้ง'; }
       $('codeInput').value = '';
@@ -1074,6 +1203,12 @@
     function editCode() { openReg('edit', ME); }
     function backFromReg() { show(regMode === 'edit' ? 's-list' : 's-name'); }
     async function submitCode() {
+      if (regMode !== 'edit') {
+        const n = $('regName').value.trim();
+        if (!n) { $('regErr').textContent = 'ใส่ชื่อใน X ก่อนนะ'; return; }
+        if (findUser(n)) { $('regErr').textContent = 'ชื่อนี้มีในรายชื่อแล้ว กลับไปแตะชื่อในหน้าแรกเพื่อเข้าใช้งาน'; return; }
+        pendingName = n;
+      }
       const c = $('codeInput').value.trim();
       if (!c) { $('regErr').textContent = 'วางโค้ดก่อนนะ'; return; }
       const u = findUser(pendingName);
@@ -1082,7 +1217,8 @@
       try {
         setData((await api('register', { name: pendingName, code: c })).data);
         const nu = findUser(pendingName);
-        enter(nu ? nu.name : pendingName);
+        if (regMode !== 'edit') { pick(nu ? nu.name : pendingName); toast('เพิ่มสมาชิกแล้ว', 'ยินดีต้อนรับ ' + pendingName); }
+        else enter(nu ? nu.name : pendingName);
         if (regMode === 'edit') toast('บันทึกโค้ดใหม่แล้ว', 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที');
       } catch (e) {
         $('regErr').textContent = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
@@ -1150,7 +1286,9 @@
       if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
       toast('คัดลอกโค้ดของ ' + f.name + ' แล้ว', 'เปิดแอป Kuaishou ได้เลย');
       save('ks_data', JSON.stringify(DATA));
-      api('copy', { who: ME, target: f.name }).then(j => { DATA.copies[key(ME, f.name)] = j.time; }).catch(() => { });
+      api('copy', { who: ME, target: f.name })
+        .then(j => { DATA.copies[key(ME, f.name)] = j.time; save('ks_data', JSON.stringify(DATA)); })
+        .catch(() => { save('ks_queue', JSON.stringify(queue().concat([{ who: ME, target: f.name, t: now }]))); }); // เน็ตหลุด → เก็บไว้ส่งใหม่
     }
 
     /* ---------- คัดลอก ---------- */
@@ -1197,12 +1335,19 @@
       loading(false);
     }
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && ME && Date.now() - lastRefresh > 20000) refresh(false);
+      if (document.visibilityState === 'visible' && Date.now() - lastRefresh > 20000) refresh(false);
     });
 
     /* ---------- เริ่ม ---------- */
-    $('nameInput').value = new URLSearchParams(location.search).get('me') || read('ks_me') || '';
+    applyQueue();
+    renderMembers();
+    syncLabel(lastRefresh ? 'ok' : 'busy');
     show('s-name');
+
+    // เก็บหน้าเว็บ รูป และฟอนต์ไว้ในเครื่อง (sw.js) → เปิดครั้งถัดไปเร็วขึ้น
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('sw.js').catch(() => { });
+    }
 
     /* ---------- โหมดตัวอย่าง (เฉพาะตอนเปิดไฟล์นอก Apps Script) ---------- */
     function mock(action, p) {
