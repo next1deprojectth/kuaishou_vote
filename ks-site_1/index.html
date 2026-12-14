@@ -57,10 +57,10 @@
       z-index: 20;
       background: linear-gradient(120deg, #1757D6, #3D97FF);
       color: #fff;
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 2px 12px rgba(23, 87, 214, .25)
     }
 
@@ -77,12 +77,39 @@
       flex: none
     }
 
+    .lang {
+      flex: none;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 6px 4px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      text-align: center
+    }
+
+    .lang option {
+      color: #000
+    }
+
     .top h1 {
       margin: 0;
       font-size: 17px;
       font-weight: 700;
       flex: 1;
-      white-space: nowrap
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .seg {
+      flex: none
     }
 
     .seg {
@@ -98,9 +125,10 @@
       color: #fff;
       font-size: 13px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 8px;
-      opacity: .85
+      opacity: .85;
+      white-space: nowrap
     }
 
     .seg button.on {
@@ -886,27 +914,32 @@
   <div class="loading" id="loading"></div>
 
   <header class="top">
-    <button class="back" id="back" hidden onclick="goBack()" aria-label="ย้อนกลับ">‹</button>
-    <h1>ช่วยเพื่อน KS 🌊</h1>
+    <button class="back" id="back" hidden onclick="goBack()" aria-label="Back">‹</button>
+    <h1 data-i18n="appTitle">ช่วยเพื่อน KS 🌊</h1>
     <div class="seg">
-      <button id="tab-codes" class="on" onclick="tab('codes')">โค้ดเพื่อน</button>
-      <button id="tab-guide" onclick="tab('guide')">วิธีใช้</button>
+      <button id="tab-codes" class="on" onclick="tab('codes')" data-i18n="tabCodes">โค้ดเพื่อน</button>
+      <button id="tab-guide" onclick="tab('guide')" data-i18n="tabGuide">วิธีใช้</button>
     </div>
+    <select class="lang" id="lang" aria-label="Language" onchange="setLang(this.value)">
+      <option value="th">TH</option>
+      <option value="en">EN</option>
+      <option value="zh">中文</option>
+    </select>
   </header>
 
   <div class="wrap">
     <!-- 1. หน้าแรก: รายชื่อสมาชิก -->
     <section class="screen" id="s-name">
-      <button class="btn addbtn" onclick="openNew()">＋ เพิ่มสมาชิกใหม่</button>
+      <button class="btn addbtn" onclick="openNew()" data-i18n="addMember">＋ เพิ่มสมาชิกใหม่</button>
       <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
         <div class="av" id="resumeAv"></div>
-        <div class="rm"><div class="rl">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div></div>
+        <div class="rm"><div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div></div>
         <span class="chev">›</span>
       </div>
-      <div class="sec"><h3>สมาชิกทั้งหมด<span class="n" id="nAll">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
-      <input id="search" class="search" type="search" placeholder="🔍 ค้นหาชื่อ" autocomplete="off">
+      <div class="sec"><h3><span data-i18n="allMembers">สมาชิกทั้งหมด</span><span class="n" id="nAll">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
+      <input id="search" class="search" type="search" placeholder="🔍 ค้นหาชื่อ" data-i18n-ph="searchPh" autocomplete="off">
       <div class="list" id="members"></div>
-      <p class="tip">แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b></p>
+      <p class="tip" data-i18n-html="tipHome">แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b></p>
     </section>
 
     <!-- 2. วางโค้ด / เปลี่ยนโค้ด -->
@@ -915,23 +948,23 @@
         <h2 id="regTitle">ยินดีต้อนรับ</h2>
         <p class="sub" id="regSub"></p>
         <div id="nameWrap" style="display:none">
-          <div class="fl">ชื่อใน X</div>
-          <input id="regName" autocomplete="nickname" placeholder="ชื่อใน X">
-          <div class="fh">ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน</div>
-          <div class="fl" style="margin-top:12px">โค้ดของคุณ</div>
+          <div class="fl" data-i18n="nameX">ชื่อใน X</div>
+          <input id="regName" autocomplete="nickname" placeholder="ชื่อใน X" data-i18n-ph="nameX">
+          <div class="fh" data-i18n="nameHelp">ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน</div>
+          <div class="fl" style="margin-top:12px" data-i18n="yourCode">โค้ดของคุณ</div>
         </div>
         <div id="curWrap" hidden>
-          <div style="font-size:12px;color:var(--mut)">โค้ดปัจจุบัน · <span id="curHits"></span></div>
+          <div style="font-size:12px;color:var(--mut)"><span data-i18n="currentCode">โค้ดปัจจุบัน</span> · <span id="curHits"></span></div>
           <div class="codebox" id="curCode"></div>
-          <div style="font-size:12px;color:var(--mut);margin:12px 0 4px">โค้ดใหม่</div>
+          <div style="font-size:12px;color:var(--mut);margin:12px 0 4px" data-i18n="newCode">โค้ดใหม่</div>
         </div>
-        <textarea id="codeInput" placeholder="วางโค้ดที่คัดลอกมาจากแอป Kuaishou"></textarea>
+        <textarea id="codeInput" placeholder="วางโค้ดที่คัดลอกมาจากแอป Kuaishou" data-i18n-ph="codePh"></textarea>
         <div class="err" id="regErr"></div>
         <button class="btn" id="regBtn" onclick="submitCode()">บันทึก</button>
         <div style="text-align:right;margin-top:6px"><button class="lnk"
-            onclick="tab('guide')">หาโค้ดของตัวเองยังไง?</button></div>
+            onclick="tab('guide')" data-i18n="howFind">หาโค้ดของตัวเองยังไง?</button></div>
         <div class="hist" id="histWrap" hidden>
-          <h3>โค้ดเก่าที่เก็บไว้</h3>
+          <h3 data-i18n="oldCodes">โค้ดเก่าที่เก็บไว้</h3>
           <div id="histList"></div>
         </div>
       </div>
@@ -945,41 +978,41 @@
           <div style="flex:1;min-width:0">
             <div class="nm" id="meName"></div>
             <button class="lnk" style="padding:0;font-size:12px;font-weight:500;color:var(--mut)"
-              onclick="changeName()">เปลี่ยนชื่อ</button>
+              onclick="changeName()" data-i18n="changeName">เปลี่ยนชื่อ</button>
           </div>
-          <button class="chip" onclick="editCode()">โค้ดของฉัน</button>
+          <button class="chip" onclick="editCode()" data-i18n="myCode">โค้ดของฉัน</button>
         </div>
         <div class="stats">
           <div class="st">
-            <div class="st-l">คุณคัดลอกเพื่อน</div>
+            <div class="st-l" data-i18n="stYou">คุณคัดลอกเพื่อน</div>
             <div class="st-n"><span id="stDone">0</span><small id="stAll">/0</small></div>
             <div class="bar"><i id="stBar"></i></div>
           </div>
           <div class="st me">
-            <div class="st-l">เพื่อนคัดลอกคุณ</div>
-            <div class="st-n"><span id="stMe">0</span><small>ครั้ง</small></div>
-            <div class="st-s">โค้ดปัจจุบัน</div>
+            <div class="st-l" data-i18n="stFriends">เพื่อนคัดลอกคุณ</div>
+            <div class="st-n"><span id="stMe">0</span><small data-i18n="times">ครั้ง</small></div>
+            <div class="st-s" data-i18n="currentCode">โค้ดปัจจุบัน</div>
           </div>
           <div class="st pt">
-            <div class="st-l">คะแนนคาดคะเน</div>
+            <div class="st-l" data-i18n="stScore">คะแนนคาดคะเน</div>
             <div class="st-n"><span id="stPt">0</span></div>
-            <div class="st-s">1 ครั้ง = 1 คะแนน</div>
+            <div class="st-s" data-i18n="scoreRule">ครั้งละ 1 คะแนน</div>
           </div>
         </div>
       </div>
 
       <div class="warn" id="warn" style="display:none">
         <div class="ic">⚠️</div>
-        <p>โค้ดของคุณถูกคัดลอกไปแล้ว <b id="warnN"></b> ครั้ง ควรเปลี่ยนเป็นโค้ดใหม่</p>
-        <button onclick="editCode()">วางโค้ดใหม่</button>
+        <p id="warnText"></p>
+        <button onclick="editCode()" data-i18n="pasteNew">วางโค้ดใหม่</button>
       </div>
 
       <div class="sec">
-        <h3>ยังไม่ได้คัดลอก<span class="n" id="nTodo">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
+        <h3><span data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
       </div>
       <div class="list" id="todo"></div>
       <div class="sec">
-        <h3>คัดลอกแล้ว<span class="n" id="nDone">0</span></h3>
+        <h3><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n" id="nDone">0</span></h3>
       </div>
       <div class="list" id="done"></div>
     </section>
@@ -987,29 +1020,29 @@
     <!-- วิธีใช้ -->
     <section class="screen" id="s-guide">
       <div class="card">
-        <h2>คัดลอกโค้ดของตัวเอง</h2>
-        <p class="sub" style="margin:0">เพื่อเชิญเพื่อนมาช่วย</p>
+        <h2 data-i18n="gCopyT">คัดลอกโค้ดของตัวเอง</h2>
+        <p class="sub" style="margin:0" data-i18n="gCopyS">เพื่อเชิญเพื่อนมาช่วย</p>
         <div class="gimg"><img src="images/guide-copy.webp" alt="วิธีคัดลอกโค้ดของตัวเอง" loading="lazy"
             onclick="zoom(this)"></div>
         <ol class="steps">
-          <li>ในแอป Kuaishou ค้นหา <span class="kw">小团大战 <button onclick="copyKw(this)">คัดลอก</button></span></li>
-          <li>หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b></li>
-          <li>หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b></li>
-          <li>กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้</li>
+          <li><span data-i18n="g1">ในแอป Kuaishou ค้นหา</span> <span class="kw">小团大战 <button onclick="copyKw(this)" data-i18n="copy">คัดลอก</button></span></li>
+          <li data-i18n-html="g2">หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b></li>
+          <li data-i18n-html="g3">หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b></li>
+          <li data-i18n-html="g4">กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้</li>
         </ol>
       </div>
       <div class="card" style="margin-top:10px">
-        <h2>ใช้โค้ดของเพื่อน</h2>
-        <p class="sub" style="margin:0">ช่วยเพื่อนเก็บสถิติคะแนน</p>
+        <h2 data-i18n="gUseT">ใช้โค้ดของเพื่อน</h2>
+        <p class="sub" style="margin:0" data-i18n="gUseS">ช่วยเพื่อนเก็บสถิติคะแนน</p>
         <div class="gimg"><img src="images/guide-use.webp" alt="วิธีใช้โค้ดของเพื่อน" loading="lazy"
             onclick="zoom(this)"></div>
         <ol class="steps">
-          <li>แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด</li>
-          <li>เปิดแอป Kuaishou</li>
-          <li>iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง</li>
-          <li>รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง ไม่ต้องติ๊ก)</li>
+          <li data-i18n-html="u1">แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด</li>
+          <li data-i18n="u2">เปิดแอป Kuaishou</li>
+          <li data-i18n-html="u3">iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง</li>
+          <li data-i18n-html="u4">รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง ไม่ต้องติ๊ก)</li>
         </ol>
-        <div class="note">ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ
+        <div class="note" data-i18n="note">ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ
           และรวมโค้ดให้ช่วยกันสะดวก</div>
       </div>
     </section>
@@ -1017,17 +1050,17 @@
 
   <div class="toast" id="toast">
     <div class="ic">✓</div>
-    <div><b id="toastT">คัดลอกแล้ว</b><span>เปิดแอป Kuaishou ได้เลย</span></div>
+    <div><b id="toastT"></b><span></span></div>
   </div>
 
-  <div class="zoom" id="zoom" onclick="closeZoom()"><button aria-label="ปิด">✕</button><img id="zoomImg" alt=""></div>
+  <div class="zoom" id="zoom" onclick="closeZoom()"><button aria-label="Close">✕</button><img id="zoomImg" alt=""></div>
 
   <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
     <div class="card">
-      <h2>คัดลอกเองอีกนิด</h2>
-      <p class="sub">เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"</p>
+      <h2 data-i18n="manualT">คัดลอกเองอีกนิด</h2>
+      <p class="sub" data-i18n="manualS">เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"</p>
       <textarea id="manual" readonly></textarea>
-      <button class="btn" onclick="closeModal()">เสร็จแล้ว</button>
+      <button class="btn" onclick="closeModal()" data-i18n="done">เสร็จแล้ว</button>
     </div>
   </div>
 
@@ -1050,8 +1083,145 @@
     function save(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
     function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function readJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+
+    /* ---------- ภาษา (ไทย / English / 中文) ---------- */
+    const I18N = {
+      th: {
+        appTitle: 'ช่วยเพื่อน KS 🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
+        addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
+        searchPh: '🔍 ค้นหาชื่อ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
+        nameX: 'ชื่อใน X', nameHelp: 'ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน',
+        yourCode: 'โค้ดของคุณ', currentCode: 'โค้ดปัจจุบัน', newCode: 'โค้ดใหม่', codePh: 'วางโค้ดที่คัดลอกมาจากแอป Kuaishou',
+        howFind: 'หาโค้ดของตัวเองยังไง?', oldCodes: 'โค้ดเก่าที่เก็บไว้', changeName: 'เปลี่ยนชื่อ', myCode: 'โค้ดของฉัน',
+        stYou: 'คุณคัดลอกเพื่อน', stFriends: 'เพื่อนคัดลอกคุณ', times: 'ครั้ง', stScore: 'คะแนนคาดคะเน', scoreRule: 'ครั้งละ 1 คะแนน',
+        warn: 'โค้ดของคุณถูกคัดลอกไปแล้ว {n} ครั้ง ควรเปลี่ยนเป็นโค้ดใหม่', pasteNew: 'วางโค้ดใหม่',
+        notCopied: 'ยังไม่ได้คัดลอก', copiedH: 'คัดลอกแล้ว', copy: 'คัดลอก', again: 'อีกครั้ง',
+        newBadge: 'เปลี่ยนโค้ดใหม่', renewedS: 'คัดลอกโค้ดเก่าไปแล้ว · คัดลอกใหม่อีกครั้ง',
+        allDone: '🎉 คัดลอกครบทุกคนแล้ว', noFriends: 'ยังไม่มีเพื่อนในระบบ ชวนเพื่อนมาลงโค้ดกัน', noneCopied: 'ยังไม่ได้คัดลอกของใคร',
+        copiedTimes: 'เพื่อนคัดลอกแล้ว {n} ครั้ง', copiedN: 'ถูกคัดลอก {n} ครั้ง', changedAt: 'เปลี่ยนเมื่อ',
+        noMembers: 'ยังไม่มีสมาชิก กด เพิ่มสมาชิกใหม่ ได้เลย', loadFail: 'โหลดรายชื่อไม่สำเร็จ แตะ ↻ อัปเดต',
+        loadingMembers: 'กำลังโหลดรายชื่อ…', notFound: 'ไม่พบชื่อนี้ ลองกด เพิ่มสมาชิกใหม่',
+        editSub: 'วางโค้ดใหม่เมื่อโค้ดเดิมถูกใช้เยอะแล้ว เพื่อน ๆ จะเห็นว่าคุณเปลี่ยนโค้ดใหม่',
+        newSub: 'ใส่ชื่อและวางโค้ดของคุณ เพื่อให้เพื่อน ๆ ช่วยคัดลอกได้',
+        save: 'บันทึก', saveNew: 'บันทึกโค้ดใหม่', saving: 'กำลังบันทึก…', saveFail: 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',
+        errName: 'ใส่ชื่อใน X ก่อนนะ', errDup: 'ชื่อนี้มีในรายชื่อแล้ว กลับไปแตะชื่อในหน้าแรกเพื่อเข้าใช้งาน',
+        errCode: 'วางโค้ดก่อนนะ', errSame: 'นี่คือโค้ดเดิม ลองคัดลอกโค้ดใหม่จากแอปอีกครั้ง',
+        added: 'เพิ่มสมาชิกแล้ว', welcome: 'ยินดีต้อนรับ {n}', savedNew: 'บันทึกโค้ดใหม่แล้ว', savedNewS: 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที',
+        oldCopied: 'คัดลอกโค้ดเก่าแล้ว', copiedOf: 'คัดลอกโค้ดของ {n} แล้ว', openApp: 'เปิดแอป Kuaishou ได้เลย',
+        sync: 'อัปเดต', syncBusy: 'กำลังอัปเดต…', syncRetry: 'ลองใหม่',
+        gCopyT: 'คัดลอกโค้ดของตัวเอง', gCopyS: 'เพื่อเชิญเพื่อนมาช่วย', g1: 'ในแอป Kuaishou ค้นหา',
+        g2: 'หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b>', g3: 'หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b>',
+        g4: 'กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้',
+        gUseT: 'ใช้โค้ดของเพื่อน', gUseS: 'ช่วยเพื่อนเก็บสถิติคะแนน',
+        u1: 'แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด', u2: 'เปิดแอป Kuaishou',
+        u3: 'iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง',
+        u4: 'รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง ไม่ต้องติ๊ก)',
+        note: 'ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ และรวมโค้ดให้ช่วยกันสะดวก',
+        manualT: 'คัดลอกเองอีกนิด', manualS: 'เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"', done: 'เสร็จแล้ว'
+      },
+      en: {
+        appTitle: 'Help Friends KS 🌊', tabCodes: 'Codes', tabGuide: 'Guide',
+        addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
+        searchPh: '🔍 Search name', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
+        nameX: 'Your X name', nameHelp: 'This name appears in the list on the first page. Tap it next time to sign in.',
+        yourCode: 'Your code', currentCode: 'Current code', newCode: 'New code', codePh: 'Paste the code you copied from Kuaishou',
+        howFind: 'How do I find my code?', oldCodes: 'Previous codes', changeName: 'Change name', myCode: 'My code',
+        stYou: 'You copied', stFriends: 'Copied you', times: 'times', stScore: 'Est. points', scoreRule: '1 copy = 1 point',
+        warn: 'Your code has been copied {n} times. Time to switch to a new code.', pasteNew: 'New code',
+        notCopied: 'Not copied yet', copiedH: 'Copied', copy: 'Copy', again: 'Again',
+        newBadge: 'New code', renewedS: 'You copied their old code · copy the new one',
+        allDone: '🎉 You copied everyone', noFriends: 'No friends yet. Invite friends to add their codes.', noneCopied: 'You haven\'t copied anyone yet',
+        copiedTimes: 'Copied by friends {n} times', copiedN: 'Copied {n} times', changedAt: 'Changed',
+        noMembers: 'No members yet. Tap Add new member.', loadFail: 'Couldn\'t load the list. Tap ↻ Refresh.',
+        loadingMembers: 'Loading members…', notFound: 'Name not found. Try Add new member.',
+        editSub: 'Paste a new code once your old one has been used a lot. Friends will see that you changed it.',
+        newSub: 'Enter your name and paste your code so friends can copy it.',
+        save: 'Save', saveNew: 'Save new code', saving: 'Saving…', saveFail: 'Couldn\'t save. Try again.',
+        errName: 'Enter your X name first', errDup: 'This name is already listed. Go back and tap it on the first page.',
+        errCode: 'Paste your code first', errSame: 'This is your current code. Copy a new one from the app.',
+        added: 'Member added', welcome: 'Welcome, {n}', savedNew: 'New code saved', savedNewS: 'Friends will see it right away',
+        oldCopied: 'Old code copied', copiedOf: 'Copied {n}\'s code', openApp: 'Open Kuaishou now',
+        sync: 'Refresh', syncBusy: 'Refreshing…', syncRetry: 'Retry',
+        gCopyT: 'Copy your own code', gCopyS: 'To invite friends to help', g1: 'In Kuaishou, search for',
+        g2: 'On the <b>NexT1DE</b> page, tap the yellow <b>冲榜助力</b> button', g3: 'Under <b>邀请好友助力</b>, tap <b>去邀请</b>',
+        g4: 'Tap <b>Copy Link</b>, then come back and paste it here',
+        gUseT: 'Use a friend\'s code', gUseS: 'Help friends collect points',
+        u1: 'On the <b>Codes</b> tab, tap <b>Copy</b> one code at a time', u2: 'Open Kuaishou',
+        u3: 'iPhone: tap <b>Allow Paste</b> · Android: wait a moment, the app opens the page by itself',
+        u4: 'Wait for the <b>小团大战</b> event page to load, then come back for the next friend (saved automatically, no ticking needed)',
+        note: 'Counts may not match exactly because the app isn\'t always stable, but this site gives a rough tally and keeps everyone\'s codes in one place.',
+        manualT: 'Copy it manually', manualS: 'This device blocked automatic copying. Long-press the text and choose "Copy".', done: 'Done'
+      },
+      zh: {
+        appTitle: '互助 KS 🌊', tabCodes: '好友口令', tabGuide: '使用说明',
+        addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
+        searchPh: '🔍 搜索名字', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
+        nameX: 'X 用户名', nameHelp: '这个名字会显示在首页名单里，下次点它即可进入。',
+        yourCode: '你的口令', currentCode: '当前口令', newCode: '新口令', codePh: '粘贴从快手复制的口令',
+        howFind: '怎么找到自己的口令？', oldCodes: '旧口令', changeName: '切换名字', myCode: '我的口令',
+        stYou: '你复制了', stFriends: '好友复制你', times: '次', stScore: '预计积分', scoreRule: '1 次 = 1 分',
+        warn: '你的口令已被复制 {n} 次，建议换新口令。', pasteNew: '换新口令',
+        notCopied: '未复制', copiedH: '已复制', copy: '复制', again: '再次复制',
+        newBadge: '已换新口令', renewedS: '你复制过旧口令 · 请重新复制',
+        allDone: '🎉 已全部复制', noFriends: '还没有好友，邀请好友来添加口令吧', noneCopied: '还没有复制任何人',
+        copiedTimes: '已被好友复制 {n} 次', copiedN: '已被复制 {n} 次', changedAt: '更换于',
+        noMembers: '还没有成员，点 添加新成员 开始', loadFail: '名单加载失败，点 ↻ 刷新',
+        loadingMembers: '正在加载名单…', notFound: '找不到这个名字，试试 添加新成员',
+        editSub: '旧口令用得多了就换新口令，好友会看到你换了口令。',
+        newSub: '填写名字并粘贴口令，好友就能帮你复制。',
+        save: '保存', saveNew: '保存新口令', saving: '正在保存…', saveFail: '保存失败，请重试',
+        errName: '请先填写 X 用户名', errDup: '名单里已有这个名字，请返回首页点击该名字进入',
+        errCode: '请先粘贴口令', errSame: '这是当前的口令，请从快手重新复制新口令',
+        added: '已添加成员', welcome: '欢迎 {n}', savedNew: '已保存新口令', savedNewS: '好友马上就能看到',
+        oldCopied: '已复制旧口令', copiedOf: '已复制 {n} 的口令', openApp: '现在打开快手吧',
+        sync: '刷新', syncBusy: '正在刷新…', syncRetry: '重试',
+        gCopyT: '复制自己的口令', gCopyS: '邀请好友来帮忙', g1: '在快手搜索',
+        g2: '在 <b>NexT1DE</b> 页面点黄色按钮 <b>冲榜助力</b>', g3: '在 <b>邀请好友助力</b> 点 <b>去邀请</b>',
+        g4: '点 <b>Copy Link</b>，再回来粘贴到这里',
+        gUseT: '使用好友的口令', gUseS: '帮好友累计积分',
+        u1: '在 <b>好友口令</b> 页，每次点一个 <b>复制</b>', u2: '打开快手',
+        u3: 'iPhone 点 <b>Allow Paste</b> · Android 稍等，快手会自动跳转',
+        u4: '等 <b>小团大战</b> 活动页加载完成，再回来复制下一位（网站自动记录，无需打勾）',
+        note: '由于快手不太稳定，数量可能与实际不完全一致，但这个网站能大致统计，并把大家的口令集中在一起。',
+        manualT: '请手动复制', manualS: '此设备不允许自动复制，长按文字后选择“复制”。', done: '完成'
+      }
+    };
+    const LOCALE = { th: 'th-TH', en: 'en-GB', zh: 'zh-CN' };
+    let LANG = (() => {
+      const q = new URLSearchParams(location.search).get('lang');
+      const l = q || read('ks_lang') || 'th';
+      return I18N[l] ? l : 'th';
+    })();
+    function tr(k, v) {
+      let s = (I18N[LANG] && I18N[LANG][k]) || I18N.th[k] || k;
+      if (v) Object.keys(v).forEach(x => s = s.split('{' + x + '}').join(v[x]));
+      return s;
+    }
+    function applyLang() {
+      document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+      document.title = tr('appTitle').replace(' 🌊', '');
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = tr(el.dataset.i18n));
+      document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = tr(el.dataset.i18nHtml));
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = tr(el.dataset.i18nPh));
+      const sel = document.getElementById('lang'); if (sel) sel.value = LANG;
+    }
+    function setLang(l) {
+      LANG = I18N[l] ? l : 'th';
+      save('ks_lang', LANG);
+      applyLang();
+      syncLabel();
+      renderMembers();
+      if (ME) render();
+      if (cur === 's-reg') { // อัปเดตข้อความในหน้าโค้ด โดยไม่ล้างสิ่งที่พิมพ์ไว้
+        const edit = regMode === 'edit';
+        $('regTitle').textContent = edit ? tr('myCode') : tr('addMemberT');
+        $('regSub').textContent = edit ? tr('editSub') : tr('newSub');
+        $('regBtn').textContent = edit ? tr('saveNew') : tr('save');
+        if (edit) { $('curHits').textContent = tr('copiedN', { n: DATA.hits[norm(ME)] || 0 }); renderHistory(ME); }
+      }
+    }
     function loading(on) { $('loading').classList.toggle('on', on); }
-    function when(ts) { return new Date(ts).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
+    function when(ts) { return new Date(ts).toLocaleString(LOCALE[LANG], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
 
     /* ---------- คุยกับ Apps Script ---------- */
     async function api(action, payload) {
@@ -1082,12 +1252,14 @@
       save('ks_data_at', String(Date.now()));
       lastRefresh = Date.now();
     }
-    function hhmm(t) { return new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
+    function hhmm(t) { return new Date(t).toLocaleTimeString(LOCALE[LANG], { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
+    let syncState = 'busy';
     function syncLabel(state) {
       const at = Number(read('ks_data_at')) || 0;
-      const txt = state === 'busy' ? 'กำลังอัปเดต…'
-        : state === 'fail' ? '↻ ลองใหม่'
-        : at ? '↻ อัปเดต ' + hhmm(at) : '↻ อัปเดต';
+      syncState = state || syncState;
+      const txt = syncState === 'busy' ? tr('syncBusy')
+        : syncState === 'fail' ? '↻ ' + tr('syncRetry')
+        : at ? '↻ ' + tr('sync') + ' ' + hhmm(at) : '↻ ' + tr('sync');
       document.querySelectorAll('.ref[onclick^="refresh"]').forEach(b => b.textContent = txt);
     }
     function queue() { return readJSON('ks_queue') || []; }
@@ -1144,17 +1316,17 @@
       if (r) { $('resume').dataset.n = r.name; $('resumeName').textContent = r.name; $('resumeAv').textContent = r.name.trim().charAt(0).toUpperCase(); }
       const list = all.filter(u => !q || norm(u.name).includes(q));
       if (!all.length) {
-        $('members').innerHTML = `<div class="empty">${lastRefresh ? 'ยังไม่มีสมาชิก กด เพิ่มสมาชิกใหม่ ได้เลย' : (loadFailed ? 'โหลดรายชื่อไม่สำเร็จ แตะ ↻ อัปเดต' : 'กำลังโหลดรายชื่อ…')}</div>`;
+        $('members').innerHTML = `<div class="empty">${lastRefresh ? tr('noMembers') : (loadFailed ? tr('loadFail') : tr('loadingMembers'))}</div>`;
         return;
       }
       $('members').innerHTML = list.length ? list.map(u => {
         const n = DATA.hits[norm(u.name)] || 0;
         return `<div class="row mrow" data-n="${esc(u.name)}" onclick="pick(this.dataset.n)">
           <div class="av">${initial(u.name)}</div>
-          <div class="rm"><div class="rn">${esc(u.name)}</div><div class="rs">เพื่อนคัดลอกแล้ว ${n} ครั้ง</div></div>
+          <div class="rm"><div class="rn">${esc(u.name)}</div><div class="rs">${tr('copiedTimes', { n })}</div></div>
           <span class="chev">›</span>
         </div>`;
-      }).join('') : '<div class="empty">ไม่พบชื่อนี้ ลองกด เพิ่มสมาชิกใหม่</div>';
+      }).join('') : '<div class="empty">' + tr('notFound') + '</div>';
     }
     $('search').addEventListener('input', renderMembers);
     function pick(name) {
@@ -1175,16 +1347,14 @@
     function openReg(mode, name) {
       regMode = mode; pendingName = name;
       const u = findUser(name), edit = mode === 'edit';
-      $('regTitle').textContent = edit ? 'โค้ดของฉัน' : 'เพิ่มสมาชิกใหม่';
+      $('regTitle').textContent = edit ? tr('myCode') : tr('addMemberT');
       $('nameWrap').style.display = edit ? 'none' : 'block';
-      $('regSub').textContent = edit
-        ? 'วางโค้ดใหม่เมื่อโค้ดเดิมถูกใช้เยอะแล้ว เพื่อน ๆ จะเห็นว่าคุณเปลี่ยนโค้ดใหม่'
-        : 'ใส่ชื่อและวางโค้ดของคุณ เพื่อให้เพื่อน ๆ ช่วยคัดลอกได้';
+      $('regSub').textContent = edit ? tr('editSub') : tr('newSub');
       $('curWrap').hidden = !(edit && u);
-      if (edit && u) { $('curCode').textContent = u.code; $('curHits').textContent = 'ถูกคัดลอก ' + (DATA.hits[norm(name)] || 0) + ' ครั้ง'; }
+      if (edit && u) { $('curCode').textContent = u.code; $('curHits').textContent = tr('copiedN', { n: DATA.hits[norm(name)] || 0 }); }
       $('codeInput').value = '';
       $('regErr').textContent = '';
-      $('regBtn').textContent = edit ? 'บันทึกโค้ดใหม่' : 'บันทึก';
+      $('regBtn').textContent = edit ? tr('saveNew') : tr('save');
       renderHistory(edit ? name : null);
       show('s-reg');
     }
@@ -1193,37 +1363,37 @@
       $('histWrap').hidden = !h.length;
       $('histList').innerHTML = h.map((x, i) => `<div class="hrow">
       <div style="flex:1;min-width:0"><div class="c">${esc(x.code)}</div>
-      <div class="m">เปลี่ยนเมื่อ ${x.at ? when(x.at) : '-'} · ถูกคัดลอก ${x.n} ครั้ง</div></div>
-      <button class="cp ghost" style="padding:5px 10px;font-size:12px" onclick="copyOld(${i})">คัดลอก</button></div>`).join('');
+      <div class="m">${tr('changedAt')} ${x.at ? when(x.at) : '-'} · ${tr('copiedN', { n: x.n })}</div></div>
+      <button class="cp ghost" style="padding:5px 10px;font-size:12px" onclick="copyOld(${i})">${tr('copy')}</button></div>`).join('');
     }
     function copyOld(i) {
       const h = (DATA.history[norm(ME)] || []).slice().reverse()[i];
-      if (h && copyText(h.code)) toast('คัดลอกโค้ดเก่าแล้ว', ' ');
+      if (h && copyText(h.code)) toast(tr('oldCopied'), ' ');
     }
     function editCode() { openReg('edit', ME); }
     function backFromReg() { show(regMode === 'edit' ? 's-list' : 's-name'); }
     async function submitCode() {
       if (regMode !== 'edit') {
         const n = $('regName').value.trim();
-        if (!n) { $('regErr').textContent = 'ใส่ชื่อใน X ก่อนนะ'; return; }
-        if (findUser(n)) { $('regErr').textContent = 'ชื่อนี้มีในรายชื่อแล้ว กลับไปแตะชื่อในหน้าแรกเพื่อเข้าใช้งาน'; return; }
+        if (!n) { $('regErr').textContent = tr('errName'); return; }
+        if (findUser(n)) { $('regErr').textContent = tr('errDup'); return; }
         pendingName = n;
       }
       const c = $('codeInput').value.trim();
-      if (!c) { $('regErr').textContent = 'วางโค้ดก่อนนะ'; return; }
+      if (!c) { $('regErr').textContent = tr('errCode'); return; }
       const u = findUser(pendingName);
-      if (u && u.code === c) { $('regErr').textContent = 'นี่คือโค้ดเดิม ลองคัดลอกโค้ดใหม่จากแอปอีกครั้ง'; return; }
-      $('regBtn').disabled = true; $('regBtn').textContent = 'กำลังบันทึก…'; loading(true);
+      if (u && u.code === c) { $('regErr').textContent = tr('errSame'); return; }
+      $('regBtn').disabled = true; $('regBtn').textContent = tr('saving'); loading(true);
       try {
         setData((await api('register', { name: pendingName, code: c })).data);
         const nu = findUser(pendingName);
-        if (regMode !== 'edit') { pick(nu ? nu.name : pendingName); toast('เพิ่มสมาชิกแล้ว', 'ยินดีต้อนรับ ' + pendingName); }
+        if (regMode !== 'edit') { pick(nu ? nu.name : pendingName); toast(tr('added'), tr('welcome', { n: pendingName })); }
         else enter(nu ? nu.name : pendingName);
-        if (regMode === 'edit') toast('บันทึกโค้ดใหม่แล้ว', 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที');
+        if (regMode === 'edit') toast(tr('savedNew'), tr('savedNewS'));
       } catch (e) {
-        $('regErr').textContent = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
+        $('regErr').textContent = tr('saveFail');
       } finally {
-        $('regBtn').disabled = false; $('regBtn').textContent = regMode === 'edit' ? 'บันทึกโค้ดใหม่' : 'บันทึก'; loading(false);
+        $('regBtn').disabled = false; $('regBtn').textContent = regMode === 'edit' ? tr('saveNew') : tr('save'); loading(false);
       }
     }
     $('codeInput').addEventListener('input', () => $('regErr').textContent = '');
@@ -1251,7 +1421,7 @@
       // คะแนนคาดคะเน = ถูกคัดลอกโค้ดปัจจุบัน + โค้ดเก่าทั้งหมด (1 ครั้ง = 1 คะแนน)
       $('stPt').textContent = hits + (DATA.history[norm(ME)] || []).reduce((a, h) => a + (Number(h.n) || 0), 0);
       $('warn').style.display = (findUser(ME) && hits >= LIMIT) ? 'flex' : 'none'; // ขึ้นเตือนเฉพาะเมื่อถูกคัดลอกครบ LIMIT
-      $('warnN').textContent = hits;
+      $('warnText').innerHTML = tr('warn', { n: '<b>' + hits + '</b>' });
       $('nTodo').textContent = todo.length;
       $('nDone').textContent = done.length;
 
@@ -1260,17 +1430,17 @@
         return `
     <div class="row" data-n="${esc(norm(f.name))}">
       <div class="av">${initial(f.name)}</div>
-      <div class="rm"><div class="rn">${esc(f.name)}${renewed ? ' <span class="new">เปลี่ยนโค้ดใหม่</span>' : ''}</div><div class="rs">${renewed ? 'คัดลอกโค้ดเก่าไปแล้ว · คัดลอกใหม่อีกครั้ง' : esc(f.code)}</div></div>
-      <button class="cp" onclick="copyFriend(this)">คัดลอก</button>
+      <div class="rm"><div class="rn">${esc(f.name)}${renewed ? ' <span class="new">' + tr('newBadge') + '</span>' : ''}</div><div class="rs">${renewed ? tr('renewedS') : esc(f.code)}</div></div>
+      <button class="cp" onclick="copyFriend(this)">${tr('copy')}</button>
     </div>`;
-      }).join('') : `<div class="empty">${friends.length ? '🎉 คัดลอกครบทุกคนแล้ว' : 'ยังไม่มีเพื่อนในระบบ ชวนเพื่อนมาลงโค้ดกัน'}</div>`;
+      }).join('') : `<div class="empty">${friends.length ? tr('allDone') : tr('noFriends')}</div>`;
 
       $('done').innerHTML = done.length ? done.map(({ f, t }) => `
     <div class="row done" data-n="${esc(norm(f.name))}">
       <div class="av">✓</div>
-      <div class="rm"><div class="rn">${esc(f.name)}</div><div class="rs ok">คัดลอกแล้ว${t ? ' · ' + when(t) : ''}</div></div>
-      <button class="cp ghost" onclick="copyFriend(this)">อีกครั้ง</button>
-    </div>`).join('') : '<div class="empty">ยังไม่ได้คัดลอกของใคร</div>';
+      <div class="rm"><div class="rn">${esc(f.name)}</div><div class="rs ok">${tr('copiedH')}${t ? ' · ' + when(t) : ''}</div></div>
+      <button class="cp ghost" onclick="copyFriend(this)">${tr('again')}</button>
+    </div>`).join('') : '<div class="empty">' + tr('noneCopied') + '</div>';
     }
 
     function copyFriend(btn) {
@@ -1284,7 +1454,7 @@
       render();
       const row = document.querySelector('#done .row[data-n="' + CSS.escape(n) + '"]');
       if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
-      toast('คัดลอกโค้ดของ ' + f.name + ' แล้ว', 'เปิดแอป Kuaishou ได้เลย');
+      toast(tr('copiedOf', { n: f.name }), tr('openApp'));
       save('ks_data', JSON.stringify(DATA));
       api('copy', { who: ME, target: f.name })
         .then(j => { DATA.copies[key(ME, f.name)] = j.time; save('ks_data', JSON.stringify(DATA)); })
@@ -1306,7 +1476,7 @@
       return ok;
     }
     function copyKw(b) {
-      if (copyText('小团大战')) { b.textContent = '✓'; setTimeout(() => b.textContent = 'คัดลอก', 1500); } else manual('小团大战');
+      if (copyText('小团大战')) { b.textContent = '✓'; setTimeout(() => b.textContent = tr('copy'), 1500); } else manual('小团大战');
     }
     function manual(t) { $('manual').value = t; $('modal').classList.add('on'); setTimeout(() => $('manual').select(), 50); }
     function closeModal() { $('modal').classList.remove('on'); }
@@ -1339,6 +1509,7 @@
     });
 
     /* ---------- เริ่ม ---------- */
+    applyLang();
     applyQueue();
     renderMembers();
     syncLabel(lastRefresh ? 'ok' : 'busy');
