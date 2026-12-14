@@ -2,7 +2,7 @@
 // - หน้าเว็บ (index.html): ดึงของใหม่ก่อน ถ้าเน็ตช้า/หลุดใช้ของที่เก็บไว้ → แก้เว็บแล้วทุกคนเห็นของใหม่
 // - รูป + ฟอนต์: ใช้ของที่เก็บไว้ทันที แล้วค่อยอัปเดตเบื้องหลัง
 // - ข้อมูลจาก Apps Script: ไม่เก็บที่นี่ (หน้าเว็บจัดการแคชเอง)
-const CACHE = 'ks-v1';
+const CACHE = 'ks-v2';
 const CORE = ['./', './index.html', './images/guide-copy.webp', './images/guide-use.webp'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
       const cache = await caches.open(CACHE);
       try {
         const res = await Promise.race([
-          fetch(req),
+          fetch(req, { cache: 'no-store' }), // ไม่ใช้แคชของเบราว์เซอร์ → ได้ไฟล์ล่าสุดเสมอ
           new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))
         ]);
         cache.put('./index.html', res.clone());

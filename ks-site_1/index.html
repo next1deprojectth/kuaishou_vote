@@ -432,7 +432,74 @@
       margin-top: 12px
     }
 
+    .howto {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: start;
+      background: var(--card);
+      border: 1.5px solid #BBD3FA;
+      border-radius: 14px;
+      padding: 12px 4px 11px;
+      margin-top: 12px
+    }
+
+    .howto .hs {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #1E3A6B;
+      min-width: 0;
+      padding: 0 1px
+    }
+
+    .howto .hs:not(:last-child)::after { /* เส้นเชื่อมระหว่างขั้น */
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: calc(50% + 14px);
+      right: calc(-50% + 14px);
+      height: 2px;
+      border-radius: 2px;
+      background: #CFE0FA
+    }
+
+    .howto .hs b {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--pr);
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .howto .hs.ok b {
+      background: var(--ok)
+    }
+
+    .howto .hs.ok span {
+      color: var(--ok);
+      font-weight: 600
+    }
+
+    .howto em {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--pr)
+    }
+
     .ftabs {
+      position: sticky; /* ค้างไว้ใต้แถบสีฟ้าตอนเลื่อนลง */
+      top: calc(var(--top-h, 52px) + 6px);
+      z-index: 15;
+      box-shadow: 0 0 0 6px var(--bg), 0 6px 12px -4px rgba(15, 30, 54, .12);
       display: flex;
       background: #E3ECFA;
       border-radius: 12px;
@@ -533,6 +600,40 @@
     .rl {
       font-size: 12px;
       color: var(--mut)
+    }
+
+    .rp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px
+    }
+
+    .rp .bar {
+      flex: 1;
+      max-width: 140px;
+      height: 6px;
+      background: var(--line);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    .rp .bar i {
+      display: block;
+      height: 100%;
+      background: var(--pr);
+      border-radius: 6px;
+      transition: width .4s
+    }
+
+    .rp span {
+      font-size: 12px;
+      color: var(--mut);
+      white-space: nowrap
+    }
+
+    .rp span b {
+      color: var(--pr)
     }
 
     .chev {
@@ -1066,10 +1167,11 @@
     <section class="screen" id="s-name">
       <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
         <div class="av" id="resumeAv"></div>
-        <div class="rm"><div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div></div>
+        <div class="rm"><div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div><div class="rn" id="resumeName"></div>
+          <div class="rp"><div class="bar"><i id="resumeBar"></i></div><span id="resumeProg"></span></div></div>
         <span class="mebtn solid" data-i18n="resumeGo">เข้าใช้งาน</span>
       </div>
-      <div class="sec"><h3><span data-i18n="pickMine">เลือกชื่อของคุณ</span><span class="n" id="nAll">0</span></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
+      <div class="sec"><h3 id="nAll"></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
       <div class="list">
         <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search"></div>
         <div id="members"></div>
@@ -1148,9 +1250,17 @@
         <button onclick="editCode()" data-i18n="pasteNew">วางโค้ดใหม่</button>
       </div>
 
+      <div class="howto">
+        <div class="hs"><b>1</b><span data-i18n-html="h1">กด<br><em>คัดลอก</em></span></div>
+        <div class="hs"><b>2</b><span data-i18n-html="h2">เปิดแอป<br>Kuaishou</span></div>
+        <div class="hs"><b>3</b><span data-i18n-html="h3">iPhone กด<br>Allow Paste</span></div>
+        <div class="hs"><b>4</b><span data-i18n-html="h4">รอโหลด<br>หน้าแอป</span></div>
+        <div class="hs ok"><b>✓</b><span data-i18n-html="h5">คัดลอกโค้ด<br>เพื่อนสำเร็จ</span></div>
+      </div>
+      <div id="ftanchor"></div>
       <div class="ftabs">
-        <button id="ft-todo" class="on" onclick="ftab('todo')"><span data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></button>
-        <button id="ft-done" onclick="ftab('done')"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n" id="nDone">0</span></button>
+        <button id="ft-todo" class="on" onclick="ftab('todo', true)"><span data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></button>
+        <button id="ft-done" onclick="ftab('done', true)"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n" id="nDone">0</span></button>
       </div>
       <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
       <div class="list" id="todo"></div>
@@ -1230,7 +1340,8 @@
         appTitle: 'ช่วยเพื่อน KS 🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
         addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
         searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
-        loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อ X และโค้ดของคุณ',
+        h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', h3: 'iPhone กด<br>Allow Paste', h4: 'รอโหลด<br>หน้าแอป', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
+        progress: 'คัดลอกแล้ว {d}/{t} คน', joined: 'มีผู้เข้าร่วม {n} Ohna', loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อ X และโค้ดของคุณ',
         addNameBtn: '＋ เพิ่มชื่อของฉัน', addNamed: '＋ เพิ่ม “{n}” เป็นสมาชิกใหม่', notFound2: 'ไม่พบชื่อ “{n}” ในรายการ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
         nameX: 'ชื่อใน X', nameHelp: 'ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน',
         yourCode: 'โค้ดของคุณ', currentCode: 'โค้ดปัจจุบัน', newCode: 'โค้ดใหม่', codePh: 'วางโค้ดที่คัดลอกมาจากแอป Kuaishou',
@@ -1265,7 +1376,8 @@
         appTitle: 'Help Friends KS 🌊', tabCodes: 'Codes', tabGuide: 'Guide',
         addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
         searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
-        loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your X name and code',
+        h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', h3: 'iPhone: tap<br>Allow Paste', h4: 'Wait for<br>the app', h5: 'Friend\'s<br>code used',
+        progress: 'Copied {d}/{t}', joined: '{n} Ohna joined', loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your X name and code',
         addNameBtn: '＋ Add my name', addNamed: '＋ Add “{n}” as a new member', notFound2: 'No member named “{n}”', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
         nameX: 'Your X name', nameHelp: 'This name appears in the list on the first page. Tap it next time to sign in.',
         yourCode: 'Your code', currentCode: 'Current code', newCode: 'New code', codePh: 'Paste the code you copied from Kuaishou',
@@ -1300,7 +1412,8 @@
         appTitle: '互助 KS 🌊', tabCodes: '好友口令', tabGuide: '使用说明',
         addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
         searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
-        loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的 X 用户名和口令',
+        h1: '点击<br><em>复制</em>', h2: '打开<br>快手', h3: 'iPhone 点<br>Allow Paste', h4: '等待快手<br>加载完成', h5: '好友口令<br>使用成功',
+        progress: '已复制 {d}/{t} 人', joined: '已有 {n} 位 Ohna 参加', loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的 X 用户名和口令',
         addNameBtn: '＋ 添加我的名字', addNamed: '＋ 添加“{n}”为新成员', notFound2: '找不到“{n}”', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
         nameX: 'X 用户名', nameHelp: '这个名字会显示在首页名单里，下次点它即可进入。',
         yourCode: '你的口令', currentCode: '当前口令', newCode: '新口令', codePh: '粘贴从快手复制的口令',
@@ -1458,8 +1571,11 @@
     const lim = { home: PAGE, todo: PAGE, done: PAGE };
     function moreBtn(k, left) { return left > 0 ? `<button class="more" onclick="more('${k}')">${tr('loadMore', { n: left })}</button>` : ''; }
     let fTab = 'todo';
-    function ftab(k) { // แถบ ยังไม่ได้คัดลอก / คัดลอกแล้ว
+    function ftab(k, byUser) { // แถบ ยังไม่ได้คัดลอก / คัดลอกแล้ว
       fTab = k;
+      // ถ้าเลื่อนลงมาแล้ว สลับแถบแล้วให้เห็นรายการตั้งแต่คนแรก
+      const topH = $('back').closest('header').offsetHeight, a = $('ftanchor');
+      if (byUser && a && a.getBoundingClientRect().top < topH) setTimeout(() => window.scrollTo(0, a.getBoundingClientRect().top + window.scrollY - topH - 6), 0);
       $('ft-todo').classList.toggle('on', k === 'todo');
       $('ft-done').classList.toggle('on', k === 'done');
       $('todo').style.display = k === 'todo' ? 'block' : 'none';
@@ -1470,10 +1586,15 @@
     function renderMembers() {
       const raw = $('search').value.trim(), q = norm(raw);
       const all = DATA.users;
-      $('nAll').textContent = all.length;
+      $('nAll').innerHTML = tr('joined', { n: '<span class="n">' + all.length + '</span>' });
       const r = findUser(remembered());
       $('resume').style.display = r && !q ? 'flex' : 'none';
-      if (r) { $('resume').dataset.n = r.name; $('resumeName').textContent = r.name; $('resumeAv').textContent = r.name.trim().charAt(0).toUpperCase(); }
+      if (r) {
+        $('resume').dataset.n = r.name; $('resumeName').textContent = r.name; $('resumeAv').textContent = r.name.trim().charAt(0).toUpperCase();
+        const fr = all.filter(u => norm(u.name) !== norm(r.name)), d = fr.filter(f => copiedAt(f, r.name) !== null).length;
+        $('resumeProg').innerHTML = tr('progress', { d: '<b>' + d + '</b>', t: fr.length });
+        $('resumeBar').style.width = (fr.length ? d / fr.length * 100 : 0) + '%';
+      }
       if (!all.length) {
         $('members').innerHTML = `<div class="empty">${lastRefresh ? tr('noMembers') : (loadFailed ? tr('loadFail') : tr('loadingMembers'))}</div>`;
         return;
@@ -1574,8 +1695,8 @@
 
     /* ---------- 3. รายชื่อเพื่อน ---------- */
     function enter(name) { ME = name; lim.todo = PAGE; lim.done = PAGE; ftab('todo'); render(); show('s-list'); }
-    function copiedAt(f) { // คัดลอกโค้ด "ปัจจุบัน" ของเพื่อนแล้วหรือยัง
-      const k = key(ME, f.name);
+    function copiedAt(f, who) { // คัดลอกโค้ด "ปัจจุบัน" ของเพื่อนแล้วหรือยัง
+      const k = key(who || ME, f.name);
       return (k in DATA.copies && DATA.copies[k] >= (f.upd || 0)) ? DATA.copies[k] : null;
     }
     function render() {
@@ -1683,6 +1804,8 @@
     });
 
     /* ---------- เริ่ม ---------- */
+    function setTopH() { document.documentElement.style.setProperty('--top-h', document.querySelector('header.top').offsetHeight + 'px'); }
+    setTopH(); window.addEventListener('resize', setTopH);
     applyLang();
     applyQueue();
     renderMembers();
@@ -1690,8 +1813,11 @@
     show('s-name');
 
     // เก็บหน้าเว็บ รูป และฟอนต์ไว้ในเครื่อง (sw.js) → เปิดครั้งถัดไปเร็วขึ้น
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.register('sw.js').catch(() => { });
+    // ใช้เฉพาะบนเว็บจริง (https) · บน localhost ปิดไว้ แก้ไฟล์แล้วรีเฟรชเห็นทันที
+    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+    if ('serviceWorker' in navigator) {
+      if (isLocal) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => { });
+      else if (location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
     }
 
     /* ---------- โหมดตัวอย่าง (เฉพาะตอนเปิดไฟล์นอก Apps Script) ---------- */
