@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <title>ช่วยเพื่อน KS</title>
+  <meta name="theme-color" content="#1757D6">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --pr: #1F6FEB;
+      --pr2: #4BA3FF;
+      --prbg: #E8F1FF;
+      --bg: #F1F6FD;
+      --card: #fff;
+      --ink: #0F1E36;
+      --mut: #6B7A90;
+      --line: #E4EBF5;
+      --ok: #15803D;
+      --okbg: #E6F6EC;
+      --wr: #B45309;
+      --wrbg: #FFF4DD
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      font-size: 15px
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(120deg, #1757D6, #3D97FF);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 12px rgba(23, 87, 214, .25)
+    }
+
+    .back {
+      border: 0;
+      background: rgba(255, 255, 255, .2);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 24px;
+      line-height: 1;
+      padding: 0 0 3px;
+      flex: none
+    }
+
+    .top h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      flex: 1;
+      white-space: nowrap
+    }
+
+    .seg {
+      display: flex;
+      background: rgba(255, 255, 255, .18);
+      border-radius: 10px;
+      padding: 3px
+    }
+
+    .seg button {
+      border: 0;
+      background: none;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      opacity: .85
+    }
+
+    .seg button.on {
+      background: #fff;
+      color: var(--pr);
+      opacity: 1
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 12px 96px
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 30, 54, .06)
+    }
+
+    .screen {
+      display: none
+    }
+
+    .screen.on {
+      display: block;
+      animation: fade .2s ease
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    h2 {
+      margin: 0 0 2px;
+      font-size: 17px
+    }
+
+    .sub {
+      color: var(--mut);
+      font-size: 13px;
+      margin: 0 0 12px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #FAFCFF;
+      color: var(--ink);
+      outline: none
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--pr)
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--pr);
+      color: #fff;
+      margin-top: 10px
+    }
+
+    .btn:active,
+    .cp:active {
+      transform: scale(.97)
+    }
+
+    .btn[disabled] {
+      opacity: .6
+    }
+
+    .lnk {
+      background: none;
+      border: 0;
+      color: var(--pr);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 0
+    }
+
+    .err {
+      color: #C2410C;
+      font-size: 12px;
+      min-height: 16px;
+      margin-top: 4px
+    }
+
+    .av {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--prbg);
+      color: var(--pr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex: none
+    }
+
+    /* แถบตัวเอง */
+    .mebar {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .mebar .av {
+      background: var(--pr);
+      color: #fff
+    }
+
+    .mebar .nm {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2
+    }
+
+    .chip {
+      border: 0;
+      background: var(--prbg);
+      color: var(--pr);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px
+    }
+
+    .st {
+      background: var(--prbg);
+      border-radius: 12px;
+      padding: 9px 8px 9px 10px;
+      min-width: 0
+    }
+
+    .st.pt {
+      background: #FFF4DD
+    }
+
+    .st.pt .st-n {
+      color: #B45309
+    }
+
+    .st.me {
+      background: #EAF7EF
+    }
+
+    .st-l {
+      font-size: 11px;
+      line-height: 1.35;
+      letter-spacing: -.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--mut);
+      font-weight: 500
+    }
+
+    .st-n {
+      font-size: 28px;
+      white-space: nowrap;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--pr);
+      margin: 2px 0 6px
+    }
+
+    .st.me .st-n {
+      color: var(--ok)
+    }
+
+    .st-n small {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-left: 3px
+    }
+
+    .st .bar {
+      height: 5px;
+      background: #fff;
+      border-radius: 5px;
+      overflow: hidden
+    }
+
+    .st .bar i {
+      display: block;
+      height: 100%;
+      background: var(--pr);
+      border-radius: 5px;
+      transition: width .4s
+    }
+
+    .st-s {
+      font-size: 11px;
+      color: var(--mut);
+      line-height: 1.3;
+      margin-top: -2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .hint {
+      background: var(--prbg);
+      color: #1E3A6B;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0 0 10px
+    }
+
+    .prog {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    .prog .bar {
+      flex: 1;
+      height: 6px;
+      background: var(--line);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    .prog .bar i {
+      display: block;
+      height: 100%;
+      background: var(--pr);
+      border-radius: 6px;
+      transition: width .4s
+    }
+
+    .prog b {
+      color: var(--ink);
+      font-size: 13px
+    }
+
+    /* เตือนเปลี่ยนโค้ด */
+    .warn {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--wrbg);
+      border: 1px solid #F7D9A0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px
+    }
+
+    .warn .ic {
+      font-size: 20px
+    }
+
+    .warn p {
+      margin: 0;
+      font-size: 13px;
+      color: #7A3E06;
+      line-height: 1.45;
+      flex: 1
+    }
+
+    .warn button {
+      border: 0;
+      background: var(--wr);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      flex: none
+    }
+
+    /* รายการ */
+    .sec {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 4px 6px
+    }
+
+    .sec h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mut)
+    }
+
+    .sec .n {
+      display: inline-block;
+      min-width: 20px;
+      text-align: center;
+      background: var(--prbg);
+      color: var(--pr);
+      border-radius: 10px;
+      font-size: 12px;
+      padding: 0 6px;
+      margin-left: 4px
+    }
+
+    .ref {
+      border: 0;
+      background: none;
+      color: var(--mut);
+      font-size: 12px;
+      padding: 2px 4px
+    }
+
+    .list {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 30, 54, .06)
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      transition: background .3s
+    }
+
+    .row:first-child {
+      border-top: 0
+    }
+
+    .row.flash {
+      background: var(--okbg)
+    }
+
+    .rm {
+      flex: 1;
+      min-width: 0
+    }
+
+    .rn {
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .rs {
+      font-size: 12px;
+      color: var(--mut);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .new {
+      display: inline-block;
+      vertical-align: 2px;
+      margin-left: 4px;
+      background: #FFF1D6;
+      color: #B45309;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px
+    }
+
+    .rs.ok {
+      color: var(--ok)
+    }
+
+    .cp {
+      border: 0;
+      border-radius: 9px;
+      background: var(--pr);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 14px;
+      flex: none
+    }
+
+    .cp.ghost {
+      background: none;
+      color: var(--mut);
+      border: 1px solid var(--line);
+      font-weight: 500
+    }
+
+    .done .av {
+      background: var(--okbg);
+      color: var(--ok)
+    }
+
+    .done .rn {
+      color: #3A4A60
+    }
+
+    .empty {
+      padding: 16px;
+      text-align: center;
+      color: var(--mut);
+      font-size: 13px
+    }
+
+    /* โค้ดของฉัน */
+    .codebox {
+      background: #FAFCFF;
+      border: 1px dashed #C9D8EE;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      word-break: break-all;
+      margin: 8px 0 0
+    }
+
+    .hist {
+      margin-top: 14px
+    }
+
+    .hist h3 {
+      font-size: 13px;
+      color: var(--mut);
+      margin: 0 0 6px;
+      font-weight: 600
+    }
+
+    .hrow {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12px
+    }
+
+    .hrow .c {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .hrow .m {
+      color: var(--mut);
+      font-size: 11px
+    }
+
+    /* toast / modal */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translate(-50%, 150%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      background: #0F1E36;
+      color: #fff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+      transition: transform .28s cubic-bezier(.2, .9, .3, 1.2);
+      z-index: 50
+    }
+
+    .toast.on {
+      transform: translate(-50%, 0)
+    }
+
+    .toast .ic {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #22C55E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex: none
+    }
+
+    .toast b {
+      display: block;
+      font-size: 14px
+    }
+
+    .toast span {
+      font-size: 12px;
+      opacity: .8
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60
+    }
+
+    .modal.on {
+      display: flex
+    }
+
+    .modal .card {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 14px 24px
+    }
+
+    /* วิธีใช้ */
+    .gimg {
+      margin: 10px 0 4px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--prbg);
+      min-height: 100px;
+      position: relative
+    }
+
+    .gimg img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .gimg::after {
+      content: 'แตะเพื่อดูภาพใหญ่';
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      background: rgba(0, 0, 0, .55);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      pointer-events: none
+    }
+
+    .gph {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--pr);
+      font-size: 13px
+    }
+
+    .steps {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: s
+    }
+
+    .steps li {
+      position: relative;
+      padding: 6px 0 6px 30px;
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .steps li::before {
+      counter-increment: s;
+      content: counter(s);
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--pr);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .kw {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--prbg);
+      border-radius: 8px;
+      padding: 2px 4px 2px 8px;
+      font-weight: 700
+    }
+
+    .kw button {
+      border: 0;
+      background: var(--pr);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .note {
+      background: var(--prbg);
+      color: #1E3A6B;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 12px
+    }
+
+    .zoom {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 28, .94);
+      z-index: 80;
+      display: none;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .zoom.on {
+      display: block
+    }
+
+    .zoom img {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .zoom button {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: #fff;
+      font-size: 18px;
+      z-index: 81
+    }
+
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      background-size: 200% 100%;
+      animation: ld 1s linear infinite;
+      display: none;
+      z-index: 70
+    }
+
+    .loading.on {
+      display: block
+    }
+
+    @keyframes ld {
+      from {
+        background-position: 200% 0
+      }
+
+      to {
+        background-position: -200% 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="loading" id="loading"></div>
+
+  <header class="top">
+    <button class="back" id="back" hidden onclick="goBack()" aria-label="ย้อนกลับ">‹</button>
+    <h1>ช่วยเพื่อน KS 🌊</h1>
+    <div class="seg">
+      <button id="tab-codes" class="on" onclick="tab('codes')">โค้ดเพื่อน</button>
+      <button id="tab-guide" onclick="tab('guide')">วิธีใช้</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- 1. ใส่ชื่อ -->
+    <section class="screen" id="s-name">
+      <div class="card">
+        <h2>คุณชื่ออะไร</h2>
+        <p class="sub">ใช้ชื่อใน X (กรอกชื่อเดิมถ้าเคยกรอกแล้ว)</p>
+        <div class="hint" id="nameHint" style="display:none">ชื่อนี้คือชื่อที่ใช้เข้าใช้งานในหน้าแรก
+          ถ้าพิมพ์ชื่อที่ยังไม่มีในระบบ จะเป็นการลงทะเบียนชื่อใหม่</div>
+        <input id="nameInput" autocomplete="nickname" placeholder="ชื่อใน X" enterkeyhint="go">
+        <div class="err" id="nameErr"></div>
+        <button class="btn" id="nameBtn" onclick="submitName()">ต่อไป</button>
+      </div>
+    </section>
+
+    <!-- 2. วางโค้ด / เปลี่ยนโค้ด -->
+    <section class="screen" id="s-reg">
+      <div class="card">
+        <h2 id="regTitle">ยินดีต้อนรับ</h2>
+        <p class="sub" id="regSub"></p>
+        <div id="curWrap" hidden>
+          <div style="font-size:12px;color:var(--mut)">โค้ดปัจจุบัน · <span id="curHits"></span></div>
+          <div class="codebox" id="curCode"></div>
+          <div style="font-size:12px;color:var(--mut);margin:12px 0 4px">โค้ดใหม่</div>
+        </div>
+        <textarea id="codeInput" placeholder="วางโค้ดที่คัดลอกมาจากแอป Kuaishou"></textarea>
+        <div class="err" id="regErr"></div>
+        <button class="btn" id="regBtn" onclick="submitCode()">บันทึก</button>
+        <div style="text-align:right;margin-top:6px"><button class="lnk"
+            onclick="tab('guide')">หาโค้ดของตัวเองยังไง?</button></div>
+        <div class="hist" id="histWrap" hidden>
+          <h3>โค้ดเก่าที่เก็บไว้</h3>
+          <div id="histList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. รายชื่อเพื่อน -->
+    <section class="screen" id="s-list">
+      <div class="card">
+        <div class="mebar">
+          <div class="av" id="meAv"></div>
+          <div style="flex:1;min-width:0">
+            <div class="nm" id="meName"></div>
+            <button class="lnk" style="padding:0;font-size:12px;font-weight:500;color:var(--mut)"
+              onclick="changeName()">เปลี่ยนชื่อ</button>
+          </div>
+          <button class="chip" onclick="editCode()">โค้ดของฉัน</button>
+        </div>
+        <div class="stats">
+          <div class="st">
+            <div class="st-l">คุณคัดลอกเพื่อน</div>
+            <div class="st-n"><span id="stDone">0</span><small id="stAll">/0</small></div>
+            <div class="bar"><i id="stBar"></i></div>
+          </div>
+          <div class="st me">
+            <div class="st-l">เพื่อนคัดลอกคุณ</div>
+            <div class="st-n"><span id="stMe">0</span><small>ครั้ง</small></div>
+            <div class="st-s">โค้ดปัจจุบัน</div>
+          </div>
+          <div class="st pt">
+            <div class="st-l">คะแนนคาดคะเน</div>
+            <div class="st-n"><span id="stPt">0</span></div>
+            <div class="st-s">1 ครั้ง = 1 คะแนน</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn" id="warn" style="display:none">
+        <div class="ic">⚠️</div>
+        <p>โค้ดของคุณถูกคัดลอกไปแล้ว <b id="warnN"></b> ครั้ง ควรเปลี่ยนเป็นโค้ดใหม่</p>
+        <button onclick="editCode()">วางโค้ดใหม่</button>
+      </div>
+
+      <div class="sec">
+        <h3>ยังไม่ได้คัดลอก<span class="n" id="nTodo">0</span></h3><button class="ref" onclick="refresh(true)">↻
+          อัปเดต</button>
+      </div>
+      <div class="list" id="todo"></div>
+      <div class="sec">
+        <h3>คัดลอกแล้ว<span class="n" id="nDone">0</span></h3>
+      </div>
+      <div class="list" id="done"></div>
+    </section>
+
+    <!-- วิธีใช้ -->
+    <section class="screen" id="s-guide">
+      <div class="card">
+        <h2>คัดลอกโค้ดของตัวเอง</h2>
+        <p class="sub" style="margin:0">เพื่อเชิญเพื่อนมาช่วย</p>
+        <div class="gimg"><img src="images/guide-copy.webp" alt="วิธีคัดลอกโค้ดของตัวเอง" loading="lazy"
+            onclick="zoom(this)"></div>
+        <ol class="steps">
+          <li>ในแอป Kuaishou ค้นหา <span class="kw">小团大战 <button onclick="copyKw(this)">คัดลอก</button></span></li>
+          <li>หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b></li>
+          <li>หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b></li>
+          <li>กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้</li>
+        </ol>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <h2>ใช้โค้ดของเพื่อน</h2>
+        <p class="sub" style="margin:0">ช่วยเพื่อนเก็บสถิติคะแนน</p>
+        <div class="gimg"><img src="images/guide-use.webp" alt="วิธีใช้โค้ดของเพื่อน" loading="lazy"
+            onclick="zoom(this)"></div>
+        <ol class="steps">
+          <li>แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด</li>
+          <li>เปิดแอป Kuaishou</li>
+          <li>iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง</li>
+          <li>รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง ไม่ต้องติ๊ก)</li>
+        </ol>
+        <div class="note">ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ
+          และรวมโค้ดให้ช่วยกันสะดวก</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="ic">✓</div>
+    <div><b id="toastT">คัดลอกแล้ว</b><span>เปิดแอป Kuaishou ได้เลย</span></div>
+  </div>
+
+  <div class="zoom" id="zoom" onclick="closeZoom()"><button aria-label="ปิด">✕</button><img id="zoomImg" alt=""></div>
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="card">
+      <h2>คัดลอกเองอีกนิด</h2>
+      <p class="sub">เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"</p>
+      <textarea id="manual" readonly></textarea>
+      <button class="btn" onclick="closeModal()">เสร็จแล้ว</button>
+    </div>
+  </div>
+
+  <script>
+    const LIMIT = 10; // ถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
+
+    // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
+    const API = 'https://script.google.com/macros/s/AKfycby4oQjMW-aJaioaumatEc7Ksv2J-CtILOtGxS3HSbhTFMyhohwS9H0AHUoYXmhwA58Jlg/exec';
+
+    const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
+    let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
+    let ME = null, regMode = 'new', pendingName = '', toastTimer = null, lastRefresh = 0;
+
+    const $ = id => document.getElementById(id);
+    const norm = s => String(s || '').trim().toLowerCase();
+    const key = (a, b) => norm(a) + '|' + norm(b);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const findUser = n => DATA.users.find(u => norm(u.name) === norm(n));
+    const initial = n => esc(String(n).trim().charAt(0).toUpperCase());
+    function save(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+    function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function readJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function loading(on) { $('loading').classList.toggle('on', on); }
+    function when(ts) { return new Date(ts).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
+
+    /* ---------- คุยกับ Apps Script ---------- */
+    async function api(action, payload) {
+      if (!API) return mock(action, payload);
+      let r;
+      if (action === 'data') {
+        r = await fetch(API + '?action=data&t=' + Date.now());
+      } else {
+        r = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain = ไม่ติด CORS
+          body: JSON.stringify(Object.assign({ action }, payload)),
+          keepalive: action === 'copy' // สลับไปแอป Kuaishou แล้วก็ยังบันทึกต่อได้
+        });
+      }
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'error');
+      return j;
+    }
+    function setData(d) { DATA = Object.assign({}, EMPTY, d); save('ks_data', JSON.stringify(DATA)); lastRefresh = Date.now(); }
+    let dataReady = fetchData();
+    function fetchData() {
+      return api('data').then(j => { setData(j.data); render(); return true; }).catch(() => false);
+    }
+
+    /* ---------- หน้าจอ ---------- */
+    let lastMain = 's-name', cur = 's-name';
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+      cur = id;
+      if (id !== 's-guide') lastMain = id;
+      $('back').hidden = id === 's-name';
+      window.scrollTo(0, 0);
+    }
+    function tab(t) {
+      $('tab-codes').classList.toggle('on', t === 'codes');
+      $('tab-guide').classList.toggle('on', t === 'guide');
+      show(t === 'guide' ? 's-guide' : lastMain);
+    }
+
+    /* ---------- 1. ใส่ชื่อ ---------- */
+    async function submitName() {
+      const n = $('nameInput').value.trim();
+      if (!n) { $('nameErr').textContent = 'ใส่ชื่อก่อนนะ'; return; }
+      save('ks_me', n);
+      try { history.replaceState(null, '', '?me=' + encodeURIComponent(n)); } catch (e) { }
+      let u = findUser(n);
+      if (u) return enter(u.name);
+      // ไม่เจอในข้อมูลที่จำไว้ → รอข้อมูลล่าสุดก่อน (อาจเพิ่งลงทะเบียนจากเครื่องอื่น)
+      const btn = $('nameBtn'); btn.disabled = true; btn.textContent = 'กำลังโหลด…'; loading(true);
+      await dataReady;
+      if (!lastRefresh) { dataReady = fetchData(); await dataReady; }
+      btn.disabled = false; btn.textContent = 'ต่อไป'; loading(false);
+      if (!lastRefresh) { $('nameErr').textContent = 'โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
+      u = findUser(n);
+      u ? enter(u.name) : openReg('new', n);
+    }
+    $('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+    $('nameInput').addEventListener('input', () => $('nameErr').textContent = '');
+    function changeName() {
+      $('nameInput').value = ME || '';
+      $('nameHint').style.display = 'block';
+      show('s-name');
+      $('nameInput').focus(); $('nameInput').select();
+    }
+
+    /* ---------- 2. วางโค้ด / เปลี่ยนโค้ด ---------- */
+    function openReg(mode, name) {
+      regMode = mode; pendingName = name;
+      const u = findUser(name), edit = mode === 'edit';
+      $('regTitle').textContent = edit ? 'โค้ดของฉัน' : 'ยินดีต้อนรับ ' + name;
+      $('regSub').textContent = edit
+        ? 'วางโค้ดใหม่เมื่อโค้ดเดิมถูกใช้เยอะแล้ว เพื่อน ๆ จะเห็นว่าคุณเปลี่ยนโค้ดใหม่'
+        : 'ยังไม่มีโค้ดของคุณในระบบ วางโค้ดเพื่อให้เพื่อน ๆ ช่วยได้';
+      $('curWrap').hidden = !(edit && u);
+      if (edit && u) { $('curCode').textContent = u.code; $('curHits').textContent = 'ถูกคัดลอก ' + (DATA.hits[norm(name)] || 0) + ' ครั้ง'; }
+      $('codeInput').value = '';
+      $('regErr').textContent = '';
+      $('regBtn').textContent = edit ? 'บันทึกโค้ดใหม่' : 'บันทึก';
+      renderHistory(edit ? name : null);
+      show('s-reg');
+    }
+    function renderHistory(name) {
+      const h = name ? (DATA.history[norm(name)] || []).slice().reverse() : [];
+      $('histWrap').hidden = !h.length;
+      $('histList').innerHTML = h.map((x, i) => `<div class="hrow">
+      <div style="flex:1;min-width:0"><div class="c">${esc(x.code)}</div>
+      <div class="m">เปลี่ยนเมื่อ ${x.at ? when(x.at) : '-'} · ถูกคัดลอก ${x.n} ครั้ง</div></div>
+      <button class="cp ghost" style="padding:5px 10px;font-size:12px" onclick="copyOld(${i})">คัดลอก</button></div>`).join('');
+    }
+    function copyOld(i) {
+      const h = (DATA.history[norm(ME)] || []).slice().reverse()[i];
+      if (h && copyText(h.code)) toast('คัดลอกโค้ดเก่าแล้ว', ' ');
+    }
+    function editCode() { openReg('edit', ME); }
+    function backFromReg() { show(regMode === 'edit' ? 's-list' : 's-name'); }
+    async function submitCode() {
+      const c = $('codeInput').value.trim();
+      if (!c) { $('regErr').textContent = 'วางโค้ดก่อนนะ'; return; }
+      const u = findUser(pendingName);
+      if (u && u.code === c) { $('regErr').textContent = 'นี่คือโค้ดเดิม ลองคัดลอกโค้ดใหม่จากแอปอีกครั้ง'; return; }
+      $('regBtn').disabled = true; $('regBtn').textContent = 'กำลังบันทึก…'; loading(true);
+      try {
+        setData((await api('register', { name: pendingName, code: c })).data);
+        const nu = findUser(pendingName);
+        enter(nu ? nu.name : pendingName);
+        if (regMode === 'edit') toast('บันทึกโค้ดใหม่แล้ว', 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที');
+      } catch (e) {
+        $('regErr').textContent = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
+      } finally {
+        $('regBtn').disabled = false; $('regBtn').textContent = regMode === 'edit' ? 'บันทึกโค้ดใหม่' : 'บันทึก'; loading(false);
+      }
+    }
+    $('codeInput').addEventListener('input', () => $('regErr').textContent = '');
+
+    /* ---------- 3. รายชื่อเพื่อน ---------- */
+    function enter(name) { ME = name; render(); show('s-list'); }
+    function copiedAt(f) { // คัดลอกโค้ด "ปัจจุบัน" ของเพื่อนแล้วหรือยัง
+      const k = key(ME, f.name);
+      return (k in DATA.copies && DATA.copies[k] >= (f.upd || 0)) ? DATA.copies[k] : null;
+    }
+    function render() {
+      if (!ME) return;
+      $('meName').textContent = ME;
+      $('meAv').textContent = ME.trim().charAt(0).toUpperCase();
+      const friends = DATA.users.filter(u => norm(u.name) !== norm(ME));
+      const todo = [], done = [];
+      friends.forEach(f => { const t = copiedAt(f); (t === null ? todo : done).push({ f, t }); });
+      done.sort((a, b) => b.t - a.t);
+      const hits = DATA.hits[norm(ME)] || 0;
+
+      $('stDone').textContent = done.length;
+      $('stAll').textContent = '/' + friends.length;
+      $('stBar').style.width = (friends.length ? done.length / friends.length * 100 : 0) + '%';
+      $('stMe').textContent = hits;
+      // คะแนนคาดคะเน = ถูกคัดลอกโค้ดปัจจุบัน + โค้ดเก่าทั้งหมด (1 ครั้ง = 1 คะแนน)
+      $('stPt').textContent = hits + (DATA.history[norm(ME)] || []).reduce((a, h) => a + (Number(h.n) || 0), 0);
+      $('warn').style.display = (findUser(ME) && hits >= LIMIT) ? 'flex' : 'none'; // ขึ้นเตือนเฉพาะเมื่อถูกคัดลอกครบ LIMIT
+      $('warnN').textContent = hits;
+      $('nTodo').textContent = todo.length;
+      $('nDone').textContent = done.length;
+
+      $('todo').innerHTML = todo.length ? todo.map(({ f }) => {
+        const renewed = key(ME, f.name) in DATA.copies; // เคยคัดลอกโค้ดเก่าไปแล้ว
+        return `
+    <div class="row" data-n="${esc(norm(f.name))}">
+      <div class="av">${initial(f.name)}</div>
+      <div class="rm"><div class="rn">${esc(f.name)}${renewed ? ' <span class="new">เปลี่ยนโค้ดใหม่</span>' : ''}</div><div class="rs">${renewed ? 'คัดลอกโค้ดเก่าไปแล้ว · คัดลอกใหม่อีกครั้ง' : esc(f.code)}</div></div>
+      <button class="cp" onclick="copyFriend(this)">คัดลอก</button>
+    </div>`;
+      }).join('') : `<div class="empty">${friends.length ? '🎉 คัดลอกครบทุกคนแล้ว' : 'ยังไม่มีเพื่อนในระบบ ชวนเพื่อนมาลงโค้ดกัน'}</div>`;
+
+      $('done').innerHTML = done.length ? done.map(({ f, t }) => `
+    <div class="row done" data-n="${esc(norm(f.name))}">
+      <div class="av">✓</div>
+      <div class="rm"><div class="rn">${esc(f.name)}</div><div class="rs ok">คัดลอกแล้ว${t ? ' · ' + when(t) : ''}</div></div>
+      <button class="cp ghost" onclick="copyFriend(this)">อีกครั้ง</button>
+    </div>`).join('') : '<div class="empty">ยังไม่ได้คัดลอกของใคร</div>';
+    }
+
+    function copyFriend(btn) {
+      const n = btn.closest('.row').dataset.n;
+      const f = DATA.users.find(u => norm(u.name) === n);
+      if (!f) return;
+      if (!copyText(f.code)) manual(f.code);
+      const now = Date.now();
+      DATA.copies[key(ME, f.name)] = now;
+      DATA.hits[n] = (DATA.hits[n] || 0) + 1;
+      render();
+      const row = document.querySelector('#done .row[data-n="' + CSS.escape(n) + '"]');
+      if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
+      toast('คัดลอกโค้ดของ ' + f.name + ' แล้ว', 'เปิดแอป Kuaishou ได้เลย');
+      save('ks_data', JSON.stringify(DATA));
+      api('copy', { who: ME, target: f.name }).then(j => { DATA.copies[key(ME, f.name)] = j.time; }).catch(() => { });
+    }
+
+    /* ---------- คัดลอก ---------- */
+    function copyText(t) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:absolute;left:-9999px;top:' + (window.pageYOffset || 0) + 'px;font-size:16px';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, t.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { }
+      document.body.removeChild(ta);
+      if (window.getSelection) window.getSelection().removeAllRanges();
+      if (!ok && navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => manual(t)); ok = true; }
+      return ok;
+    }
+    function copyKw(b) {
+      if (copyText('小团大战')) { b.textContent = '✓'; setTimeout(() => b.textContent = 'คัดลอก', 1500); } else manual('小团大战');
+    }
+    function manual(t) { $('manual').value = t; $('modal').classList.add('on'); setTimeout(() => $('manual').select(), 50); }
+    function closeModal() { $('modal').classList.remove('on'); }
+    function toast(title, sub) {
+      $('toastT').textContent = title;
+      $('toast').querySelector('span').textContent = sub || '';
+      $('toast').classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3200);
+    }
+
+    function zoom(img) { $('zoomImg').src = img.src; $('zoom').classList.add('on'); }
+    function goBack() {
+      if ($('zoom').classList.contains('on')) return closeZoom();
+      if (cur === 's-guide') return tab('codes');
+      if (cur === 's-reg') return backFromReg();
+      if (cur === 's-list') changeName();
+    }
+    function closeZoom() { $('zoom').classList.remove('on'); }
+
+    /* ---------- อัปเดตข้อมูล ---------- */
+    async function refresh(click) {
+      if (click) loading(true);
+      dataReady = fetchData();
+      await dataReady;
+      loading(false);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && ME && Date.now() - lastRefresh > 20000) refresh(false);
+    });
+
+    /* ---------- เริ่ม ---------- */
+    $('nameInput').value = new URLSearchParams(location.search).get('me') || read('ks_me') || '';
+    show('s-name');
+
+    /* ---------- โหมดตัวอย่าง (เฉพาะตอนเปิดไฟล์นอก Apps Script) ---------- */
+    function mock(action, p) {
+      return new Promise(res => setTimeout(() => {
+        if (action === 'data') return res({ ok: true, data: DATA });
+        if (action === 'register') {
+          const u = findUser(p.name), now = Date.now();
+          if (u) {
+            (DATA.history[norm(u.name)] = DATA.history[norm(u.name)] || []).push({ code: u.code, at: now, n: DATA.hits[norm(u.name)] || 0 });
+            u.code = p.code; u.upd = now; DATA.hits[norm(u.name)] = 0;
+          } else DATA.users.push({ name: p.name, code: p.code, upd: now });
+          return res({ ok: true, data: DATA });
+        }
+        res({ ok: true, time: Date.now() });
+      }, 300));
+    }
+  </script>
+</body>
+
+</html>
