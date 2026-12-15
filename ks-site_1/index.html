@@ -297,12 +297,20 @@
     }
 
     @keyframes duePulse {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, .35) }
-      70%, 100% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0) }
+      0% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, .35)
+      }
+
+      70%,
+      100% {
+        box-shadow: 0 0 0 6px rgba(220, 38, 38, 0)
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chip.due { animation: none }
+      .chip.due {
+        animation: none
+      }
     }
 
     .chip {
@@ -1430,7 +1438,10 @@
           <span class="q-dots" id="qDots"></span>
           <b id="qNum">0/7</b>
           <span class="q-r" id="qReset"></span>
-          <div class="q-info"><p id="qRule"></p><p id="qSpare"></p></div>
+          <div class="q-info">
+            <p id="qRule"></p>
+            <p id="qSpare"></p>
+          </div>
         </div>
       </div>
 
@@ -1449,7 +1460,8 @@
         <button id="ft-done" onclick="ftab('done', true)"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n"
             id="nDone">0</span></button>
       </div>
-      <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button><span class="sortnote" id="sortNote" data-i18n="sortNote">(เพิ่งโดนคัดลอกอยู่ล่างสุด)</span></div>
+      <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button><span class="sortnote"
+          id="sortNote" data-i18n="sortNote">(เพิ่งโดนคัดลอกอยู่ล่างสุด)</span></div>
       <div class="list" id="todo"></div>
       <div class="list" id="done" style="display:none"></div>
     </section>
@@ -1508,7 +1520,7 @@
     const LIMIT = 10; // วันนี้ (เวลาจีน) โค้ดปัจจุบันถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
 
     // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
-    const API = 'https://script.google.com/macros/s/AKfycbxPUpZ2VLLFbG0mdFItXIfMmlt6BZ47DuXcweBShLTR8nI-a2GNcEGwFbnA2_CXnSjZgg/exec';
+    const API = 'https://script.google.com/macros/s/AKfycbyJYutxZwPUjK0LEepo9axHxqCloXR9ci61kSqRwy5WU_fZBjca5zFfMSJmLws7TnlDMg/exec';
 
     const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
     let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
