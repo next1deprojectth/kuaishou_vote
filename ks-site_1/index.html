@@ -1252,7 +1252,14 @@ const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
 const EVENT_DAY='2026-12-14';
 let ROUNDS=[];
 function setStats(d){d=d||{};
- if(d.v!==2){ACC=META.map(m=>({id:m.id,name:m.name,emoji:m.emoji,url:m.url,has:false,cur:{},prev:null,hist:[],fol:0,views:0,clips:0}));CLIPS=[];SYNC=0;ROUNDS=[];G=ACC[0];M=ACC.slice(1);return}
+ if(d.v!==2){ /* ไฟล์ stats.json แบบเก่า → แปลงให้ใช้ได้ไปก่อน */
+  const by={},cs=d.clips||[];(d.accounts||[]).forEach(a=>by[a.id]=a);
+  const at=+d.sync||0;ROUNDS=at?[{id:'old',at}]:[];
+  ACC=META.map(m=>{const a=by[m.id]||{},mc=cs.filter(c=>c.acc===m.id),sum=k=>mc.reduce((x,c)=>x+(+c[k]||0),0);
+   const cur={round:'old',at,followers:+a.fol||0,views:+a.views||0,clips:+a.clips||mc.length,likes:sum('like'),comments:sum('cmt'),shares:sum('share')};cur.eng=cur.likes+cur.comments+cur.shares;
+   const has=!!(a.fol||a.clips||mc.length);return{id:m.id,name:m.name,emoji:m.emoji,url:m.url,has,cur,prev:null,hist:has?[cur]:[],fol:cur.followers,views:cur.views,clips:cur.clips}});
+  CLIPS=cs.filter(c=>META.some(m=>m.id===c.acc)).map(c=>({acc:c.acc,at:String(c.date||''),date:String(c.date||''),title:String(c.title||''),url:safeUrl(c.url),v:null,like:+c.like||0,cmt:+c.cmt||0,share:+c.share||0,fav:+c.fav||0,p:null,thumb:''}));
+  SYNC=at;G=ACC[0];M=ACC.slice(1);return}
  ROUNDS=(d.rounds||[]).map(r=>({id:String(r.id),at:+r.at||0}));
  const by=d.accounts||{};
  ACC=META.map(m=>{const h=((by[m.id]||{}).hist||[]).map(x=>({...x,eng:(+x.likes||0)+(+x.comments||0)+(+x.shares||0)}));
