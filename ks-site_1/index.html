@@ -1,2101 +1,993 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-
 <head>
-  <meta charset="utf-8">
-  <title>ภารกิจเพิ่มเพื่อน KS</title>
-  <meta name="theme-color" content="#1757D6">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --pr: #1F6FEB;
-      --pr2: #4BA3FF;
-      --prbg: #E8F1FF;
-      --bg: #F1F6FD;
-      --card: #fff;
-      --ink: #0F1E36;
-      --mut: #6B7A90;
-      --line: #E4EBF5;
-      --ok: #15803D;
-      --okbg: #E6F6EC;
-      --wr: #B45309;
-      --wrbg: #FFF4DD
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent
-    }
-
-    [hidden] {
-      display: none !important
-    }
-
-    html,
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
-      font-size: 15px
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer
-    }
-
-    .top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: linear-gradient(120deg, #1757D6, #3D97FF);
-      color: #fff;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 12px rgba(23, 87, 214, .25)
-    }
-
-    .back {
-      border: 0;
-      background: rgba(255, 255, 255, .2);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      font-size: 24px;
-      line-height: 1;
-      padding: 0 0 3px;
-      flex: none
-    }
-
-    .lang {
-      flex: none;
-      border: 0;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, .2);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
-      padding: 6px 4px;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-      text-align: center
-    }
-
-    .lang option {
-      color: #000
-    }
-
-    .top h1 {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.2;
-      font-weight: 700;
-      text-wrap: balance;
-      word-break: keep-all;
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      display: -webkit-box;
-      /* ชื่อยาว → ขึ้นบรรทัดใหม่ได้ไม่เกิน 2 บรรทัด */
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical
-    }
-
-    .seg {
-      flex: none
-    }
-
-    .seg {
-      display: flex;
-      background: rgba(255, 255, 255, .18);
-      border-radius: 10px;
-      padding: 3px
-    }
-
-    .seg button {
-      border: 0;
-      background: none;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      opacity: .85;
-      white-space: nowrap
-    }
-
-    .seg button.on {
-      background: #fff;
-      color: var(--pr);
-      opacity: 1
-    }
-
-    .wrap {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 12px 12px 96px
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 1px 3px rgba(15, 30, 54, .06)
-    }
-
-    .screen {
-      display: none
-    }
-
-    .screen.on {
-      display: block;
-      animation: fade .2s ease
-    }
-
-    @keyframes fade {
-      from {
-        opacity: 0
-      }
-
-      to {
-        opacity: 1
-      }
-    }
-
-    h2 {
-      margin: 0 0 2px;
-      font-size: 17px
-    }
-
-    .sub {
-      color: var(--mut);
-      font-size: 13px;
-      margin: 0 0 12px
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 16px;
-      font-family: inherit;
-      background: #FAFCFF;
-      color: var(--ink);
-      outline: none
-    }
-
-    input:focus,
-    textarea:focus {
-      border-color: var(--pr)
-    }
-
-    textarea {
-      min-height: 78px;
-      resize: vertical
-    }
-
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      background: var(--pr);
-      color: #fff;
-      margin-top: 10px
-    }
-
-    .btn:active,
-    .cp:active {
-      transform: scale(.97)
-    }
-
-    .btn[disabled] {
-      opacity: .6
-    }
-
-    .lnk {
-      background: none;
-      border: 0;
-      color: var(--pr);
-      font-weight: 600;
-      font-size: 13px;
-      padding: 4px 0
-    }
-
-    .err {
-      color: #C2410C;
-      font-size: 12px;
-      min-height: 16px;
-      margin-top: 4px
-    }
-
-    .av {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--prbg);
-      color: var(--pr);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      flex: none
-    }
-
-    /* แถบตัวเอง */
-    .mebar {
-      display: flex;
-      align-items: center;
-      gap: 10px
-    }
-
-    .mebar .av {
-      background: var(--pr);
-      color: #fff
-    }
-
-    .mebar .nm {
-      font-weight: 700;
-      font-size: 15px;
-      line-height: 1.2;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap
-    }
-
-    .nmrow {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 3px 6px
-    }
-
-    .chip.due {
-      background: #DC2626;
-      color: #fff;
-      font-weight: 700;
-      white-space: nowrap;
-      animation: duePulse 2.6s ease-out infinite
-    }
-
-    @keyframes duePulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, .35)
-      }
-
-      70%,
-      100% {
-        box-shadow: 0 0 0 6px rgba(220, 38, 38, 0)
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .chip.due {
-        animation: none
-      }
-    }
-
-    .chip {
-      border: 0;
-      background: var(--prbg);
-      color: var(--pr);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      margin-top: 10px
-    }
-
-    .st {
-      background: var(--prbg);
-      border-radius: 12px;
-      padding: 6px 8px 7px 10px;
-      min-width: 0
-    }
-
-    .st.pt {
-      background: #FFF4DD
-    }
-
-    .st.pt .st-n {
-      color: #B45309
-    }
-
-    .st.me {
-      background: #EAF7EF
-    }
-
-    .st-l {
-      font-size: 11px;
-      line-height: 1.35;
-      letter-spacing: -.1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--mut);
-      font-weight: 500
-    }
-
-    .st-n {
-      font-size: 22px;
-      white-space: nowrap;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--pr);
-      margin: 1px 0 4px
-    }
-
-    .st.me .st-n {
-      color: var(--ok)
-    }
-
-    .st-n small {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--mut);
-      margin-left: 3px
-    }
-
-    .st .bar {
-      height: 4px;
-      background: #fff;
-      border-radius: 4px;
-      overflow: hidden
-    }
-
-    .st .bar i {
-      display: block;
-      height: 100%;
-      background: var(--pr);
-      border-radius: 5px;
-      transition: width .4s
-    }
-
-    .st-s {
-      font-size: 10.5px;
-      color: var(--mut);
-      line-height: 1.2;
-      margin-top: -3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .hint {
-      background: var(--prbg);
-      color: #1E3A6B;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      line-height: 1.55;
-      margin: 0 0 10px
-    }
-
-    .who {
-      border: 1.5px solid #BBD3FA
-    }
-
-    .search.big {
-      font-size: 17px;
-      padding: 13px 14px;
-      margin: 4px 0 0;
-      border: 2px solid var(--pr);
-      background: #fff
-    }
-
-    .sbox {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line)
-    }
-
-    .sbox .search {
-      margin: 0;
-      background: #F4F7FC;
-      border: 1.5px solid var(--line);
-      font-size: 16px
-    }
-
-    .sbox .search:focus {
-      border-color: var(--pr);
-      background: #fff
-    }
-
-    #members .row:first-child {
-      border-top: 0
-    }
-
-    .mebtn {
-      flex: none;
-      border: 1.5px solid var(--pr);
-      color: var(--pr);
-      background: #fff;
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer
-    }
-
-    .mebtn.solid {
-      background: var(--pr);
-      color: #fff
-    }
-
-    .newcard {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px
-    }
-
-    .howto {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: start;
-      background: var(--card);
-      border: 1.5px solid #BBD3FA;
-      border-radius: 14px;
-      padding: 12px 4px 11px;
-      margin-top: 12px
-    }
-
-    .howto .hs {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 5px;
-      font-size: 11px;
-      line-height: 1.35;
-      color: #1E3A6B;
-      min-width: 0;
-      padding: 0 1px
-    }
-
-    .howto .hs:not(:last-child)::after {
-      /* เส้นเชื่อมระหว่างขั้น */
-      content: '';
-      position: absolute;
-      top: 10px;
-      left: calc(50% + 14px);
-      right: calc(-50% + 14px);
-      height: 2px;
-      border-radius: 2px;
-      background: #CFE0FA
-    }
-
-    .howto .hs b {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--pr);
-      color: #fff;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center
-    }
-
-    .howto .hs.opt b {
-      /* ขั้นที่ไม่บังคับ: วงกลมเส้นประ */
-      background: #fff;
-      color: var(--pr);
-      border: 1.5px dashed var(--pr)
-    }
-
-    .howto .hs.opt strong {
-      font-weight: 600;
-      white-space: nowrap
-    }
-
-    .howto .pill {
-      display: inline-block;
-      margin-top: 2px;
-      padding: 0 6px;
-      border-radius: 6px;
-      background: #EEF1F6;
-      color: var(--mut);
-      font-size: 10px;
-      line-height: 16px;
-      white-space: nowrap
-    }
-
-    .howto .hs.ok b {
-      background: var(--ok)
-    }
-
-    .howto .hs.ok span {
-      color: var(--ok);
-      font-weight: 600
-    }
-
-    .howto em {
-      font-style: normal;
-      font-weight: 700;
-      color: var(--pr)
-    }
-
-    .quota {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--mut)
-    }
-
-    .quota b {
-      color: var(--ink);
-      font-size: 13px
-    }
-
-    .q-dots {
-      display: flex;
-      gap: 3px
-    }
-
-    .q-dots i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--line)
-    }
-
-    .q-dots i.on {
-      background: var(--pr)
-    }
-
-    .quota.full .q-dots i.on {
-      background: var(--ok)
-    }
-
-    .q-dots i.sp {
-      background: none;
-      box-shadow: inset 0 0 0 1.5px var(--line)
-    }
-
-    .q-dots i.sp.on {
-      background: #9DBEF5;
-      box-shadow: none
-    }
-
-    .q-dots i:nth-child(6) {
-      margin-left: 3px
-    }
-
-    .q-info {
-      flex-basis: 100%;
-      background: var(--prbg);
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-top: 2px;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: var(--mut)
-    }
-
-    .q-info p {
-      margin: 0
-    }
-
-    .q-info .nw {
-      white-space: nowrap
-    }
-
-    .q-info p:first-child {
-      color: var(--ink);
-      font-weight: 600
-    }
-
-    .q-r {
-      margin-left: auto;
-      white-space: nowrap
-    }
-
-    .qfull {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--okbg);
-      color: var(--ok);
-      border-radius: 10px;
-      padding: 5px 10px;
-      margin-top: 8px
-    }
-
-    .qfull p {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #14532D
-    }
-
-    .cp.off {
-      background: #EEF1F6;
-      color: #8A97AB;
-      font-size: 11.5px;
-      line-height: 1.25;
-      padding: 6px 10px;
-      cursor: not-allowed;
-      text-align: center
-    }
-
-    .ftabs {
-      position: sticky;
-      /* ค้างไว้ใต้แถบสีฟ้าตอนเลื่อนลง */
-      top: calc(var(--top-h, 52px) + 6px);
-      z-index: 15;
-      box-shadow: 0 0 0 6px var(--bg), 0 6px 12px -4px rgba(15, 30, 54, .12);
-      display: flex;
-      background: #E3ECFA;
-      border-radius: 12px;
-      padding: 4px;
-      margin: 14px 0 0
-    }
-
-    .ftabs button {
-      flex: 1;
-      border: 0;
-      background: none;
-      border-radius: 9px;
-      padding: 9px 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--mut);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap
-    }
-
-    .ftabs button.on {
-      background: #fff;
-      color: var(--pr);
-      box-shadow: 0 1px 3px rgba(15, 30, 54, .12)
-    }
-
-    .ftabs button .n {
-      margin: 0
-    }
-
-    #ft-done.on {
-      color: var(--ok)
-    }
-
-    #ft-done.on .n {
-      background: var(--okbg);
-      color: var(--ok)
-    }
-
-    .ftbar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 2px;
-      margin: 4px 4px 4px
-    }
-
-    .sortnote {
-      font-size: 12px;
-      color: var(--mut);
-      white-space: nowrap
-    }
-
-    .more {
-      display: block;
-      width: 100%;
-      border: 0;
-      border-top: 1px solid var(--line);
-      background: #FAFCFF;
-      color: var(--pr);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px
-    }
-
-    .addq {
-      display: block;
-      width: calc(100% - 24px);
-      margin: 10px 12px 14px
-    }
-
-    mark {
-      background: #FFE98A;
-      color: inherit;
-      border-radius: 3px;
-      padding: 0 1px
-    }
-
-    .addbtn {
-      margin-top: 0;
-      font-size: 16px;
-      box-shadow: 0 4px 14px rgba(31, 111, 235, .25)
-    }
-
-    .resume {
-      display: flex;
-      margin-bottom: 2px;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1.5px solid #BBD3FA;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-top: 0;
-      cursor: pointer
-    }
-
-    .resume .av {
-      background: var(--pr);
-      color: #fff
-    }
-
-    .rl {
-      font-size: 12px;
-      color: var(--mut)
-    }
-
-    .rp {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 5px
-    }
-
-    .rp .bar {
-      flex: 1;
-      max-width: 140px;
-      height: 6px;
-      background: var(--line);
-      border-radius: 6px;
-      overflow: hidden
-    }
-
-    .rp .bar i {
-      display: block;
-      height: 100%;
-      background: var(--pr);
-      border-radius: 6px;
-      transition: width .4s
-    }
-
-    .rp span {
-      font-size: 12px;
-      color: var(--mut);
-      white-space: nowrap
-    }
-
-    .rp span b {
-      color: var(--pr)
-    }
-
-    .chev {
-      font-size: 22px;
-      color: #A9B6C8;
-      flex: none;
-      padding-left: 4px
-    }
-
-    .search {
-      margin-bottom: 8px;
-      padding: 9px 12px;
-      font-size: 15px;
-      background: var(--card)
-    }
-
-    .mrow {
-      cursor: pointer
-    }
-
-    .mrow:active {
-      background: var(--prbg)
-    }
-
-    .tip {
-      text-align: center;
-      color: var(--mut);
-      font-size: 12px;
-      margin: 12px 0 0
-    }
-
-    .fl {
-      font-size: 13px;
-      font-weight: 600;
-      margin: 0 0 5px
-    }
-
-    .fh {
-      font-size: 12px;
-      color: var(--mut);
-      margin-top: 5px
-    }
-
-    .prog {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--mut)
-    }
-
-    .prog .bar {
-      flex: 1;
-      height: 6px;
-      background: var(--line);
-      border-radius: 6px;
-      overflow: hidden
-    }
-
-    .prog .bar i {
-      display: block;
-      height: 100%;
-      background: var(--pr);
-      border-radius: 6px;
-      transition: width .4s
-    }
-
-    .prog b {
-      color: var(--ink);
-      font-size: 13px
-    }
-
-    /* เตือนเปลี่ยนโค้ด */
-    .warn {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      background: var(--wrbg);
-      border: 1px solid #F7D9A0;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-top: 10px
-    }
-
-    .warn .ic {
-      font-size: 20px
-    }
-
-    .warn p {
-      margin: 0;
-      font-size: 13px;
-      color: #7A3E06;
-      line-height: 1.45;
-      flex: 1
-    }
-
-    .warn button {
-      border: 0;
-      background: var(--wr);
-      color: #fff;
-      font-weight: 600;
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      flex: none
-    }
-
-    /* รายการ */
-    .sec {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 16px 4px 6px
-    }
-
-    .sec h3 {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--mut)
-    }
-
-    .sec .n,
-    .ftabs .n {
-      display: inline-block;
-      min-width: 20px;
-      text-align: center;
-      background: var(--prbg);
-      color: var(--pr);
-      border-radius: 10px;
-      font-size: 12px;
-      padding: 0 6px;
-      margin-left: 4px
-    }
-
-    .ref {
-      border: 0;
-      background: none;
-      color: var(--mut);
-      font-size: 12px;
-      padding: 2px 4px
-    }
-
-    .list {
-      background: var(--card);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(15, 30, 54, .06)
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-top: 1px solid var(--line);
-      transition: background .3s
-    }
-
-    .row:first-child {
-      border-top: 0
-    }
-
-    .row.flash {
-      background: var(--okbg)
-    }
-
-    .rm {
-      flex: 1;
-      min-width: 0
-    }
-
-    .rn {
-      font-weight: 600;
-      font-size: 15px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .rs {
-      font-size: 12px;
-      color: var(--mut);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .new {
-      display: inline-block;
-      vertical-align: 2px;
-      margin-left: 4px;
-      background: #FFF1D6;
-      color: #B45309;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 6px
-    }
-
-    .rs.ok {
-      color: var(--ok)
-    }
-
-    .cp {
-      border: 0;
-      border-radius: 9px;
-      background: var(--pr);
-      color: #fff;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 8px 14px;
-      flex: none
-    }
-
-    .cp.ghost {
-      background: none;
-      color: var(--mut);
-      border: 1px solid var(--line);
-      font-weight: 500
-    }
-
-    .done .av {
-      background: var(--okbg);
-      color: var(--ok)
-    }
-
-    .done .rn {
-      color: #3A4A60
-    }
-
-    .empty {
-      padding: 16px;
-      text-align: center;
-      color: var(--mut);
-      font-size: 13px
-    }
-
-    /* โค้ดของฉัน */
-    .codebox {
-      background: #FAFCFF;
-      border: 1px dashed #C9D8EE;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 13px;
-      word-break: break-all;
-      margin: 8px 0 0
-    }
-
-    .hist {
-      margin-top: 14px
-    }
-
-    .hist h3 {
-      font-size: 13px;
-      color: var(--mut);
-      margin: 0 0 6px;
-      font-weight: 600
-    }
-
-    .hrow {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      padding: 8px 0;
-      border-top: 1px solid var(--line);
-      font-size: 12px
-    }
-
-    .hrow .c {
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .hrow .m {
-      color: var(--mut);
-      font-size: 11px
-    }
-
-    /* toast / modal */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 16px;
-      transform: translate(-50%, 150%);
-      width: calc(100% - 24px);
-      max-width: 496px;
-      background: #0F1E36;
-      color: #fff;
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
-      transition: transform .28s cubic-bezier(.2, .9, .3, 1.2);
-      z-index: 50
-    }
-
-    .toast.on {
-      transform: translate(-50%, 0)
-    }
-
-    .toast .ic {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #22C55E;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      flex: none
-    }
-
-    .toast b {
-      display: block;
-      font-size: 14px
-    }
-
-    .toast span {
-      font-size: 12px;
-      opacity: .8
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, .45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 60
-    }
-
-    .modal.on {
-      display: flex
-    }
-
-    .modal .card {
-      width: 100%;
-      max-width: 520px;
-      border-radius: 18px 18px 0 0;
-      padding: 18px 14px 24px
-    }
-
-    /* วิธีใช้ */
-    .gimg {
-      margin: 10px 0 4px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--prbg);
-      min-height: 100px;
-      position: relative
-    }
-
-    .gimg img {
-      display: block;
-      width: 100%;
-      height: auto
-    }
-
-    .gimg::after {
-      content: 'แตะเพื่อดูภาพใหญ่';
-      position: absolute;
-      right: 6px;
-      top: 6px;
-      background: rgba(0, 0, 0, .55);
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 8px;
-      pointer-events: none
-    }
-
-    .gph {
-      padding: 40px 0;
-      text-align: center;
-      color: var(--pr);
-      font-size: 13px
-    }
-
-    .steps {
-      margin: 6px 0 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: s
-    }
-
-    .steps li {
-      position: relative;
-      padding: 6px 0 6px 30px;
-      font-size: 14px;
-      line-height: 1.5
-    }
-
-    .steps li::before {
-      counter-increment: s;
-      content: counter(s);
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 21px;
-      height: 21px;
-      border-radius: 50%;
-      background: var(--pr);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center
-    }
-
-    .kw {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--prbg);
-      border-radius: 8px;
-      padding: 2px 4px 2px 8px;
-      font-weight: 700
-    }
-
-    .kw button {
-      border: 0;
-      background: var(--pr);
-      color: #fff;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 600
-    }
-
-    .note {
-      background: var(--prbg);
-      color: #1E3A6B;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 12px
-    }
-
-    .zoom {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 12, 28, .94);
-      z-index: 80;
-      display: none;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch
-    }
-
-    .zoom.on {
-      display: block
-    }
-
-    .zoom img {
-      display: block;
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto
-    }
-
-    .zoom button {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 0;
-      background: #fff;
-      font-size: 18px;
-      z-index: 81
-    }
-
-    .loading {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #fff, transparent);
-      background-size: 200% 100%;
-      animation: ld 1s linear infinite;
-      display: none;
-      z-index: 70
-    }
-
-    .loading.on {
-      display: block
-    }
-
-    @keyframes ld {
-      from {
-        background-position: 200% 0
-      }
-
-      to {
-        background-position: -200% 0
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ภารกิจดัน NexT1DE ใน KS</title>
+<meta name="theme-color" content="#3B82F6">
+<meta name="description" content="ภารกิจแฟนคลับ NexT1DE ในกิจกรรม 小团大战 บน Kuaishou">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@1,700;1,800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== design tokens ===== */
+:root{
+ --p:#3B82F6;--pd:#2459C8;--ps:#EAF2FE;--pl:#CFE1FD;
+ --ink:#1B2740;--mut:#6B7A90;--line:#E6EDF7;--bg:#F4F7FC;
+ --ok:#3FA672;--no:#E05A7A;--warn:#F2B417;
+ --r:20px;--sh:0 4px 14px rgba(40,80,160,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#E3EBF7;font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit}
+.app{max-width:460px;margin:0 auto;min-height:100vh;padding-bottom:96px;
+ background:radial-gradient(circle,#E2EAF6 1.4px,transparent 1.8px) 0 0/20px 20px,var(--bg)}
+.disp{font-family:'Prompt','Noto Sans Thai',sans-serif;font-style:italic;font-weight:800}
+.emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.proto{background:#0F1E36;color:#fff;font-size:12px;padding:6px 12px}
+
+/* ===== header ===== */
+header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:14px 14px 34px;
+ background:linear-gradient(160deg,#7CC6FF 0%,#4C9AF8 55%,#3B82F6 100%)}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:20px;
+ background:radial-gradient(circle at 12px -6px,transparent 15px,var(--bg) 16px) 0 0/28px 20px repeat-x}
+.ev{display:inline-block;font-size:11px;font-weight:700;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:1px 10px}
+header h1{margin:5px 0 0;font-size:22px;line-height:1.15;text-shadow:0 2px 0 var(--pd);white-space:nowrap}
+header h1 span{color:#FFE680}
+.spark{position:absolute;color:#fff;opacity:.8;animation:tw 2.8s ease-in-out infinite}
+.spark.a{left:16%;top:12px;font-size:14px}.spark.b{right:14%;top:40px;font-size:10px;animation-delay:.9s}
+.cloud{position:absolute;background:#fff;border-radius:30px;opacity:.22}
+.cloud::before{content:'';position:absolute;background:#fff;border-radius:50%;width:26px;height:26px;top:-12px;left:12px}
+.cloud.a{width:64px;height:18px;right:-12px;top:30px}.cloud.b{width:48px;height:14px;left:-6px;top:52px}
+@keyframes tw{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
+.page-t{margin:0;font-size:12.5px;font-weight:700;opacity:.95;margin-top:4px}
+
+/* ===== sticky score bar ===== */
+.sbar{position:sticky;top:0;z-index:10;margin:-18px 12px 0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-radius:var(--r);padding:8px;box-shadow:0 6px 16px rgba(40,80,160,.13)}
+.sbar .cap{text-align:center;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.seg{display:flex;gap:4px}
+.seg button{all:unset;cursor:pointer;box-sizing:border-box;min-width:0;height:48px;border-radius:14px;background:#F2F5FA;color:#8A98B0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .2s}
+.seg b{font-size:19px;line-height:1}
+.seg small{font-size:10px;font-weight:800;white-space:nowrap;margin-top:2px}
+.seg button.on{background:var(--p);color:#fff;box-shadow:0 4px 10px rgba(59,130,246,.3)}
+.seg button.on b{color:#FFE680}
+.seg button.h5.on{background:#8EA0BD;box-shadow:none}
+
+/* ===== zones ===== */
+.view{padding:0 12px}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.zone{margin-top:14px}
+.zl{display:flex;align-items:center;gap:7px;margin:0 4px 7px;font-size:13px;font-weight:800;color:var(--ink)}
+.zl i{font-style:normal;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:var(--p)}
+.zl small{margin-left:auto;font-size:11px;font-weight:600;color:var(--mut)}
+.z-info .zl i{background:#8EA0BD}
+.z-act .zl i{background:var(--ok)}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px}
+.card.soft{background:#EEF3FB;box-shadow:none;border:1.5px solid #E1E9F6}
+.lead{font-size:13.5px;line-height:1.55;margin:0}
+.lead b{color:var(--pd)}
+.sync{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:11px;color:var(--mut)}
+.sync .dot{width:7px;height:7px;border-radius:50%;background:#34C276;box-shadow:0 0 0 3px rgba(52,194,118,.18)}
+
+/* info: 60/40 + zoom + do/don't */
+.split{display:flex;height:30px;border-radius:999px;overflow:hidden;font-size:12px;font-weight:800;margin-top:10px}
+.split div{display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.split .g{flex:60;background:var(--p);color:#fff}
+.split .m{flex:40;background:#fff;color:var(--pd);box-shadow:inset 0 0 0 2px #9DBEF5;border-radius:0 999px 999px 0}
+.funnel{display:block;width:100%;height:20px}
+.zoom{background:#fff;border:2px solid #CFE1FD;border-top:0;border-radius:0 0 16px 16px;padding:6px 8px 8px}
+.zcap{text-align:center;font-size:11px;color:var(--pd)}
+.zcap b{background:var(--ps);border-radius:6px;padding:0 6px}
+.zt{text-align:center;font-size:12.5px;margin:3px 0 6px}
+.dd2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ac{position:relative;border-radius:12px;border:2px solid;padding:20px 6px 5px;text-align:center}
+.ac .tag{position:absolute;top:-1px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#fff;border-radius:0 0 9px 9px;padding:1px 10px;white-space:nowrap}
+.ac .ah{font-size:11.5px;font-weight:800}
+.ac.bad{background:#FFF7F8;border-color:#F4C2CE}.ac.bad .tag{background:var(--no)}.ac.bad .ah{color:#C4365C}
+.ac.good{background:#F4FBF6;border-color:#BFE3CB}.ac.good .tag{background:var(--ok)}.ac.good .ah{color:#1A8558}
+.bars{position:relative;display:flex;align-items:flex-end;gap:3px;height:46px;margin:5px 2px 4px;border-bottom:1.5px solid #DDE6F3}
+.bars i{flex:1;border-radius:4px 4px 0 0}
+.bad .bars i{background:#F1D3DA}.bad .bars i:first-child{background:#E07C94}.good .bars i{background:#8ED3AA}
+.bars .line{position:absolute;left:-2px;right:-2px;border-top:2px dashed}
+.bad .line{border-color:var(--no)}.good .line{border-color:var(--ok)}
+.af{font-size:11px;color:var(--mut)}.af b{font-size:14px}.bad .af b{color:var(--no)}.good .af b{color:var(--ok)}
+.zn{text-align:center;font-size:11px;color:#5B6B85;margin-top:6px}.zn b{color:#1A8558}
+
+/* data rows */
+.sub{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:800;color:var(--mut);margin:2px 2px 6px}
+.sub b{color:var(--pd);font-size:13px}
+.sub+.sub,.list+.sub{margin-top:10px}
+.row{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:14px;background:#F6F9FD;margin-top:5px}
+.av{position:relative;flex:none;width:36px;height:36px}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(20,60,140,.18)}
+.av .e{position:absolute;right:-4px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:13.5px}
+.nm span{display:block;font-size:10.5px;color:var(--mut)}
+.val{flex:none;text-align:right}
+.val b{display:block;font-size:15px;line-height:1.15}
+.val small{font-size:10px;color:var(--mut)}
+.bar{position:relative;height:7px;border-radius:4px;background:#E3ECFA;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:4px;background:#7FB2F8}
+.bar s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--pd)}
+.row.low{background:#FFF6F8;box-shadow:inset 0 0 0 1.5px #F4C2CE}
+.row.low .bar i{background:#E9A3B5}
+.low-t{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#E07C94;border-radius:7px;padding:0 6px;margin-left:5px;vertical-align:1px}
+.legend{display:flex;justify-content:flex-end;align-items:center;gap:5px;font-size:10.5px;color:var(--mut);margin-top:4px}
+.legend s{height:11px;border-left:2px dashed var(--pd)}
+/* engagement */
+.eg{display:flex;gap:9px;margin-top:2px;font-size:11.5px;font-weight:800}
+.eg span{display:flex;align-items:center;gap:3px}
+.eg svg{width:12px;height:12px;color:#94A3B8}
+.acc{border-radius:14px;background:#F6F9FD;margin-top:5px;overflow:hidden}
+.acc>button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px}
+.cnt{font-style:normal;font-size:10px;font-weight:700;color:#5B6B85;background:#fff;border-radius:8px;padding:0 6px;margin-left:4px}
+.chev{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.chev svg{width:12px;height:12px;transform:rotate(90deg)}
+.acc.open .chev{transform:rotate(180deg)}
+.cl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.acc.open .cl{grid-template-rows:1fr}
+.cl>div{overflow:hidden;padding:0 8px}
+.acc.open .cl>div{padding-bottom:8px}
+.ci{background:#fff;border-radius:12px;padding:6px 10px;margin-top:5px}
+.ci b{font-size:12.5px}.ci b a{color:inherit;text-decoration:none}.ci span{font-size:10.5px;color:var(--mut);margin-left:6px}
+.newb{font-size:9.5px;font-weight:800;color:#fff;background:var(--p);border-radius:6px;padding:0 5px;margin-right:4px;vertical-align:1px}
+
+/* actions */
+.act-h{font-size:12.5px;color:var(--mut);margin:0 2px 8px;text-align:center}
+.big-btn{display:flex;align-items:center;gap:10px;border-radius:16px;padding:9px 12px;background:var(--p);color:#fff;box-shadow:0 4px 0 var(--pd);transition:transform .1s}
+.big-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pd)}
+.big-btn .av img{border-color:rgba(255,255,255,.8)}
+.big-btn .nm span{color:rgba(255,255,255,.85)}
+.big-btn .go{margin-left:auto;font-weight:800;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border-radius:14px;background:#F6F9FD;border:1.5px solid #E1E9F6;font-size:12px;font-weight:800;transition:transform .1s}
+.tile:active{transform:scale(.96)}
+.tile .av{width:40px;height:40px}
+.tile small{font-size:10px;font-weight:800;color:var(--p)}
+.cta{display:block;text-align:center;border-radius:999px;padding:12px;background:var(--p);color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--pd)}
+.cta.gray{background:#8EA0BD;box-shadow:0 4px 0 #6E81A0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;font-weight:700;background:#fff;border:1.5px solid #E1E9F6;border-radius:999px;padding:3px 10px}
+.chip.x{color:#94A3B8;text-decoration:line-through}
+
+/* timeline */
+.hero{position:relative;overflow:hidden;border-radius:var(--r);padding:12px 14px;color:#fff;display:grid;grid-template-columns:1fr auto;gap:6px 10px;
+ background:radial-gradient(circle at 88% 15%,rgba(255,255,255,.22) 0 40px,transparent 41px),linear-gradient(135deg,#6CB8FF,var(--p));box-shadow:0 8px 18px rgba(59,130,246,.28)}
+.live{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800}
+.live i{width:7px;height:7px;border-radius:50%;background:#7CF0A8;animation:pl 1.6s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(124,240,168,.7)}50%{box-shadow:0 0 0 5px rgba(124,240,168,0)}}
+.h-r{font-size:28px;line-height:1.05;margin-top:3px;text-shadow:0 2px 0 var(--pd)}
+.h-d{font-size:12px;margin-top:2px}
+.h-c{align-self:center;background:#fff;color:var(--pd);border-radius:18px;padding:5px 12px 6px;text-align:center;box-shadow:0 4px 0 var(--pd);transform:rotate(3deg)}
+.h-c b{font-size:32px;line-height:1;display:block}.h-c span{font-size:12px;font-weight:800}.h-c small{display:block;font-size:9.5px;color:var(--mut);font-weight:700}
+.h-p{grid-column:1/-1}
+.trk{position:relative;height:9px;border-radius:6px;background:rgba(255,255,255,.3)}
+.trk i{display:block;height:100%;border-radius:6px;background:#FFE680}
+.trk em{position:absolute;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:#fff;border:3px solid #FFD84D}
+.h-pl{display:flex;justify-content:space-between;font-size:10.5px;opacity:.9;margin-top:3px}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cm{text-align:center;font-size:12.5px;font-weight:800;margin-bottom:3px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px}
+.cg span{position:relative;height:21px;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#5B6B85}
+.cg .wd{font-size:9px;color:#A3B0C4;font-weight:700;height:15px}
+.cg b{position:relative;z-index:1;font-weight:700;width:19px;height:19px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cg .in::before{content:'';position:absolute;left:0;right:0;top:1px;bottom:1px;background:var(--rb)}
+.cg .in.st::before{left:1px;border-radius:10px 0 0 10px}.cg .in.en::before{right:1px;border-radius:0 10px 10px 0}.cg .in.st.en::before{border-radius:10px}
+.cg .in{color:var(--ink)}
+.r1{--rb:#CFE3FF}.r2{--rb:#E2DDFA}.r3{--rb:#FFDCE7}
+.cg .today b{background:var(--pd);color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--pd)}
+.dot5{position:absolute;bottom:-1px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;z-index:2}
+.k-an{background:var(--warn)}.k-ms{background:#F59A3C}.k-td{background:var(--pd)}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:8px;font-size:10.5px;color:#5B6B85;font-weight:700}
+.leg span{display:flex;align-items:center;gap:4px}
+.leg .b{width:16px;height:9px;border-radius:5px;background:var(--rb)}
+.leg .dot5{position:static;margin:0;width:7px;height:7px}
+.road{position:relative}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.path .p0{fill:none;stroke:#E1E9F6;stroke-width:9;stroke-linecap:round}
+.path .p1{fill:none;stroke:#8EC1FF;stroke-width:9;stroke-linecap:round}
+.stop{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:86px}
+.stop.l{padding-left:5%}.stop.r{flex-direction:row-reverse;padding-right:5%}.stop.r .cd{text-align:right}
+.nd{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#fff;border:4px solid #E1E9F6;display:flex;align-items:center;justify-content:center;color:#A9B8CF}
+.nd svg{width:22px;height:22px}.nd .disp{font-size:22px}
+.kr .nd{width:58px;height:58px}
+.done .nd{border-color:#8EC1FF;color:#8EC1FF;background:#F1F7FF}
+.ck{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.ck svg{width:11px;height:11px}
+.on .nd{width:66px;height:66px;background:linear-gradient(180deg,#6CB8FF,var(--p));border-color:#fff;color:#fff;box-shadow:0 0 0 5px #CFE3FF,0 6px 14px rgba(59,130,246,.4);animation:bob 2.4s ease-in-out infinite}
+.on .nd .disp{font-size:30px;color:#FFE680}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.here{position:absolute;top:-21px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#FFD84D;color:#7A4D00;font-size:10px;font-weight:800;border-radius:999px;padding:1px 8px}
+.kf .nd{border-color:#FFD9A8;color:#F59A3C;background:#FFF7EC}
+.cd{background:rgba(255,255,255,.95);border-radius:14px;padding:5px 9px;max-width:62%}
+.on .cd{background:var(--ps);box-shadow:inset 0 0 0 2px #8EC1FF}
+.rn{font-size:11.5px;font-weight:800;color:var(--p)}
+.dd{font-size:15px;font-weight:800;line-height:1.3}.dd small{font-size:11px;color:var(--mut);font-weight:600}
+.nn{font-size:12px;color:#5B6B85}
+.ann{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:11px;font-weight:800;color:#B7791F;background:#FFF6DB;border-radius:999px;padding:1px 8px}
+.ann svg{width:12px;height:12px}
+.done .cd{opacity:.7}
+
+/* copy page */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.duo div{background:#fff;border-radius:16px;padding:8px;text-align:center}
+.duo b{display:block;font-size:28px;color:var(--pd);line-height:1.1}
+.duo span{font-size:11.5px;color:#5B6B85;font-weight:700}
+
+/* bottom nav */
+.bnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:460px;z-index:20;display:flex;gap:4px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(40,80,160,.12)}
+.bnav button{all:unset;cursor:pointer;position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border-radius:16px;color:#94A3B8;font-size:11px;font-weight:800}
+.bnav svg{width:24px;height:24px}
+.bnav button.on{color:var(--pd);background:var(--ps)}
+.bdot{position:absolute;top:5px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:#F0457B;border:2px solid #fff}
+.bnav button.on .bdot{display:none}
+.foot{text-align:center;font-size:11.5px;color:#9AA8BE;margin-top:18px}
+
+/* ===== v20 ===== */
+.langs{position:absolute;right:10px;top:10px;z-index:3;display:flex;background:rgba(255,255,255,.22);border-radius:999px;padding:2px}
+.langs button{all:unset;cursor:pointer;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff}
+.langs button.on{background:#fff;color:var(--pd)}
+header .ev{margin-top:18px}
+/* score bar w/ units + 0-100 scale */
+.seg b{font-size:20px}
+.seg b u{text-decoration:none;font-family:'Noto Sans Thai',sans-serif;font-style:normal;font-size:9.5px;font-weight:800;margin-left:2px;opacity:.85}
+.scale{position:relative;display:flex;gap:4px;margin:6px 0 0;height:6px}
+.scale i{border-radius:3px;background:#E3EAF5;transition:background .2s}
+.scale i.on{background:var(--p)}
+.scale i.h5.on{background:#8EA0BD}
+.scl{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:#A3B0C4;margin-top:2px}
+/* info visuals */
+.vis-h{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.45}
+.vis-h b{color:var(--pd)}
+.vi{flex:none;width:28px;height:28px;border-radius:9px;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(40,80,160,.1)}
+.grow{display:flex;align-items:flex-end;gap:8px;margin:12px 2px 4px;height:96px}
+.gcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:62px}
+.gcol small{font-size:10.5px;font-weight:700;color:var(--mut);margin-top:4px;white-space:nowrap}
+.gbar{position:relative;width:46px;border-radius:10px 10px 4px 4px;background:#C9D8EE}
+.gbar.now{background:#C9D8EE;overflow:visible}
+.gadd{position:absolute;left:0;right:0;bottom:100%;border-radius:10px 10px 0 0;background:var(--ok);display:flex;align-items:center;justify-content:center;
+ background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 5px,transparent 5px 10px)}
+.gbar.now{border-radius:0 0 4px 4px}
+.gadd span{position:absolute;left:100%;margin-left:5px;font-size:10px;font-weight:800;color:#1A8558;white-space:nowrap}
+.garrow{align-self:center;color:#A3B0C4;font-weight:800;font-size:18px;margin-bottom:10px}
+.gnote{flex:1;align-self:center;display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:8px 10px;font-size:12px;line-height:1.35;margin-left:44px}
+.gnote b.disp{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.gnote span b{color:#1A8558}
+.eight{display:flex;align-items:center;gap:8px;margin-top:10px;background:#fff;border-radius:14px;padding:7px 10px;font-size:12px}
+.eight b{color:var(--pd)}
+.avs{display:flex;flex:none}
+.avs img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.avs img:first-child{margin-left:0}
+.ctl{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 0;padding-top:22px}
+.cline{position:absolute;left:33.3%;top:0;bottom:0;border-left:2px dashed var(--p);margin-left:-5px}
+.cmark{position:absolute;top:-2px;left:-2px;white-space:nowrap;font-size:10px;font-weight:800;color:#fff;background:var(--p);border-radius:0 8px 8px 0;padding:1px 8px}
+.cclip{background:#fff;border-radius:12px;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.thumb{width:100%;height:42px;border-radius:8px;background:linear-gradient(135deg,#BCD6FA,#8DB8F5);position:relative}
+.thumb::after{content:'';position:absolute;left:50%;top:50%;margin:-7px 0 0 -4px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.cclip b{font-size:11px}
+.cclip.old{opacity:.6}.cclip.old .thumb{background:linear-gradient(135deg,#D9DFE8,#C3CBD8)}
+.cx,.cv{font-size:10px;font-weight:800;border-radius:7px;padding:0 7px}
+.cx{background:#EEF1F6;color:#8A97AB;text-decoration:line-through}.cv{background:#E6F6EC;color:#1A8558}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.three div{display:flex;align-items:center;justify-content:center;gap:5px;background:#fff;border-radius:12px;padding:6px;font-size:12px;font-weight:800}
+.ic3{width:22px;height:22px;border-radius:50%;background:var(--ps);color:var(--p);display:flex;align-items:center;justify-content:center}
+.ic3 svg{width:12px;height:12px}
+.mlist{background:#fff;border-radius:14px;padding:4px 10px;margin-top:10px}
+.mi{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1.5px dashed #E1E9F6}
+.mi:last-child{border-bottom:0}
+.mi .st svg{width:18px;height:18px;display:block}
+.mn{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.35}
+.mn em{font-style:normal;font-size:10px;font-weight:800;border-radius:7px;padding:0 6px;margin-left:5px;white-space:nowrap;display:inline-block}
+.ms-ok{background:var(--ps);color:#3B5C99}.ms-wait{background:#FFF1DC;color:#B45309}.ms-no{background:#EEF1F6;color:#8A97AB}
+.mi.no,.mi.wait{opacity:.8}
+.mi>b{flex:none;font-size:15px;color:var(--pd);background:#FFF4C2;border-radius:8px;padding:0 8px}
+.mleg{display:flex;justify-content:center;gap:12px;margin-top:8px;font-size:11px;font-weight:700;color:#5B6B85}
+.mleg>span{display:flex;align-items:center;gap:4px}
+.mleg .st{width:10px;height:10px;border-radius:50%}
+.mleg .st.ok{background:#3FA672}.mleg .st.wait{background:#F59E0B}.mleg .st.no{background:#A8B4C8}
+/* actions tidy */
+.act-h{white-space:normal;text-wrap:balance}
+.tile{position:relative}
+.tile.hot{border-color:#F4C2CE;background:#FFF6F8}
+.hotT{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#E07C94;border-radius:999px;padding:0 7px;white-space:nowrap}
+/* copy iframe */
+#vCopy{padding:0 8px;margin-top:-16px;position:relative;z-index:2}
+#oldSite{display:block;width:100%;border:0;border-radius:20px;background:#fff;box-shadow:var(--sh)}
+/* smoother road */
+.roadc{padding:16px 10px 18px;background:linear-gradient(180deg,#fff,#F7FAFF)}
+.stop{min-height:104px}
+.path .p0{stroke:#E8EEF8;stroke-width:16}
+.path .pc{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
+.path .p1{fill:none;stroke-width:16;stroke-linecap:round}
+.path .pd{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
+.cd{box-shadow:0 3px 10px rgba(40,80,160,.08);background:#fff;border-radius:16px;padding:7px 11px}
+.on .cd{box-shadow:0 0 0 2px #8EC1FF,0 6px 14px rgba(59,130,246,.18)}
+.nd{border-width:5px;box-shadow:0 3px 8px rgba(40,80,160,.12)}
+.done .nd{background:#fff}
+.kf .nd{box-shadow:0 3px 8px rgba(245,154,60,.25)}
+.seg b u{font-size:8.5px;display:none}.seg button[data-t="40"] b u,.seg button[data-t="25"].on b u{display:inline}
+
+/* v22 */
+header{padding-top:10px}
+.htop{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.htop .ev{margin:0}
+.langs{position:static;flex:none}
+header h1{margin-top:10px;font-size:23px}
+.ofc{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;color:var(--pd);background:#fff;border:1.5px solid var(--pl);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.vis-h>span:nth-child(2){min-width:0}
+.cgr{display:grid;grid-template-columns:repeat(4,1fr) 26px;gap:6px;margin-top:10px}
+.cc{background:#fff;border-radius:10px;padding:4px}
+.cc .thumb{height:34px}
+.cc.more{display:flex;align-items:center;justify-content:center;color:#A3B0C4;font-weight:800;background:none}
+.ck3{display:flex;justify-content:space-around;margin-top:4px}
+.ck3 i{width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center}
+.ck3 svg{width:9px;height:9px}
+.allc p{margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#1A8558}
+.mi .no{font-style:normal;color:#A3B0C4;font-weight:800;margin-right:4px}
+.mi.hl{background:#EAF2FE;margin:2px -6px;padding:6px;border-radius:10px;border-bottom:0}
+.ms-cp{background:var(--p)!important;color:#fff!important;cursor:pointer}
+.mn em.ms-cp{display:inline-block;margin-top:2px}
+
+/* v23 nav + copy */
+.bnav svg{width:25px;height:25px}
+.bnav button.on svg{stroke-width:2.4}
+.bnav button.on::before{content:'';position:absolute;top:-6px;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:0 0 3px 3px;background:var(--p)}
+#vCopy{padding:0;margin-top:-18px;position:relative;z-index:2}
+#oldSite{border-radius:22px 22px 0 0;box-shadow:none;background:var(--bg)}
+
+.hlp{all:unset;cursor:zoom-in;display:block;position:relative;margin:2px 0 12px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(40,80,160,.15)}
+.hlp img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#DCE9FB}
+.hlp span{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;color:#fff;background:rgba(27,39,64,.6);border-radius:999px;padding:2px 10px}
+.zoomv{position:fixed;inset:0;z-index:50;background:rgba(10,20,40,.85);display:flex;align-items:center;justify-content:center;padding:16px}
+.zoomv[hidden]{display:none}
+.zoomv img{max-width:100%;max-height:100%;border-radius:12px}
+.zoomv span{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;background:#fff;color:#1B2740;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+/* ===== v24: ลอย / ยุบ / ติดจอ ===== */
+.app{padding-bottom:110px}
+.bnav{left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:436px;border-radius:26px;padding:6px;
+ box-shadow:0 12px 32px rgba(30,60,130,.22),0 2px 6px rgba(30,60,130,.08);background:rgba(255,255,255,.94)}
+.bnav button{border-radius:20px}
+.bnav button.on::before{display:none}
+/* score bar: mini when stuck */
+.sbar{transition:padding .2s,border-radius .2s}
+.sbar .cap,.sbar .scale,.sbar .scl{transition:opacity .15s}
+.sbar.mini{padding:5px;border-radius:0 0 18px 18px;margin-left:0;margin-right:0}
+.sbar.mini .cap,.sbar.mini .scale,.sbar.mini .scl{display:none}
+.sbar.mini .seg button{height:34px;flex-direction:row;gap:5px;border-radius:12px}
+.sbar.mini .seg b{font-size:15px}
+.sbar.mini .seg b u{display:none!important}
+.sbar.mini .seg small{margin:0;font-size:10.5px}
+.sbar.mini .seg button:not(.on) small{display:none}
+
+/* TL now-bar */
+.nowbar{position:sticky;top:8px;z-index:10;margin-top:-18px}
+.nowbar .hero{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:20px;grid-template-columns:none}
+.nb-l{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 8px}
+.nb-l .live{grid-row:1}
+.nb-l b{font-size:19px;line-height:1.1;text-shadow:0 2px 0 var(--pd);white-space:nowrap}
+.nb-l small{grid-column:1/-1;font-size:11px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-l .trk{grid-column:1/-1;height:6px;margin-top:3px}
+.nb-l .trk em{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2px}
+.nb-r{flex:none;background:#fff;color:var(--pd);border-radius:14px;padding:4px 10px;text-align:center;box-shadow:0 3px 0 var(--pd)}
+.nb-r b{font-size:24px;line-height:1}.nb-r span{font-size:11px;font-weight:800;margin-left:2px}
+.nb-r small{display:block;font-size:9px;color:var(--mut);font-weight:700}
+#vTL .zone:first-of-type{margin-top:12px}
+/* copy: no inner scroll */
+#oldSite{min-height:60vh}
+
+/* clip cards from screenshots */
+.crow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:6px -2px 0;scrollbar-width:none}
+.crow::-webkit-scrollbar{display:none}
+.cc2{flex:none;width:112px;scroll-snap-align:start;text-decoration:none;color:inherit}
+.crow.big .cc2{width:132px}
+.ct2{position:relative;aspect-ratio:3/4;border-radius:14px;background:#DCE6F5 center/cover no-repeat;box-shadow:0 3px 10px rgba(30,60,130,.15);overflow:hidden}
+.ct2::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(10,20,40,.65))}
+.ct2 .lk{position:absolute;left:7px;bottom:6px;z-index:1;display:flex;align-items:center;gap:3px;color:#fff;font-size:12px;font-weight:800}
+.ct2 .lk svg{width:12px;height:12px}
+.cav{position:absolute;right:6px;top:6px;z-index:1;width:24px;height:24px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.cm2{padding:5px 2px 0;display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11px;font-weight:800;color:var(--ink)}
+.cm2 b{width:100%;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm2 span{display:flex;align-items:center;gap:3px}.cm2 svg{width:11px;height:11px;color:#94A3B8}
+.cm2 small{width:100%;font-size:10px;color:var(--mut);font-weight:600}
+.acc .crow{margin:4px 0 0;padding-bottom:4px}
+
+/* ===== v25: หัวเรียบ ไม่ซ้อน ===== */
+header{padding:12px 14px 20px;border-radius:0 0 26px 26px;box-shadow:0 6px 18px rgba(59,130,246,.18)}
+header::after{display:none}
+.spark.b{right:18px;top:auto;bottom:16px}
+.cloud.a{top:44px}
+.sbar{margin:12px 12px 0}
+.sbar.mini{margin:0}
+.nowbar{margin-top:12px}
+#vCopy{margin-top:0;padding-top:10px}
+#oldSite{border-radius:0;background:transparent}
+.sbar.mini .seg small{display:none!important}
+
+/* clip detail sheet */
+button.cc2{all:unset;cursor:pointer;flex:none;width:112px;scroll-snap-align:start}
+.crow.big button.cc2{width:132px}
+button.cc2:focus-visible .ct2{outline:3px solid #9DBEF5;outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.5);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.sheet[hidden]{display:none}
+@keyframes fd{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.sh-box{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,.9,.3,1)}
+.sh-grab{width:40px;height:5px;border-radius:3px;background:#DCE4F0;margin:2px auto 10px}
+.sh-top{display:flex;align-items:center;gap:10px}
+.sh-top img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(20,60,140,.2)}
+.sh-top b{display:block;font-size:15px}.sh-top small{font-size:11.5px;color:var(--mut)}
+.sh-x{all:unset;cursor:pointer;margin-left:auto;width:36px;height:36px;border-radius:50%;background:#F2F5FA;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--mut)}
+.sh-media{position:relative;margin-top:12px}
+.sh-img{aspect-ratio:3/4;max-height:52vh;margin:0 auto;border-radius:18px;background:#DCE6F5 center/cover no-repeat;box-shadow:0 6px 18px rgba(30,60,130,.18)}
+.sh-nav{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--pd);font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:1}
+.sh-nav.l{left:-4px}.sh-nav.r{right:-4px}.sh-nav:disabled{opacity:0;pointer-events:none}
+.sh-cap{font-size:14px;line-height:1.5;margin:12px 2px 0}
+.sh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.st4{border-radius:14px;padding:8px 4px;text-align:center;background:#F6F9FD}
+.st4 span{display:flex;justify-content:center}.st4 svg{width:18px;height:18px}
+.st4 b{display:block;font-size:16px;margin-top:2px}.st4 small{font-size:10.5px;color:var(--mut);font-weight:700}
+.st4.l svg{color:#F0457B}.st4.c svg{color:#3B82F6}.st4.s svg{color:#22A06B}.st4.f svg{color:#F2B417}
+.sh-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:10px 2px 0}
+.sh-meta b{color:var(--ink)}
+.sh-go{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.sheet,.sh-box{animation:none}}
+
+/* ===== v26 simpler & smaller ===== */
+body{font-size:14px}
+header{padding:10px 14px 16px}
+header h1{font-size:20px;margin-top:6px}
+.zone{margin-top:12px}
+.zl{font-size:12.5px;color:var(--ink);margin:0 4px 6px;gap:7px}
+.zl i{width:20px;height:20px;font-size:10.5px}
+.zl small{font-size:10.5px}
+.card{padding:10px;border-radius:18px}
+.card.soft{padding:10px}
+.vis-h{font-size:13px;gap:6px}
+.vi{width:24px;height:24px;font-size:12px;border-radius:8px}
+.ofc{font-size:10.5px;padding:1px 8px}
+.split{height:26px;font-size:11px;margin-top:8px}
+.zoom{padding:6px}
+.ac{padding:16px 5px 4px}.ac .tag{font-size:10px}.ac .ah{font-size:10.5px}
+.bars{height:36px}
+.af{font-size:10px}.af b{font-size:12px}
+.row{padding:5px 7px;gap:8px;margin-top:4px}
+.av{width:30px;height:30px}.av .e{width:14px;height:14px;font-size:8px}
+.nm b{font-size:12.5px}.nm span{font-size:10px}
+.val b{font-size:13.5px}.val small{font-size:9.5px}
+.sub{font-size:10.5px;margin:0 2px 4px}.sub b{font-size:12px}
+.sync{font-size:10px;margin-top:6px}
+.eg{font-size:10.5px;gap:7px}
+.cnt{font-size:9.5px}
+.big-btn{padding:7px 10px;border-radius:14px}.big-btn .nm b{font-size:13px}.big-btn .go{font-size:12px}
+.grid{gap:5px;margin-top:6px}
+.tile{padding:6px 2px 5px;font-size:11px}.tile .av{width:34px;height:34px}.tile small{font-size:9.5px}
+.eight{margin-top:8px;padding:6px 8px}
+.eight span:empty{display:none}
+.avs img{width:28px;height:28px}
+.mlist{margin-top:8px;padding:2px 8px}
+.mi{padding:5px 0;gap:6px}.mn{font-size:11.5px}.mn em{font-size:9.5px}.mi>b{font-size:13px}
+.mi .st svg{width:15px;height:15px}
+.seg button{height:44px}.seg b{font-size:18px}.seg small{font-size:9.5px}
+.sbar .cap{font-size:10px;margin-bottom:5px}
+.scl{font-size:9px}
+.cm2{font-size:10.5px}.cm2 b{font-size:11px}
+.bnav button{font-size:10.5px}.bnav svg{width:23px;height:23px}
+
+/* ===== v27 score tabs look tappable ===== */
+.sbar .scale,.sbar .scl{display:none!important}
+.sbar .cap{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-size:11.5px;margin-bottom:7px}
+.sbar .cap::after{content:'';width:14px;height:14px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B82F6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");animation:bob2 1.6s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(3px)}}
+.seg{gap:6px}
+.seg button{position:relative;background:#fff;color:#5B6B85;border:1.5px solid #DCE6F5;box-shadow:0 3px 0 #DCE6F5;height:52px;transition:transform .1s,box-shadow .1s,background .2s}
+.seg button b{color:var(--p)}
+.seg button:active{transform:translateY(2px);box-shadow:0 1px 0 #DCE6F5}
+.seg button:hover{border-color:#B9CFF3}
+.seg button.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 3px 0 var(--pd)}
+.seg button.on b{color:#FFE680}
+.seg button.on::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--pd);border-bottom:0}
+.seg button.h5.on{background:#8EA0BD;border-color:#8EA0BD;box-shadow:0 3px 0 #6E81A0}
+.seg button.h5.on::after{border-top-color:#6E81A0}
+.sbar{padding:9px 8px 12px}
+.sbar.mini{padding:5px 6px 8px}
+.sbar.mini .seg button{height:34px;box-shadow:0 2px 0 #DCE6F5}
+.sbar.mini .seg button.on{box-shadow:0 2px 0 var(--pd)}
+.sbar.mini .seg button.on::after{bottom:-7px;border-width:6px}
+@media (prefers-reduced-motion:reduce){.sbar .cap::after{animation:none}}
+/* ===== v28 section titles + score switcher ===== */
+.zl,.z-info .zl,.z-act .zl{font-size:16px;font-weight:800;gap:9px;margin:2px 4px 10px;color:#111827}
+.zl i,.z-info .zl i,.z-act .zl i{width:26px;height:26px;font-size:13px;background:#111827;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.zl small{font-size:11.5px}
+.sbar{padding:10px 10px 10px}
+.sbar .cap{justify-content:space-between;font-size:12px;margin:0 4px 8px;color:var(--ink)}
+.sbar .cap::after{display:none}
+.sbar .cap .hint{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--p);background:#EAF2FF;padding:3px 8px;border-radius:99px}
+.sbar .cap .hint svg{width:12px;height:12px;animation:tapb 1.6s ease-in-out infinite}
+@keyframes tapb{50%{transform:translateY(-2px) scale(1.08)}}
+.seg{position:relative;gap:0;background:#EEF3FB;border-radius:16px;padding:4px;box-shadow:inset 0 1px 2px rgba(30,60,120,.08)}
+.seg .knob{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:12px;background:var(--p);box-shadow:0 4px 12px rgba(59,130,246,.35);transition:left .28s cubic-bezier(.3,1.3,.5,1),width .28s cubic-bezier(.3,1.3,.5,1),background .2s;z-index:0}
+.seg .knob.h5{background:#7E8FAD;box-shadow:0 4px 10px rgba(80,100,140,.3)}
+.seg button,.seg button:hover,.seg button:active{position:relative;z-index:1;background:transparent;border:0;box-shadow:none;height:50px;border-radius:12px;color:#64748B;transform:none}
+.seg button+button::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#D5DFEE}
+.seg button.on::before,.seg button.on+button::before{opacity:0}
+.seg button::after,.seg button.on::after{display:none}
+.seg button b{color:#1E3A8A;font-size:20px}
+.seg button small{font-size:10px;font-weight:700}
+.seg button.on,.seg button.h5.on{background:transparent;border:0;box-shadow:none;color:#fff}
+.seg button.on b{color:#fff}
+.seg button:not(.on):active b{transform:scale(.94)}
+.sbar.mini{padding:5px 6px}
+.sbar.mini .seg{padding:3px;border-radius:14px}
+.sbar.mini .seg .knob{top:3px;bottom:3px}
+.sbar.mini .seg button,.sbar.mini .seg button.on{height:34px;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.seg .knob{transition:none}.sbar .cap .hint svg{animation:none}}
+
+
+/* ===== v29 score tabs: icon cards + 100 strip ===== */
+.sbar{padding:10px 10px 9px}
+.sbar .cap{margin:0 2px 8px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:none;padding:0;border-radius:0;box-shadow:none}
+.seg button,.seg button:hover,.seg button:active,.seg button.on,.seg button.h5.on{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:14px;background:#F4F7FC;border:1.5px solid #E3EAF5;color:#475569;transition:background .2s,border-color .2s,transform .1s;-webkit-tap-highlight-color:transparent}
+.seg button::before,.seg button::after{display:none!important}
+.seg button:active{transform:scale(.96)}
+.seg .ti{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(30,60,120,.12)}
+.seg .ti svg{width:17px;height:17px}
+.seg button small{font-size:10.5px;font-weight:800;line-height:1.2;white-space:nowrap;margin:0;color:inherit}
+.seg button b,.seg button b.disp{font-size:12px;line-height:1;color:var(--p);background:#fff;border-radius:99px;padding:3px 8px 3px}
+.seg button b u{display:inline!important;font-size:9px;margin-left:2px}
+.seg button.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 5px 12px rgba(59,130,246,.32)}
+.seg button.on .ti{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.seg button.on b{background:#FFE680;color:#1E3A8A}
+.seg button.h5 .ti{color:#64748B}
+.seg button.h5.on{background:#7E8FAD;border-color:#7E8FAD;box-shadow:0 5px 12px rgba(80,100,140,.3)}
+.seg button.h5.on .ti{color:#fff}
+.sbar .scale,.sbar .scl{display:flex!important}
+.sbar .scale{height:6px;margin:9px 2px 0;gap:3px}
+.sbar .scl{margin:3px 2px 0;font-size:10px;color:#94A3B8}
+.sbar .scl #sclT{color:var(--pd);font-weight:800}
+.sbar.mini{padding:6px}
+.sbar.mini .seg{gap:5px}
+.sbar.mini .seg button{flex-direction:row;justify-content:center;gap:5px;padding:5px 2px;border-radius:12px}
+.sbar.mini .seg .ti{width:22px;height:22px}.sbar.mini .seg .ti svg{width:13px;height:13px}
+.sbar.mini .seg small{display:none!important}
+.sbar.mini .seg b u{display:none!important}
+.sbar.mini .scale,.sbar.mini .scl,.sbar.mini .cap{display:none!important}
+/* 40: one list */
+.row.go{text-decoration:none;color:inherit;cursor:pointer}
+.row.go:active{transform:scale(.99)}
+.gopill{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--p);border-radius:99px;padding:6px 12px;white-space:nowrap;box-shadow:0 2px 0 var(--pd)}
+.row.go .nm span{font-size:11.5px;color:var(--mut);font-weight:600}
+.note40{font-size:11.5px;color:var(--mut);font-weight:600;text-align:center;margin:8px 0 2px}
+
+/* ===== v30 no-jitter: full bar scrolls normally, separate fixed mini bar ===== */
+.sbar{position:relative;top:auto}
+.sbar.mbar{position:fixed;top:0;left:50%;z-index:30;width:100%;max-width:460px;margin:0!important;box-sizing:border-box;border-radius:0 0 18px 18px;transform:translate(-50%,-115%);transition:transform .22s ease;pointer-events:none}
+.sbar.mbar.show{transform:translate(-50%,0);pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.sbar.mbar{transition:none}}
+.sh-upd{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:11.5px;font-weight:600;color:var(--mut);background:#F4F7FC;border-radius:99px;padding:5px 10px}
+.sh-upd .dot{width:7px;height:7px;border-radius:50%;background:#34C276;box-shadow:0 0 0 3px rgba(52,194,118,.18)}
+.row.go .nm span b.v40{display:inline;font-size:13px;color:var(--ink)}
+.row.go .bar{margin-top:5px}
+.row.go .bar s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--pd)}
+.avgk{display:inline-block;width:12px;height:0;border-top:2px dashed var(--pd);vertical-align:middle;margin-left:3px}
+.l40{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.l40 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.go .l40 b.v40{flex:none;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.l40 b.v40 small{font-size:10.5px;color:var(--mut);font-weight:700}
+
+/* ===== news slider ===== */
+.card.news{padding:10px}
+.nw-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nw-track::-webkit-scrollbar{display:none}
+.nw-s{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.nw-img{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(30,60,130,.15)}
+.nw-img img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#DCE6F5}
+.nw-new{position:absolute;top:10px;left:10px;font-style:normal;font-size:11px;font-weight:800;color:#5A3E00;background:#FFD84D;border-radius:99px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.nw-s figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 4px 0;font-size:12.5px}
+.nw-s figcaption span{flex:none;font-size:11px;color:var(--mut);font-weight:700}
+.nw-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.nw-dots i{width:7px;height:7px;border-radius:99px;background:#D5DFEE;transition:width .2s,background .2s}
+.nw-dots i.on{width:18px;background:var(--p)}
+.nw-dots small{font-size:11px;color:var(--mut);font-weight:600}
+#d40 .sub{margin-top:14px;margin-bottom:8px}
+#d40 .sub:first-child{margin-top:0}
+</style>
 </head>
-
 <body>
-  <div class="loading" id="loading"></div>
-
-  <header class="top">
-    <button class="back" id="back" hidden onclick="goBack()" aria-label="Back">‹</button>
-    <h1 data-i18n="appTitle">ภารกิจเพิ่มเพื่อน KS&nbsp;🌊</h1>
-    <div class="seg">
-      <button id="tab-codes" class="on" onclick="tab('codes')" data-i18n="tabCodes">โค้ดเพื่อน</button>
-      <button id="tab-guide" onclick="tab('guide')" data-i18n="tabGuide">วิธีใช้</button>
-    </div>
-    <select class="lang" id="lang" aria-label="Language" onchange="setLang(this.value)">
-      <option value="th">TH</option>
-      <option value="en">EN</option>
-      <option value="zh">中文</option>
-    </select>
+<div class="app">
+  <header>
+    <span class="cloud a"></span><span class="cloud b"></span><span class="spark b">✦</span>
+    <div class="htop"><span class="ev" data-i="ev"></span>
+    <div class="langs" id="langs"><button data-l="th" onclick="setLang('th')">TH</button><button data-l="en" onclick="setLang('en')">EN</button><button data-l="zh" onclick="setLang('zh')">中文</button></div></div>
+    <h1 class="disp" data-h="title"></h1>
+    <p class="page-t" id="pageT"></p>
   </header>
 
-  <div class="wrap">
-    <!-- 1. หน้าแรก: เลือกชื่อของตัวเอง -->
-    <section class="screen" id="s-name">
-      <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
-        <div class="av" id="resumeAv"></div>
-        <div class="rm">
-          <div class="rl" data-i18n="resumeAs">เข้าใช้ต่อในชื่อ</div>
-          <div class="rn" id="resumeName"></div>
-          <div class="rp">
-            <div class="bar"><i id="resumeBar"></i></div><span id="resumeProg"></span>
+  <!-- ========== คะแนนทั้งหมด ========== -->
+  <div id="vMain">
+    <nav class="sbar">
+      <div class="cap"><span data-i="cap"></span><span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.5l1 1.2"/></svg><span data-i="tapHint"></span></span></div>
+      <div class="seg"><button data-t="40" onclick="tab('40')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><small data-i="s40"></small><b class="disp">40<u data-i="pt"></u></b></button><button data-t="25" onclick="tab('25')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></span><small data-i="s25"></small><b class="disp">25<u data-i="pt"></u></b></button><button data-t="20" onclick="tab('20')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><small data-i="s20"></small><b class="disp">20<u data-i="pt"></u></b></button><button data-t="15" class="h5" onclick="tab('15')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></span><small>H5</small><b class="disp">15<u data-i="pt"></u></b></button></div>
+      <div class="scale"><i data-t="40" style="flex:40"></i><i data-t="25" style="flex:25"></i><i data-t="20" style="flex:20"></i><i data-t="15" class="h5" style="flex:15"></i></div>
+      <div class="scl"><span>0</span><span id="sclT"></span><span>100</span></div>
+    </nav>
+
+    <div class="view">
+      <!-- 40 -->
+      <div class="pane" id="p40">
+        <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
+          <div class="card soft">
+            <div class="vis-h"><span class="vi">▶</span><span data-h="lead40"></span><span class="ofc" data-h="of40"></span></div>
+            <div class="split"><div class="g"><span data-i="grp"></span><span>60%</span></div><div class="m"><span data-i="mem"></span><span>40%</span></div></div>
+            <svg class="funnel" viewBox="0 0 100 20" preserveAspectRatio="none"><polygon points="60,0 100,0 100,20 0,20" fill="#CFE1FD"/></svg>
+            <div class="zoom">
+              <div class="dd2">
+                <div class="ac bad"><div class="tag">✕ <span data-i="dont"></span></div><div class="ah" data-i="one"></div><div class="bars" data-v="100,8,8,8,8,8,8"></div><div class="af"><span data-i="avg"></span> <b>21</b></div></div>
+                <div class="ac good"><div class="tag">✓ <span data-i="do"></span></div><div class="ah" data-i="all"></div><div class="bars" data-v="40,40,40,40,40,40,40"></div><div class="af"><span data-i="avg"></span> <b>40</b></div></div>
+              </div>
+            </div>
           </div>
         </div>
-        <span class="mebtn solid" data-i18n="resumeGo">เข้าใช้งาน</span>
+        <div class="zone z-data"><div class="zl"><i>2</i><span data-i="act40"></span></div><div class="card" id="d40"></div></div>
       </div>
-      <div class="sec">
-        <h3 id="nAll"></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
-      </div>
-      <div class="list">
-        <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ"
-            data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search"></div>
-        <div id="members"></div>
-      </div>
-      <div class="card newcard" id="newcard">
-        <div class="rm">
-          <div class="rn" data-i18n="notListedT">ไม่มีชื่อคุณในรายการ?</div>
-          <div class="rs" data-i18n="notListedS">เพิ่มชื่อและโค้ดของคุณ</div>
-        </div>
-        <button class="mebtn" onclick="openNew()" data-i18n="addNameBtn">＋ เพิ่มชื่อของฉัน</button>
-      </div>
-    </section>
 
-    <!-- 2. วางโค้ด / เปลี่ยนโค้ด -->
-    <section class="screen" id="s-reg">
-      <div class="card">
-        <h2 id="regTitle">ยินดีต้อนรับ</h2>
-        <p class="sub" id="regSub"></p>
-        <div id="nameWrap" style="display:none">
-          <div class="fl" data-i18n="nameX">ชื่อของคุณ</div>
-          <input id="regName" autocomplete="nickname" placeholder="ชื่อของคุณ" data-i18n-ph="nameX">
-          <div class="fh" data-i18n="nameHelp">ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน</div>
-          <div class="fl" style="margin-top:12px" data-i18n="yourCode">โค้ดของคุณ</div>
-        </div>
-        <div id="curWrap" hidden>
-          <div style="font-size:12px;color:var(--mut)"><span data-i18n="currentCode">โค้ดปัจจุบัน</span> · <span
-              id="curHits"></span></div>
-          <div class="codebox" id="curCode"></div>
-          <div style="font-size:12px;color:var(--mut);margin:12px 0 4px" data-i18n="newCode">โค้ดใหม่</div>
-        </div>
-        <textarea id="codeInput" placeholder="วางโค้ดที่คัดลอกมาจากแอป Kuaishou" data-i18n-ph="codePh"></textarea>
-        <div class="err" id="regErr"></div>
-        <button class="btn" id="regBtn" onclick="submitCode()">บันทึก</button>
-        <div style="text-align:right;margin-top:6px"><button class="lnk" onclick="tab('guide')"
-            data-i18n="howFind">หาโค้ดของตัวเองยังไง?</button></div>
-        <div class="hist" id="histWrap" hidden>
-          <h3 data-i18n="oldCodes">โค้ดเก่าที่เก็บไว้</h3>
-          <div id="histList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. รายชื่อเพื่อน -->
-    <section class="screen" id="s-list">
-      <div class="card">
-        <div class="mebar">
-          <div class="av" id="meAv"></div>
-          <div style="flex:1;min-width:0">
-            <div class="nmrow"><span class="nm" id="meName"></span></div>
-            <button class="lnk" style="padding:0;font-size:12px;font-weight:500;color:var(--mut)" onclick="changeName()"
-              data-i18n="changeName">เปลี่ยนชื่อ</button>
-          </div>
-          <button class="chip" id="codeChip" onclick="editCode()">โค้ดของฉัน</button>
-        </div>
-        <div class="stats">
-          <div class="st">
-            <div class="st-l" data-i18n="stYou">คุณคัดลอกเพื่อน</div>
-            <div class="st-n"><span id="stDone">0</span><small id="stAll">/0</small></div>
-            <div class="bar"><i id="stBar"></i></div>
-          </div>
-          <div class="st me">
-            <div class="st-l" data-i18n="stFriends">เพื่อนคัดลอกคุณ</div>
-            <div class="st-n"><span id="stMe">0</span><small data-i18n="times">ครั้ง</small></div>
-            <div class="st-s" data-i18n="currentCode">โค้ดปัจจุบัน</div>
-          </div>
-          <div class="st pt">
-            <div class="st-l" data-i18n="stScore">คะแนนคาดคะเน</div>
-            <div class="st-n"><span id="stPt">0</span></div>
-            <div class="st-s" data-i18n="scoreRule">ครั้งละ 1 คะแนน</div>
+      <!-- 25 -->
+      <div class="pane" id="p25">
+        <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
+          <div class="card soft">
+            <div class="vis-h"><span class="vi">+</span><span data-h="lead25"></span><span class="ofc" data-h="of25"></span></div>
+            
           </div>
         </div>
-        <div class="quota" id="quota">
-          <span class="q-l" data-i18n="quotaLabel">ช่วยเพื่อนวันนี้</span>
-          <span class="q-dots" id="qDots"></span>
-          <b id="qNum">0/7</b>
-          <span class="q-r" id="qReset"></span>
-          <div class="q-info">
-            <p id="qRule"></p>
-            <p id="qSpare"></p>
+        <div class="zone z-data"><div class="zl"><i>2</i><span data-i="now25"></span></div><div class="card" id="d25"></div></div>
+        <div class="zone z-act"><div class="zl"><i>3</i><span data-i="act25"></span></div><div class="card" id="a25"></div></div>
+      </div>
+
+      <!-- 20 -->
+      <div class="pane" id="p20">
+        <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
+          <div class="card soft">
+            <div class="vis-h"><span class="vi">♥</span><span data-h="lead20"></span><span class="ofc" data-h="of20"></span></div>
           </div>
         </div>
+        <div class="zone z-data"><div class="zl"><i>2</i><span data-i="now20"></span><small data-i="tapName"></small></div><div class="card" id="d20"></div></div>
+        <div class="zone z-act"><div class="zl"><i>3</i><span data-i="act20"></span></div><div class="card" id="a20"></div></div>
       </div>
 
-      <div class="howto">
-        <div class="hs"><b>1</b><span data-i18n-html="h1">กด<br><em>คัดลอก</em></span></div>
-        <div class="hs"><b>2</b><span data-i18n-html="h2">เปิดแอป<br>Kuaishou</span></div>
-        <div class="hs opt"><b>3</b><span><strong>Allow Paste</strong><br><small class="pill" data-i18n="iosOnly">เฉพาะ
-              iPhone</small></span></div>
-        <div class="hs"><b>4</b><span data-i18n-html="h4">รอโหลด<br>หน้าแอป</span></div>
-        <div class="hs ok"><b>✓</b><span data-i18n-html="h5">คัดลอกโค้ด<br>เพื่อนสำเร็จ</span></div>
+      <!-- 15 -->
+      <div class="pane" id="p15">
+        <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
+          <div class="card soft">
+            <div class="vis-h"><span class="vi">✓</span><span data-h="lead15"></span><span class="ofc" data-h="of15"></span></div>
+            <div class="mlist" id="mlist"></div>
+          </div>
+        </div>
+        <div class="zone z-act"><div class="zl"><i>2</i><span data-i="act15"></span></div>
+          <div class="card"><button class="hlp" onclick="zoomImg(this.firstChild.src)"><img id="helpImg" alt="" loading="lazy"><span data-i="tapZoom"></span></button><a class="cta" onclick="go('copy')" data-i="act15b"></a></div>
+        </div>
       </div>
-      <div id="ftanchor"></div>
-      <div class="ftabs">
-        <button id="ft-todo" class="on" onclick="ftab('todo', true)"><span
-            data-i18n="notCopied">ยังไม่ได้คัดลอก</span><span class="n" id="nTodo">0</span></button>
-        <button id="ft-done" onclick="ftab('done', true)"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n"
-            id="nDone">0</span></button>
-      </div>
-      <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button><span class="sortnote"
-          id="sortNote" data-i18n="sortNote">(เพิ่งโดนคัดลอกอยู่ล่างสุด)</span></div>
-      <div class="list" id="todo"></div>
-      <div class="list" id="done" style="display:none"></div>
-    </section>
-
-    <!-- วิธีใช้ -->
-    <section class="screen" id="s-guide">
-      <div class="card">
-        <h2 data-i18n="gCopyT">คัดลอกโค้ดของตัวเอง</h2>
-        <p class="sub" style="margin:0" data-i18n="gCopyS">เพื่อเชิญเพื่อนมาช่วย</p>
-        <div class="gimg"><img src="images/guide-copy.webp" alt="วิธีคัดลอกโค้ดของตัวเอง" loading="lazy"
-            onclick="zoom(this)"></div>
-        <ol class="steps">
-          <li><span data-i18n="g1">ในแอป Kuaishou ค้นหา</span> <span class="kw">小团大战 <button onclick="copyKw(this)"
-                data-i18n="copy">คัดลอก</button></span></li>
-          <li data-i18n-html="g2">หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b></li>
-          <li data-i18n-html="g3">หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b></li>
-          <li data-i18n-html="g4">กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้</li>
-        </ol>
-      </div>
-      <div class="card" style="margin-top:10px">
-        <h2 data-i18n="gUseT">ใช้โค้ดของเพื่อน</h2>
-        <p class="sub" style="margin:0" data-i18n="gUseS">ช่วยเพื่อนเก็บสถิติคะแนน</p>
-        <div class="gimg"><img src="images/guide-use.webp" alt="วิธีใช้โค้ดของเพื่อน" loading="lazy"
-            onclick="zoom(this)"></div>
-        <ol class="steps">
-          <li data-i18n-html="u1">แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด</li>
-          <li data-i18n="u2">เปิดแอป Kuaishou</li>
-          <li data-i18n-html="u3">iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง</li>
-          <li data-i18n-html="u4">รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง
-            ไม่ต้องติ๊ก)</li>
-        </ol>
-        <div class="note" data-i18n="note">ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร
-          แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ
-          และรวมโค้ดให้ช่วยกันสะดวก</div>
-      </div>
-    </section>
-  </div>
-
-  <div class="toast" id="toast">
-    <div class="ic">✓</div>
-    <div><b id="toastT"></b><span></span></div>
-  </div>
-
-  <div class="zoom" id="zoom" onclick="closeZoom()"><button aria-label="Close">✕</button><img id="zoomImg" alt=""></div>
-
-  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-    <div class="card">
-      <h2 data-i18n="manualT">คัดลอกเองอีกนิด</h2>
-      <p class="sub" data-i18n="manualS">เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"</p>
-      <textarea id="manual" readonly></textarea>
-      <button class="btn" onclick="closeModal()" data-i18n="done">เสร็จแล้ว</button>
     </div>
   </div>
 
-  <script>
-    const LIMIT = 10; // วันนี้ (เวลาจีน) โค้ดปัจจุบันถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
+  <!-- ========== คัดลอกโค้ด H5 (หน้าเดิม) ========== -->
+  <div id="vCopy" hidden><iframe id="oldSite" title="copy"></iframe></div>
 
-    // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
-    const API = 'https://script.google.com/macros/s/AKfycbztA88CYbUTpOX2ctyVtVO0AtdOe1ye_VucQG6Kj-0TJFFx0NOVOdw6qxLkmlTFdTk5zw/exec';
+  <!-- ========== ตารางการแข่ง ========== -->
+  <div id="vTL" class="view" hidden>
+    <div class="nowbar" id="heroZ"><div class="hero" id="hero"></div></div>
+    <div class="zone" id="newsZ" hidden><div class="zl"><i>1</i><span data-i="newsZ"></span><small id="newsN"></small></div>
+      <div class="card news"><div class="nw-track" id="nwT"></div><div class="nw-dots" id="nwD"></div></div>
+    </div>
+    <div class="zone"><div class="zl"><i class="zn">1</i><span data-i="calZ"></span></div>
+      <div class="card"><div class="cals" id="cals"></div>
+        <div class="leg"><span><i class="b r1"></i><span data-i="rd1"></span></span><span><i class="b r2"></i><span data-i="rd2"></span></span><span><i class="b r3"></i><span data-i="rd3"></span></span><span><i class="dot5 k-an"></i><span data-i="annL"></span></span><span><i class="dot5 k-ms"></i><span data-i="msL"></span></span></div>
+      </div>
+    </div>
+    <div class="zone"><div class="zl"><i class="zn">2</i><span data-i="roadZ"></span></div><div class="card roadc"><div class="road" id="road"></div></div></div>
+  </div>
 
-    const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
-    let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
-    let ME = null, regMode = 'new', pendingName = '', toastTimer = null, lastRefresh = 0;
+  <div class="sheet" id="sheet" hidden onclick="if(event.target===this)closeClip()">
+    <div class="sh-box" role="dialog" aria-modal="true">
+      <div class="sh-grab"></div>
+      <div id="shBody"></div>
+    </div>
+  </div>
+  <div class="zoomv" id="zoomv" hidden onclick="this.hidden=true"><img id="zoomI" alt=""><span>✕</span></div>
+  <div class="foot" id="foot" data-i="foot"></div>
 
-    const $ = id => document.getElementById(id);
-    const norm = s => String(s || '').trim().toLowerCase();
-    const key = (a, b) => norm(a) + '|' + norm(b);
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const findUser = n => DATA.users.find(u => norm(u.name) === norm(n));
-    const initial = n => esc(String(n).trim().charAt(0).toUpperCase());
-    function save(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-    function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-    function readJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  <nav class="bnav">
+    <button data-v="main" onclick="go('main')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h2.5v1.2A3 3 0 0 1 17 10.2M7 6H4.5v1.2A3 3 0 0 0 7 10.2"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5"/></svg><span data-i="navMain"></span></button>
+    <button data-v="copy" onclick="go('copy')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="2.8" width="7" height="3.6" rx="1.4"/><path d="M8.5 4.6H7A2.6 2.6 0 0 0 4.4 7.2v11.2A2.6 2.6 0 0 0 7 21h10a2.6 2.6 0 0 0 2.6-2.6V7.2A2.6 2.6 0 0 0 17 4.6h-1.5"/><path d="M9.6 11.6 7.9 13.4l1.7 1.8M14.4 11.6l1.7 1.8-1.7 1.8M12.7 10.8l-1.4 5.2"/></svg><span data-i="navCopy"></span></button>
+    <button data-v="tl" onclick="go('tl')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="15.6" rx="3"/><path d="M3.6 10h16.8M8 3v4M16 3v4"/><path d="m9 15.2 2 2 4-4"/></svg><span data-i="navTL"></span><em class="bdot"></em></button>
+  </nav>
+</div>
+<script>
+/* ยอดจาก Kuaishou อยู่ในไฟล์ data/stats.json (อัปเดตจากภาพแคปแล้วอัปขึ้น GitHub) */
+const STATS_URL = 'data/stats.json';
+const OLD_B64='';
+const I18N={
+th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปของทุกคน',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ภารกิจดัน <span>NexT1DE</span> ใน KS',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อสลับ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
+ s40:'ยอดรับชม',s25:'ผู้ติดตาม',s20:'ไลค์เม้นแชร์',zHow:'กติกา',
+ lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
+ zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
+ zn:'ยอดดูรวมเท่ากัน แต่ดูครบ 7 คน <b>คะแนนสูงกว่าเกือบ 2 เท่า</b>',
+ now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'เฉลี่ยแอคสมาชิก',lowest:'ยอดน้อยสุด',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
+ hint40:'แตะเพื่อเปิดโปรไฟล์ แล้วดูคลิปให้ครบทุกคน',helpFirst:'ช่วยก่อน',
+ lead25:'ผู้ติดตาม<b>เพิ่มขึ้น</b> มีผลต่อคะแนน',before:'ก่อนกิจกรรม',nowW:'ตอนนี้',added:'ส่วนที่เพิ่ม',gnote:'ส่วนที่<b>เพิ่มขึ้น</b><br>คือคะแนน',
+ eight:'',now25:'ผู้ติดตาม',act25:'ไปติดตาม',fol:'ผู้ติดตาม',hint25:'แตะเพื่อเปิดโปรไฟล์ แล้วกดติดตามในแอป',
+ lead20:'ไลค์ · คอมเมนต์ · แชร์ <b>ทุกคลิป</b>',startD:'เริ่มกิจกรรม 14 ธ.ค.',oldClip:'คลิปเก่า',newClip:'คลิปใหม่',noCount:'ไม่นับ',count:'นับ',
+ like:'ไลค์',cmt:'คอมเมนต์',share:'แชร์',now20:'ยอดแต่ละคลิป',tapName:'แตะเพื่อดู',total:'รวม',newB:'ใหม่',act20:'ไปกดไลค์ คอมเมนต์ แชร์คลิป',hint20:'แตะเพื่อเปิดโปรไฟล์ แล้วกดไลค์ คอมเมนต์ แชร์ คลิปใหม่',
+ lead15:'ภารกิจประจำวันในหน้า H5',stOk:'ทำได้',stWait:'ต้องรอ',stNo:'ยังทำไม่ได้',
+ act15:'ข้อ 2 ใช้หน้าคัดลอกโค้ด',act15h:'ภารกิจ <b>ข้อ 2 "ชวนเพื่อนมาช่วยสนับสนุน"</b> ทำได้ที่หน้าคัดลอกโค้ด H5',act15b:'ไปคัดลอกโค้ด H5 ›',
+ goClip:'ดูคลิป',updAt:'ยอดจาก Kuaishou · อัปเดตเมื่อ {t}',goFol:'ติดตาม',goEng:'ไปกด',mainAcc:'แอคหลักของวง',sync:'ยอดจาก Kuaishou · sync ล่าสุด {t}',
+ nowZ:'ตอนนี้',calZ:'ปฏิทินการแข่ง',roadZ:'เส้นทางสู่ชัยชนะ',rd1:'รอบ 1',rd2:'รอบ 2',rd3:'รอบ 3',annL:'ประกาศผล',msL:'เปิด/เริ่ม/จบ',
+ live:'กำลังแข่ง',round:'รอบที่ {n}',days:'วัน',beforeClose:'ก่อนปิดรอบ',rStart:'เริ่มรอบ',rEnd:'ปิดรอบ',here:'อยู่ตรงนี้',ended:'จบแล้ว',ann:'ประกาศผล {d}',
+ open:'เปิดหน้ากิจกรรม',start:'เริ่มเก็บคะแนน',finish:'สิ้นสุดกิจกรรมทั้งหมด',
+ navMain:'ข้อมูลคะแนน',navCopy:'คัดลอกโค้ด H5',navTL:'ตารางและประกาศ',newsZ:'ประกาศล่าสุด',newsLatest:'ล่าสุด',tapZoom2:'แตะเพื่อดูภาพใหญ่ · ปัดดูประกาศก่อนหน้า',foot:'ทุกการกดช่วย NexT1DE ได้จริง ✦',
+ wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
+ m:['เช็กชื่อวันนี้','ชวนเพื่อนมาช่วยสนับสนุน','ชวนผู้ใช้ใหม่','โพสต์วิดีโอ #ดันวงสู้ศึกใหญ่','คอมเมนต์ในไลฟ์','จองไลฟ์','แชร์วิดีโอ NexT1DE','คอมเมนต์วิดีโอ NexT1DE','กดถูกใจวิดีโอ NexT1DE','รับชมวิดีโอ NexT1DE'],
+ msub:['1/วัน','','','5/วัน','รอ NexT1DE มาไลฟ์','ครั้งเดียว รอไลฟ์ใหม่','3/วัน','3/วัน','3/วัน','3/วัน']},
+en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use H5 code copy',allc:'Do all 3 on every clip of everyone',ev:'小团大战 · Fan Missions',title:'Boost <span>NexT1DE</span> on KS',cap:'Total 100 points',tapHint:'Tap to switch',pt:'pts',ofHundred:'This part = {n} of 100 pts',
+ s40:'Views',s25:'Followers',s20:'Engagement',zHow:'Rule',
+ lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
+ zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
+ zn:'Same total views, but watching all 7 <b>scores almost 2×</b>',
+ now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Member average',lowest:'Lowest',avgLine:'Member average',
+ hint40:'Tap to open a profile and watch everyone’s clips',helpFirst:'Help first',
+ lead25:'<b>More followers</b> = more points',before:'Before',nowW:'Now',added:'Gained',gnote:'The <b>gain</b><br>is the score',
+ eight:'',now25:'Followers',act25:'Follow',fol:'followers',hint25:'Tap to open a profile, then follow in the app',
+ lead20:'Like · comment · share <b>every clip</b>',startD:'Event starts 14 Dec',oldClip:'Old clip',newClip:'New clip',noCount:'Not counted',count:'Counted',
+ like:'Like',cmt:'Comment',share:'Share',now20:'Per clip',tapName:'Tap to view',total:'total',newB:'NEW',act20:'Go like, comment & share',hint20:'Tap to open a profile and engage with new clips',
+ lead15:'Daily H5 missions',stOk:'Available',stWait:'Wait',stNo:'Not yet',
+ act15:'Mission 2 uses code copy',act15h:'<b>Mission 2 “Invite friends to support”</b> is done on the H5 code copy page',act15b:'Go to H5 code copy ›',
+ goClip:'Watch',updAt:'From Kuaishou · updated {t}',goFol:'Follow',goEng:'Engage',mainAcc:'Main group account',sync:'From Kuaishou · last sync {t}',
+ nowZ:'Now',calZ:'Calendar',roadZ:'Road to victory',rd1:'Round 1',rd2:'Round 2',rd3:'Round 3',annL:'Results',msL:'Open/Start/End',
+ live:'Live now',round:'Round {n}',days:'days',beforeClose:'until round ends',rStart:'Start',rEnd:'End',here:'You are here',ended:'Ended',ann:'Results {d}',
+ open:'Event page opens',start:'Scoring starts',finish:'Event ends',
+ navMain:'Score info',navCopy:'H5 code copy',navTL:'Schedule & news',newsZ:'Latest announcements',newsLatest:'Latest',tapZoom2:'Tap to enlarge · swipe for older',foot:'Every tap really helps NexT1DE ✦',
+ wd:['S','M','T','W','T','F','S'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ m:['Daily check-in','Invite friends to support','Invite new users','Post a video #ดันวงสู้ศึกใหญ่','Comment in live','Reserve a live','Share a NexT1DE video','Comment on a NexT1DE video','Like a NexT1DE video','Watch a NexT1DE video'],
+ msub:['1/day','','','5/day','Wait for NexT1DE live','Once · wait for new live','3/day','3/day','3/day','3/day']},
+zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用口令页面',allc:'每个人的每个视频，三样都做',ev:'小团大战 · 粉丝任务',title:'在快手为 <span>NexT1DE</span> 助力',cap:'满分 100 分',tapHint:'点击切换',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
+ s40:'播放量',s25:'粉丝',s20:'赞评转',zHow:'规则',
+ lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
+ zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
+ zn:'总播放相同，但7人都看 <b>得分高近2倍</b>',
+ now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'成员号平均',lowest:'最低',avgLine:'成员平均线',
+ hint40:'点击打开主页，每位成员的视频都要看',helpFirst:'先帮这位',
+ lead25:'粉丝<b>越多</b>，分数越高',before:'活动前',nowW:'现在',added:'新增',gnote:'<b>新增</b>部分<br>就是得分',
+ eight:'',now25:'粉丝',act25:'去关注',fol:'粉丝',hint25:'点击打开主页，在快手里关注',
+ lead20:'<b>每个视频</b>都赞评转',startD:'12月14日 活动开始',oldClip:'旧视频',newClip:'新视频',noCount:'不计',count:'计入',
+ like:'点赞',cmt:'评论',share:'转发',now20:'每个视频',tapName:'点开看',total:'合计',newB:'新',act20:'去点赞、评论、转发',hint20:'点击打开主页，给新视频点赞评论转发',
+ lead15:'H5 每日任务',stOk:'可完成',stWait:'需等待',stNo:'暂不可',
+ act15:'第2项用口令页面',act15h:'<b>第2项“邀请好友助力”</b>在 H5 口令页面完成',act15b:'去复制 H5 口令 ›',
+ goClip:'看视频',updAt:'快手数据 · 更新于 {t}',goFol:'关注',goEng:'去互动',mainAcc:'团体主账号',sync:'快手数据 · 最近同步 {t}',
+ nowZ:'当前',calZ:'赛程日历',roadZ:'胜利之路',rd1:'第1轮',rd2:'第2轮',rd3:'第3轮',annL:'公布结果',msL:'开放/开始/结束',
+ live:'进行中',round:'第{n}轮',days:'天',beforeClose:'本轮结束',rStart:'开始',rEnd:'结束',here:'当前位置',ended:'已结束',ann:'{d} 公布',
+ open:'活动页开放',start:'开始计分',finish:'活动全部结束',
+ navMain:'分数信息',navCopy:'H5 口令',navTL:'赛程与公告',newsZ:'最新公告',newsLatest:'最新',tapZoom2:'点击放大 · 滑动看往期',foot:'每一次点击都在帮 NexT1DE ✦',
+ wd:['日','一','二','三','四','五','六'],mon:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+ m:['每日签到','邀请好友助力','邀请新用户','发布视频 #ดันวงสู้ศึกใหญ่','直播间评论','预约直播','分享 NexT1DE 视频','评论 NexT1DE 视频','点赞 NexT1DE 视频','观看 NexT1DE 视频'],
+ msub:['1次/天','','','5次/天','等 NexT1DE 开播','仅1次·等新直播','3次/天','3次/天','3次/天','3次/天']}};
+const MS_ST=['ok','ok','ok','ok','wait','wait','ok','ok','ok','ok'],MS_PT=['+1','+1','+5','+2','+2','+1','+1','+1','+1','+1'];
+let LANG=(()=>{try{const l=localStorage.getItem('ks_lang');return I18N[l]?l:'th'}catch(e){return'th'}})();
+const tr=(k,v)=>{let s=(I18N[LANG][k]??I18N.th[k]??k);if(v&&typeof s==='string')for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const META=[
+ {id:'group',name:'NexT1DE组合',emoji:'🌊',url:''},
+ {id:'dorn',name:'Dorn',emoji:'🐉',url:'https://v.kuaishou.com/JJ3kY7mV'},
+ {id:'thio',name:'Thio',emoji:'🌻',url:'https://v.kuaishou.com/J5nUhFWV'},
+ {id:'tao',name:'Tao',emoji:'🐰',url:'https://v.kuaishou.com/nL7QhYFT'},
+ {id:'shen',name:'Shen',emoji:'🐶',url:'https://v.kuaishou.com/no59hsDn'},
+ {id:'omar',name:'Omar',emoji:'🦖',url:'https://v.kuaishou.com/Jf2V6Q2T'},
+ {id:'xiong',name:'Xiong',emoji:'🐻',url:'https://v.kuaishou.com/Kvylf7TJ'},
+ {id:'zihao',name:'Zihao',emoji:'🦄',url:'https://v.kuaishou.com/723bMqSR'}];
+let ACC=[],CLIPS=[],SYNC=0,G,M;
+const safeImg=u=>{u=String(u||'');return /^images\/[\w\/.-]+$/.test(u)||/^https:\/\/[^\s"'<>()]+$/.test(u)?u:''};
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
+/* ยอดจากแอดมิน (ชีต accounts / clips) · ไม่มีข้อมูลก็แสดง 0 */
+function setStats(d){d=d||{};const by={};(d.accounts||[]).forEach(a=>by[a.id]=a);
+ ACC=META.map(m=>{const a=by[m.id]||{};return{id:m.id,name:m.name,emoji:m.emoji,url:safeUrl(a.url)||m.url,fol:+a.fol||0,views:+a.views||0,clips:+a.clips||0}});
+ CLIPS=(d.clips||[]).filter(c=>META.some(m=>m.id===c.acc)).map(c=>({acc:c.acc,title:String(c.title||''),date:String(c.date||''),url:safeUrl(c.url),thumb:safeImg(c.thumb),like:+c.like||0,cmt:+c.cmt||0,share:+c.share||0,fav:+c.fav||0}))
+ .sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+ SYNC=+d.sync||0;G=ACC[0];M=ACC.slice(1);}
+const $=id=>document.getElementById(id);
+const nf=n=>n.toLocaleString('en-US');
+const k=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(n);
+const href=a=>a.url?`href="${esc(a.url)}" target="_blank" rel="noopener"`:'';
+const av=a=>`<div class="av"><img src="images/av/${a.id}.jpg" alt="" loading="lazy"><span class="e emo">${a.emoji}</span></div>`;
+const IC={star:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.1l6.1-.7z"/></svg>',like:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+ cmt:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20.5l1-3.7C4.2 15.4 3 13.4 3 11.1 3 6.9 7 3.5 12 3.5z"/></svg>',
+ share:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 4l8 7.5-8 7.5v-4.3c-5.3 0-8.6 1.6-11 5.3.8-5.6 3.9-10 11-11V4z"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3FA672"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ wait:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F59E0B"/><path d="M12 6.5V12l3.5 2.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#A8B4C8"/><path d="M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'};
+const egs=o=>`<div class="eg"><span>${IC.like}${nf(o.like)}</span><span>${IC.cmt}${nf(o.cmt)}</span><span>${IC.share}${nf(o.share)}</span></div>`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nameOf=a=>a.id==='group'?tr('grp')+' NexT1DE':a.name;
+const LOC={th:'th-TH',en:'en-GB',zh:'zh-CN'};
+const syncL=()=>`<div class="sync"><span class="dot"></span>${SYNC?tr('sync',{t:new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}):tr('noSync')}</div>`;
+const cdate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?fd(d):esc(d);
+function actions(verb,lowId){return `<div class="grid">${M.map(a=>`<a class="tile${a.id===lowId?' hot':''}" ${href(a)}>${a.id===lowId?`<em class="hotT">${tr('helpFirst')}</em>`:''}${av(a)}<span>${a.name}</span><small>${verb} ›</small></a>`).join('')}<a class="tile grp" ${href(G)}>${av(G)}<span>NexT1DE</span><small>${verb} ›</small></a></div>`}
 
-    /* ---------- ภาษา (ไทย / English / 中文) ---------- */
-    const I18N = {
-      th: {
-        appTitle: 'ภารกิจเพิ่มเพื่อน KS\u00a0🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
-        addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
-        searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
-        h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', iosOnly: 'เฉพาะ iPhone', h4: 'รอโหลด<br>หน้าแอป', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
-        quotaRule: 'คุณช่วยได้ {h} คน แต่เพื่อนช่วยคุณได้ไม่จำกัด (คนโดนคัดลอก +1)', quotaSpare: 'แต่เว็บนี้ให้คัดลอกได้ {n} คน เผื่อ Kuaishou มีปัญหา', toastNoPt: 'วันนี้ {u}/{n} · คนนี้ไม่นับคะแนน (เกิน {h} คนแล้ว)', toastQuota: 'วันนี้ {u}/{n}', quotaLabel: 'ช่วยเพื่อนวันนี้', quotaReset: 'รีเซ็ต {t} น.', quotaBtn: 'หมดโควต้า<br>วันนี้', quotaFull: 'ครบ {n} คนแล้ววันนี้ · ช่วยต่อได้หลัง {t} น.',
-        progress: 'คัดลอกแล้ว {d}/{t} คน', joined: 'มีผู้เข้าร่วม {n} Ohna', loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อและโค้ดของคุณ',
-        addNameBtn: '＋ เพิ่มชื่อของฉัน', addNamed: '＋ เพิ่ม “{n}” เป็นสมาชิกใหม่', notFound2: 'ไม่พบชื่อ “{n}” ในรายการ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
-        nameX: 'ชื่อของคุณ', nameHelp: 'ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน',
-        yourCode: 'โค้ดของคุณ', currentCode: 'โค้ดปัจจุบัน', newCode: 'โค้ดใหม่', codePh: 'วางโค้ดที่คัดลอกมาจากแอป Kuaishou',
-        howFind: 'หาโค้ดของตัวเองยังไง?', oldCodes: 'โค้ดเก่าที่เก็บไว้', changeName: 'เปลี่ยนชื่อ', myCode: 'โค้ดของฉัน',
-        stYou: 'คุณคัดลอกเพื่อน', stFriends: 'เพื่อนคัดลอกคุณ', times: 'ครั้ง', stScore: 'คะแนนคาดคะเน', scoreRule: 'ครั้งละ 1 คะแนน',
-        warnTag: 'ถูกคัดลอกครบ {n} ครั้ง', changeCode: 'เปลี่ยนโค้ดของวันนี้', newDay: 'วันใหม่แล้ว', newDaySub: 'โควต้าช่วยเพื่อนเริ่มนับใหม่', warn: 'วันนี้โค้ดของคุณถูกคัดลอกไปแล้ว {n} ครั้ง ควรเปลี่ยนเป็นโค้ดใหม่', pasteNew: 'วางโค้ดใหม่',
-        notCopied: 'ยังไม่ได้คัดลอก', copiedH: 'คัดลอกแล้ว', copy: 'คัดลอก', again: 'อีกครั้ง',
-        newBadge: 'เปลี่ยนโค้ดใหม่', renewedS: 'คัดลอกโค้ดเก่าไปแล้ว · คัดลอกใหม่อีกครั้ง',
-        allDone: '🎉 คัดลอกครบทุกคนแล้ว', noFriends: 'ยังไม่มีเพื่อนในระบบ ชวนเพื่อนมาลงโค้ดกัน', noneCopied: 'ยังไม่ได้คัดลอกของใคร',
-        copiedTimes: 'เพื่อนคัดลอกแล้ว {n} ครั้ง', copiedN: 'ถูกคัดลอก {n} ครั้ง', changedAt: 'เปลี่ยนเมื่อ',
-        noMembers: 'ยังไม่มีสมาชิก กด เพิ่มสมาชิกใหม่ ได้เลย', loadFail: 'โหลดรายชื่อไม่สำเร็จ แตะ ↻ อัปเดต',
-        loadingMembers: 'กำลังโหลดรายชื่อ…', notFound: 'ไม่พบชื่อนี้ ลองกด เพิ่มสมาชิกใหม่',
-        editSub: 'วางโค้ดใหม่เมื่อโค้ดเดิมถูกใช้เยอะแล้ว เพื่อน ๆ จะเห็นว่าคุณเปลี่ยนโค้ดใหม่',
-        newSub: 'ใส่ชื่อและวางโค้ดของคุณ เพื่อให้เพื่อน ๆ ช่วยคัดลอกได้',
-        save: 'บันทึก', saveNew: 'บันทึกโค้ดใหม่', saving: 'กำลังบันทึก…', saveFail: 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',
-        errName: 'ใส่ชื่อของคุณก่อนนะ', errDup: 'ชื่อนี้มีในรายชื่อแล้ว กลับไปแตะชื่อในหน้าแรกเพื่อเข้าใช้งาน',
-        errCode: 'วางโค้ดก่อนนะ', errSame: 'นี่คือโค้ดเดิม ลองคัดลอกโค้ดใหม่จากแอปอีกครั้ง',
-        added: 'เพิ่มสมาชิกแล้ว', welcome: 'ยินดีต้อนรับ {n}', savedNew: 'บันทึกโค้ดใหม่แล้ว', savedNewS: 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที',
-        oldCopied: 'คัดลอกโค้ดเก่าแล้ว', copiedOf: 'คัดลอกโค้ดของ {n} แล้ว', openApp: 'เปิดแอป Kuaishou ได้เลย',
-        sortNote: '(เพิ่งโดนคัดลอกอยู่ล่างสุด)', sync: 'อัปเดต', syncBusy: 'กำลังอัปเดต…', syncRetry: 'ลองใหม่',
-        gCopyT: 'คัดลอกโค้ดของตัวเอง', gCopyS: 'เพื่อเชิญเพื่อนมาช่วย', g1: 'ในแอป Kuaishou ค้นหา',
-        g2: 'หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b>', g3: 'หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b>',
-        g4: 'กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้',
-        gUseT: 'ใช้โค้ดของเพื่อน', gUseS: 'ช่วยเพื่อนเก็บสถิติคะแนน',
-        u1: 'แท็บ <b>โค้ดเพื่อน</b> กด <b>คัดลอก</b> ทีละ 1 โค้ด', u2: 'เปิดแอป Kuaishou',
-        u3: 'iPhone กด <b>Allow Paste</b> · Android รอสักครู่ แอปจะเด้งไปเอง',
-        u4: 'รอหน้ากิจกรรม <b>小团大战</b> โหลดเสร็จ แล้วกลับมาคัดลอกคนถัดไป (เว็บบันทึกให้เอง ไม่ต้องติ๊ก)',
-        note: 'ยอดอาจไม่ตรงกับที่คัดลอกทั้งหมด เนื่องจากแอปไม่ค่อยเสถียร แต่เว็บนี้ช่วยให้เช็กยอดคร่าว ๆ และรวมโค้ดให้ช่วยกันสะดวก',
-        manualT: 'คัดลอกเองอีกนิด', manualS: 'เครื่องนี้ไม่ยอมให้คัดลอกอัตโนมัติ กดค้างที่ข้อความแล้วเลือก "คัดลอก"', done: 'เสร็จแล้ว'
-      },
-      en: {
-        appTitle: 'KS Friend Mission\u00a0🌊', tabCodes: 'Codes', tabGuide: 'Guide',
-        addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
-        searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
-        h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Wait for it<br>to load', h5: 'Friend\'s<br>code used',
-        quotaRule: 'You can help {h} friends, but friends can help you without limit (the copied person gets +1)', quotaSpare: 'But this site lets you copy {n}, in case Kuaishou has issues', toastNoPt: 'Today {u}/{n} · no point for this one (over {h})', toastQuota: 'Today {u}/{n}', quotaLabel: 'Helped today', quotaReset: 'Resets {t}', quotaBtn: 'Daily limit<br>reached', quotaFull: 'All {n} done today · help again after {t}',
-        progress: 'Copied {d}/{t}', joined: '{n} Ohna joined', loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your name and code',
-        addNameBtn: '＋ Add my name', addNamed: '＋ Add “{n}” as a new member', notFound2: 'No member named “{n}”', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
-        nameX: 'Your name', nameHelp: 'This name appears in the list on the first page. Tap it next time to sign in.',
-        yourCode: 'Your code', currentCode: 'Current code', newCode: 'New code', codePh: 'Paste the code you copied from Kuaishou',
-        howFind: 'How do I find my code?', oldCodes: 'Previous codes', changeName: 'Change name', myCode: 'My code',
-        stYou: 'You copied', stFriends: 'Friends helped', times: 'times', stScore: 'Est. points', scoreRule: '1 copy = 1 point',
-        warnTag: 'Copied {n}× today', changeCode: 'Change today\'s code', newDay: 'New day', newDaySub: 'Your daily quota has reset', warn: 'Your code has been copied {n} times today. Time to switch to a new code.', pasteNew: 'New code',
-        notCopied: 'Not copied yet', copiedH: 'Copied', copy: 'Copy', again: 'Again',
-        newBadge: 'New code', renewedS: 'You copied their old code · copy the new one',
-        allDone: '🎉 You copied everyone', noFriends: 'No friends yet. Invite friends to add their codes.', noneCopied: 'You haven\'t copied anyone yet',
-        copiedTimes: 'Copied by friends {n} times', copiedN: 'Copied {n} times', changedAt: 'Changed',
-        noMembers: 'No members yet. Tap Add new member.', loadFail: 'Couldn\'t load the list. Tap ↻ Refresh.',
-        loadingMembers: 'Loading members…', notFound: 'Name not found. Try Add new member.',
-        editSub: 'Paste a new code once your old one has been used a lot. Friends will see that you changed it.',
-        newSub: 'Enter your name and paste your code so friends can copy it.',
-        save: 'Save', saveNew: 'Save new code', saving: 'Saving…', saveFail: 'Couldn\'t save. Try again.',
-        errName: 'Enter your name first', errDup: 'This name is already listed. Go back and tap it on the first page.',
-        errCode: 'Paste your code first', errSame: 'This is your current code. Copy a new one from the app.',
-        added: 'Member added', welcome: 'Welcome, {n}', savedNew: 'New code saved', savedNewS: 'Friends will see it right away',
-        oldCopied: 'Old code copied', copiedOf: 'Copied {n}\'s code', openApp: 'Open Kuaishou now',
-        sortNote: '(just copied → bottom)', sync: 'Refresh', syncBusy: 'Refreshing…', syncRetry: 'Retry',
-        gCopyT: 'Copy your own code', gCopyS: 'To invite friends to help', g1: 'In Kuaishou, search for',
-        g2: 'On the <b>NexT1DE</b> page, tap the yellow <b>冲榜助力</b> button', g3: 'Under <b>邀请好友助力</b>, tap <b>去邀请</b>',
-        g4: 'Tap <b>Copy Link</b>, then come back and paste it here',
-        gUseT: 'Use a friend\'s code', gUseS: 'Help friends collect points',
-        u1: 'On the <b>Codes</b> tab, tap <b>Copy</b> one code at a time', u2: 'Open Kuaishou',
-        u3: 'iPhone: tap <b>Allow Paste</b> · Android: wait a moment, the app opens the page by itself',
-        u4: 'Wait for the <b>小团大战</b> event page to load, then come back for the next friend (saved automatically, no ticking needed)',
-        note: 'Counts may not match exactly because the app isn\'t always stable, but this site gives a rough tally and keeps everyone\'s codes in one place.',
-        manualT: 'Copy it manually', manualS: 'This device blocked automatic copying. Long-press the text and choose "Copy".', done: 'Done'
-      },
-      zh: {
-        appTitle: 'KS 加好友任务\u00a0🌊', tabCodes: '好友口令', tabGuide: '使用说明',
-        addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
-        searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
-        h1: '点击<br><em>复制</em>', h2: '打开<br>快手', iosOnly: '仅 iPhone', h4: '等待快手<br>加载完成', h5: '好友口令<br>使用成功',
-        quotaRule: '你可以帮 {h} 位好友，但好友帮你不限次数（被复制的人 +1 分）', quotaSpare: '但本网站可复制 {n} 位，以防快手出问题', toastNoPt: '今日 {u}/{n} · 此位不计分（已超过 {h} 位）', toastQuota: '今日 {u}/{n}', quotaLabel: '今日已帮助', quotaReset: '{t} 重置', quotaBtn: '今日<br>已达上限', quotaFull: '今日 {n} 位已完成 · {t} 后可继续',
-        progress: '已复制 {d}/{t} 人', joined: '已有 {n} 位 Ohna 参加', loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的名字和口令',
-        addNameBtn: '＋ 添加我的名字', addNamed: '＋ 添加“{n}”为新成员', notFound2: '找不到“{n}”', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
-        nameX: '你的名字', nameHelp: '这个名字会显示在首页名单里，下次点它即可进入。',
-        yourCode: '你的口令', currentCode: '当前口令', newCode: '新口令', codePh: '粘贴从快手复制的口令',
-        howFind: '怎么找到自己的口令？', oldCodes: '旧口令', changeName: '切换名字', myCode: '我的口令',
-        stYou: '你复制了', stFriends: '被好友复制', times: '次', stScore: '预计积分', scoreRule: '1 次 = 1 分',
-        warnTag: '今日已被复制 {n} 次', changeCode: '换今日口令', newDay: '新的一天', newDaySub: '今日帮助次数已重置', warn: '你的口令今天已被复制 {n} 次，建议换新口令。', pasteNew: '换新口令',
-        notCopied: '未复制', copiedH: '已复制', copy: '复制', again: '再次复制',
-        newBadge: '已换新口令', renewedS: '你复制过旧口令 · 请重新复制',
-        allDone: '🎉 已全部复制', noFriends: '还没有好友，邀请好友来添加口令吧', noneCopied: '还没有复制任何人',
-        copiedTimes: '已被好友复制 {n} 次', copiedN: '已被复制 {n} 次', changedAt: '更换于',
-        noMembers: '还没有成员，点 添加新成员 开始', loadFail: '名单加载失败，点 ↻ 刷新',
-        loadingMembers: '正在加载名单…', notFound: '找不到这个名字，试试 添加新成员',
-        editSub: '旧口令用得多了就换新口令，好友会看到你换了口令。',
-        newSub: '填写名字并粘贴口令，好友就能帮你复制。',
-        save: '保存', saveNew: '保存新口令', saving: '正在保存…', saveFail: '保存失败，请重试',
-        errName: '请先填写你的名字', errDup: '名单里已有这个名字，请返回首页点击该名字进入',
-        errCode: '请先粘贴口令', errSame: '这是当前的口令，请从快手重新复制新口令',
-        added: '已添加成员', welcome: '欢迎 {n}', savedNew: '已保存新口令', savedNewS: '好友马上就能看到',
-        oldCopied: '已复制旧口令', copiedOf: '已复制 {n} 的口令', openApp: '现在打开快手吧',
-        sortNote: '（刚被复制的排在最后）', sync: '刷新', syncBusy: '正在刷新…', syncRetry: '重试',
-        gCopyT: '复制自己的口令', gCopyS: '邀请好友来帮忙', g1: '在快手搜索',
-        g2: '在 <b>NexT1DE</b> 页面点黄色按钮 <b>冲榜助力</b>', g3: '在 <b>邀请好友助力</b> 点 <b>去邀请</b>',
-        g4: '点 <b>Copy Link</b>，再回来粘贴到这里',
-        gUseT: '使用好友的口令', gUseS: '帮好友累计积分',
-        u1: '在 <b>好友口令</b> 页，每次点一个 <b>复制</b>', u2: '打开快手',
-        u3: 'iPhone 点 <b>Allow Paste</b> · Android 稍等，快手会自动跳转',
-        u4: '等 <b>小团大战</b> 活动页加载完成，再回来复制下一位（网站自动记录，无需打勾）',
-        note: '由于快手不太稳定，数量可能与实际不完全一致，但这个网站能大致统计，并把大家的口令集中在一起。',
-        manualT: '请手动复制', manualS: '此设备不允许自动复制，长按文字后选择“复制”。', done: '完成'
-      }
-    };
-    const LOCALE = { th: 'th-TH', en: 'en-GB', zh: 'zh-CN' };
-    let LANG = (() => {
-      const q = new URLSearchParams(location.search).get('lang');
-      const l = q || read('ks_lang') || 'th';
-      return I18N[l] ? l : 'th';
-    })();
-    function tr(k, v) {
-      let s = (I18N[LANG] && I18N[LANG][k]) || I18N.th[k] || k;
-      if (v) Object.keys(v).forEach(x => s = s.split('{' + x + '}').join(v[x]));
-      return s;
-    }
-    function applyLang() {
-      document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
-      document.title = tr('appTitle').replace(/\s*🌊/, '');
-      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = tr(el.dataset.i18n));
-      document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = tr(el.dataset.i18nHtml));
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = tr(el.dataset.i18nPh));
-      const sel = document.getElementById('lang'); if (sel) sel.value = LANG;
-    }
-    function setLang(l) {
-      LANG = I18N[l] ? l : 'th';
-      save('ks_lang', LANG);
-      applyLang();
-      syncLabel();
-      renderMembers();
-      if (ME) render();
-      if (cur === 's-reg') { // อัปเดตข้อความในหน้าโค้ด โดยไม่ล้างสิ่งที่พิมพ์ไว้
-        const edit = regMode === 'edit';
-        $('regTitle').textContent = edit ? tr('myCode') : tr('addMemberT');
-        $('regSub').textContent = edit ? tr('editSub') : tr('newSub');
-        $('regBtn').textContent = edit ? tr('saveNew') : tr('save');
-        if (edit) { $('curHits').textContent = tr('copiedN', { n: DATA.hits[norm(ME)] || 0 }); renderHistory(ME); }
-      }
-    }
-    function loading(on) { $('loading').classList.toggle('on', on); }
-    function when(ts) { return new Date(ts).toLocaleString(LOCALE[LANG], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
+const ccard=(c,a)=>`<button class="cc2" onclick="openClip(${CLIPS.indexOf(c)})">
+ <div class="ct2" style="background-image:url('${esc(c.thumb)}')">${a?`<img class="cav" src="images/av/${a.id}.jpg" alt="">`:''}<span class="lk">${IC.like}${k(c.like)}</span></div>
+ <div class="cm2"><b>${esc(c.title)}</b><span>${IC.cmt}${k(c.cmt)}</span><span>${IC.share}${k(c.share)}</span><small>${cdate(c.date)}</small></div></button>`;
+function renderMain(){
+ /* 40 */
+ const hasV=M.some(a=>a.views)||G.views,LS={};CLIPS.forEach(c=>LS[c.acc]=(LS[c.acc]||0)+c.like);
+ const vv=a=>hasV?(a.views||0):(LS[a.id]||0),unit=tr(hasV?'views':'likeSum');
+ const avgV=Math.round(M.reduce((x,a)=>x+vv(a),0)/M.length),minV=Math.min(...M.map(vv)),mx=Math.max(1,...M.map(vv)),low=minV<mx?M.find(a=>vv(a)===minV):null;
+ const r40=(a,isG)=>`<a class="row go${!isG&&low&&a===low?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}${!isG&&low&&a===low?`<em class="low-t">${tr('lowest')}</em>`:''}</b><b class="v40">${vv(a)?nf(vv(a)):'—'}${hasV?`<small> ${unit}</small>`:''}</b></div><span>${tr('clips',{n:a.clips||0})}</span>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div><span class="gopill">${tr('goClip')} ›</span></a>`;
+ $('d40').innerHTML=`<div class="sub"><span>${tr('grp')} · 60%</span></div>${r40(G,true)}
+ <div class="sub"><span>${tr('mem')} · 40%</span><span>${tr('avgNow')} <b>${nf(avgV)}</b> <i class="avgk"></i></span></div>
+ ${M.map(a=>r40(a)).join('')}${syncL()}`;
+ /* 25 */
+ const fx=Math.max(1,...ACC.map(a=>a.fol));
+ $('d25').innerHTML=ACC.slice().sort((x,y)=>y.fol-x.fol).map(a=>`<div class="row">${av(a)}<div class="nm"><b>${nameOf(a)}</b><div class="bar"><i style="width:${a.fol/fx*100}%"></i></div></div><div class="val"><b>${a.fol?k(a.fol):'—'}</b><small>${tr('fol')}</small></div></div>`).join('')+syncL();
+ $('a25').innerHTML=actions(tr('goFol'));
+ /* 20 */
+  const lat=CLIPS.filter(c=>c.thumb).slice(0,12);
+ $('d20').innerHTML=(CLIPS.length?'':`<p class="act-h" style="margin:4px 0">${tr('noClips')}</p>`)+(lat.length?`<div class="sub"><span>${tr('latest')}</span><span style="font-weight:600">${tr('tapClip')}</span></div><div class="crow big">${lat.map(c=>ccard(c,ACC.find(a=>a.id===c.acc))).join('')}</div><div class="sub" style="margin-top:12px"><span>${tr('byAcc')}</span></div>`:'')+ACC.map(a=>{const cs=CLIPS.filter(c=>c.acc===a.id);if(!cs.length)return'';const t={like:0,cmt:0,share:0};cs.forEach(c=>{t.like+=c.like;t.cmt+=c.cmt;t.share+=c.share});
+  return `<div class="acc"><button onclick="this.parentNode.classList.toggle('open')">${av(a)}<div class="nm"><b>${nameOf(a)}<em class="cnt">${tr('clips',{n:cs.length})}</em></b>${egs(t)}</div><div class="val"><b>${nf(t.like+t.cmt+t.share)}</b><small>${tr('total')}</small></div><span class="chev">${IC.arrow}</span></button>
+  <div class="cl"><div>${cs.some(c=>c.thumb)?`<div class="crow">${cs.map(c=>c.thumb?ccard(c):'').join('')}</div>`:''}${cs.filter(c=>!c.thumb).map(c=>`<div class="ci"><b><span class="newb">${tr('newB')}</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)} ›</a>`:esc(c.title)}</b><span>${cdate(c.date)}</span>${egs(c)}</div>`).join('')}</div></div></div>`}).join('')+syncL();
+ $('a20').innerHTML=actions(tr('goEng'));
+ /* 15 */
+ $('mlist').innerHTML=tr('m').map((n,i)=>{const sub=tr('msub')[i];return `<div class="mi ${MS_ST[i]}${i===1?' hl':''}"><span class="st">${IC[MS_ST[i]]}</span><span class="mn"><i class="no">${i+1}.</i>${n}${sub?`<em class="ms-${MS_ST[i]}">${sub}</em>`:''}${i===1?`<em class="ms-cp" onclick="go('copy')">${tr('useCopy')} ›</em>`:''}</span><b class="disp">${MS_PT[i]}</b></div>`}).join('');
+ document.querySelectorAll('.bars').forEach(b=>{const v=b.dataset.v.split(',').map(Number),a=v.reduce((x,y)=>x+y)/v.length;b.innerHTML=v.map(x=>`<i style="height:${x}%"></i>`).join('')+`<span class="line" style="bottom:${a}%"></span>`});
+}
 
-    /* ---------- คุยกับ Apps Script ---------- */
-    async function api(action, payload) {
-      if (!API) return mock(action, payload);
-      let r;
-      if (action === 'data') {
-        r = await fetch(API + '?action=data&t=' + Date.now());
-      } else {
-        r = await fetch(API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain = ไม่ติด CORS
-          body: JSON.stringify(Object.assign({ action }, payload)),
-          keepalive: action === 'copy' // สลับไปแอป Kuaishou แล้วก็ยังบันทึกต่อได้
-        });
-      }
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error || 'error');
-      return j;
-    }
-    /* ---------- แคชในเครื่อง ----------
-       เปิดเว็บ → แสดงข้อมูลล่าสุดที่จำไว้ทันที แล้วค่อยดึงข้อมูลใหม่มาแทนเบื้องหลัง
-       ks_data    = ข้อมูลล่าสุด, ks_data_at = เวลาที่ดึงมา
-       ks_queue   = การคัดลอกที่ยังส่งไม่สำเร็จ (เน็ตหลุด) → ส่งใหม่อัตโนมัติ */
-    function setData(d) {
-      DATA = Object.assign({}, EMPTY, d);
-      applyQueue();
-      save('ks_data', JSON.stringify(DATA));
-      save('ks_data_at', String(Date.now()));
-      lastRefresh = Date.now();
-    }
-    function hhmm(t) { return new Date(t).toLocaleTimeString(LOCALE[LANG], { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
-    let syncState = 'busy';
-    function syncLabel(state) {
-      const at = Number(read('ks_data_at')) || 0;
-      syncState = state || syncState;
-      const txt = syncState === 'busy' ? tr('syncBusy')
-        : syncState === 'fail' ? '↻ ' + tr('syncRetry')
-          : at ? '↻ ' + tr('sync') + ' ' + hhmm(at) : '↻ ' + tr('sync');
-      document.querySelectorAll('.ref[onclick^="refresh"]').forEach(b => b.textContent = txt);
-    }
-    function queue() { return readJSON('ks_queue') || []; }
-    function applyQueue() { // การคัดลอกที่ยังค้างส่ง ให้แสดงเป็น "คัดลอกแล้ว" ไว้ก่อน
-      queue().forEach(q => {
-        const k = key(q.who, q.target);
-        if (!(k in DATA.copies) || DATA.copies[k] < q.t) { DATA.copies[k] = q.t; DATA.hits[norm(q.target)] = (DATA.hits[norm(q.target)] || 0) + 1; }
-      });
-    }
-    let flushing = false;
-    async function flushQueue() {
-      if (flushing || !queue().length) return;
-      flushing = true;
-      for (const q of queue()) {
-        try { await api('copy', { who: q.who, target: q.target, at: q.t }); save('ks_queue', JSON.stringify(queue().filter(x => x.t !== q.t))); }
-        catch (e) { break; }
-      }
-      flushing = false;
-    }
-    window.addEventListener('online', () => { flushQueue(); refresh(false); });
 
-    let loadFailed = false;
-    let dataReady = fetchData();
-    function fetchData() {
-      syncLabel('busy');
-      return api('data').then(j => {
-        loadFailed = false; setData(j.data); render(); renderMembers(); syncLabel('ok'); flushQueue(); autoEnter(); return true;
-      }).catch(() => { loadFailed = true; renderMembers(); syncLabel('fail'); return false; });
-    }
+/* ---------- ดูรายละเอียดคลิป ---------- */
+let CUR_CLIP=-1;
+function openClip(i){const c=CLIPS[i];if(!c)return;CUR_CLIP=i;const a=ACC.find(x=>x.id===c.acc)||{};
+ const mine=CLIPS.filter(x=>x.acc===c.acc),pos=mine.indexOf(c),rank=mine.slice().sort((x,y)=>y.like-x.like).indexOf(c)+1;
+ const st=(ic,v,l,cl)=>`<div class="st4 ${cl}"><span>${IC[ic]}</span><b>${nf(v)}</b><small>${l}</small></div>`;
+ const link=c.url||a.url;
+ $('shBody').innerHTML=`<div class="sh-top"><img src="images/av/${a.id}.jpg" alt=""><div><b>${esc(nameOf(a))}</b><small>${cdate(c.date)} · ${tr('clipN',{n:mine.length-pos,t:mine.length})}</small></div><button class="sh-x" onclick="closeClip()" aria-label="${tr('close')}">✕</button></div>
+ <div class="sh-media"><button class="sh-nav l" ${pos<mine.length-1?`onclick="openClip(${CLIPS.indexOf(mine[pos+1])})"`:'disabled'} aria-label="prev">‹</button>
+  <div class="sh-img" style="background-image:url('${esc(c.thumb)}')"></div>
+  <button class="sh-nav r" ${pos>0?`onclick="openClip(${CLIPS.indexOf(mine[pos-1])})"`:'disabled'} aria-label="next">›</button></div>
+ <p class="sh-cap">${esc(c.title)}</p>
+ <div class="sh-stats">${st('like',c.like,tr('like'),'l')}${st('cmt',c.cmt,tr('cmt'),'c')}${st('share',c.share,tr('share'),'s')}${st('star',c.fav,tr('fav'),'f')}</div>
+ <div class="sh-meta"><span>${tr('engTotal')} <b>${nf(c.like+c.cmt+c.share)}</b></span><span>${tr('rankLike',{r:rank,t:mine.length})}</span></div>
+ <div class="sh-upd"><span class="dot"></span>${SYNC?tr('updAt',{t:new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}):tr('noSync')}</div>
+ ${link?`<a class="cta sh-go" href="${esc(link)}" target="_blank" rel="noopener">${tr(c.url?'openClip':'openProfile')} ›</a>`:''}`;
+ $('sheet').hidden=false;document.body.style.overflow='hidden';}
+function closeClip(){$('sheet').hidden=true;document.body.style.overflow='';CUR_CLIP=-1}
+addEventListener('keydown',e=>{if(CUR_CLIP<0)return;if(e.key==='Escape'){closeClip();return}
+ const c=CLIPS[CUR_CLIP],mine=CLIPS.filter(x=>x.acc===c.acc),pos=mine.indexOf(c);
+ if(e.key==='ArrowLeft'&&pos<mine.length-1)openClip(CLIPS.indexOf(mine[pos+1]));if(e.key==='ArrowRight'&&pos>0)openClip(CLIPS.indexOf(mine[pos-1]));});
+{let sx=null;document.addEventListener('touchstart',e=>{if(CUR_CLIP>=0&&e.target.closest('.sh-media'))sx=e.touches[0].clientX},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;
+  const c=CLIPS[CUR_CLIP],mine=CLIPS.filter(x=>x.acc===c.acc),pos=mine.indexOf(c);
+  if(dx>0&&pos<mine.length-1)openClip(CLIPS.indexOf(mine[pos+1]));if(dx<0&&pos>0)openClip(CLIPS.indexOf(mine[pos-1]));},{passive:true});}
+/* ---------- language ---------- */
+function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+ document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=tr(e.dataset.h));
+ document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+ document.title=tr('title').replace(/<[^>]+>/g,'');
+ $('helpImg').src='images/help-'+LANG+'.jpg';$('helpImg').alt=tr('helpAlt');
+ renderMain();$('sclT').textContent=tr('ofHundred',{n:CURT});if(!$('vTL').hidden){renderTL();renderCal();}
+ $('pageT').textContent=CURV==='main'?'':tr(CURV==='tl'?'navTL':'navCopy');}
+function zoomImg(src){$('zoomI').src=src;$('zoomv').hidden=false}
+function setLang(l){LANG=l;try{localStorage.setItem('ks_lang',l)}catch(e){}applyLang();try{renderNews()}catch(e){}
+ try{const w=$('oldSite').contentWindow;if(w&&w.setLang)w.setLang(l)}catch(e){}}
 
-    /* ---------- หน้าจอ ---------- */
-    let lastMain = 's-name', cur = 's-name';
-    function show(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-      cur = id;
-      if (id !== 's-guide') lastMain = id;
-      $('back').hidden = id === 's-name';
-      window.scrollTo(0, 0);
-    }
-    function tab(t) {
-      $('tab-codes').classList.toggle('on', t === 'codes');
-      $('tab-guide').classList.toggle('on', t === 'guide');
-      show(t === 'guide' ? 's-guide' : lastMain);
-    }
+/* ---------- แถบคะแนนยุบเมื่อเลื่อนผ่าน ---------- */
+{const sb=document.querySelector('.sbar'),mb=document.createElement('div');
+ mb.className='sbar mini mbar';mb.innerHTML='<div class="seg">'+sb.querySelector('.seg').innerHTML+'</div>';document.querySelector('.app').appendChild(mb);
+ let out=false;const upd=()=>mb.classList.toggle('show',out&&CURV==='main');
+ try{new IntersectionObserver(es=>{const e=es[0];out=!e.isIntersecting&&e.boundingClientRect.top<0;upd()},{threshold:0}).observe(sb)}
+ catch(e){addEventListener('scroll',()=>{out=sb.getBoundingClientRect().bottom<0;upd()},{passive:true})}
+ window.resetMini=()=>{out=false;upd()};}
 
-    /* ---------- 1. หน้าแรก: รายชื่อสมาชิก ---------- */
-    function remembered() { return new URLSearchParams(location.search).get('me') || read('ks_me') || ''; }
-    /* ---------- แสดงทีละหน้า (load more) ---------- */
-    const PAGE = 20;
-    const lim = { home: PAGE, todo: PAGE, done: PAGE };
-    function moreBtn(k, left) { return left > 0 ? `<button class="more" onclick="more('${k}')">${tr('loadMore', { n: left })}</button>` : ''; }
-    let fTab = 'todo';
-    function ftab(k, byUser) { // แถบ ยังไม่ได้คัดลอก / คัดลอกแล้ว
-      fTab = k;
-      // ถ้าเลื่อนลงมาแล้ว สลับแถบแล้วให้เห็นรายการตั้งแต่คนแรก
-      const topH = $('back').closest('header').offsetHeight, a = $('ftanchor');
-      if (byUser && a && a.getBoundingClientRect().top < topH) setTimeout(() => window.scrollTo(0, a.getBoundingClientRect().top + window.scrollY - topH - 6), 0);
-      $('ft-todo').classList.toggle('on', k === 'todo');
-      $('ft-done').classList.toggle('on', k === 'done');
-      $('todo').style.display = k === 'todo' ? 'block' : 'none';
-      $('done').style.display = k === 'done' ? 'block' : 'none';
-      $('sortNote').style.display = k === 'todo' ? '' : 'none';
-    }
-    function more(k) { lim[k] += PAGE; k === 'home' ? renderMembers() : render(); }
+/* ---------- announcements slider (data/news.json, newest first) ---------- */
+let NEWS=[];
+async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();NEWS=(d.items||[]).filter(n=>safeImg(n.img)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));renderNews()}catch(e){}}
+function renderNews(){const z=$('newsZ');if(!z)return;z.hidden=!NEWS.length;
+ document.querySelectorAll('#vTL .zn').forEach((e,i)=>e.textContent=NEWS.length?i+2:i+1);
+ if(!NEWS.length)return;
+ $('nwT').innerHTML=NEWS.map((n,i)=>{const t=n.title&&typeof n.title==='object'?(n.title[LANG]||n.title.th||''):(n.title||'');return `<figure class="nw-s"><button class="nw-img" onclick="zoomImg('${esc(n.img)}')" aria-label="zoom"><img src="${esc(n.img)}" alt="${esc(t)}" loading="${i?'lazy':'eager'}">${i===0?`<em class="nw-new">${tr('newsLatest')}</em>`:''}</button><figcaption><b>${esc(t)}</b><span>${cdate(n.date)}</span></figcaption></figure>`}).join('');
+ $('nwD').innerHTML=NEWS.length>1?NEWS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):`<small>${tr('tapZoom')}</small>`;
+ $('newsN').textContent=NEWS.length>1?tr('tapZoom2'):'';
+ const tk=$('nwT');tk.scrollLeft=0;tk.onscroll=()=>{const i=Math.round(tk.scrollLeft/tk.clientWidth);document.querySelectorAll('#nwD i').forEach((d,j)=>d.classList.toggle('on',i===j))};}
+loadNews();
+/* ---------- tabs & views ---------- */
+let CURV='main',CURT='40',TABINIT=0;
 
-    function renderMembers() {
-      const raw = $('search').value.trim(), q = norm(raw);
-      const all = DATA.users;
-      $('nAll').innerHTML = tr('joined', { n: '<span class="n">' + all.length + '</span>' });
-      const r = findUser(remembered());
-      $('resume').style.display = r && !q ? 'flex' : 'none';
-      if (r) {
-        $('resume').dataset.n = r.name; $('resumeName').textContent = r.name; $('resumeAv').textContent = r.name.trim().charAt(0).toUpperCase();
-        const fr = all.filter(u => norm(u.name) !== norm(r.name)), d = fr.filter(f => copiedAt(f, r.name) !== null).length;
-        $('resumeProg').innerHTML = tr('progress', { d: '<b>' + d + '</b>', t: fr.length });
-        $('resumeBar').style.width = (fr.length ? d / fr.length * 100 : 0) + '%';
-      }
-      if (!all.length) {
-        $('members').innerHTML = `<div class="empty">${lastRefresh ? tr('noMembers') : (loadFailed ? tr('loadFail') : tr('loadingMembers'))}</div>`;
-        return;
-      }
-      const list = all.filter(u => !q || norm(u.name).includes(q));
-      $('newcard').style.display = list.length ? 'flex' : 'none'; // ค้นไม่เจอ → มีปุ่มเพิ่มชื่ออยู่แล้วด้านบน ไม่ต้องซ้ำ
-      const hl = name => { // ไฮไลต์ส่วนที่ตรงกับคำค้น
-        if (!q) return esc(name);
-        const i = norm(name).indexOf(q), t = String(name).trim();
-        return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
-      };
-      $('members').innerHTML = list.length ? list.slice(0, lim.home).map(u => {
-        const n = DATA.hits[norm(u.name)] || 0;
-        return `<div class="row mrow" data-n="${esc(u.name)}" onclick="pick(this.dataset.n)">
-          <div class="av">${initial(u.name)}</div>
-          <div class="rm"><div class="rn">${hl(u.name)}</div><div class="rs">${tr('copiedTimes', { n })}</div></div>
-          <span class="mebtn">${tr('itsMe')}</span>
-        </div>`;
-      }).join('') + moreBtn('home', list.length - lim.home) : `<div class="empty">${tr('notFound2', { n: esc(raw) })}</div>
-        <button class="btn addq" onclick="openNew()">${tr('addNamed', { n: esc(raw) })}</button>`;
-    }
+function placeKnob(){const sg=document.querySelector('.seg'),kn=sg&&sg.querySelector('.knob'),b=sg&&sg.querySelector('button.on');if(!kn||!b)return;kn.style.left=b.offsetLeft+'px';kn.style.width=b.offsetWidth+'px';kn.classList.toggle('h5',b.classList.contains('h5'))}
+try{new ResizeObserver(placeKnob).observe(document.querySelector('.seg'))}catch(e){addEventListener('resize',placeKnob)}
+function tab(t){document.querySelectorAll('.seg button,.scale i').forEach(e=>e.classList.toggle('on',e.dataset.t===t));placeKnob();$('sclT').textContent=tr('ofHundred',{n:t});CURT=t;
+ document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('on',e.id==='p'+t));
+ if(TABINIT)scrollTo({top:0,behavior:'smooth'});TABINIT=1;
+ try{localStorage.setItem('ks_mtab',t)}catch(e){}}
+function loadOld(){const f=$('oldSite');if(f.dataset.ok)return;f.dataset.ok=1;
+ f.src='copy.html'+location.search;return;const b=Uint8Array.from(atob(OLD_B64),c=>c.charCodeAt(0));f.srcdoc=new TextDecoder().decode(b);}
+/* หน้าคัดลอกโค้ด: iframe สูงเท่าเนื้อหา → เลื่อนทั้งหน้าพร้อมส่วนหัว */
+const NAVH=96;
+function oldDoc(){try{return $('oldSite').contentDocument}catch(e){return null}}
+function sizeOld(){const f=$('oldSite'),d=oldDoc();if(!d||!d.body)return;
+ const h=Math.max(d.body.scrollHeight,innerHeight-f.getBoundingClientRect().top-NAVH+scrollY*0);f.style.height=h+'px';syncOld();}
+function syncOld(){const f=$('oldSite'),d=oldDoc();if(!d||CURV!=='copy')return;const r=f.getBoundingClientRect();
+ d.documentElement.style.setProperty('--st',Math.max(0,-r.top)+'px');
+ d.documentElement.style.setProperty('--vh',(innerHeight-Math.max(0,r.top)-NAVH+8)+'px');}
+window.embedScroll=(y,smooth)=>{if(CURV!=='copy')return;const f=$('oldSite');
+ const top=y<=0?0:f.getBoundingClientRect().top+scrollY+y;scrollTo({top,behavior:smooth?'smooth':'auto'});};
+$('oldSite').addEventListener('load',()=>{const d=oldDoc();if(!d)return;sizeOld();
+ try{new ResizeObserver(sizeOld).observe(d.body)}catch(e){setInterval(sizeOld,800)}});
+addEventListener('scroll',syncOld,{passive:true});
+function go(v){CURV=v;$('vMain').hidden=v!=='main';$('vCopy').hidden=v!=='copy';$('vTL').hidden=v!=='tl';$('foot').hidden=v==='copy';
+ document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ $('pageT').textContent=v==='main'?'':tr(v==='tl'?'navTL':'navCopy');
+ scrollTo({top:0,behavior:'smooth'});if(v==='tl'){renderTL();renderCal();}if(v==='copy'){loadOld();setTimeout(sizeOld,50);}if(v!=='main'&&window.resetMini)resetMini();
+ try{localStorage.setItem('ks_view',v)}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search.replace(/^\?$/,'')+(v==='copy'?'':'#'+({main:'scores',tl:'schedule'}[v])))}catch(e){}}
+addEventListener('resize',()=>{if(CURV==='copy')sizeOld();if(CURV==='tl')drawPath()});
 
-    $('search').addEventListener('input', () => { lim.home = PAGE; renderMembers(); });
-    $('search').addEventListener('keydown', e => { // Enter: เจอชื่อเดียว → เข้าเลย, ไม่เจอ → เพิ่มชื่อใหม่
-      if (e.key !== 'Enter') return;
-      const q = norm($('search').value); if (!q) return;
-      const exact = findUser(q), list = DATA.users.filter(u => norm(u.name).includes(q));
-      if (exact) pick(exact.name); else if (list.length === 1) pick(list[0].name); else if (!list.length) openNew();
-    });
-    function pick(name) {
-      save('ks_me', name);
-      try { history.replaceState(null, '', '?me=' + encodeURIComponent(name)); } catch (e) { }
-      $('search').value = '';
-      enter(name);
-    }
-    let leftList = false; // กดกลับไปหน้าเลือกชื่อเองแล้ว → ไม่พาเข้าอัตโนมัติอีก
-    function changeName() { leftList = true; renderMembers(); show('s-name'); }
-    function autoEnter() { // เคยเข้าใช้แล้ว → เข้าหน้าข้อมูลตัวเองเลย
-      if (ME || leftList) return;
-      const r = findUser(remembered());
-      if (r) enter(r.name);
-    }
-    function openNew() {
-      openReg('new', '');
-      $('regName').value = $('search').value.trim();
-      setTimeout(() => $('regName').focus(), 50);
-    }
-    $('regName').addEventListener('input', () => $('regErr').textContent = '');
+/* ---------- timeline ---------- */
+const SV={door:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 6v12h-6v-6H9v6H3V9z"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.1l6.1-.7z"/></svg>',
+ flag:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 21V4h1.6v1H18l-2.4 4L18 13H6.6v8z"/></svg>',
+ cup:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3z"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+const fd=(iso,opt={})=>{const d=new Date(iso+'T00:00');const M=tr('mon');return LANG==='zh'?`${d.getMonth()+1}月${d.getDate()}日`:LANG==='en'?`${d.getDate()} ${M[d.getMonth()]}`:`${d.getDate()} ${M[d.getMonth()]}`};
+const rng=(a,b)=>{const A=new Date(a+'T00:00'),B=new Date(b+'T00:00');if(A.getMonth()===B.getMonth())return LANG==='zh'?`${A.getMonth()+1}月${A.getDate()}–${B.getDate()}日`:`${A.getDate()}–${fd(b)}`;return `${fd(a)} – ${fd(b)}`};
+const TLD=[
+ {k:'m',ic:'door',d:'2026-12-11',t:'12:00',n:'open',s:'2026-12-11T12:00',e:'2026-12-11T12:00'},
+ {k:'m',ic:'star',d:'2026-12-14',t:'12:00',n:'start',s:'2026-12-14T12:00',e:'2026-12-14T12:00'},
+ {k:'r',no:1,a:'2026-12-14',b:'2026-12-27',ann:'2026-12-28',s:'2026-12-14T12:00',e:'2026-12-28T00:00'},
+ {k:'r',no:2,a:'2026-12-28',b:'2027-01-10',ann:'2027-01-11',s:'2026-12-28T00:00',e:'2027-01-11T00:00'},
+ {k:'r',no:3,a:'2027-01-11',b:'2027-01-17',ann:'2027-01-24',s:'2027-01-11T00:00',e:'2027-01-18T00:00'},
+ {k:'f',ic:'flag',d:'2027-01-31',n:'finish',s:'2027-01-31T00:00',e:'2027-01-31T23:59'}];
+function renderTL(){const now=new Date(),D=x=>new Date(x);const cur=TLD.findIndex(x=>x.k==='r'&&now>=D(x.s)&&now<D(x.e));
+ if(cur>=0){const x=TLD[cur],p=Math.min(100,(now-D(x.s))/(D(x.e)-D(x.s))*100),left=Math.ceil((D(x.e)-now)/864e5);$('heroZ').hidden=false;
+  $('hero').innerHTML=`<div class="nb-l"><span class="live"><i></i>${tr('live')}</span><b class="disp">${tr('round',{n:x.no})}</b><small>${rng(x.a,x.b)} · ${tr('ann',{d:fd(x.ann)})}</small><div class="trk"><i style="width:${p}%"></i><em style="left:${p}%"></em></div></div>
+  <div class="nb-r"><b class="disp">${left}</b><span>${tr('days')}</span><small>${tr('beforeClose')}</small></div>`;}
+ else $('heroZ').hidden=true;
+ $('road').innerHTML='<svg class="path"></svg>'+TLD.map((x,i)=>{const st=i===cur?'on':(now>=D(x.e)?'done':'');
+  const lab=x.k==='r'?`<div class="rn">${tr('round',{n:x.no})}${st==='done'?` · ${tr('ended')}`:''}</div><div class="dd">${rng(x.a,x.b)}</div><div class="ann">${SV.cup}${tr('ann',{d:fd(x.ann)})}</div>`
+   :`<div class="dd">${fd(x.d)}${x.t?` <small>${x.t}</small>`:''}</div><div class="nn">${tr(x.n)}</div>`;
+  return `<div class="stop ${i%2?'r':'l'} k${x.k} ${st}"><div class="nd">${st==='done'?`<span class="ck">${SV.check}</span>`:''}${x.k==='r'?`<span class="disp">${x.no}</span>`:SV[x.ic]}${st==='on'?`<span class="here">${tr('here')}</span>`:''}</div><div class="cd">${lab}</div></div>`}).join('');
+ requestAnimationFrame(drawPath);}
+function drawPath(){const r=$('road');if(!r)return;const sv=r.querySelector('.path'),R=r.getBoundingClientRect();if(!R.width)return;
+ const P=[...r.querySelectorAll('.nd')].map(n=>{const b=n.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2]});
+ const seg=n=>{let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<=n;i++){const[a,b]=P[i-1],[c,e]=P[i],h=(e-b)*.62;d+=` C${a},${b+h} ${c},${e-h} ${c},${e}`}return d};
+ const cur=[...r.querySelectorAll('.stop')].findIndex(x=>x.classList.contains('on'));const n=Math.max(0,cur);
+ sv.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+ sv.innerHTML=`<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D2FF"/><stop offset="1" stop-color="#5B9DF7"/></linearGradient></defs>
+ <path class="p0" d="${seg(P.length-1)}"/><path class="pc" d="${seg(P.length-1)}"/><path class="p1" d="${seg(n)}" stroke="url(#rg)"/><path class="pd" d="${seg(n)}"/>`;
+ const p1=sv.querySelector('.p1'),L=p1.getTotalLength();p1.style.strokeDasharray=L;p1.style.strokeDashoffset=L;requestAnimationFrame(()=>{p1.style.transition='stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)';p1.style.strokeDashoffset=0});}
+const RANGES=[{c:'r1',s:'2026-12-14',e:'2026-12-27'},{c:'r2',s:'2026-12-28',e:'2027-01-10'},{c:'r3',s:'2027-01-11',e:'2027-01-17'}];
+const ANN=['2026-12-28','2027-01-11','2027-01-24'],MSD=['2026-12-11','2026-12-14','2027-01-31'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function renderCal(){const today=ymd(new Date()),MN=tr('mon');
+ $('cals').innerHTML=[[2026,11],[2027,0]].map(([y,m])=>{const n=new Date(y,m+1,0).getDate();let c='';
+  for(let i=0;i<new Date(y,m,1).getDay();i++)c+='<span></span>';
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),kk=ymd(dt),w=dt.getDay(),r=RANGES.find(x=>kk>=x.s&&kk<=x.e),cl=[];
+   if(r){cl.push('in',r.c);if(kk===r.s||w===0||d===1)cl.push('st');if(kk===r.e||w===6||d===n)cl.push('en')}
+   if(kk===today)cl.push('today');
+   c+=`<span class="${cl.join(' ')}"><b>${d}</b>${ANN.includes(kk)?'<i class="dot5 k-an"></i>':MSD.includes(kk)?'<i class="dot5 k-ms"></i>':''}</span>`}
+  return `<div><div class="cm">${LANG==='zh'?`${y}年${MN[m]}`:`${MN[m]} ${y}`}</div><div class="cg">${tr('wd').map(x=>`<span class="wd">${x}</span>`).join('')}${c}</div></div>`}).join('');}
 
-    /* ---------- 2. วางโค้ด / เปลี่ยนโค้ด ---------- */
-    function openReg(mode, name) {
-      regMode = mode; pendingName = name;
-      const u = findUser(name), edit = mode === 'edit';
-      $('regTitle').textContent = edit ? tr('myCode') : tr('addMemberT');
-      $('nameWrap').style.display = edit ? 'none' : 'block';
-      $('regSub').textContent = edit ? tr('editSub') : tr('newSub');
-      $('curWrap').hidden = !(edit && u);
-      if (edit && u) { $('curCode').textContent = u.code; $('curHits').textContent = tr('copiedN', { n: DATA.hits[norm(name)] || 0 }); }
-      $('codeInput').value = '';
-      $('regErr').textContent = '';
-      $('regBtn').textContent = edit ? tr('saveNew') : tr('save');
-      renderHistory(edit ? name : null);
-      show('s-reg');
-    }
-    function renderHistory(name) {
-      const h = name ? (DATA.history[norm(name)] || []).slice().reverse() : [];
-      $('histWrap').hidden = !h.length;
-      $('histList').innerHTML = h.map((x, i) => `<div class="hrow">
-      <div style="flex:1;min-width:0"><div class="c">${esc(x.code)}</div>
-      <div class="m">${tr('changedAt')} ${x.at ? when(x.at) : '-'} · ${tr('copiedN', { n: x.n })}</div></div>
-      <button class="cp ghost" style="padding:5px 10px;font-size:12px" onclick="copyOld(${i})">${tr('copy')}</button></div>`).join('');
-    }
-    function copyOld(i) {
-      const h = (DATA.history[norm(ME)] || []).slice().reverse()[i];
-      if (h && copyText(h.code)) toast(tr('oldCopied'), ' ');
-    }
-    function editCode() { openReg('edit', ME); }
-    function backFromReg() { show(regMode === 'edit' ? 's-list' : 's-name'); }
-    async function submitCode() {
-      if (regMode !== 'edit') {
-        const n = $('regName').value.trim();
-        if (!n) { $('regErr').textContent = tr('errName'); return; }
-        if (findUser(n)) { $('regErr').textContent = tr('errDup'); return; }
-        pendingName = n;
-      }
-      const c = $('codeInput').value.trim();
-      if (!c) { $('regErr').textContent = tr('errCode'); return; }
-      const u = findUser(pendingName);
-      if (u && u.code === c) { $('regErr').textContent = tr('errSame'); return; }
-      $('regBtn').disabled = true; $('regBtn').textContent = tr('saving'); loading(true);
-      try {
-        setData((await api('register', { name: pendingName, code: c })).data);
-        const nu = findUser(pendingName);
-        if (regMode !== 'edit') { pick(nu ? nu.name : pendingName); toast(tr('added'), tr('welcome', { n: pendingName })); }
-        else enter(nu ? nu.name : pendingName);
-        if (regMode === 'edit') toast(tr('savedNew'), tr('savedNewS'));
-      } catch (e) {
-        $('regErr').textContent = tr('saveFail');
-      } finally {
-        $('regBtn').disabled = false; $('regBtn').textContent = regMode === 'edit' ? tr('saveNew') : tr('save'); loading(false);
-      }
-    }
-    $('codeInput').addEventListener('input', () => $('regErr').textContent = '');
-
-    /* ---------- 3. รายชื่อเพื่อน ---------- */
-    function enter(name) { ME = name; lim.todo = PAGE; lim.done = PAGE; ftab('todo'); render(); show('s-list'); }
-    function copiedAt(f, who) { // คัดลอกโค้ด "ปัจจุบัน" ของเพื่อนแล้วหรือยัง
-      const k = key(who || ME, f.name);
-      return (k in DATA.copies && DATA.copies[k] >= (f.upd || 0)) ? DATA.copies[k] : null;
-    }
-    function render() {
-      if (!ME) return;
-      $('meName').textContent = ME;
-      $('meAv').textContent = ME.trim().charAt(0).toUpperCase();
-      const friends = DATA.users.filter(u => norm(u.name) !== norm(ME));
-      const todo = [], done = [];
-      friends.forEach(f => { const t = copiedAt(f); (t === null ? todo : done).push({ f, t }); });
-      done.sort((a, b) => b.t - a.t);
-      // ยังไม่ได้คัดลอก: เรียงตามเวลาที่ถูกคัดลอกล่าสุด (เท่ากัน → คนที่ถูกช่วยน้อยกว่าขึ้นก่อน)
-      // เวลาล่าสุดที่แต่ละคนถูกใครก็ได้คัดลอก → คนที่ไม่ถูกคัดลอกนานสุดขึ้นก่อน คนที่เพิ่งถูกคัดลอกอยู่ล่างสุด
-      const lastHit = {};
-      for (const k in DATA.copies) { const tg = k.slice(k.lastIndexOf('|') + 1), t = DATA.copies[k] || 0; if (t > (lastHit[tg] || 0)) lastHit[tg] = t; }
-      todo.sort((a, b) => ((lastHit[norm(a.f.name)] || 0) - (lastHit[norm(b.f.name)] || 0))
-        || ((DATA.hits[norm(a.f.name)] || 0) - (DATA.hits[norm(b.f.name)] || 0)));
-      const hits = DATA.hits[norm(ME)] || 0;
-      const used = usedToday(), full = used >= DAILY;
-      $('qNum').textContent = Math.min(used, DAILY) + '/' + DAILY;
-      $('qDots').innerHTML = Array.from({ length: DAILY }, (_, i) => `<i class="${i >= HELP ? 'sp ' : ''}${i < used ? 'on' : ''}"></i>`).join('');
-      // ไม่ให้ตัดบรรทัดกลางวงเล็บ
-      const nw = t => t.replace(/[(（][^)）]*[)）]/g, m => '<span class="nw">' + m + '</span>');
-      $('qRule').innerHTML = nw(tr('quotaRule', { h: HELP }));
-      $('qSpare').innerHTML = nw(tr('quotaSpare', { n: DAILY, a: HELP + 1 }));
-      $('qReset').textContent = tr('quotaReset', { t: localHM(nextChinaMidnight()) });
-      $('quota').classList.toggle('full', full);
-      const offBtn = `<button class="cp off" disabled>${tr('quotaBtn')}</button>`;
-
-      $('stDone').textContent = done.length;
-      $('stAll').textContent = '/' + friends.length;
-      $('stBar').style.width = (friends.length ? done.length / friends.length * 100 : 0) + '%';
-      $('stMe').textContent = hits;
-      // คะแนนคาดคะเน = ถูกคัดลอกโค้ดปัจจุบัน + โค้ดเก่าทั้งหมด (1 ครั้ง = 1 คะแนน)
-      $('stPt').textContent = DATA.pts ? (DATA.pts[norm(ME)] || 0) // คะแนนจากเซิร์ฟเวอร์ (เพื่อนช่วยได้คะแนนแค่ 5 คนแรก/วัน)
-        : hits + (DATA.history[norm(ME)] || []).reduce((a, h) => a + (Number(h.n) || 0), 0);
-      const meU = findUser(ME), today = chinaDay(Date.now()), suf = '|' + norm(ME);
-      const hitsToday = meU ? Object.keys(DATA.copies).filter(k => k.endsWith(suf) && DATA.copies[k] > 0 && DATA.copies[k] >= (meU.upd || 0) && chinaDay(DATA.copies[k]) === today).length : 0;
-      const due = !!meU && hitsToday >= LIMIT; // เตือนรายวัน: วันนี้ (ตามเที่ยงคืนจีน) ถูกคัดลอกครบ LIMIT
-      $('codeChip').title = due ? tr('warn', { n: hitsToday }) : '';
-      $('codeChip').classList.toggle('due', due);
-      $('codeChip').textContent = due ? tr('changeCode') : tr('myCode');
-      $('nTodo').textContent = todo.length;
-      $('nDone').textContent = done.length;
-
-      $('todo').innerHTML = todo.length ? todo.slice(0, lim.todo).map(({ f }) => {
-        const renewed = key(ME, f.name) in DATA.copies; // เคยคัดลอกโค้ดเก่าไปแล้ว
-        return `
-    <div class="row" data-n="${esc(norm(f.name))}">
-      <div class="av">${initial(f.name)}</div>
-      <div class="rm"><div class="rn">${esc(f.name)}${renewed ? ' <span class="new">' + tr('newBadge') + '</span>' : ''}</div><div class="rs">${renewed ? tr('renewedS') : esc(f.code)}</div></div>
-      ${full ? offBtn : `<button class="cp" onclick="copyFriend(this)">${tr('copy')}</button>`}
-    </div>`;
-      }).join('') + moreBtn('todo', todo.length - lim.todo) : `<div class="empty">${friends.length ? tr('allDone') : tr('noFriends')}</div>`;
-
-      $('done').innerHTML = done.length ? done.slice(0, lim.done).map(({ f, t }) => `
-    <div class="row done" data-n="${esc(norm(f.name))}">
-      <div class="av">✓</div>
-      <div class="rm"><div class="rn">${esc(f.name)}</div><div class="rs ok">${tr('copiedH')}${t ? ' · ' + when(t) : ''}</div></div>
-      ${full && !copiedToday(f.name) ? offBtn : `<button class="cp ghost" onclick="copyFriend(this)">${tr('again')}</button>`}
-    </div>`).join('') + moreBtn('done', done.length - lim.done) : '<div class="empty">' + tr('noneCopied') + '</div>';
-    }
-
-    /* ---------- โควต้าช่วยเพื่อน: วันละ DAILY คน (นับตามวันเวลาจีน) ---------- */
-    const DAILY = 7;  // ต่อวันกดคัดลอกได้ 7 คน (เผื่อระบบไม่ทำงาน 2 คน)
-    const HELP = 5;   // แต่ได้คะแนนแค่ 5 คนแรก
-    const localHM = ts => new Date(ts).toLocaleTimeString(LOCALE[LANG], { hour: '2-digit', minute: '2-digit' }); // เวลาตามเครื่องผู้ใช้ (ไทย 23:00, จีน 00:00)
-    const chinaDay = ts => new Date(ts + 8 * 3600e3).toISOString().slice(0, 10); // วันที่ตามเวลาจีน (UTC+8)
-    function nextChinaMidnight() { const d = new Date(Date.now() + 8 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - 8 * 3600e3; }
-    function copiedToday(name) { const t = DATA.copies[key(ME, name)]; return !!t && chinaDay(t) === chinaDay(Date.now()); }
-    function usedToday() { return DATA.users.filter(u => norm(u.name) !== norm(ME) && copiedToday(u.name)).length; }
-    let lastDay = chinaDay(Date.now());
-    function checkDay() { // ข้ามเที่ยงคืนจีน (ไทย 23:00 / จีน 00:00 ตามเวลาเครื่อง) → รีเซ็ตโควต้า + ป้ายเปลี่ยนโค้ด
-      const d = chinaDay(Date.now());
-      if (d === lastDay) return;
-      lastDay = d;
-      if (ME) { render(); toast(tr('newDay'), tr('newDaySub')); }
-    }
-    setInterval(checkDay, 30000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDay(); });
-
-    function copyFriend(btn) {
-      const n = btn.closest('.row').dataset.n;
-      const f = DATA.users.find(u => norm(u.name) === n);
-      if (!f) return;
-      if (usedToday() >= DAILY && !copiedToday(f.name)) { render(); return; } // ครบโควต้าวันนี้แล้ว
-      if (!copyText(f.code)) manual(f.code);
-      const already = copiedToday(f.name), pt = !already && usedToday() < HELP ? 1 : 0; // คนที่ 6-10 ของวัน ไม่นับคะแนน
-      if (DATA.pts) DATA.pts[n] = (DATA.pts[n] || 0) + pt;
-      const now = Date.now();
-      DATA.copies[key(ME, f.name)] = now;
-      DATA.hits[n] = (DATA.hits[n] || 0) + 1;
-      render();
-      const row = document.querySelector('#done .row[data-n="' + CSS.escape(n) + '"]');
-      if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
-      const u = Math.min(usedToday(), DAILY); // บอกโควต้าวันนี้ใน toast เช่น 2/10
-      toast(tr('copiedOf', { n: f.name }), !pt && !already ? tr('toastNoPt', { u: u, n: DAILY, h: HELP }) : tr('toastQuota', { u: u, n: DAILY }) + ' · ' + tr('openApp'));
-      save('ks_data', JSON.stringify(DATA));
-      api('copy', { who: ME, target: f.name, at: now })
-        .then(j => { DATA.copies[key(ME, f.name)] = j.time; save('ks_data', JSON.stringify(DATA)); })
-        .catch(() => { save('ks_queue', JSON.stringify(queue().concat([{ who: ME, target: f.name, t: now }]))); }); // เน็ตหลุด → เก็บไว้ส่งใหม่
-    }
-
-    /* ---------- คัดลอก ---------- */
-    function copyText(t) {
-      const ta = document.createElement('textarea');
-      ta.value = t; ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:absolute;left:-9999px;top:' + (window.pageYOffset || 0) + 'px;font-size:16px';
-      document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0, t.length);
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { }
-      document.body.removeChild(ta);
-      if (window.getSelection) window.getSelection().removeAllRanges();
-      if (!ok && navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => manual(t)); ok = true; }
-      return ok;
-    }
-    function copyKw(b) {
-      if (copyText('小团大战')) { b.textContent = '✓'; setTimeout(() => b.textContent = tr('copy'), 1500); } else manual('小团大战');
-    }
-    function manual(t) { $('manual').value = t; $('modal').classList.add('on'); setTimeout(() => $('manual').select(), 50); }
-    function closeModal() { $('modal').classList.remove('on'); }
-    function toast(title, sub) {
-      $('toastT').textContent = title;
-      $('toast').querySelector('span').textContent = sub || '';
-      $('toast').classList.add('on');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3200);
-    }
-
-    function zoom(img) { $('zoomImg').src = img.src; $('zoom').classList.add('on'); }
-    function goBack() {
-      if ($('zoom').classList.contains('on')) return closeZoom();
-      if (cur === 's-guide') return tab('codes');
-      if (cur === 's-reg') return backFromReg();
-      if (cur === 's-list') changeName();
-    }
-    function closeZoom() { $('zoom').classList.remove('on'); }
-
-    /* ---------- อัปเดตข้อมูล ---------- */
-    async function refresh(click) {
-      if (click) loading(true);
-      dataReady = fetchData();
-      await dataReady;
-      loading(false);
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastRefresh > 20000) refresh(false);
-    });
-
-    /* ---------- เริ่ม ---------- */
-    function setTopH() { document.documentElement.style.setProperty('--top-h', document.querySelector('header.top').offsetHeight + 'px'); }
-    setTopH(); window.addEventListener('resize', setTopH);
-    applyLang();
-    applyQueue();
-    renderMembers();
-    syncLabel(lastRefresh ? 'ok' : 'busy');
-    show('s-name');
-    autoEnter();
-
-    // เก็บหน้าเว็บ รูป และฟอนต์ไว้ในเครื่อง (sw.js) → เปิดครั้งถัดไปเร็วขึ้น
-    // ใช้เฉพาะบนเว็บจริง (https) · บน localhost ปิดไว้ แก้ไฟล์แล้วรีเฟรชเห็นทันที
-    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-    if ('serviceWorker' in navigator) {
-      if (isLocal) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => { });
-      else if (location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
-    }
-
-    /* ---------- โหมดตัวอย่าง (เฉพาะตอนเปิดไฟล์นอก Apps Script) ---------- */
-    function mock(action, p) {
-      return new Promise(res => setTimeout(() => {
-        if (action === 'data') return res({ ok: true, data: DATA });
-        if (action === 'register') {
-          const u = findUser(p.name), now = Date.now();
-          if (u) {
-            (DATA.history[norm(u.name)] = DATA.history[norm(u.name)] || []).push({ code: u.code, at: now, n: DATA.hits[norm(u.name)] || 0 });
-            u.code = p.code; u.upd = now; DATA.hits[norm(u.name)] = 0;
-          } else DATA.users.push({ name: p.name, code: p.code, upd: now });
-          return res({ ok: true, data: DATA });
-        }
-        res({ ok: true, time: Date.now() });
-      }, 300));
-    }
-  </script>
+/* ---------- ดึงยอด (แสดงของที่จำไว้ก่อน แล้วค่อยอัปเดต) ---------- */
+function cached(){try{return JSON.parse(localStorage.getItem('ks_stats'))}catch(e){return null}}
+async function loadStats(){
+ try{const r=await fetch(STATS_URL,{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();
+  try{localStorage.setItem('ks_stats',JSON.stringify(d))}catch(e){}
+  setStats(d);renderMain();}catch(e){}}
+setStats(cached());
+let t0='40',v0='copy';try{t0=localStorage.getItem('ks_mtab')||'40'}catch(e){}
+const H={'#copy':'copy','#schedule':'tl','#scores':'main'};if(H[location.hash])v0=H[location.hash];if(/[?&]me=/.test(location.search))v0='copy';
+applyLang();tab(t0);go(v0);loadStats();
+setInterval(()=>{if(!document.hidden)loadStats()},15*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadStats()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
 </body>
-
 </html>
