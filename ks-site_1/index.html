@@ -595,6 +595,12 @@ header h1{font-size:20px;margin-top:6px}
 .nw-dots small{font-size:11px;color:var(--mut);font-weight:600}
 #d40 .sub{margin-top:14px;margin-bottom:8px}
 #d40 .sub:first-child{margin-top:0}
+.ci2{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-top:1px solid #E8EEF7;padding:9px 4px}
+.ci2 b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci2>span{font-size:11px;color:var(--mut);font-weight:600}
+.ci2:active{background:#F4F7FC}
+.sh-img.no{aspect-ratio:auto;height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#E8F0FC,#D6E4FA);box-shadow:none}
+.sh-img.no img{width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover}
 </style>
 </head>
 <body>
@@ -777,7 +783,7 @@ const MS_ST=['ok','ok','ok','ok','wait','wait','ok','ok','ok','ok'],MS_PT=['+1',
 let LANG=(()=>{try{const l=localStorage.getItem('ks_lang');return I18N[l]?l:'th'}catch(e){return'th'}})();
 const tr=(k,v)=>{let s=(I18N[LANG][k]??I18N.th[k]??k);if(v&&typeof s==='string')for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const META=[
- {id:'group',name:'NexT1DE组合',emoji:'🌊',url:''},
+ {id:'group',name:'NexT1DE组合',emoji:'🌊',url:'https://v.kuaishou.com/Jvy09NWz'},
  {id:'dorn',name:'Dorn',emoji:'🐉',url:'https://v.kuaishou.com/JJ3kY7mV'},
  {id:'thio',name:'Thio',emoji:'🌻',url:'https://v.kuaishou.com/J5nUhFWV'},
  {id:'tao',name:'Tao',emoji:'🐰',url:'https://v.kuaishou.com/nL7QhYFT'},
@@ -831,10 +837,10 @@ function renderMain(){
  $('d25').innerHTML=ACC.slice().sort((x,y)=>y.fol-x.fol).map(a=>`<div class="row">${av(a)}<div class="nm"><b>${nameOf(a)}</b><div class="bar"><i style="width:${a.fol/fx*100}%"></i></div></div><div class="val"><b>${a.fol?k(a.fol):'—'}</b><small>${tr('fol')}</small></div></div>`).join('')+syncL();
  $('a25').innerHTML=actions(tr('goFol'));
  /* 20 */
-  const lat=CLIPS.filter(c=>c.thumb).slice(0,12);
+  const lat=CLIPS.filter(c=>c.thumb).slice(0,20);
  $('d20').innerHTML=(CLIPS.length?'':`<p class="act-h" style="margin:4px 0">${tr('noClips')}</p>`)+(lat.length?`<div class="sub"><span>${tr('latest')}</span><span style="font-weight:600">${tr('tapClip')}</span></div><div class="crow big">${lat.map(c=>ccard(c,ACC.find(a=>a.id===c.acc))).join('')}</div><div class="sub" style="margin-top:12px"><span>${tr('byAcc')}</span></div>`:'')+ACC.map(a=>{const cs=CLIPS.filter(c=>c.acc===a.id);if(!cs.length)return'';const t={like:0,cmt:0,share:0};cs.forEach(c=>{t.like+=c.like;t.cmt+=c.cmt;t.share+=c.share});
   return `<div class="acc"><button onclick="this.parentNode.classList.toggle('open')">${av(a)}<div class="nm"><b>${nameOf(a)}<em class="cnt">${tr('clips',{n:cs.length})}</em></b>${egs(t)}</div><div class="val"><b>${nf(t.like+t.cmt+t.share)}</b><small>${tr('total')}</small></div><span class="chev">${IC.arrow}</span></button>
-  <div class="cl"><div>${cs.some(c=>c.thumb)?`<div class="crow">${cs.map(c=>c.thumb?ccard(c):'').join('')}</div>`:''}${cs.filter(c=>!c.thumb).map(c=>`<div class="ci"><b><span class="newb">${tr('newB')}</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)} ›</a>`:esc(c.title)}</b><span>${cdate(c.date)}</span>${egs(c)}</div>`).join('')}</div></div></div>`}).join('')+syncL();
+  <div class="cl"><div>${cs.some(c=>c.thumb)?`<div class="crow">${cs.map(c=>c.thumb?ccard(c):'').join('')}</div>`:''}${cs.filter(c=>!c.thumb).map(c=>`<button class="ci ci2" onclick="openClip(${CLIPS.indexOf(c)})"><b>${esc(c.title)}</b><span>${cdate(c.date)}</span>${egs(c)}</button>`).join('')}</div></div></div>`}).join('')+syncL();
  $('a20').innerHTML=actions(tr('goEng'));
  /* 15 */
  $('mlist').innerHTML=tr('m').map((n,i)=>{const sub=tr('msub')[i];return `<div class="mi ${MS_ST[i]}${i===1?' hl':''}"><span class="st">${IC[MS_ST[i]]}</span><span class="mn"><i class="no">${i+1}.</i>${n}${sub?`<em class="ms-${MS_ST[i]}">${sub}</em>`:''}${i===1?`<em class="ms-cp" onclick="go('copy')">${tr('useCopy')} ›</em>`:''}</span><b class="disp">${MS_PT[i]}</b></div>`}).join('');
@@ -850,7 +856,7 @@ function openClip(i){const c=CLIPS[i];if(!c)return;CUR_CLIP=i;const a=ACC.find(x
  const link=c.url||a.url;
  $('shBody').innerHTML=`<div class="sh-top"><img src="images/av/${a.id}.jpg" alt=""><div><b>${esc(nameOf(a))}</b><small>${cdate(c.date)} · ${tr('clipN',{n:mine.length-pos,t:mine.length})}</small></div><button class="sh-x" onclick="closeClip()" aria-label="${tr('close')}">✕</button></div>
  <div class="sh-media"><button class="sh-nav l" ${pos<mine.length-1?`onclick="openClip(${CLIPS.indexOf(mine[pos+1])})"`:'disabled'} aria-label="prev">‹</button>
-  <div class="sh-img" style="background-image:url('${esc(c.thumb)}')"></div>
+  ${c.thumb?`<div class="sh-img" style="background-image:url('${esc(c.thumb)}')"></div>`:`<div class="sh-img no"><img src="images/av/${a.id}.jpg" alt=""></div>`}
   <button class="sh-nav r" ${pos>0?`onclick="openClip(${CLIPS.indexOf(mine[pos-1])})"`:'disabled'} aria-label="next">›</button></div>
  <p class="sh-cap">${esc(c.title)}</p>
  <div class="sh-stats">${st('like',c.like,tr('like'),'l')}${st('cmt',c.cmt,tr('cmt'),'c')}${st('share',c.share,tr('share'),'s')}${st('star',c.fav,tr('fav'),'f')}</div>
