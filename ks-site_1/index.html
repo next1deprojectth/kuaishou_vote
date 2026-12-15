@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ซัพพอร์ต NexT1DE บน Kuaishou</title>
 <meta name="theme-color" content="#3B82F6">
@@ -892,6 +893,32 @@ header h1{font-size:20px;margin-top:6px}
 
 .credit{text-align:center;font-size:11.5px;font-weight:600;color:#8A98B0;margin:6px 0 0;letter-spacing:.2px}
 .credit b{color:var(--pd);font-weight:800}
+:root{color-scheme:only light}
+html,body{forced-color-adjust:none}
+
+/* บอกเบราว์เซอร์ว่าเว็บนี้ "รองรับ" โหมดมืดเอง (แต่ใช้สีสว่างเหมือนเดิม) → Samsung Internet / Chrome จะไม่บังคับกลับสีให้มืด */
+@media (prefers-color-scheme: dark){
+ :root{color-scheme:only light}
+ html{background:#F3F6FB}
+}
+.phint{margin:0 2px 6px;padding:6px 10px;border-radius:10px;background:#FFF6F8;color:#B4405F;font-size:11.5px;font-weight:600}
+.phint b{color:#C4365C}
+/* v37: ไฮไลต์ต่ำกว่าเฉลี่ยแบบเรียบ */
+#d40 .row.go.low{background:#F6F9FD;box-shadow:none}
+#d40 .row.go.low .l40 b.v40{color:#C4365C}
+#d40 .row.go.low .bar i{background:#EBA3B6}
+.phint{display:flex;align-items:center;gap:6px;margin:-2px 2px 4px;padding:0;background:none;color:#8A98B0;font-size:11px;font-weight:600}
+.phint i{width:14px;height:5px;border-radius:3px;background:#EBA3B6;flex:none}
+/* v38: ต่ำกว่าเฉลี่ย = แดง + บอกว่าขาดเท่าไร */
+#d40 .row.go.low .l40 b.v40{color:#DC2626}
+#d40 .row.go.low .bar i{background:#EF4444}
+#d40 .gap{font-style:normal;margin-left:6px;font-size:10.5px;font-weight:800;color:#fff;background:#EF4444;border-radius:6px;padding:0 6px;white-space:nowrap}
+.phint{color:#B91C1C}
+.phint b{color:#DC2626}
+.phint i{background:#EF4444}
+#d40 .gap{grid-column:2;grid-row:2;align-self:center;justify-self:end;margin:3px 0 0 6px;background:none;color:#DC2626;padding:0;font-size:10.5px}
+#d40 .row.go .l40 b.v40{text-align:right;justify-self:end}
+#d40 .row.go.grp .nm{grid-template-columns:minmax(0,1fr) auto}
 </style>
 </head>
 <body>
@@ -1010,7 +1037,7 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
  zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
  zn:'ยอดดูรวมเท่ากัน แต่ดูครบ 7 คน <b>คะแนนสูงกว่าเกือบ 2 เท่า</b>',
- now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'เฉลี่ยแอคสมาชิก',lowest:'ยอดน้อยสุด',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
+ now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'เฉลี่ยแอคสมาชิก',lowest:'ยอดน้อยสุด',belowAvg:'ต่ำกว่าเฉลี่ย',gapTo:'ขาด {n}',pushHint:'<i></i><b>สีแดง = ยอดต่ำกว่าเฉลี่ย</b> ช่วยดันให้ถึงเส้นกัน',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
  hint40:'แตะเพื่อเปิดโปรไฟล์ แล้วดูคลิปให้ครบทุกคน',helpFirst:'ช่วยก่อน',
  lead25:'ติดตาม<b>ให้ครบทุกคน</b>',before:'ก่อนกิจกรรม',nowW:'ตอนนี้',added:'ส่วนที่เพิ่ม',gnote:'ส่วนที่<b>เพิ่มขึ้น</b><br>คือคะแนน',
  eight:'',now25:'ผู้ติดตาม',act25:'ไปติดตาม',act25b:'ยอดผู้ติดตาม · กดติดตามทุกแอค',fol:'ผู้ติดตาม',hint25:'แตะเพื่อเปิดโปรไฟล์ แล้วกดติดตามในแอป',
@@ -1031,7 +1058,7 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
  zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
  zn:'Same total views, but watching all 7 <b>scores almost 2×</b>',
- now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Member average',lowest:'Lowest',avgLine:'Member average',
+ now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Member average',lowest:'Lowest',belowAvg:'Below avg',gapTo:'{n} short',pushHint:'<i></i><b>Red = below average</b> · help them reach the line',avgLine:'Member average',
  hint40:'Tap to open a profile and watch everyone’s clips',helpFirst:'Help first',
  lead25:'Follow <b>everyone</b>',before:'Before',nowW:'Now',added:'Gained',gnote:'The <b>gain</b><br>is the score',
  eight:'',now25:'Followers',act25:'Follow',act25b:'Followers · follow every account',fol:'followers',hint25:'Tap to open a profile, then follow in the app',
@@ -1052,7 +1079,7 @@ zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+
  lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
  zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
  zn:'总播放相同，但7人都看 <b>得分高近2倍</b>',
- now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'成员号平均',lowest:'最低',avgLine:'成员平均线',
+ now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'成员号平均',lowest:'最低',belowAvg:'低于平均',gapTo:'差 {n}',pushHint:'<i></i><b>红色 = 低于平均</b> · 帮忙冲到平均线',avgLine:'成员平均线',
  hint40:'点击打开主页，每位成员的视频都要看',helpFirst:'先帮这位',
  lead25:'<b>关注每个账号</b>',before:'活动前',nowW:'现在',added:'新增',gnote:'<b>新增</b>部分<br>就是得分',
  eight:'',now25:'粉丝',act25:'去关注',act25b:'粉丝数 · 关注每个账号',fol:'粉丝',hint25:'点击打开主页，在快手里关注',
@@ -1117,9 +1144,9 @@ function renderMain(){
  const hasV=M.some(a=>a.views)||G.views,LS={};CLIPS.forEach(c=>LS[c.acc]=(LS[c.acc]||0)+c.like);
  const vv=a=>hasV?(a.views||0):(LS[a.id]||0),unit=tr(hasV?'views':'likeSum');
  const avgV=Math.round(M.reduce((x,a)=>x+vv(a),0)/M.length),minV=Math.min(...M.map(vv)),mx=Math.max(1,...M.map(vv)),low=minV<mx?M.find(a=>vv(a)===minV):null;
- const r40=(a,isG)=>`<a class="row go${!isG&&low&&a===low?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}<small class="cn">${tr('clips',{n:a.clips||0})}</small>${!isG&&low&&a===low?`<em class="low-t">${tr('lowest')}</em>`:''}</b><b class="v40">${vv(a)?nf(vv(a)):'—'}${hasV?`<small> ${unit}</small>`:''}</b></div>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div><span class="gopill">${tr('goClip')} ›</span></a>`;
+ const r40=(a,isG)=>`<a class="row go${isG?' grp':''}${!isG&&vv(a)<avgV?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}<small class="cn">${tr('clips',{n:a.clips||0})}</small></b><b class="v40">${vv(a)?nf(vv(a)):'—'}${hasV?`<small> ${unit}</small>`:''}</b></div>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div><span class="gopill">${tr('goClip')} ›</span></a>`;
  $('d40').innerHTML=syncL()+`<div class="sub"><span>${tr('grp')} · 60%</span></div>${r40(G,true)}
- <div class="sub"><span>${tr('mem')} · 40%</span><span>${tr('avgNow')} <b>${nf(avgV)}</b> <i class="avgk"></i></span></div>
+ <div class="sub"><span>${tr('mem')} · 40%</span><span>${tr('avgNow')} <b>${nf(avgV)}</b> <i class="avgk"></i></span></div><p class="phint">${tr('pushHint')}</p>
  ${M.map(a=>r40(a)).join('')}`;
  /* 25 */
  const fx=Math.max(1,...ACC.map(a=>a.fol));
