@@ -348,9 +348,10 @@ header h1{margin-top:10px;font-size:23px}
 
 /* ===== v24: ลอย / ยุบ / ติดจอ ===== */
 .app{padding-bottom:110px}
-.bnav{left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:436px;border-radius:26px;padding:6px;
+.bnav{left:50%;bottom:max(8px,calc(env(safe-area-inset-bottom) - 14px));transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s;width:calc(100% - 24px);max-width:436px;border-radius:26px;padding:6px;
  box-shadow:0 12px 32px rgba(30,60,130,.22),0 2px 6px rgba(30,60,130,.08);background:rgba(255,255,255,.94)}
 .bnav button{border-radius:20px}
+.bnav.hide{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
 .bnav button.on::before{display:none}
 /* score bar: mini when stuck */
 .sbar{transition:padding .2s,border-radius .2s}
@@ -601,6 +602,274 @@ header h1{font-size:20px;margin-top:6px}
 .ci2:active{background:#F4F7FC}
 .sh-img.no{aspect-ratio:auto;height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#E8F0FC,#D6E4FA);box-shadow:none}
 .sh-img.no img{width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+
+/* ===== v25: แท็บ 100 คะแนน / 60-40 / แถว 40 / sync ===== */
+.sbar.v25{padding:10px 10px 10px}
+.sbar.v25 .cap2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 7px;font-size:12px;color:var(--mut);font-weight:600}
+.sbar.v25 .cap2 b{color:var(--ink);font-weight:800}
+.sbar.v25 .hint2{display:flex;align-items:center;gap:3px;color:var(--p);font-weight:700;font-size:11px}
+.sbar.v25 .hint2 svg{width:14px;height:14px}
+.sbar.v25 .seg{position:relative;display:flex;gap:3px;padding:3px;border-radius:14px;background:#E3ECFA}
+.sbar.v25 .seg .knob{display:none}
+.sbar.v25 .seg button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;height:44px;border-radius:11px;background:#fff;color:#5B6B85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1;box-shadow:none;border:0;transform:none;transition:background .2s,color .2s}
+.sbar.v25 .seg button b{font-size:18px;color:var(--p);background:none;padding:0;border-radius:0;box-shadow:none;width:auto;height:auto}
+.sbar.v25 .seg button small{display:block;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 3px}
+.sbar.v25 .seg button.on{background:var(--p);color:#fff;box-shadow:0 3px 8px rgba(59,130,246,.35)}
+.sbar.v25 .seg button.on b{color:#FFE36A}
+.sbar.v25 .seg button.h5.on{background:#7E8FAD;box-shadow:none}
+.sbar.v25 .seg button:active{transform:scale(.97)}
+.sbar.v25.mini{padding:6px 8px}
+.sbar.v25.mini .seg button{height:36px;flex-direction:row;gap:5px}
+.sbar.v25.mini .seg button b{font-size:15px}
+.sbar.v25.mini .seg button:not(.on) small{display:none}
+/* 60/40 */
+.sp2{margin-top:10px}
+.sp2-bar{display:flex;gap:3px;height:50px;padding:3px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #CFE1FD}
+.sp2-bar>div{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:0 12px;border-radius:11px;overflow:hidden}
+.sp2-bar b{font-size:19px;line-height:1}
+.sp2-bar span{font-size:11px;font-weight:800;line-height:1.1;white-space:nowrap}
+.sp2-bar .g{flex:60;background:var(--p);color:#fff}
+.sp2-bar .g b{color:#FFE36A}
+.sp2-bar .m{flex:40;background:#EAF2FE;color:var(--pd)}
+.sp2-bar .m b{color:var(--p)}
+.sp2-bar .m7{position:absolute;right:9px;top:50%;margin-top:-9px;width:26%;height:18px;display:flex;gap:2px;align-items:flex-end}
+.sp2-bar .m7 i{flex:1;height:100%;border-radius:2px;background:#9DBEF5}
+.sp2-bar .m7 i:nth-child(2n){height:70%}.sp2-bar .m7 i:nth-child(3n){height:85%}
+.sp2-bar .g b,.sp2-bar .g span{margin-top:0}
+.sp2-pt{display:flex;justify-content:flex-end;margin:5px 0 6px}
+.sp2-pt span{position:relative;width:100%;text-align:right;padding-right:4px;font-size:11px;font-weight:700;color:var(--pd);line-height:1.35;padding-top:8px}
+.sp2-pt span::before{content:'';position:absolute;top:0;right:20%;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom:6px solid #9DBEF5}
+.sp2+.zoom{border-top:2px solid #CFE1FD;border-radius:16px}
+/* แถว 40 กะทัดรัด */
+#d40 .row.go{padding:5px 8px;gap:8px;margin-top:4px;min-height:0}
+#d40 .row.go .av{width:30px;height:30px}
+#d40 .row.go .nm{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:6px}
+#d40 .row.go .l40{display:contents}
+#d40 .row.go .l40 b:first-child{font-size:13.5px}
+#d40 .row.go .l40 b.v40{font-size:14.5px;grid-column:2;grid-row:1}
+#d40 .row.go .cn{font-size:10.5px;font-weight:600;color:var(--mut);margin-left:6px}
+#d40 .row.go{padding:6px 8px}
+#d40 .row.go .l40 b:first-child{display:flex;align-items:baseline;min-width:0}
+#d40 .row.go .bar{grid-column:1/-1;height:5px;margin-top:3px}
+#d40 .row.go .gopill{font-size:11px;padding:5px 9px}
+#d40 .sub{margin-top:10px;margin-bottom:4px}
+#d40 .sub:first-of-type{margin-top:0}
+/* sync banner */
+.sync2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 10px;padding:7px 10px;border-radius:12px;background:#EAF2FE;color:var(--pd);font-size:11.5px;font-weight:600}
+.sync2 svg{width:15px;height:15px;flex:none}
+.sync2 b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.sync2.none{background:#F2F5FA;color:var(--mut)}
+
+/* v26: กติกา 40 */
+.r40{margin-top:12px}
+.r40-lbl{display:flex;gap:4px;margin:0 2px 5px}
+.r40-lbl>div{display:flex;align-items:baseline;gap:6px}
+.r40-lbl .g{flex:60}.r40-lbl .m{flex:40;justify-content:flex-end}
+.r40-lbl span{font-size:12px;font-weight:700;color:var(--mut)}
+.r40-lbl b{font-size:20px;line-height:1;color:var(--p)}
+.r40-lbl .m b{color:#6C9EEB}
+.r40-bar{display:flex;gap:4px;height:12px}
+.r40-bar .g{flex:60;border-radius:6px 2px 2px 6px;background:linear-gradient(90deg,#5B9BFA,var(--p))}
+.r40-bar .m{flex:40;display:flex;gap:2px}
+.r40-bar .m i{flex:1;background:#A9C8FA;border-radius:2px}
+.r40-bar .m i:last-child{border-radius:2px 6px 6px 2px}
+.r40-pn{position:relative;margin-top:12px;padding:10px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(40,80,160,.07)}
+.r40-pn::before{content:'';position:absolute;top:-7px;right:20%;width:14px;height:14px;margin-right:-7px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.r40-hd{position:relative;margin:0 0 9px;text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.r40-hd span:first-child{font-weight:800;color:#6C9EEB}
+.r40-hd b{color:var(--ink)}
+.r40-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r40-2 .c{border-radius:12px;padding:8px 9px 7px;background:#F5F7FB}
+.r40-2 .ch{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.r40-2 .ch b{font-size:12.5px;font-weight:800;color:#64748B}
+.r40-2 .ch em{font-style:normal;font-size:10px;font-weight:800;border-radius:999px;padding:1px 8px;color:#64748B;background:#E5EAF2}
+.r40-2 .good{background:#EEF5FF;box-shadow:inset 0 0 0 1.5px #A9C8FA}
+.r40-2 .good .ch b{color:var(--pd)}
+.r40-2 .good .ch em{color:#fff;background:var(--p)}
+.r40-2 .bars{height:40px;margin:8px 0 5px;gap:3px;border-bottom:1.5px solid #DCE3EE}
+.r40-2 .bars i{border-radius:3px 3px 0 0}
+.r40-2 .bad .bars i{background:#DCE3EE}.r40-2 .bad .bars i:first-child{background:#9AA8BF}
+.r40-2 .good .bars i{background:#7FB2F8}
+.r40-2 .bad .bars .line{border-color:#9AA8BF}.r40-2 .good .bars .line{border-color:var(--pd)}
+.r40-2 .cf{font-size:11px;color:var(--mut);text-align:center}
+.r40-2 .cf b{font-size:15px;margin-left:2px}
+.r40-2 .bad .cf b{color:#64748B}.r40-2 .good .cf b{color:var(--p)}
+
+/* v27: กติกา 40 แบบรูปสมาชิก */
+.q40{margin-top:12px}
+.q40-t{display:flex;gap:6px}
+.q40-t>div{position:relative;display:flex;align-items:center;gap:8px;border-radius:16px;padding:9px 10px;min-width:0}
+.q40-t .g{flex:60;background:linear-gradient(135deg,#5EA2FF,#2F6FEB);color:#fff;box-shadow:0 6px 14px rgba(47,111,235,.28)}
+.q40-t .m{flex:40;flex-direction:column;align-items:flex-start;gap:5px;background:#fff;box-shadow:inset 0 0 0 1.5px #BFD5F8}
+.q40-t span{display:block;font-size:11.5px;font-weight:700;opacity:.9;white-space:nowrap}
+.q40-t b{display:block;font-size:24px;line-height:1.05}
+.q40-t .g b{color:#FFE36A}
+.q40-t .m span{color:var(--mut)}.q40-t .m b{color:var(--p)}
+.q40-t .m>div:last-child{display:flex;align-items:baseline;gap:6px}
+.q40-t .m>div:last-child b{font-size:20px}
+.ga{width:44px;height:44px;border-radius:50%;border:2.5px solid #fff;object-fit:cover;flex:none;background:#fff}
+.ms{display:flex}
+.ms img{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;margin-left:-6px;background:#E3ECFA}
+.ms img:first-child{margin-left:0}
+.q40-n{margin:9px 2px 7px;text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.q40-n b{color:var(--pd)}
+.q40-c{display:flex;flex-direction:column;gap:8px;padding:10px 8px 8px;border-radius:16px;background:#fff}
+.q40-c .r{position:relative;display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:#F5F7FB}
+.q40-c .lb{font-size:12px;font-weight:800;color:#64748B}
+.q40-c .ms img{width:24px;height:24px;margin-left:-5px}
+.q40-c .ms img:first-child{margin-left:0}
+.q40-c .one img:not(:first-child){filter:grayscale(1);opacity:.3}
+.q40-c .v{display:flex;align-items:baseline;gap:4px}
+.q40-c .v small{font-size:10.5px;color:var(--mut);font-weight:600}
+.q40-c .v b{font-size:18px;color:#94A3B8}
+.q40-c .good{background:#EEF5FF;box-shadow:inset 0 0 0 1.5px #A9C8FA}
+.q40-c .good .lb{color:var(--pd)}
+.q40-c .good .v b{color:var(--p)}
+.q40-c .good em{position:absolute;top:-8px;right:10px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--p);border-radius:999px;padding:1px 8px}
+
+/* v28: หน้าเดียวเลื่อนยาว + หัวข้อใหญ่ */
+.view .pane{display:block!important;animation:none!important;scroll-margin-top:62px}
+.view .pane+.pane{margin-top:30px;padding-top:22px;border-top:2px dashed #D3DFF2}
+.ph{display:flex;align-items:center;gap:12px;margin:2px 2px 14px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#4C8DF6,#2F6FEB);color:#fff;box-shadow:0 8px 18px rgba(47,111,235,.25)}
+.ph .pn{flex:none;width:52px;height:52px;border-radius:15px;background:#fff;color:var(--p);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ph .pn b{font-size:24px}.ph .pn i{font-style:normal;font-size:9.5px;font-weight:800;margin-top:2px;opacity:.8}
+.ph>div{flex:1;min-width:0}
+.ph small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.ph h2{margin:0;font-size:21px;font-weight:800;line-height:1.2}
+.ph em{flex:none;font-style:normal;font-size:26px;color:#FFE36A;line-height:1}
+.ph em i{font-style:normal;font-size:13px;color:#fff;opacity:.8}
+#p15 .ph{background:linear-gradient(135deg,#94A5C2,#6F82A3);box-shadow:0 8px 18px rgba(80,100,140,.22)}
+#p15 .ph .pn{color:#6F82A3}
+
+/* v29: pie + กราฟดูครบ */
+.q41{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.q41>div{background:#fff;border-radius:14px;padding:9px}
+.pie{display:flex;align-items:center;gap:8px}
+.dn{width:64px;height:64px;flex:none}
+.dn-t{font:800 9px 'Prompt','Noto Sans Thai',sans-serif;fill:var(--ink)}
+.dn-s{font:700 3.6px 'Noto Sans Thai',sans-serif;fill:#8A98B0}
+.pie ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;min-width:0}
+.pie li{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#5B6B85;white-space:nowrap}
+.pie li i{width:9px;height:9px;border-radius:3px;flex:none}
+.pie li i.g{background:#3B82F6}.pie li i.m{background:#A9C8FA}
+.pie li b{margin-left:auto;padding-left:4px;color:var(--ink);font-size:12px}
+.pie li.d7{padding-left:13px;font-size:9.5px;white-space:normal;line-height:1.25;font-weight:600;color:var(--p)}
+.eq-h{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px}
+.eq-h b{font-size:11.5px;color:var(--pd)}
+.eq-h em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--p);border-radius:999px;padding:0 7px}
+.eq-c{position:relative;display:flex;gap:3px;align-items:flex-end;height:58px}
+.eq-c span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.eq-c span i{display:block;width:100%;height:32px;border-radius:4px 4px 2px 2px;background:#7FB2F8}
+.eq-c span img{width:15px;height:15px;border-radius:50%;object-fit:cover;border:1px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.eq-c s{position:absolute;left:-2px;right:-2px;bottom:51px;border-top:2px dashed var(--pd)}
+
+/* v30: หัวข้อเต็มจอ โทนขาว */
+.view .pane+.pane{border-top:0;padding-top:0;margin-top:26px}
+.ph{margin:0 -12px 14px;padding:14px 18px;border-radius:0;background:#fff;color:var(--ink);box-shadow:0 1px 0 #E3ECFA,0 -1px 0 #E3ECFA;gap:14px}
+.ph .pn{width:auto;height:auto;background:none;border-radius:0;flex-direction:row;align-items:baseline;gap:3px;color:var(--p)}
+.ph .pn b{font-size:34px}
+.ph .pn i{font-size:12px;color:var(--mut);opacity:1}
+.ph>div{padding-left:14px;border-left:2px solid #E3ECFA}
+.ph small{color:var(--mut);opacity:1}
+.ph h2{font-size:22px;color:var(--ink)}
+#p15 .ph{background:#fff;box-shadow:0 1px 0 #E3ECFA,0 -1px 0 #E3ECFA}
+#p15 .ph .pn{color:#7E8FAD}
+#d25 .row.go{padding:5px 8px;gap:8px;margin-top:4px;min-height:0}
+#d25 .row.go .av{width:30px;height:30px}
+#d25 .row.go .nm{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:6px}
+#d25 .row.go .l40{display:contents}
+#d25 .row.go .l40 b:first-child{font-size:13.5px}
+#d25 .row.go .l40 b.v40{font-size:14.5px;grid-column:2;grid-row:1}
+#d25 .row.go .cn{font-size:10.5px;font-weight:600;color:var(--mut);margin-left:6px}
+#d25 .row.go{padding:6px 8px}
+#d25 .row.go .l40 b:first-child{display:flex;align-items:baseline;min-width:0}
+#d25 .row.go .bar{grid-column:1/-1;height:5px;margin-top:3px}
+#d25 .row.go .gopill{font-size:11px;padding:5px 9px}
+#d25 .l40 b.v40 small{font-size:10px;font-weight:600;color:var(--mut)}
+
+/* v31: แถบคะแนนติดบนตลอด (ไม่มีกล่องใหญ่) + หัวข้อสีเหลือง */
+.sbar.mbar{display:none!important}
+.sbar.v25{position:sticky;top:0;z-index:25;margin:0 0 14px!important;border-radius:0 0 18px 18px;padding:7px 8px 8px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(40,80,160,.10)}
+.sbar.v25 .cap2{display:none}
+.sbar.v25 .seg button{height:40px;flex-direction:row;align-items:center;justify-content:center;gap:3px;padding:0;min-width:68px;flex-basis:0}
+.sbar.v25 .seg button b{line-height:1}
+.sbar.v25 .seg button b{font-size:18px}
+.sbar.v25 .seg button small{font-size:10px;padding:0;overflow:visible}
+.ph{background:linear-gradient(180deg,#FFF6CC,#FFEFA8);box-shadow:0 1px 0 #F3DE8A,0 -1px 0 #F3DE8A}
+.ph>div{border-left-color:#F0D97A}
+.ph small{color:#8A6D12}
+.ph .pn i{color:#8A6D12}
+#p15 .ph{background:linear-gradient(180deg,#FFF6CC,#FFEFA8);box-shadow:0 1px 0 #F3DE8A,0 -1px 0 #F3DE8A}
+
+/* v32: แถบ 100 คะแนนแบบ timeline (ไม่มีกล่อง) + แถบเล็กติดบน */
+.sbar.tl{position:static;margin:4px 2px 16px!important;padding:0 4px;background:none;box-shadow:none;border-radius:0}
+.tl-cap{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:12.5px;color:var(--ink)}
+.tl-cap b{font-weight:800}
+.tl-cap .hint2{display:flex;align-items:center;gap:3px;color:var(--p);font-weight:700;font-size:11px}
+.tl-cap .hint2 svg{width:14px;height:14px}
+.sbar.tl .seg{display:flex;gap:3px;padding:0;background:none;border-radius:0}
+.sbar.tl .seg button{all:unset;box-sizing:border-box;cursor:pointer;min-width:58px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:#8A98B0}
+.sbar.tl .ln{position:relative;display:block;width:100%;height:8px;border-radius:2px;background:#D4E1F5;margin-bottom:5px;transition:background .2s}
+.sbar.tl .seg button:first-child .ln{border-radius:6px 2px 2px 6px}
+.sbar.tl .seg button:last-child .ln{border-radius:2px 6px 6px 2px}
+.sbar.tl .ln::before{content:'';position:absolute;left:-1px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2.5px solid #D4E1F5;box-sizing:border-box;transition:border-color .2s}
+.sbar.tl .seg button:first-child .ln::before{display:none}
+.sbar.tl .nu{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+.sbar.tl .nu b{font-size:19px;line-height:1;color:#9AAAC4;transition:color .2s}
+.sbar.tl .nu small{font-size:9.5px;font-weight:700}
+.sbar.tl .lb{font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sbar.tl .seg button.on{color:var(--pd)}
+.sbar.tl .seg button.on .ln{background:var(--p)}
+.sbar.tl .seg button.on .ln::before{border-color:var(--p)}
+.sbar.tl .seg button.on .nu b{color:var(--p)}
+.sbar.tl .seg button.h5.on .ln{background:#7E8FAD}.sbar.tl .seg button.h5.on .nu b{color:#7E8FAD}
+.tl-end{display:none}
+.mbar2{position:fixed;top:0;left:50%;z-index:30;width:100%;max-width:460px;box-sizing:border-box;padding:6px 8px 7px;border-radius:0 0 18px 18px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(40,80,160,.12);transform:translate(-50%,-115%);transition:transform .22s ease;pointer-events:none}
+.mbar2.show{transform:translate(-50%,0);pointer-events:auto}
+.mbar2 .seg{display:flex;gap:3px;padding:3px;border-radius:13px;background:#E3ECFA}
+.mbar2 .seg button{all:unset;box-sizing:border-box;cursor:pointer;min-width:62px;height:36px;border-radius:10px;background:#fff;color:#5B6B85;display:flex;align-items:center;justify-content:center;gap:3px}
+.mbar2 .seg button b{font-size:16px;color:var(--p);line-height:1}
+.mbar2 .seg button small{font-size:9.5px;font-weight:700}
+.mbar2 .seg button.on{background:var(--p);color:#fff}
+.mbar2 .seg button.on b{color:#FFE36A}
+.mbar2 .seg button.h5.on{background:#7E8FAD}
+@media (prefers-reduced-motion:reduce){.mbar2{transition:none}}
+
+/* v33: reset ตัวเลข + H5 ฟ้า + หัวข้อเหลืองมีมิติ */
+.sbar.tl .nu b,.mbar2 .seg button b{background:none!important;padding:0!important;margin:0!important;width:auto!important;height:auto!important;min-width:0!important;border-radius:0!important;box-shadow:none!important;display:inline!important}
+.sbar.tl .seg button.h5.on .ln{background:var(--p)}.sbar.tl .seg button.h5.on .nu b{color:var(--p)}
+.mbar2 .seg button.h5.on{background:var(--p)}
+.mbar2 .seg button small{margin-left:2px}
+#p15 .ph .pn{color:var(--p)}
+.ph,#p15 .ph{position:relative;overflow:hidden;
+ background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 55%),linear-gradient(135deg,#FFF1A6 0%,#FFE17A 55%,#FFD24D 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(214,158,0,.25),0 8px 18px rgba(214,158,0,.22)}
+.ph::after{content:attr(data-n);position:absolute;right:-6px;bottom:-26px;font:italic 900 108px/1 'Prompt','Noto Sans Thai',sans-serif;color:#fff;opacity:.35;letter-spacing:-4px;pointer-events:none}
+.ph::before{content:'';position:absolute;right:92px;top:12px;width:10px;height:10px;background:#fff;opacity:.9;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);box-shadow:none;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
+.ph>*{position:relative;z-index:1}
+.ph .pn b{text-shadow:0 2px 0 #fff,0 0 10px rgba(255,255,255,.7)}
+.ph>div{border-left-color:rgba(176,124,0,.25)}
+.ph small,.ph .pn i{color:#8A6100}
+.ph h2{color:#1B2740;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+.mbar2 .seg button{flex-direction:row!important;white-space:nowrap;border:0!important;box-shadow:none!important;transform:none!important}
+.mbar2 .seg button.on,.mbar2 .seg button.h5.on{background:var(--p)!important;color:#fff!important}
+
+.eq-c{height:58px}
+.eq-c s{z-index:2;left:-3px;right:-3px;border-top:2px dashed #1E4FBF}
+.eq-c span i{transition:none}
+.eq-h .lg{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#1E4FBF}
+.eq-h .lg i{width:16px;border-top:2px dashed #1E4FBF}
+
+/* v34: แถบ timeline พื้นขาว เต็มกว้าง กะทัดรัด */
+.sbar.tl{margin:-14px 0 14px!important;padding:20px 14px 10px;background:#fff;box-shadow:0 4px 12px rgba(40,80,160,.06)}
+.tl-cap{margin-bottom:7px;font-size:11.5px}
+.sbar.tl .ln{height:6px;margin-bottom:4px}
+.sbar.tl .ln::before{width:10px;height:10px;margin-top:-5px;border-width:2px}
+.sbar.tl .seg button{gap:1px}
+.sbar.tl .nu b{font-size:16px}
+.sbar.tl .nu small{font-size:9px}
+.sbar.tl .lb{font-size:10px}
 </style>
 </head>
 <body>
@@ -615,46 +884,43 @@ header h1{font-size:20px;margin-top:6px}
 
   <!-- ========== คะแนนทั้งหมด ========== -->
   <div id="vMain">
-    <nav class="sbar">
-      <div class="cap"><span data-i="cap"></span><span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.5l1 1.2"/></svg><span data-i="tapHint"></span></span></div>
-      <div class="seg"><button data-t="40" onclick="tab('40')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><small data-i="s40"></small><b class="disp">40<u data-i="pt"></u></b></button><button data-t="25" onclick="tab('25')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></span><small data-i="s25"></small><b class="disp">25<u data-i="pt"></u></b></button><button data-t="20" onclick="tab('20')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><small data-i="s20"></small><b class="disp">20<u data-i="pt"></u></b></button><button data-t="15" class="h5" onclick="tab('15')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></span><small>H5</small><b class="disp">15<u data-i="pt"></u></b></button></div>
-      <div class="scale"><i data-t="40" style="flex:40"></i><i data-t="25" style="flex:25"></i><i data-t="20" style="flex:20"></i><i data-t="15" class="h5" style="flex:15"></i></div>
-      <div class="scl"><span>0</span><span id="sclT"></span><span>100</span></div>
+    <nav class="sbar tl">
+      <div class="tl-cap"><span><b data-i="cap"></b></span><span class="hint2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.5l1 1.2"/></svg><span data-i="tapHint"></span></span></div>
+      <div class="seg tlseg"><button data-t="40" class="" style="flex:40 1 0" onclick="tab('40')"><i class="ln"></i><span class="nu"><b class="disp">40</b><small data-i="pt"></small></span><span class="lb" data-i="s40"></span></button><button data-t="25" class="" style="flex:25 1 0" onclick="tab('25')"><i class="ln"></i><span class="nu"><b class="disp">25</b><small data-i="pt"></small></span><span class="lb" data-i="s25"></span></button><button data-t="20" class="" style="flex:20 1 0" onclick="tab('20')"><i class="ln"></i><span class="nu"><b class="disp">20</b><small data-i="pt"></small></span><span class="lb" data-i="s20"></span></button><button data-t="15" class="h5" style="flex:15 1 0" onclick="tab('15')"><i class="ln"></i><span class="nu"><b class="disp">15</b><small data-i="pt"></small></span><span class="lb" data-i="s15h"></span></button></div>
+      <div class="tl-end"><span>0</span><span>100</span></div>
+      <span id="sclT" hidden></span>
     </nav>
 
     <div class="view">
       <!-- 40 -->
-      <div class="pane" id="p40">
+      <section class="pane" id="p40"><div class="ph" data-n="40"><span class="pn"><b class="disp">40</b><i data-i="pt"></i></span><div><small data-i="part1"></small><h2 data-i="s40"></h2></div></div>
         <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
           <div class="card soft">
             <div class="vis-h"><span class="vi">▶</span><span data-h="lead40"></span><span class="ofc" data-h="of40"></span></div>
-            <div class="split"><div class="g"><span data-i="grp"></span><span>60%</span></div><div class="m"><span data-i="mem"></span><span>40%</span></div></div>
-            <svg class="funnel" viewBox="0 0 100 20" preserveAspectRatio="none"><polygon points="60,0 100,0 100,20 0,20" fill="#CFE1FD"/></svg>
-            <div class="zoom">
-              <div class="dd2">
-                <div class="ac bad"><div class="tag">✕ <span data-i="dont"></span></div><div class="ah" data-i="one"></div><div class="bars" data-v="100,8,8,8,8,8,8"></div><div class="af"><span data-i="avg"></span> <b>21</b></div></div>
-                <div class="ac good"><div class="tag">✓ <span data-i="do"></span></div><div class="ah" data-i="all"></div><div class="bars" data-v="40,40,40,40,40,40,40"></div><div class="af"><span data-i="avg"></span> <b>40</b></div></div>
+            <div class="q41">
+              <div class="pie"><svg class="dn" viewBox="0 0 42 42" aria-hidden="true"><circle r="15.915" cx="21" cy="21" fill="none" stroke="#3B82F6" stroke-width="7" stroke-dasharray="59.4 40.6" stroke-dashoffset="24.7"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-35.350"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-41.064"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-46.779"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-52.493"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-58.207"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-63.921"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9C8FA" stroke-width="7" stroke-dasharray="5.014 94.986" stroke-dashoffset="-69.636"/><text x="21" y="22.5" text-anchor="middle" class="dn-t">40</text><text x="21" y="27.5" text-anchor="middle" class="dn-s" data-i="pt"></text></svg>
+                <ul><li><i class="g"></i><span data-i="grp"></span><b>60%</b></li><li><i class="m"></i><span data-i="mem"></span><b>40%</b></li><li class="d7"><span data-i="avg7"></span></li></ul>
               </div>
+              <div class="eq"><div class="eq-h"><b data-i="all"></b><span class="lg"><i></i><span data-i="avgL"></span></span></div><div class="eq-c"><s style="bottom:48.1px"></s><span><i style="height:30px"></i><img src="images/av/dorn.jpg" alt=""></span><span><i style="height:36px"></i><img src="images/av/thio.jpg" alt=""></span><span><i style="height:28px"></i><img src="images/av/tao.jpg" alt=""></span><span><i style="height:34px"></i><img src="images/av/shen.jpg" alt=""></span><span><i style="height:29px"></i><img src="images/av/omar.jpg" alt=""></span><span><i style="height:37px"></i><img src="images/av/xiong.jpg" alt=""></span><span><i style="height:31px"></i><img src="images/av/zihao.jpg" alt=""></span></div></div>
             </div>
           </div>
         </div>
         <div class="zone z-data"><div class="zl"><i>2</i><span data-i="act40"></span></div><div class="card" id="d40"></div></div>
-      </div>
+      </section>
 
       <!-- 25 -->
-      <div class="pane" id="p25">
+      <section class="pane" id="p25"><div class="ph" data-n="25"><span class="pn"><b class="disp">25</b><i data-i="pt"></i></span><div><small data-i="part2"></small><h2 data-i="s25"></h2></div></div>
         <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
           <div class="card soft">
             <div class="vis-h"><span class="vi">+</span><span data-h="lead25"></span><span class="ofc" data-h="of25"></span></div>
             
           </div>
         </div>
-        <div class="zone z-data"><div class="zl"><i>2</i><span data-i="now25"></span></div><div class="card" id="d25"></div></div>
-        <div class="zone z-act"><div class="zl"><i>3</i><span data-i="act25"></span></div><div class="card" id="a25"></div></div>
-      </div>
+        <div class="zone z-data"><div class="zl"><i>2</i><span data-i="act25b"></span></div><div class="card" id="d25"></div></div>
+      </section>
 
       <!-- 20 -->
-      <div class="pane" id="p20">
+      <section class="pane" id="p20"><div class="ph" data-n="20"><span class="pn"><b class="disp">20</b><i data-i="pt"></i></span><div><small data-i="part3"></small><h2 data-i="s20"></h2></div></div>
         <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
           <div class="card soft">
             <div class="vis-h"><span class="vi">♥</span><span data-h="lead20"></span><span class="ofc" data-h="of20"></span></div>
@@ -662,10 +928,10 @@ header h1{font-size:20px;margin-top:6px}
         </div>
         <div class="zone z-data"><div class="zl"><i>2</i><span data-i="now20"></span><small data-i="tapName"></small></div><div class="card" id="d20"></div></div>
         <div class="zone z-act"><div class="zl"><i>3</i><span data-i="act20"></span></div><div class="card" id="a20"></div></div>
-      </div>
+      </section>
 
       <!-- 15 -->
-      <div class="pane" id="p15">
+      <section class="pane" id="p15"><div class="ph" data-n="15"><span class="pn"><b class="disp">15</b><i data-i="pt"></i></span><div><small data-i="part4"></small><h2 data-i="s15"></h2></div></div>
         <div class="zone z-info"><div class="zl"><i>1</i><span data-i="zHow"></span></div>
           <div class="card soft">
             <div class="vis-h"><span class="vi">✓</span><span data-h="lead15"></span><span class="ofc" data-h="of15"></span></div>
@@ -675,7 +941,7 @@ header h1{font-size:20px;margin-top:6px}
         <div class="zone z-act"><div class="zl"><i>2</i><span data-i="act15"></span></div>
           <div class="card"><button class="hlp" onclick="zoomImg(this.firstChild.src)"><img id="helpImg" alt="" loading="lazy"><span data-i="tapZoom"></span></button><a class="cta" onclick="go('copy')" data-i="act15b"></a></div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 
@@ -716,20 +982,20 @@ header h1{font-size:20px;margin-top:6px}
 const STATS_URL = 'data/stats.json';
 const OLD_B64='';
 const I18N={
-th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปของทุกคน',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ภารกิจดัน <span>NexT1DE</span> ใน KS',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อสลับ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
- s40:'ยอดรับชม',s25:'ผู้ติดตาม',s20:'ไลค์เม้นแชร์',zHow:'กติกา',
+th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปของทุกคน',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ภารกิจดัน <span>NexT1DE</span> ใน KS',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อไปที่หัวข้อ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
+ s40:'ยอดรับชม',avgL:'ค่าเฉลี่ย',s15h:'คัดลอก H5',avg7:'คิดจากค่าเฉลี่ย 7 คน',s15:'คัดลอกโค้ด H5',part1:'ส่วนที่ 1 จาก 4',part2:'ส่วนที่ 2 จาก 4',part3:'ส่วนที่ 3 จาก 4',part4:'ส่วนที่ 4 จาก 4',s25:'ผู้ติดตาม',s20:'ไลค์เม้นแชร์',zHow:'กติกา',
  lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
  zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
  zn:'ยอดดูรวมเท่ากัน แต่ดูครบ 7 คน <b>คะแนนสูงกว่าเกือบ 2 เท่า</b>',
  now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'เฉลี่ยแอคสมาชิก',lowest:'ยอดน้อยสุด',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
  hint40:'แตะเพื่อเปิดโปรไฟล์ แล้วดูคลิปให้ครบทุกคน',helpFirst:'ช่วยก่อน',
- lead25:'ผู้ติดตาม<b>เพิ่มขึ้น</b> มีผลต่อคะแนน',before:'ก่อนกิจกรรม',nowW:'ตอนนี้',added:'ส่วนที่เพิ่ม',gnote:'ส่วนที่<b>เพิ่มขึ้น</b><br>คือคะแนน',
- eight:'',now25:'ผู้ติดตาม',act25:'ไปติดตาม',fol:'ผู้ติดตาม',hint25:'แตะเพื่อเปิดโปรไฟล์ แล้วกดติดตามในแอป',
+ lead25:'ติดตาม<b>ให้ครบทุกคน</b>',before:'ก่อนกิจกรรม',nowW:'ตอนนี้',added:'ส่วนที่เพิ่ม',gnote:'ส่วนที่<b>เพิ่มขึ้น</b><br>คือคะแนน',
+ eight:'',now25:'ผู้ติดตาม',act25:'ไปติดตาม',act25b:'ยอดผู้ติดตาม · กดติดตามทุกแอค',fol:'ผู้ติดตาม',hint25:'แตะเพื่อเปิดโปรไฟล์ แล้วกดติดตามในแอป',
  lead20:'ไลค์ · คอมเมนต์ · แชร์ <b>ทุกคลิป</b>',startD:'เริ่มกิจกรรม 14 ธ.ค.',oldClip:'คลิปเก่า',newClip:'คลิปใหม่',noCount:'ไม่นับ',count:'นับ',
  like:'ไลค์',cmt:'คอมเมนต์',share:'แชร์',now20:'ยอดแต่ละคลิป',tapName:'แตะเพื่อดู',total:'รวม',newB:'ใหม่',act20:'ไปกดไลค์ คอมเมนต์ แชร์คลิป',hint20:'แตะเพื่อเปิดโปรไฟล์ แล้วกดไลค์ คอมเมนต์ แชร์ คลิปใหม่',
  lead15:'ภารกิจประจำวันในหน้า H5',stOk:'ทำได้',stWait:'ต้องรอ',stNo:'ยังทำไม่ได้',
  act15:'ข้อ 2 ใช้หน้าคัดลอกโค้ด',act15h:'ภารกิจ <b>ข้อ 2 "ชวนเพื่อนมาช่วยสนับสนุน"</b> ทำได้ที่หน้าคัดลอกโค้ด H5',act15b:'ไปคัดลอกโค้ด H5 ›',
- goClip:'ดูคลิป',updAt:'ยอดจาก Kuaishou · อัปเดตเมื่อ {t}',goFol:'ติดตาม',goEng:'ไปกด',mainAcc:'แอคหลักของวง',sync:'ยอดจาก Kuaishou · sync ล่าสุด {t}',
+ goClip:'ดูคลิป',syncLbl:'ยอดจาก Kuaishou · อัปเดตล่าสุด',parts:'แบ่งเป็น 4 ส่วน',updAt:'ยอดจาก Kuaishou · อัปเดตเมื่อ {t}',goFol:'ติดตาม',goEng:'ไปกด',mainAcc:'แอคหลักของวง',sync:'ยอดจาก Kuaishou · sync ล่าสุด {t}',
  nowZ:'ตอนนี้',calZ:'ปฏิทินการแข่ง',roadZ:'เส้นทางสู่ชัยชนะ',rd1:'รอบ 1',rd2:'รอบ 2',rd3:'รอบ 3',annL:'ประกาศผล',msL:'เปิด/เริ่ม/จบ',
  live:'กำลังแข่ง',round:'รอบที่ {n}',days:'วัน',beforeClose:'ก่อนปิดรอบ',rStart:'เริ่มรอบ',rEnd:'ปิดรอบ',here:'อยู่ตรงนี้',ended:'จบแล้ว',ann:'ประกาศผล {d}',
  open:'เปิดหน้ากิจกรรม',start:'เริ่มเก็บคะแนน',finish:'สิ้นสุดกิจกรรมทั้งหมด',
@@ -737,20 +1003,20 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
  m:['เช็กชื่อวันนี้','ชวนเพื่อนมาช่วยสนับสนุน','ชวนผู้ใช้ใหม่','โพสต์วิดีโอ #ดันวงสู้ศึกใหญ่','คอมเมนต์ในไลฟ์','จองไลฟ์','แชร์วิดีโอ NexT1DE','คอมเมนต์วิดีโอ NexT1DE','กดถูกใจวิดีโอ NexT1DE','รับชมวิดีโอ NexT1DE'],
  msub:['1/วัน','','','5/วัน','รอ NexT1DE มาไลฟ์','ครั้งเดียว รอไลฟ์ใหม่','3/วัน','3/วัน','3/วัน','3/วัน']},
-en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use H5 code copy',allc:'Do all 3 on every clip of everyone',ev:'小团大战 · Fan Missions',title:'Boost <span>NexT1DE</span> on KS',cap:'Total 100 points',tapHint:'Tap to switch',pt:'pts',ofHundred:'This part = {n} of 100 pts',
- s40:'Views',s25:'Followers',s20:'Engagement',zHow:'Rule',
+en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use H5 code copy',allc:'Do all 3 on every clip of everyone',ev:'小团大战 · Fan Missions',title:'Boost <span>NexT1DE</span> on KS',cap:'Total 100 points',tapHint:'Tap to jump',pt:'pts',ofHundred:'This part = {n} of 100 pts',
+ s40:'Views',avgL:'average',s15h:'H5 copy',avg7:'average of 7',s15:'H5 code copy',part1:'Part 1 of 4',part2:'Part 2 of 4',part3:'Part 3 of 4',part4:'Part 4 of 4',s25:'Followers',s20:'Engagement',zHow:'Rule',
  lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
  zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
  zn:'Same total views, but watching all 7 <b>scores almost 2×</b>',
  now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Member average',lowest:'Lowest',avgLine:'Member average',
  hint40:'Tap to open a profile and watch everyone’s clips',helpFirst:'Help first',
- lead25:'<b>More followers</b> = more points',before:'Before',nowW:'Now',added:'Gained',gnote:'The <b>gain</b><br>is the score',
- eight:'',now25:'Followers',act25:'Follow',fol:'followers',hint25:'Tap to open a profile, then follow in the app',
+ lead25:'Follow <b>everyone</b>',before:'Before',nowW:'Now',added:'Gained',gnote:'The <b>gain</b><br>is the score',
+ eight:'',now25:'Followers',act25:'Follow',act25b:'Followers · follow every account',fol:'followers',hint25:'Tap to open a profile, then follow in the app',
  lead20:'Like · comment · share <b>every clip</b>',startD:'Event starts 14 Dec',oldClip:'Old clip',newClip:'New clip',noCount:'Not counted',count:'Counted',
  like:'Like',cmt:'Comment',share:'Share',now20:'Per clip',tapName:'Tap to view',total:'total',newB:'NEW',act20:'Go like, comment & share',hint20:'Tap to open a profile and engage with new clips',
  lead15:'Daily H5 missions',stOk:'Available',stWait:'Wait',stNo:'Not yet',
  act15:'Mission 2 uses code copy',act15h:'<b>Mission 2 “Invite friends to support”</b> is done on the H5 code copy page',act15b:'Go to H5 code copy ›',
- goClip:'Watch',updAt:'From Kuaishou · updated {t}',goFol:'Follow',goEng:'Engage',mainAcc:'Main group account',sync:'From Kuaishou · last sync {t}',
+ goClip:'Watch',syncLbl:'Kuaishou stats · last updated',parts:'split into 4 parts',updAt:'From Kuaishou · updated {t}',goFol:'Follow',goEng:'Engage',mainAcc:'Main group account',sync:'From Kuaishou · last sync {t}',
  nowZ:'Now',calZ:'Calendar',roadZ:'Road to victory',rd1:'Round 1',rd2:'Round 2',rd3:'Round 3',annL:'Results',msL:'Open/Start/End',
  live:'Live now',round:'Round {n}',days:'days',beforeClose:'until round ends',rStart:'Start',rEnd:'End',here:'You are here',ended:'Ended',ann:'Results {d}',
  open:'Event page opens',start:'Scoring starts',finish:'Event ends',
@@ -758,20 +1024,20 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  wd:['S','M','T','W','T','F','S'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  m:['Daily check-in','Invite friends to support','Invite new users','Post a video #ดันวงสู้ศึกใหญ่','Comment in live','Reserve a live','Share a NexT1DE video','Comment on a NexT1DE video','Like a NexT1DE video','Watch a NexT1DE video'],
  msub:['1/day','','','5/day','Wait for NexT1DE live','Once · wait for new live','3/day','3/day','3/day','3/day']},
-zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用口令页面',allc:'每个人的每个视频，三样都做',ev:'小团大战 · 粉丝任务',title:'在快手为 <span>NexT1DE</span> 助力',cap:'满分 100 分',tapHint:'点击切换',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
- s40:'播放量',s25:'粉丝',s20:'赞评转',zHow:'规则',
+zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用口令页面',allc:'每个人的每个视频，三样都做',ev:'小团大战 · 粉丝任务',title:'在快手为 <span>NexT1DE</span> 助力',cap:'满分 100 分',tapHint:'点击跳转',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
+ s40:'播放量',avgL:'平均值',s15h:'H5 口令',avg7:'按 7 人平均',s15:'H5 口令',part1:'第 1 部分 / 共 4',part2:'第 2 部分 / 共 4',part3:'第 3 部分 / 共 4',part4:'第 4 部分 / 共 4',s25:'粉丝',s20:'赞评转',zHow:'规则',
  lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
  zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
  zn:'总播放相同，但7人都看 <b>得分高近2倍</b>',
  now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'成员号平均',lowest:'最低',avgLine:'成员平均线',
  hint40:'点击打开主页，每位成员的视频都要看',helpFirst:'先帮这位',
- lead25:'粉丝<b>越多</b>，分数越高',before:'活动前',nowW:'现在',added:'新增',gnote:'<b>新增</b>部分<br>就是得分',
- eight:'',now25:'粉丝',act25:'去关注',fol:'粉丝',hint25:'点击打开主页，在快手里关注',
+ lead25:'<b>关注每个账号</b>',before:'活动前',nowW:'现在',added:'新增',gnote:'<b>新增</b>部分<br>就是得分',
+ eight:'',now25:'粉丝',act25:'去关注',act25b:'粉丝数 · 关注每个账号',fol:'粉丝',hint25:'点击打开主页，在快手里关注',
  lead20:'<b>每个视频</b>都赞评转',startD:'12月14日 活动开始',oldClip:'旧视频',newClip:'新视频',noCount:'不计',count:'计入',
  like:'点赞',cmt:'评论',share:'转发',now20:'每个视频',tapName:'点开看',total:'合计',newB:'新',act20:'去点赞、评论、转发',hint20:'点击打开主页，给新视频点赞评论转发',
  lead15:'H5 每日任务',stOk:'可完成',stWait:'需等待',stNo:'暂不可',
  act15:'第2项用口令页面',act15h:'<b>第2项“邀请好友助力”</b>在 H5 口令页面完成',act15b:'去复制 H5 口令 ›',
- goClip:'看视频',updAt:'快手数据 · 更新于 {t}',goFol:'关注',goEng:'去互动',mainAcc:'团体主账号',sync:'快手数据 · 最近同步 {t}',
+ goClip:'看视频',syncLbl:'快手数据 · 最后更新',parts:'分为 4 部分',updAt:'快手数据 · 更新于 {t}',goFol:'关注',goEng:'去互动',mainAcc:'团体主账号',sync:'快手数据 · 最近同步 {t}',
  nowZ:'当前',calZ:'赛程日历',roadZ:'胜利之路',rd1:'第1轮',rd2:'第2轮',rd3:'第3轮',annL:'公布结果',msL:'开放/开始/结束',
  live:'进行中',round:'第{n}轮',days:'天',beforeClose:'本轮结束',rStart:'开始',rEnd:'结束',here:'当前位置',ended:'已结束',ann:'{d} 公布',
  open:'活动页开放',start:'开始计分',finish:'活动全部结束',
@@ -816,7 +1082,7 @@ const egs=o=>`<div class="eg"><span>${IC.like}${nf(o.like)}</span><span>${IC.cmt
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nameOf=a=>a.id==='group'?tr('grp')+' NexT1DE':a.name;
 const LOC={th:'th-TH',en:'en-GB',zh:'zh-CN'};
-const syncL=()=>`<div class="sync"><span class="dot"></span>${SYNC?tr('sync',{t:new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}):tr('noSync')}</div>`;
+const syncL=()=>SYNC?`<div class="sync2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${tr('syncLbl')}</span><b>${new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',year:'numeric'})} · ${new Date(SYNC).toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})}</b></div>`:`<div class="sync2 none"><span>${tr('noSync')}</span></div>`;
 const cdate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?fd(d):esc(d);
 function actions(verb,lowId){return `<div class="grid">${M.map(a=>`<a class="tile${a.id===lowId?' hot':''}" ${href(a)}>${a.id===lowId?`<em class="hotT">${tr('helpFirst')}</em>`:''}${av(a)}<span>${a.name}</span><small>${verb} ›</small></a>`).join('')}<a class="tile grp" ${href(G)}>${av(G)}<span>NexT1DE</span><small>${verb} ›</small></a></div>`}
 
@@ -828,19 +1094,18 @@ function renderMain(){
  const hasV=M.some(a=>a.views)||G.views,LS={};CLIPS.forEach(c=>LS[c.acc]=(LS[c.acc]||0)+c.like);
  const vv=a=>hasV?(a.views||0):(LS[a.id]||0),unit=tr(hasV?'views':'likeSum');
  const avgV=Math.round(M.reduce((x,a)=>x+vv(a),0)/M.length),minV=Math.min(...M.map(vv)),mx=Math.max(1,...M.map(vv)),low=minV<mx?M.find(a=>vv(a)===minV):null;
- const r40=(a,isG)=>`<a class="row go${!isG&&low&&a===low?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}${!isG&&low&&a===low?`<em class="low-t">${tr('lowest')}</em>`:''}</b><b class="v40">${vv(a)?nf(vv(a)):'—'}${hasV?`<small> ${unit}</small>`:''}</b></div><span>${tr('clips',{n:a.clips||0})}</span>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div><span class="gopill">${tr('goClip')} ›</span></a>`;
- $('d40').innerHTML=`<div class="sub"><span>${tr('grp')} · 60%</span></div>${r40(G,true)}
+ const r40=(a,isG)=>`<a class="row go${!isG&&low&&a===low?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}<small class="cn">${tr('clips',{n:a.clips||0})}</small>${!isG&&low&&a===low?`<em class="low-t">${tr('lowest')}</em>`:''}</b><b class="v40">${vv(a)?nf(vv(a)):'—'}${hasV?`<small> ${unit}</small>`:''}</b></div>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div><span class="gopill">${tr('goClip')} ›</span></a>`;
+ $('d40').innerHTML=syncL()+`<div class="sub"><span>${tr('grp')} · 60%</span></div>${r40(G,true)}
  <div class="sub"><span>${tr('mem')} · 40%</span><span>${tr('avgNow')} <b>${nf(avgV)}</b> <i class="avgk"></i></span></div>
- ${M.map(a=>r40(a)).join('')}${syncL()}`;
+ ${M.map(a=>r40(a)).join('')}`;
  /* 25 */
  const fx=Math.max(1,...ACC.map(a=>a.fol));
- $('d25').innerHTML=ACC.slice().sort((x,y)=>y.fol-x.fol).map(a=>`<div class="row">${av(a)}<div class="nm"><b>${nameOf(a)}</b><div class="bar"><i style="width:${a.fol/fx*100}%"></i></div></div><div class="val"><b>${a.fol?k(a.fol):'—'}</b><small>${tr('fol')}</small></div></div>`).join('')+syncL();
- $('a25').innerHTML=actions(tr('goFol'));
+ $('d25').innerHTML=syncL()+ACC.slice().sort((x,y)=>y.fol-x.fol).map(a=>`<a class="row go" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}</b><b class="v40">${a.fol?nf(a.fol):'—'}<small> ${tr('fol')}</small></b></div><div class="bar"><i style="width:${a.fol/fx*100}%"></i></div></div><span class="gopill">${tr('goFol')} ›</span></a>`).join('');
  /* 20 */
   const lat=CLIPS.filter(c=>c.thumb).slice(0,20);
- $('d20').innerHTML=(CLIPS.length?'':`<p class="act-h" style="margin:4px 0">${tr('noClips')}</p>`)+(lat.length?`<div class="sub"><span>${tr('latest')}</span><span style="font-weight:600">${tr('tapClip')}</span></div><div class="crow big">${lat.map(c=>ccard(c,ACC.find(a=>a.id===c.acc))).join('')}</div><div class="sub" style="margin-top:12px"><span>${tr('byAcc')}</span></div>`:'')+ACC.map(a=>{const cs=CLIPS.filter(c=>c.acc===a.id);if(!cs.length)return'';const t={like:0,cmt:0,share:0};cs.forEach(c=>{t.like+=c.like;t.cmt+=c.cmt;t.share+=c.share});
+ $('d20').innerHTML=syncL()+(CLIPS.length?'':`<p class="act-h" style="margin:4px 0">${tr('noClips')}</p>`)+(lat.length?`<div class="sub"><span>${tr('latest')}</span><span style="font-weight:600">${tr('tapClip')}</span></div><div class="crow big">${lat.map(c=>ccard(c,ACC.find(a=>a.id===c.acc))).join('')}</div><div class="sub" style="margin-top:12px"><span>${tr('byAcc')}</span></div>`:'')+ACC.map(a=>{const cs=CLIPS.filter(c=>c.acc===a.id);if(!cs.length)return'';const t={like:0,cmt:0,share:0};cs.forEach(c=>{t.like+=c.like;t.cmt+=c.cmt;t.share+=c.share});
   return `<div class="acc"><button onclick="this.parentNode.classList.toggle('open')">${av(a)}<div class="nm"><b>${nameOf(a)}<em class="cnt">${tr('clips',{n:cs.length})}</em></b>${egs(t)}</div><div class="val"><b>${nf(t.like+t.cmt+t.share)}</b><small>${tr('total')}</small></div><span class="chev">${IC.arrow}</span></button>
-  <div class="cl"><div>${cs.some(c=>c.thumb)?`<div class="crow">${cs.map(c=>c.thumb?ccard(c):'').join('')}</div>`:''}${cs.filter(c=>!c.thumb).map(c=>`<button class="ci ci2" onclick="openClip(${CLIPS.indexOf(c)})"><b>${esc(c.title)}</b><span>${cdate(c.date)}</span>${egs(c)}</button>`).join('')}</div></div></div>`}).join('')+syncL();
+  <div class="cl"><div>${cs.some(c=>c.thumb)?`<div class="crow">${cs.map(c=>c.thumb?ccard(c):'').join('')}</div>`:''}${cs.filter(c=>!c.thumb).map(c=>`<button class="ci ci2" onclick="openClip(${CLIPS.indexOf(c)})"><b>${esc(c.title)}</b><span>${cdate(c.date)}</span>${egs(c)}</button>`).join('')}</div></div></div>`}).join('');
  $('a20').innerHTML=actions(tr('goEng'));
  /* 15 */
  $('mlist').innerHTML=tr('m').map((n,i)=>{const sub=tr('msub')[i];return `<div class="mi ${MS_ST[i]}${i===1?' hl':''}"><span class="st">${IC[MS_ST[i]]}</span><span class="mn"><i class="no">${i+1}.</i>${n}${sub?`<em class="ms-${MS_ST[i]}">${sub}</em>`:''}${i===1?`<em class="ms-cp" onclick="go('copy')">${tr('useCopy')} ›</em>`:''}</span><b class="disp">${MS_PT[i]}</b></div>`}).join('');
@@ -887,8 +1152,8 @@ function setLang(l){LANG=l;try{localStorage.setItem('ks_lang',l)}catch(e){}apply
 
 /* ---------- แถบคะแนนยุบเมื่อเลื่อนผ่าน ---------- */
 {const sb=document.querySelector('.sbar'),mb=document.createElement('div');
- mb.className='sbar mini mbar';mb.innerHTML='<div class="seg">'+sb.querySelector('.seg').innerHTML+'</div>';document.querySelector('.app').appendChild(mb);
- let out=false;const upd=()=>mb.classList.toggle('show',out&&CURV==='main');
+ mb.className='mbar2';mb.innerHTML='<div class="seg"><button data-t="40" class="" style="flex:40 1 0" onclick="tab(\'40\')"><b class="disp">40</b><small data-i="pt"></small></button><button data-t="25" class="" style="flex:25 1 0" onclick="tab(\'25\')"><b class="disp">25</b><small data-i="pt"></small></button><button data-t="20" class="" style="flex:20 1 0" onclick="tab(\'20\')"><b class="disp">20</b><small data-i="pt"></small></button><button data-t="15" class="h5" style="flex:15 1 0" onclick="tab(\'15\')"><b class="disp">15</b><small data-i="pt"></small></button></div>';document.querySelector('.app').appendChild(mb);
+ let out=false;const upd=()=>mb.classList.toggle('show',out&&CURV==='main');try{applyLang&&0}catch(e){}
  try{new IntersectionObserver(es=>{const e=es[0];out=!e.isIntersecting&&e.boundingClientRect.top<0;upd()},{threshold:0}).observe(sb)}
  catch(e){addEventListener('scroll',()=>{out=sb.getBoundingClientRect().bottom<0;upd()},{passive:true})}
  window.resetMini=()=>{out=false;upd()};}
@@ -909,10 +1174,16 @@ let CURV='main',CURT='40',TABINIT=0;
 
 function placeKnob(){const sg=document.querySelector('.seg'),kn=sg&&sg.querySelector('.knob'),b=sg&&sg.querySelector('button.on');if(!kn||!b)return;kn.style.left=b.offsetLeft+'px';kn.style.width=b.offsetWidth+'px';kn.classList.toggle('h5',b.classList.contains('h5'))}
 try{new ResizeObserver(placeKnob).observe(document.querySelector('.seg'))}catch(e){addEventListener('resize',placeKnob)}
-function tab(t){document.querySelectorAll('.seg button,.scale i').forEach(e=>e.classList.toggle('on',e.dataset.t===t));placeKnob();$('sclT').textContent=tr('ofHundred',{n:t});CURT=t;
- document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('on',e.id==='p'+t));
- if(TABINIT)scrollTo({top:0,behavior:'smooth'});TABINIT=1;
- try{localStorage.setItem('ks_mtab',t)}catch(e){}}
+/* แถบคะแนน = สารบัญ: กดแล้วเลื่อนไปหัวข้อนั้น · เลื่อนเองแล้วแถบไฮไลต์ตาม */
+let SPYLOCK=0;
+function tab(t,spy){document.querySelectorAll('.seg button').forEach(e=>e.classList.toggle('on',e.dataset.t===t));placeKnob();CURT=t;
+ if(spy||!TABINIT){TABINIT=1;return}
+ const p=$('p'+t);if(!p)return;SPYLOCK=Date.now();
+ scrollTo({top:Math.max(0,p.getBoundingClientRect().top+scrollY-58),behavior:'smooth'});}
+addEventListener('scroll',()=>{if(CURV!=='main'||Date.now()-SPYLOCK<900)return;let cur='40';
+ ['40','25','20','15'].forEach(t=>{const p=$('p'+t);if(p&&p.getBoundingClientRect().top<150)cur=t});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='15';
+ if(cur!==CURT)tab(cur,true)},{passive:true});
 function loadOld(){const f=$('oldSite');if(f.dataset.ok)return;f.dataset.ok=1;
  f.src='copy.html'+location.search;return;const b=Uint8Array.from(atob(OLD_B64),c=>c.charCodeAt(0));f.srcdoc=new TextDecoder().decode(b);}
 /* หน้าคัดลอกโค้ด: iframe สูงเท่าเนื้อหา → เลื่อนทั้งหน้าพร้อมส่วนหัว */
@@ -928,6 +1199,11 @@ window.embedScroll=(y,smooth)=>{if(CURV!=='copy')return;const f=$('oldSite');
 $('oldSite').addEventListener('load',()=>{const d=oldDoc();if(!d)return;sizeOld();
  try{new ResizeObserver(sizeOld).observe(d.body)}catch(e){setInterval(sizeOld,800)}});
 addEventListener('scroll',syncOld,{passive:true});
+/* เมนูล่าง: เลื่อนอ่านต่อ (ปัดขึ้น) ซ่อน · ปัดลงกลับมา · อยู่บนสุด/ล่างสุดแสดงเสมอ */
+let lastY=scrollY;
+addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY,n=document.querySelector('.bnav'),end=y+innerHeight>=document.documentElement.scrollHeight-4;
+ if(Math.abs(dy)<6&&!end)return;
+ n.classList.toggle('hide',dy>0&&y>60&&!end);lastY=y;if(CURV==='copy')syncOld();},{passive:true});
 function go(v){CURV=v;$('vMain').hidden=v!=='main';$('vCopy').hidden=v!=='copy';$('vTL').hidden=v!=='tl';$('foot').hidden=v==='copy';
  document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  $('pageT').textContent=v==='main'?'':tr(v==='tl'?'navTL':'navCopy');
@@ -988,7 +1264,7 @@ async function loadStats(){
   try{localStorage.setItem('ks_stats',JSON.stringify(d))}catch(e){}
   setStats(d);renderMain();}catch(e){}}
 setStats(cached());
-let t0='40',v0='copy';try{t0=localStorage.getItem('ks_mtab')||'40'}catch(e){}
+let t0='40',v0='copy';
 const H={'#copy':'copy','#schedule':'tl','#scores':'main'};if(H[location.hash])v0=H[location.hash];if(/[?&]me=/.test(location.search))v0='copy';
 applyLang();tab(t0);go(v0);loadStats();
 setInterval(()=>{if(!document.hidden)loadStats()},15*60e3);

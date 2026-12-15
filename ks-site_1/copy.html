@@ -1162,6 +1162,20 @@
       opacity: .8
     }
 
+    .toast { flex-wrap: wrap }
+    .toast .tx { flex: 1; min-width: 0 }
+    .tgo { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; padding: 9px 10px 9px 12px; border-radius: 12px; background: rgba(255, 216, 77, .14); border: 1.5px solid rgba(255, 216, 77, .55) }
+    .tgo[hidden] { display: none }
+    .tgo span { font-size: 13.5px; font-weight: 700; opacity: 1; color: #FFE58A }
+    .tgo .ybtn { position: relative; flex: none; font-style: normal; font-size: 16px; font-weight: 800; color: #3B2A00; background: linear-gradient(180deg, #FFF0A8, #FFC93C); border: 2px solid #fff; border-radius: 999px; padding: 4px 16px; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; animation: ybPulse 1.1s ease-in-out infinite }
+    .tgo .ybtn::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; border: 3px solid #FFD84D; animation: ybRing 1.1s ease-out infinite }
+    .tgo .tap { position: absolute; right: -10px; bottom: -14px; width: 26px; height: 26px; animation: ybTap 1.1s ease-in-out infinite }
+    @keyframes ybPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 216, 77, 0) } 50% { transform: scale(1.08); box-shadow: 0 0 18px rgba(255, 216, 77, .9) } }
+    @keyframes ybRing { 0% { opacity: .9; transform: scale(1) } 100% { opacity: 0; transform: scale(1.35) } }
+    @keyframes ybTap { 0%, 100% { transform: translate(4px, 4px) } 45% { transform: translate(0, 0) scale(.9) } }
+    .toast.go { border: 1.5px solid rgba(255, 216, 77, .6) }
+    @media (prefers-reduced-motion: reduce) { .tgo .ybtn, .tgo .ybtn::after, .tgo .tap { animation: none } }
+
     .modal {
       position: fixed;
       inset: 0;
@@ -1363,7 +1377,7 @@
     html.embed, .embed body { height: auto !important; min-height: 0 !important; overflow: hidden !important }
     .embed header.top { position: relative !important; top: 0 !important; z-index: 30 !important; transform: translateY(var(--st, 0px)); box-shadow: 0 6px 12px -8px rgba(15, 30, 54, .18) !important }
     .embed .ftabs { position: relative !important; top: 0 !important }
-    .embed .toast { position: absolute !important; bottom: auto !important; top: calc(var(--st, 0px) + var(--vh, 600px) - 96px) !important }
+    .embed .toast { position: absolute !important; bottom: auto !important; top: calc(var(--st, 0px) + var(--vh, 600px) - 14px) !important; translate: 0 -100% }
     .embed .toast:not(.on) { visibility: hidden; transition: none }
     .embed .modal, .embed .zoom { position: absolute !important; inset: auto 0 auto 0 !important; top: var(--st, 0px) !important; height: var(--vh, 100vh) !important }
     .embed .zoom button { position: absolute !important; top: 10px !important }
@@ -1598,7 +1612,8 @@
 
   <div class="toast" id="toast">
     <div class="ic">✓</div>
-    <div><b id="toastT"></b><span></span></div>
+    <div class="tx"><b id="toastT"></b><span></span></div>
+    <div class="tgo" id="toastGo" hidden></div>
   </div>
 
   <div class="zoom" id="zoom" onclick="closeZoom()"><button aria-label="Close">✕</button><img id="zoomImg" alt=""></div>
@@ -1660,7 +1675,7 @@
         errName: 'ใส่ชื่อของคุณก่อนนะ', errDup: 'ชื่อนี้มีในรายชื่อแล้ว กลับไปแตะชื่อในหน้าแรกเพื่อเข้าใช้งาน',
         errCode: 'วางโค้ดก่อนนะ', errSame: 'นี่คือโค้ดเดิม ลองคัดลอกโค้ดใหม่จากแอปอีกครั้ง',
         added: 'เพิ่มสมาชิกแล้ว', welcome: 'ยินดีต้อนรับ {n}', savedNew: 'บันทึกโค้ดใหม่แล้ว', savedNewS: 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที',
-        oldCopied: 'คัดลอกโค้ดเก่าแล้ว', copiedOf: 'คัดลอกโค้ดของ {n} แล้ว', openApp: 'เปิดแอป Kuaishou ได้เลย',
+        oldCopied: 'คัดลอกโค้ดเก่าแล้ว', copiedOf: 'คัดลอกโค้ดของ {n} แล้ว', toastGo: 'เปิด Kuaishou แล้วกดปุ่มเหลือง', openApp: 'เปิดแอป Kuaishou ได้เลย',
         sortNote: '(คนที่เพิ่งถูกคัดลอกอยู่ล่างสุด)', sync: 'อัปเดต', syncBusy: 'กำลังอัปเดต…', syncRetry: 'ลองใหม่',
         gCopyT: 'คัดลอกโค้ดของตัวเอง', gCopyS: 'เพื่อเชิญเพื่อนมาช่วย', g1: 'ในแอป Kuaishou ค้นหา',
         g2: 'หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b>', g3: 'หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b>',
@@ -1698,7 +1713,7 @@
         errName: 'Enter your name first', errDup: 'This name is already listed. Go back and tap it on the first page.',
         errCode: 'Paste your code first', errSame: 'This is your current code. Copy a new one from the app.',
         added: 'Member added', welcome: 'Welcome, {n}', savedNew: 'New code saved', savedNewS: 'Friends will see it right away',
-        oldCopied: 'Old code copied', copiedOf: 'Copied {n}\'s code', openApp: 'Open Kuaishou now',
+        oldCopied: 'Old code copied', copiedOf: 'Copied {n}\'s code', toastGo: 'Open Kuaishou, then tap the yellow button', openApp: 'Open Kuaishou now',
         sortNote: '(recently copied at the bottom)', sync: 'Refresh', syncBusy: 'Refreshing…', syncRetry: 'Retry',
         gCopyT: 'Copy your own code', gCopyS: 'To invite friends to help', g1: 'In Kuaishou, search for',
         g2: 'On the <b>NexT1DE</b> page, tap the yellow <b>冲榜助力</b> button', g3: 'Under <b>邀请好友助力</b>, tap <b>去邀请</b>',
@@ -1736,7 +1751,7 @@
         errName: '请先填写你的名字', errDup: '名单里已有这个名字，请返回首页点击该名字进入',
         errCode: '请先粘贴口令', errSame: '这是当前的口令，请从快手重新复制新口令',
         added: '已添加成员', welcome: '欢迎 {n}', savedNew: '已保存新口令', savedNewS: '好友马上就能看到',
-        oldCopied: '已复制旧口令', copiedOf: '已复制 {n} 的口令', openApp: '现在打开快手吧',
+        oldCopied: '已复制旧口令', copiedOf: '已复制 {n} 的口令', toastGo: '打开快手，点黄色按钮', openApp: '现在打开快手吧',
         sortNote: '（刚被复制的排在最后）', sync: '刷新', syncBusy: '正在刷新…', syncRetry: '重试',
         gCopyT: '复制自己的口令', gCopyS: '邀请好友来帮忙', g1: '在快手搜索',
         g2: '在 <b>NexT1DE</b> 页面点黄色按钮 <b>冲榜助力</b>', g3: '在 <b>邀请好友助力</b> 点 <b>去邀请</b>',
@@ -1765,7 +1780,8 @@
       sec.classList.toggle('compact', !on);
       const b = document.getElementById('moreBtn'); if (b) { b.textContent = tr(on ? 'lessD' : 'moreD'); b.classList.toggle('up', on); }
     }
-    function toggleMore() { const on = document.getElementById('s-list').classList.contains('compact'); save('ks_more', on ? '1' : '0'); setMore(on); }
+    let MORE_ON = false; // รายละเอียด: หุบไว้ก่อนเสมอทุกครั้งที่เปิดหน้า
+    function toggleMore() { MORE_ON = document.getElementById('s-list').classList.contains('compact'); setMore(MORE_ON); }
     function applyLang() {
       { const g = document.getElementById('gScoreImg'); if (g) g.src = 'images/help-' + LANG + '.jpg'; }
       document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
@@ -2059,7 +2075,7 @@
       $('stPt').textContent = DATA.pts ? (DATA.pts[norm(ME)] || 0) // คะแนนจากเซิร์ฟเวอร์ (เพื่อนช่วยได้คะแนนแค่ 5 คนแรก/วัน)
         : hits + (DATA.history[norm(ME)] || []).reduce((a, h) => a + (Number(h.n) || 0), 0);
       $('sPt').textContent = $('stPt').textContent;
-      if (read('ks_more') === null) setMore(done.length === 0); else setMore(read('ks_more') === '1');
+      setMore(MORE_ON);
       const meU = findUser(ME), today = chinaDay(Date.now()), suf = '|' + norm(ME);
       const hitsToday = meU ? Object.keys(DATA.copies).filter(k => k.endsWith(suf) && DATA.copies[k] > 0 && DATA.copies[k] >= (meU.upd || 0) && chinaDay(DATA.copies[k]) === today).length : 0;
       const due = !!meU && hitsToday >= LIMIT; // เตือนรายวัน: วันนี้ (ตามเที่ยงคืนจีน) ถูกคัดลอกครบ LIMIT
@@ -2120,7 +2136,7 @@
       const row = document.querySelector('#done .row[data-n="' + CSS.escape(n) + '"]');
       if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
       const u = Math.min(usedToday(), DAILY); // บอกโควต้าวันนี้ใน toast เช่น 2/10
-      toast(tr('copiedOf', { n: f.name }), !pt && !already ? tr('toastNoPt', { u: u, n: DAILY, h: HELP }) : tr('toastQuota', { u: u, n: DAILY }) + ' · ' + tr('openApp'));
+      toast(tr('copiedOf', { n: f.name }), !pt && !already ? tr('toastNoPt', { u: u, n: DAILY, h: HELP }) : tr('toastQuota', { u: u, n: DAILY }), true);
       save('ks_data', JSON.stringify(DATA));
       api('copy', { who: ME, target: f.name, at: now })
         .then(j => { DATA.copies[key(ME, f.name)] = j.time; save('ks_data', JSON.stringify(DATA)); })
@@ -2146,12 +2162,16 @@
     }
     function manual(t) { $('manual').value = t; $('modal').classList.add('on'); setTimeout(() => $('manual').select(), 50); }
     function closeModal() { $('modal').classList.remove('on'); }
-    function toast(title, sub) {
+    function toast(title, sub, go) {
       $('toastT').textContent = title;
-      $('toast').querySelector('span').textContent = sub || '';
+      $('toast').querySelector('.tx span').textContent = sub || '';
+      const g = $('toastGo');
+      g.hidden = !go;
+      if (go) g.innerHTML = `<span>${tr('toastGo')}</span><em class="ybtn">冲榜助力<svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.6.9a2 2 0 0 1 1.6 2.3l-.8 4.6A3 3 0 0 1 14.4 20H11a3 3 0 0 1-2.4-1.2L5.3 14.4a1.4 1.4 0 0 1 2-2z" fill="#fff" stroke="#3B2A00" stroke-width="1.6" stroke-linejoin="round"/></svg></em>`;
+      $('toast').classList.toggle('go', !!go);
       $('toast').classList.add('on');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3200);
+      toastTimer = setTimeout(() => $('toast').classList.remove('on'), go ? 6000 : 3200);
     }
 
     function zoom(img) { $('zoomImg').src = img.src; $('zoom').classList.add('on'); }
