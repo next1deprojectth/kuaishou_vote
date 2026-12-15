@@ -627,6 +627,10 @@
       margin: 0
     }
 
+    .q-info .nw {
+      white-space: nowrap
+    }
+
     .q-info p:first-child {
       color: var(--ink);
       font-weight: 600
@@ -1520,7 +1524,7 @@
     const LIMIT = 10; // วันนี้ (เวลาจีน) โค้ดปัจจุบันถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
 
     // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
-    const API = 'https://script.google.com/macros/s/AKfycbyJYutxZwPUjK0LEepo9axHxqCloXR9ci61kSqRwy5WU_fZBjca5zFfMSJmLws7TnlDMg/exec';
+    const API = 'https://script.google.com/macros/s/AKfycbztA88CYbUTpOX2ctyVtVO0AtdOe1ye_VucQG6Kj-0TJFFx0NOVOdw6qxLkmlTFdTk5zw/exec';
 
     const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
     let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
@@ -1543,7 +1547,7 @@
         addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
         searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
         h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', iosOnly: 'เฉพาะ iPhone', h4: 'รอโหลด<br>หน้าแอป', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
-        quotaRule: 'คุณช่วยได้ {h} คน แต่เพื่อนช่วยคุณได้ไม่จำกัด', quotaSpare: 'แต่คุณคัดลอกได้ {n} คน เผื่อ Kuaishou มีปัญหา คนที่ {a}–{n} ไม่นับคะแนนคาดคะเนให้', toastNoPt: 'วันนี้ {u}/{n} · คนนี้ไม่นับคะแนน (เกิน {h} คนแล้ว)', toastQuota: 'วันนี้ {u}/{n}', quotaLabel: 'ช่วยเพื่อนวันนี้', quotaReset: 'รีเซ็ต {t} น.', quotaBtn: 'หมดโควต้า<br>วันนี้', quotaFull: 'ครบ {n} คนแล้ววันนี้ · ช่วยต่อได้หลัง {t} น.',
+        quotaRule: 'คุณช่วยได้ {h} คน แต่เพื่อนช่วยคุณได้ไม่จำกัด (คนโดนคัดลอก +1)', quotaSpare: 'แต่เว็บนี้ให้คัดลอกได้ {n} คน เผื่อ Kuaishou มีปัญหา', toastNoPt: 'วันนี้ {u}/{n} · คนนี้ไม่นับคะแนน (เกิน {h} คนแล้ว)', toastQuota: 'วันนี้ {u}/{n}', quotaLabel: 'ช่วยเพื่อนวันนี้', quotaReset: 'รีเซ็ต {t} น.', quotaBtn: 'หมดโควต้า<br>วันนี้', quotaFull: 'ครบ {n} คนแล้ววันนี้ · ช่วยต่อได้หลัง {t} น.',
         progress: 'คัดลอกแล้ว {d}/{t} คน', joined: 'มีผู้เข้าร่วม {n} Ohna', loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อและโค้ดของคุณ',
         addNameBtn: '＋ เพิ่มชื่อของฉัน', addNamed: '＋ เพิ่ม “{n}” เป็นสมาชิกใหม่', notFound2: 'ไม่พบชื่อ “{n}” ในรายการ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
         nameX: 'ชื่อของคุณ', nameHelp: 'ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน',
@@ -1580,7 +1584,7 @@
         addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
         searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
         h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Wait for it<br>to load', h5: 'Friend\'s<br>code used',
-        quotaRule: 'You can help {h} friends, but friends can help you without limit', quotaSpare: 'But you can copy {n} in case Kuaishou has issues; #{a}–{n} add no est. points', toastNoPt: 'Today {u}/{n} · no point for this one (over {h})', toastQuota: 'Today {u}/{n}', quotaLabel: 'Helped today', quotaReset: 'Resets {t}', quotaBtn: 'Daily limit<br>reached', quotaFull: 'All {n} done today · help again after {t}',
+        quotaRule: 'You can help {h} friends, but friends can help you without limit (the copied person gets +1)', quotaSpare: 'But this site lets you copy {n}, in case Kuaishou has issues', toastNoPt: 'Today {u}/{n} · no point for this one (over {h})', toastQuota: 'Today {u}/{n}', quotaLabel: 'Helped today', quotaReset: 'Resets {t}', quotaBtn: 'Daily limit<br>reached', quotaFull: 'All {n} done today · help again after {t}',
         progress: 'Copied {d}/{t}', joined: '{n} Ohna joined', loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your name and code',
         addNameBtn: '＋ Add my name', addNamed: '＋ Add “{n}” as a new member', notFound2: 'No member named “{n}”', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
         nameX: 'Your name', nameHelp: 'This name appears in the list on the first page. Tap it next time to sign in.',
@@ -1617,7 +1621,7 @@
         addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
         searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
         h1: '点击<br><em>复制</em>', h2: '打开<br>快手', iosOnly: '仅 iPhone', h4: '等待快手<br>加载完成', h5: '好友口令<br>使用成功',
-        quotaRule: '你可以帮 {h} 位好友，但好友帮你不限次数', quotaSpare: '但可复制 {n} 位，以防快手出问题，第 {a}–{n} 位不计预计积分', toastNoPt: '今日 {u}/{n} · 此位不计分（已超过 {h} 位）', toastQuota: '今日 {u}/{n}', quotaLabel: '今日已帮助', quotaReset: '{t} 重置', quotaBtn: '今日<br>已达上限', quotaFull: '今日 {n} 位已完成 · {t} 后可继续',
+        quotaRule: '你可以帮 {h} 位好友，但好友帮你不限次数（被复制的人 +1 分）', quotaSpare: '但本网站可复制 {n} 位，以防快手出问题', toastNoPt: '今日 {u}/{n} · 此位不计分（已超过 {h} 位）', toastQuota: '今日 {u}/{n}', quotaLabel: '今日已帮助', quotaReset: '{t} 重置', quotaBtn: '今日<br>已达上限', quotaFull: '今日 {n} 位已完成 · {t} 后可继续',
         progress: '已复制 {d}/{t} 人', joined: '已有 {n} 位 Ohna 参加', loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的名字和口令',
         addNameBtn: '＋ 添加我的名字', addNamed: '＋ 添加“{n}”为新成员', notFound2: '找不到“{n}”', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
         nameX: '你的名字', nameHelp: '这个名字会显示在首页名单里，下次点它即可进入。',
@@ -1929,8 +1933,10 @@
       const used = usedToday(), full = used >= DAILY;
       $('qNum').textContent = Math.min(used, DAILY) + '/' + DAILY;
       $('qDots').innerHTML = Array.from({ length: DAILY }, (_, i) => `<i class="${i >= HELP ? 'sp ' : ''}${i < used ? 'on' : ''}"></i>`).join('');
-      $('qRule').textContent = tr('quotaRule', { h: HELP });
-      $('qSpare').textContent = tr('quotaSpare', { n: DAILY, a: HELP + 1 });
+      // ไม่ให้ตัดบรรทัดกลางวงเล็บ
+      const nw = t => t.replace(/[(（][^)）]*[)）]/g, m => '<span class="nw">' + m + '</span>');
+      $('qRule').innerHTML = nw(tr('quotaRule', { h: HELP }));
+      $('qSpare').innerHTML = nw(tr('quotaSpare', { n: DAILY, a: HELP + 1 }));
       $('qReset').textContent = tr('quotaReset', { t: localHM(nextChinaMidnight()) });
       $('quota').classList.toggle('full', full);
       const offBtn = `<button class="cp off" disabled>${tr('quotaBtn')}</button>`;
