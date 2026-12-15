@@ -291,13 +291,13 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 6px;
-      margin-top: 12px
+      margin-top: 10px
     }
 
     .st {
       background: var(--prbg);
       border-radius: 12px;
-      padding: 9px 8px 9px 10px;
+      padding: 6px 8px 7px 10px;
       min-width: 0
     }
 
@@ -325,12 +325,12 @@
     }
 
     .st-n {
-      font-size: 28px;
+      font-size: 22px;
       white-space: nowrap;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.1;
       color: var(--pr);
-      margin: 2px 0 6px
+      margin: 1px 0 4px
     }
 
     .st.me .st-n {
@@ -338,16 +338,16 @@
     }
 
     .st-n small {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--mut);
       margin-left: 3px
     }
 
     .st .bar {
-      height: 5px;
+      height: 4px;
       background: #fff;
-      border-radius: 5px;
+      border-radius: 4px;
       overflow: hidden
     }
 
@@ -360,10 +360,10 @@
     }
 
     .st-s {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--mut);
-      line-height: 1.3;
-      margin-top: -2px;
+      line-height: 1.2;
+      margin-top: -3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis
@@ -525,6 +525,85 @@
       color: var(--pr)
     }
 
+    .quota {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    .quota b {
+      color: var(--ink);
+      font-size: 13px
+    }
+
+    .q-dots {
+      display: flex;
+      gap: 4px
+    }
+
+    .q-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line)
+    }
+
+    .q-dots i.on {
+      background: var(--pr)
+    }
+
+    .quota.full .q-dots i.on {
+      background: var(--ok)
+    }
+
+    .q-n {
+      font-size: 11px;
+      color: var(--ok);
+      white-space: nowrap
+    }
+
+    .q-r {
+      margin-left: auto;
+      white-space: nowrap
+    }
+
+    .qfull {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--okbg);
+      color: var(--ok);
+      border-radius: 10px;
+      padding: 5px 10px;
+      margin-top: 8px
+    }
+
+    .qfull p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #14532D
+    }
+
+    .cp.off {
+      background: #EEF1F6;
+      color: #8A97AB;
+      font-size: 11.5px;
+      line-height: 1.25;
+      padding: 6px 10px;
+      cursor: not-allowed;
+      text-align: center
+    }
+
     .ftabs {
       position: sticky;
       /* ค้างไว้ใต้แถบสีฟ้าตอนเลื่อนลง */
@@ -576,7 +655,15 @@
     .ftbar {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 2px;
       margin: 4px 4px 4px
+    }
+
+    .sortnote {
+      font-size: 12px;
+      color: var(--mut);
+      white-space: nowrap
     }
 
     .more {
@@ -1282,6 +1369,13 @@
             <div class="st-s" data-i18n="scoreRule">ครั้งละ 1 คะแนน</div>
           </div>
         </div>
+        <div class="quota" id="quota">
+          <span class="q-l" data-i18n="quotaLabel">ช่วยเพื่อนวันนี้</span>
+          <span class="q-dots" id="qDots"></span>
+          <b id="qNum">0/5</b>
+          <span class="q-n" data-i18n="quotaUnlim">(แต่คนช่วยคุณไม่จำกัด)</span>
+          <span class="q-r" id="qReset"></span>
+        </div>
       </div>
 
       <div class="warn" id="warn" style="display:none">
@@ -1305,7 +1399,7 @@
         <button id="ft-done" onclick="ftab('done', true)"><span data-i18n="copiedH">คัดลอกแล้ว</span><span class="n"
             id="nDone">0</span></button>
       </div>
-      <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button></div>
+      <div class="ftbar"><button class="ref" onclick="refresh(true)">↻ อัปเดต</button><span class="sortnote" id="sortNote" data-i18n="sortNote">(รายชื่อเรียงตามคนช่วยน้อยสุด)</span></div>
       <div class="list" id="todo"></div>
       <div class="list" id="done" style="display:none"></div>
     </section>
@@ -1387,6 +1481,7 @@
         addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
         searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
         h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', iosOnly: 'เฉพาะ iPhone', h4: 'รอโหลด<br>หน้าแอป', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
+        quotaUnlim: '(แต่คนช่วยคุณไม่จำกัด)', toastQuota: 'วันนี้ {u}/{n}', quotaLabel: 'ช่วยเพื่อนวันนี้', quotaReset: 'รีเซ็ต {t} น.', quotaBtn: 'หมดโควต้า<br>วันนี้', quotaFull: 'ครบ {n} คนแล้ววันนี้ · ช่วยต่อได้หลัง {t} น.',
         progress: 'คัดลอกแล้ว {d}/{t} คน', joined: 'มีผู้เข้าร่วม {n} Ohna', loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อและโค้ดของคุณ',
         addNameBtn: '＋ เพิ่มชื่อของฉัน', addNamed: '＋ เพิ่ม “{n}” เป็นสมาชิกใหม่', notFound2: 'ไม่พบชื่อ “{n}” ในรายการ', tipHome: 'แตะชื่อของคุณเพื่อเข้าใช้งาน · ยังไม่มีชื่อ? กด <b>เพิ่มสมาชิกใหม่</b>',
         nameX: 'ชื่อของคุณ', nameHelp: 'ชื่อนี้จะขึ้นในรายชื่อหน้าแรก ครั้งต่อไปแตะชื่อนี้เพื่อเข้าใช้งาน',
@@ -1407,7 +1502,7 @@
         errCode: 'วางโค้ดก่อนนะ', errSame: 'นี่คือโค้ดเดิม ลองคัดลอกโค้ดใหม่จากแอปอีกครั้ง',
         added: 'เพิ่มสมาชิกแล้ว', welcome: 'ยินดีต้อนรับ {n}', savedNew: 'บันทึกโค้ดใหม่แล้ว', savedNewS: 'เพื่อน ๆ จะเห็นโค้ดใหม่ทันที',
         oldCopied: 'คัดลอกโค้ดเก่าแล้ว', copiedOf: 'คัดลอกโค้ดของ {n} แล้ว', openApp: 'เปิดแอป Kuaishou ได้เลย',
-        sync: 'อัปเดต', syncBusy: 'กำลังอัปเดต…', syncRetry: 'ลองใหม่',
+        sortNote: '(รายชื่อเรียงตามคนช่วยน้อยสุด)', sync: 'อัปเดต', syncBusy: 'กำลังอัปเดต…', syncRetry: 'ลองใหม่',
         gCopyT: 'คัดลอกโค้ดของตัวเอง', gCopyS: 'เพื่อเชิญเพื่อนมาช่วย', g1: 'ในแอป Kuaishou ค้นหา',
         g2: 'หน้า <b>NexT1DE</b> กดปุ่มสีเหลือง <b>冲榜助力</b>', g3: 'หัวข้อ <b>邀请好友助力</b> กด <b>去邀请</b>',
         g4: 'กด <b>Copy Link</b> แล้วกลับมาวางในเว็บนี้',
@@ -1422,13 +1517,14 @@
         appTitle: 'KS Friend Mission\u00a0🌊', tabCodes: 'Codes', tabGuide: 'Guide',
         addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
         searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
-        h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Wait for<br>the app', h5: 'Friend\'s<br>code used',
+        h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Wait for it<br>to load', h5: 'Friend\'s<br>code used',
+        quotaUnlim: '(but help you get is unlimited)', toastQuota: 'Today {u}/{n}', quotaLabel: 'Helped today', quotaReset: 'Resets {t}', quotaBtn: 'Daily limit<br>reached', quotaFull: 'All {n} done today · help again after {t}',
         progress: 'Copied {d}/{t}', joined: '{n} Ohna joined', loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your name and code',
         addNameBtn: '＋ Add my name', addNamed: '＋ Add “{n}” as a new member', notFound2: 'No member named “{n}”', tipHome: 'Tap your name to continue · Not listed? Tap <b>Add new member</b>',
         nameX: 'Your name', nameHelp: 'This name appears in the list on the first page. Tap it next time to sign in.',
         yourCode: 'Your code', currentCode: 'Current code', newCode: 'New code', codePh: 'Paste the code you copied from Kuaishou',
         howFind: 'How do I find my code?', oldCodes: 'Previous codes', changeName: 'Change name', myCode: 'My code',
-        stYou: 'You copied', stFriends: 'Copied you', times: 'times', stScore: 'Est. points', scoreRule: '1 copy = 1 point',
+        stYou: 'You copied', stFriends: 'Friends helped', times: 'times', stScore: 'Est. points', scoreRule: '1 copy = 1 point',
         warn: 'Your code has been copied {n} times. Time to switch to a new code.', pasteNew: 'New code',
         notCopied: 'Not copied yet', copiedH: 'Copied', copy: 'Copy', again: 'Again',
         newBadge: 'New code', renewedS: 'You copied their old code · copy the new one',
@@ -1443,7 +1539,7 @@
         errCode: 'Paste your code first', errSame: 'This is your current code. Copy a new one from the app.',
         added: 'Member added', welcome: 'Welcome, {n}', savedNew: 'New code saved', savedNewS: 'Friends will see it right away',
         oldCopied: 'Old code copied', copiedOf: 'Copied {n}\'s code', openApp: 'Open Kuaishou now',
-        sync: 'Refresh', syncBusy: 'Refreshing…', syncRetry: 'Retry',
+        sortNote: '(least-helped first)', sync: 'Refresh', syncBusy: 'Refreshing…', syncRetry: 'Retry',
         gCopyT: 'Copy your own code', gCopyS: 'To invite friends to help', g1: 'In Kuaishou, search for',
         g2: 'On the <b>NexT1DE</b> page, tap the yellow <b>冲榜助力</b> button', g3: 'Under <b>邀请好友助力</b>, tap <b>去邀请</b>',
         g4: 'Tap <b>Copy Link</b>, then come back and paste it here',
@@ -1459,12 +1555,13 @@
         addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
         searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
         h1: '点击<br><em>复制</em>', h2: '打开<br>快手', iosOnly: '仅 iPhone', h4: '等待快手<br>加载完成', h5: '好友口令<br>使用成功',
+        quotaUnlim: '（但好友帮你不限次数）', toastQuota: '今日 {u}/{n}', quotaLabel: '今日已帮助', quotaReset: '{t} 重置', quotaBtn: '今日<br>已达上限', quotaFull: '今日 {n} 位已完成 · {t} 后可继续',
         progress: '已复制 {d}/{t} 人', joined: '已有 {n} 位 Ohna 参加', loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的名字和口令',
         addNameBtn: '＋ 添加我的名字', addNamed: '＋ 添加“{n}”为新成员', notFound2: '找不到“{n}”', tipHome: '点击你的名字进入 · 没有你的名字？点 <b>添加新成员</b>',
         nameX: '你的名字', nameHelp: '这个名字会显示在首页名单里，下次点它即可进入。',
         yourCode: '你的口令', currentCode: '当前口令', newCode: '新口令', codePh: '粘贴从快手复制的口令',
         howFind: '怎么找到自己的口令？', oldCodes: '旧口令', changeName: '切换名字', myCode: '我的口令',
-        stYou: '你复制了', stFriends: '好友复制你', times: '次', stScore: '预计积分', scoreRule: '1 次 = 1 分',
+        stYou: '你复制了', stFriends: '被好友复制', times: '次', stScore: '预计积分', scoreRule: '1 次 = 1 分',
         warn: '你的口令已被复制 {n} 次，建议换新口令。', pasteNew: '换新口令',
         notCopied: '未复制', copiedH: '已复制', copy: '复制', again: '再次复制',
         newBadge: '已换新口令', renewedS: '你复制过旧口令 · 请重新复制',
@@ -1479,7 +1576,7 @@
         errCode: '请先粘贴口令', errSame: '这是当前的口令，请从快手重新复制新口令',
         added: '已添加成员', welcome: '欢迎 {n}', savedNew: '已保存新口令', savedNewS: '好友马上就能看到',
         oldCopied: '已复制旧口令', copiedOf: '已复制 {n} 的口令', openApp: '现在打开快手吧',
-        sync: '刷新', syncBusy: '正在刷新…', syncRetry: '重试',
+        sortNote: '（被帮助最少的排前面）', sync: '刷新', syncBusy: '正在刷新…', syncRetry: '重试',
         gCopyT: '复制自己的口令', gCopyS: '邀请好友来帮忙', g1: '在快手搜索',
         g2: '在 <b>NexT1DE</b> 页面点黄色按钮 <b>冲榜助力</b>', g3: '在 <b>邀请好友助力</b> 点 <b>去邀请</b>',
         g4: '点 <b>Copy Link</b>，再回来粘贴到这里',
@@ -1591,7 +1688,7 @@
     function fetchData() {
       syncLabel('busy');
       return api('data').then(j => {
-        loadFailed = false; setData(j.data); render(); renderMembers(); syncLabel('ok'); flushQueue(); return true;
+        loadFailed = false; setData(j.data); render(); renderMembers(); syncLabel('ok'); flushQueue(); autoEnter(); return true;
       }).catch(() => { loadFailed = true; renderMembers(); syncLabel('fail'); return false; });
     }
 
@@ -1626,6 +1723,7 @@
       $('ft-done').classList.toggle('on', k === 'done');
       $('todo').style.display = k === 'todo' ? 'block' : 'none';
       $('done').style.display = k === 'done' ? 'block' : 'none';
+      $('sortNote').style.display = k === 'todo' ? '' : 'none';
     }
     function more(k) { lim[k] += PAGE; k === 'home' ? renderMembers() : render(); }
 
@@ -1676,7 +1774,13 @@
       $('search').value = '';
       enter(name);
     }
-    function changeName() { renderMembers(); show('s-name'); }
+    let leftList = false; // กดกลับไปหน้าเลือกชื่อเองแล้ว → ไม่พาเข้าอัตโนมัติอีก
+    function changeName() { leftList = true; renderMembers(); show('s-name'); }
+    function autoEnter() { // เคยเข้าใช้แล้ว → เข้าหน้าข้อมูลตัวเองเลย
+      if (ME || leftList) return;
+      const r = findUser(remembered());
+      if (r) enter(r.name);
+    }
     function openNew() {
       openReg('new', '');
       $('regName').value = $('search').value.trim();
@@ -1753,7 +1857,15 @@
       const todo = [], done = [];
       friends.forEach(f => { const t = copiedAt(f); (t === null ? todo : done).push({ f, t }); });
       done.sort((a, b) => b.t - a.t);
+      // ยังไม่ได้คัดลอก: คนที่ได้รับความช่วยเหลือน้อยสุดขึ้นก่อน (เท่ากัน → เรียงตามลำดับสมาชิกเดิม)
+      todo.sort((a, b) => (DATA.hits[norm(a.f.name)] || 0) - (DATA.hits[norm(b.f.name)] || 0));
       const hits = DATA.hits[norm(ME)] || 0;
+      const used = usedToday(), full = used >= DAILY;
+      $('qNum').textContent = Math.min(used, DAILY) + '/' + DAILY;
+      $('qDots').innerHTML = Array.from({ length: DAILY }, (_, i) => `<i class="${i < used ? 'on' : ''}"></i>`).join('');
+      $('qReset').textContent = tr('quotaReset', { t: localHM(nextChinaMidnight()) });
+      $('quota').classList.toggle('full', full);
+      const offBtn = `<button class="cp off" disabled>${tr('quotaBtn')}</button>`;
 
       $('stDone').textContent = done.length;
       $('stAll').textContent = '/' + friends.length;
@@ -1772,7 +1884,7 @@
     <div class="row" data-n="${esc(norm(f.name))}">
       <div class="av">${initial(f.name)}</div>
       <div class="rm"><div class="rn">${esc(f.name)}${renewed ? ' <span class="new">' + tr('newBadge') + '</span>' : ''}</div><div class="rs">${renewed ? tr('renewedS') : esc(f.code)}</div></div>
-      <button class="cp" onclick="copyFriend(this)">${tr('copy')}</button>
+      ${full ? offBtn : `<button class="cp" onclick="copyFriend(this)">${tr('copy')}</button>`}
     </div>`;
       }).join('') + moreBtn('todo', todo.length - lim.todo) : `<div class="empty">${friends.length ? tr('allDone') : tr('noFriends')}</div>`;
 
@@ -1780,14 +1892,25 @@
     <div class="row done" data-n="${esc(norm(f.name))}">
       <div class="av">✓</div>
       <div class="rm"><div class="rn">${esc(f.name)}</div><div class="rs ok">${tr('copiedH')}${t ? ' · ' + when(t) : ''}</div></div>
-      <button class="cp ghost" onclick="copyFriend(this)">${tr('again')}</button>
+      ${full && !copiedToday(f.name) ? offBtn : `<button class="cp ghost" onclick="copyFriend(this)">${tr('again')}</button>`}
     </div>`).join('') + moreBtn('done', done.length - lim.done) : '<div class="empty">' + tr('noneCopied') + '</div>';
     }
+
+    /* ---------- โควต้าช่วยเพื่อน: วันละ DAILY คน (นับตามวันเวลาจีน) ---------- */
+    const DAILY = 5;
+    const localHM = ts => new Date(ts).toLocaleTimeString(LOCALE[LANG], { hour: '2-digit', minute: '2-digit' }); // เวลาตามเครื่องผู้ใช้ (ไทย 23:00, จีน 00:00)
+    const chinaDay = ts => new Date(ts + 8 * 3600e3).toISOString().slice(0, 10); // วันที่ตามเวลาจีน (UTC+8)
+    function nextChinaMidnight() { const d = new Date(Date.now() + 8 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - 8 * 3600e3; }
+    function copiedToday(name) { const t = DATA.copies[key(ME, name)]; return !!t && chinaDay(t) === chinaDay(Date.now()); }
+    function usedToday() { return DATA.users.filter(u => norm(u.name) !== norm(ME) && copiedToday(u.name)).length; }
+    let lastDay = chinaDay(Date.now());
+    setInterval(() => { const d = chinaDay(Date.now()); if (d !== lastDay) { lastDay = d; render(); } }, 60000); // ข้ามวัน → ปลดล็อกปุ่ม
 
     function copyFriend(btn) {
       const n = btn.closest('.row').dataset.n;
       const f = DATA.users.find(u => norm(u.name) === n);
       if (!f) return;
+      if (usedToday() >= DAILY && !copiedToday(f.name)) { render(); return; } // ครบโควต้าวันนี้แล้ว
       if (!copyText(f.code)) manual(f.code);
       const now = Date.now();
       DATA.copies[key(ME, f.name)] = now;
@@ -1795,7 +1918,8 @@
       render();
       const row = document.querySelector('#done .row[data-n="' + CSS.escape(n) + '"]');
       if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
-      toast(tr('copiedOf', { n: f.name }), tr('openApp'));
+      const u = usedToday(); // บอกโควต้าวันนี้ใน toast เช่น 2/5
+      toast(tr('copiedOf', { n: f.name }), tr('toastQuota', { u: Math.min(u, DAILY), n: DAILY }) + ' · ' + tr('openApp'));
       save('ks_data', JSON.stringify(DATA));
       api('copy', { who: ME, target: f.name })
         .then(j => { DATA.copies[key(ME, f.name)] = j.time; save('ks_data', JSON.stringify(DATA)); })
@@ -1857,6 +1981,7 @@
     renderMembers();
     syncLabel(lastRefresh ? 'ok' : 'busy');
     show('s-name');
+    autoEnter();
 
     // เก็บหน้าเว็บ รูป และฟอนต์ไว้ในเครื่อง (sw.js) → เปิดครั้งถัดไปเร็วขึ้น
     // ใช้เฉพาะบนเว็บจริง (https) · บน localhost ปิดไว้ แก้ไฟล์แล้วรีเฟรชเห็นทันที
