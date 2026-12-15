@@ -1176,6 +1176,27 @@
     .toast.go { border: 1.5px solid rgba(255, 216, 77, .6) }
     @media (prefers-reduced-motion: reduce) { .tgo .ybtn, .tgo .ybtn::after, .tgo .tap { animation: none } }
 
+
+    /* intro: ช่วยได้ 5 · รับได้ไม่จำกัด */
+    .intro { position: relative; margin: 0 0 12px; padding: 14px 12px 12px; border-radius: 20px; background: #fff; box-shadow: 0 6px 18px rgba(40, 80, 160, .08); text-align: center }
+    .intro[hidden] { display: none }
+    .intro .ix { all: unset; cursor: pointer; position: absolute; top: 8px; right: 10px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #A3B0C4; font-size: 13px }
+    .intro .ik { display: inline-block; margin: 0; font-size: 12px; font-weight: 800; color: #2459C8; background: #EAF2FE; border-radius: 999px; padding: 3px 12px }
+    .intro .it { margin: 2px 0 10px; font-size: 19px; font-weight: 800; color: var(--ink) }
+    .intro .it b { color: #D99A00 }
+    .intro .i2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    .intro .ic { display: flex; flex-direction: column; align-items: center; padding: 8px 6px 9px; border-radius: 16px }
+    .intro .ic.a { background: #EEF5FF }
+    .intro .ic.b { background: linear-gradient(180deg, #FFF9E0, #FFF1B8) }
+    .intro .ic svg { width: 100%; max-width: 150px; height: auto; display: block }
+    .intro .ic span { margin-top: 4px; font-size: 12px; font-weight: 700; color: #5B6B85 }
+    .intro .ic b { font-size: 17px; font-weight: 800; color: #2459C8; line-height: 1.2 }
+    .intro .ic.b b { color: #C27C00; font-size: 19px }
+    .intro .sv-me { font: 800 8.5px 'Noto Sans Thai', sans-serif; fill: #fff }
+    .intro .sv-p { font: 800 8px 'Noto Sans Thai', sans-serif; fill: #2459C8 }
+    .intro .ip2 { margin: 10px 0 0; font-size: 12.5px; color: #5B6B85 }
+    .intro .ip2 b { color: #2459C8 }
+    .search::placeholder { font-size: 13px }
     .modal {
       position: fixed;
       inset: 0;
@@ -1375,7 +1396,7 @@
     .embed header.top h1, .embed #lang { display: none !important }
     /* หน้าหลักเลื่อนทั้งหน้า (iframe สูงเท่าเนื้อหา) → ของที่ลอยบนจอใช้ตำแหน่งที่หน้าหลักส่งมา (--st = ส่วนที่เลื่อนผ่านไป, --vh = ความสูงที่มองเห็น) */
     html.embed, .embed body { height: auto !important; min-height: 0 !important; overflow: hidden !important }
-    .embed header.top { position: relative !important; top: 0 !important; z-index: 30 !important; transform: translateY(var(--st, 0px)); box-shadow: 0 6px 12px -8px rgba(15, 30, 54, .18) !important }
+    .embed header.top { position: relative !important; top: 0 !important; z-index: 30 !important; box-shadow: none !important } /* ไม่ขยับตามการเลื่อนด้วย JS แล้ว (เคยทำให้กระตุก) */
     .embed .ftabs { position: relative !important; top: 0 !important }
     .embed .toast { position: absolute !important; bottom: auto !important; top: calc(var(--st, 0px) + var(--vh, 600px) - 14px) !important; translate: 0 -100% }
     .embed .toast:not(.on) { visibility: hidden; transition: none }
@@ -1445,6 +1466,16 @@
   <div class="wrap">
     <!-- 1. หน้าแรก: เลือกชื่อของตัวเอง -->
     <section class="screen" id="s-name">
+      <div class="intro" id="intro">
+        <button class="ix" onclick="closeIntro()" aria-label="close">✕</button>
+        <p class="ik" data-i18n="inK">ภารกิจเพิ่มคะแนน (ข้อ 2)</p>
+        <div class="it" data-i18n-html="inT">ช่วยได้ 5 · <b>รับได้ไม่จำกัด</b></div>
+        <div class="i2">
+          <div class="ic a"><svg viewBox="0 0 140 76" aria-hidden="true"><path d="M34 38 C60 38 70 8 92 8" fill="none" stroke="#9DBEF5" stroke-width="1.6" stroke-dasharray="2 3"/><path d="M34 38 C60 38 70 23 92 23" fill="none" stroke="#9DBEF5" stroke-width="1.6" stroke-dasharray="2 3"/><path d="M34 38 C60 38 70 38 92 38" fill="none" stroke="#9DBEF5" stroke-width="1.6" stroke-dasharray="2 3"/><path d="M34 38 C60 38 70 53 92 53" fill="none" stroke="#9DBEF5" stroke-width="1.6" stroke-dasharray="2 3"/><path d="M34 38 C60 38 70 68 92 68" fill="none" stroke="#9DBEF5" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="22" cy="38" r="15" fill="#2F6FEB" stroke="#fff" stroke-width="1.5"/><text x="22" y="42" text-anchor="middle" class="sv-me" data-i18n="inYou">คุณ</text><circle cx="100" cy="8" r="6.5" fill="#DCE8FB" stroke="#fff" stroke-width="1.5"/><text x="124" y="11.5" text-anchor="middle" class="sv-p">+1</text><circle cx="100" cy="23" r="6.5" fill="#DCE8FB" stroke="#fff" stroke-width="1.5"/><text x="124" y="26.5" text-anchor="middle" class="sv-p">+1</text><circle cx="100" cy="38" r="6.5" fill="#DCE8FB" stroke="#fff" stroke-width="1.5"/><text x="124" y="41.5" text-anchor="middle" class="sv-p">+1</text><circle cx="100" cy="53" r="6.5" fill="#DCE8FB" stroke="#fff" stroke-width="1.5"/><text x="124" y="56.5" text-anchor="middle" class="sv-p">+1</text><circle cx="100" cy="68" r="6.5" fill="#DCE8FB" stroke="#fff" stroke-width="1.5"/><text x="124" y="71.5" text-anchor="middle" class="sv-p">+1</text></svg><span data-i18n="inA">คุณช่วยเพื่อน</span><b data-i18n="in5">วันละ 5 คน</b></div>
+          <div class="ic b"><svg viewBox="0 0 140 76" aria-hidden="true"><path d="M14 10 C57.0 10 57.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M30 6 C65.0 6 65.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M10 30 C55.0 30 55.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M28 24 C64.0 24 64.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M14 50 C57.0 50 57.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M30 44 C65.0 44 65.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M10 68 C55.0 68 55.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M28 66 C64.0 66 64.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M44 36 C72.0 36 72.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M46 14 C73.0 14 73.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><path d="M46 58 C73.0 58 73.0 38 104 38" fill="none" stroke="#F2C94C" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/><circle cx="14" cy="10" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="30" cy="6" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="30" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="28" cy="24" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="14" cy="50" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="30" cy="44" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="68" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="28" cy="66" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="44" cy="36" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="14" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="58" r="5.5" fill="#FFE9A8" stroke="#fff" stroke-width="1.5"/><circle cx="116" cy="38" r="20" fill="#FFD84D" opacity=".35"/><circle cx="116" cy="38" r="15" fill="#2F6FEB" stroke="#fff" stroke-width="1.5"/><text x="116" y="42" text-anchor="middle" class="sv-me" data-i18n="inYou">คุณ</text></svg><span data-i18n="inB">เพื่อนช่วยคุณ</span><b data-i18n="inInf">ไม่จำกัด</b></div>
+        </div>
+        <p class="ip2" data-i18n-html="inTip">ใครคัดลอกโค้ดคุณ <b>คุณได้ +1 ทุกครั้ง</b></p>
+      </div>
       <div class="resume" id="resume" style="display:none" onclick="pick(this.dataset.n)">
         <div class="av" id="resumeAv"></div>
         <div class="rm">
@@ -1460,7 +1491,7 @@
         <h3 id="nAll"></h3><button class="ref" onclick="refresh(true)">↻ อัปเดต</button>
       </div>
       <div class="list">
-        <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ"
+        <div class="sbox"><input id="search" class="search" type="search" placeholder="🔍 พิมพ์ชื่อของคุณ (หากเคยเพิ่มโค้ดในนี้แล้ว)"
             data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search"></div>
         <div id="members"></div>
       </div>
@@ -1652,8 +1683,8 @@
       th: {
         sumDone: 'คัดลอกเพื่อน', sumMe: 'เพื่อนคัดลอกคุณ', sumPt: 'คะแนน', moreD: 'รายละเอียด', lessD: 'ย่อ',
         appTitle: 'ภารกิจเพิ่มเพื่อน KS\u00a0🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
-        addMember: '＋ เพิ่มสมาชิกใหม่', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
-        searchPh: '🔍 พิมพ์ชื่อของคุณ', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
+        addMember: '＋ เพิ่มสมาชิกใหม่', inK: 'ภารกิจเพิ่มคะแนน (ข้อ 2)', inA: 'คุณช่วยเพื่อน', inB: 'เพื่อนช่วยคุณ', inT: 'ช่วยได้ 5 · <b>รับได้ไม่จำกัด</b>', inYou: 'คุณ', inFr: 'เพื่อน', inCopy: 'คัดลอกโค้ด', inFrPt: 'เพื่อน +1', inMePt: 'คุณ +1', in5: 'วันละ 5 คน', inInf: 'ไม่จำกัด', inTip: 'ใครคัดลอกโค้ดคุณ <b>คุณได้ +1 ทุกครั้ง</b>', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
+        searchPh: '🔍 พิมพ์ชื่อของคุณ (หากเคยเพิ่มโค้ดในนี้แล้ว)', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
         h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', iosOnly: 'เฉพาะ iPhone', h4: 'กดปุ่ม<br><span class="yb">冲榜助力</span>', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
         quotaRule: 'คุณช่วยได้ {h} คน แต่เพื่อนช่วยคุณได้ไม่จำกัด (คนโดนคัดลอก +1)', quotaSpare: 'เว็บนี้ให้คัดลอกได้ถึง {n} คน เผื่อบางครั้ง Kuaishou ไม่นับ', toastNoPt: 'วันนี้ {u}/{n} · คนนี้ไม่ได้คะแนน (เกิน {h} คนแล้ว)', toastQuota: 'วันนี้ {u}/{n}', quotaLabel: 'ช่วยเพื่อนวันนี้', quotaReset: 'รีเซ็ต {t} น.', quotaBtn: 'คัดลอกได้<br>พรุ่งนี้', quotaFull: 'ครบ {n} คนแล้ววันนี้ · ช่วยต่อได้หลัง {t} น.',
         progress: 'คัดลอกแล้ว {d}/{t} คน', joined: 'Ohna เข้าร่วมแล้ว {n} คน', loadMore: 'แสดงเพิ่ม (เหลืออีก {n} คน)', pickMine: 'เลือกชื่อของคุณ', itsMe: 'นี่คือฉัน', typeToSearch: 'พิมพ์ชื่อของคุณด้านบนเพื่อค้นหา', resumeGo: 'เข้าใช้งาน', notListedT: 'ไม่มีชื่อคุณในรายการ?', notListedS: 'เพิ่มชื่อและโค้ดของคุณ',
@@ -1690,8 +1721,8 @@
       en: {
         sumDone: 'You copied', sumMe: 'Copied you', sumPt: 'Points', moreD: 'Details', lessD: 'Hide',
         appTitle: 'KS Friend Mission\u00a0🌊', tabCodes: 'Friend codes', tabGuide: 'Guide',
-        addMember: '＋ Add new member', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
-        searchPh: '🔍 Type your name', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
+        addMember: '＋ Add new member', inK: 'Bonus mission (No. 2)', inA: 'You help friends', inB: 'Friends help you', inT: 'Help 5 · <b>receive unlimited</b>', inYou: 'You', inFr: 'Friend', inCopy: 'copies code', inFrPt: 'Friend +1', inMePt: 'You +1', in5: '5 a day', inInf: 'no limit', inTip: 'Anyone who copies your code = <b>you +1 every time</b>', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
+        searchPh: '🔍 Type your name (if you added a code here before)', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
         h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Tap<br><span class="yb">冲榜助力</span>', h5: 'Friend\'s code<br>copied',
         quotaRule: 'You can help {h} friends, but friends can help you without limit (the copied person gets +1)', quotaSpare: 'This site allows up to {n}, in case Kuaishou misses some', toastNoPt: 'Today {u}/{n} · no point for this one (over {h})', toastQuota: 'Today {u}/{n}', quotaLabel: 'Helped today', quotaReset: 'Resets {t}', quotaBtn: 'Copy again<br>tomorrow', quotaFull: 'All {n} done today · help again after {t}',
         progress: 'Copied {d}/{t}', joined: '{n} Ohna joined', loadMore: 'Show more ({n} left)', pickMine: 'Choose your name', itsMe: "That's me", typeToSearch: 'Type your name above to search', resumeGo: 'Continue', notListedT: 'Not on the list?', notListedS: 'Add your name and code',
@@ -1728,8 +1759,8 @@
       zh: {
         sumDone: '已复制好友', sumMe: '被复制', sumPt: '积分', moreD: '详情', lessD: '收起',
         appTitle: 'KS 加好友任务\u00a0🌊', tabCodes: '好友口令', tabGuide: '使用说明',
-        addMember: '＋ 添加新成员', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
-        searchPh: '🔍 输入你的名字', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
+        addMember: '＋ 添加新成员', inK: '加分任务（第 2 项）', inA: '你帮好友', inB: '好友帮你', inT: '帮 5 位 · <b>被帮不限</b>', inYou: '你', inFr: '好友', inCopy: '复制口令', inFrPt: '好友 +1', inMePt: '你 +1', in5: '每天 5 位', inInf: '不限次数', inTip: '谁复制你的口令 <b>你每次 +1</b>', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
+        searchPh: '🔍 输入你的名字（如果之前已在这里添加口令）', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
         h1: '点击<br><em>复制</em>', h2: '打开<br>快手', iosOnly: '仅 iPhone', h4: '点击<br><span class="yb">冲榜助力</span>', h5: '好友口令<br>使用成功',
         quotaRule: '你可以帮 {h} 位好友，但好友帮你不限次数（被复制的人 +1 分）', quotaSpare: '本网站最多可复制 {n} 位，以防快手漏计', toastNoPt: '今日 {u}/{n} · 此位不计分（已超过 {h} 位）', toastQuota: '今日 {u}/{n}', quotaLabel: '今日已帮助', quotaReset: '{t} 重置', quotaBtn: '明天<br>可复制', quotaFull: '今日 {n} 位已完成 · {t} 后可继续',
         progress: '已复制 {d}/{t} 人', joined: '已有 {n} 位 Ohna 参加', loadMore: '加载更多（还有 {n} 人）', pickMine: '选择你的名字', itsMe: '这是我', typeToSearch: '在上方输入你的名字搜索', resumeGo: '进入', notListedT: '名单里没有你？', notListedS: '添加你的名字和口令',
@@ -2162,6 +2193,8 @@
     }
     function manual(t) { $('manual').value = t; $('modal').classList.add('on'); setTimeout(() => $('manual').select(), 50); }
     function closeModal() { $('modal').classList.remove('on'); }
+    function closeIntro() { $('intro').hidden = true; save('ks_intro', '1'); }
+    if (read('ks_intro') === '1' && $('intro')) $('intro').hidden = true;
     function toast(title, sub, go) {
       $('toastT').textContent = title;
       $('toast').querySelector('.tx span').textContent = sub || '';
