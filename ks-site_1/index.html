@@ -919,6 +919,144 @@ html,body{forced-color-adjust:none}
 #d40 .gap{grid-column:2;grid-row:2;align-self:center;justify-self:end;margin:3px 0 0 6px;background:none;color:#DC2626;padding:0;font-size:10.5px}
 #d40 .row.go .l40 b.v40{text-align:right;justify-self:end}
 #d40 .row.go.grp .nm{grid-template-columns:minmax(0,1fr) auto}
+
+/* v39: เมนูล่างเด่นขึ้น */
+.bnav{background:#fff!important;border:1.5px solid #D6E2F5;box-shadow:0 10px 30px rgba(20,50,120,.28),0 2px 8px rgba(20,50,120,.12)!important}
+.bnav button{color:#64748B!important}
+.bnav button svg{stroke-width:2.2}
+.bnav button.on{background:var(--p)!important;color:#fff!important;box-shadow:0 4px 12px rgba(59,130,246,.35)}
+.bnav button.on svg{stroke:#fff}
+.bnav .bdot{box-shadow:0 0 0 2px #fff}
+
+/* v40: ยอดจากไฟล์รอบ + ▲▼ + ประวัติ + engagement ใหม่ */
+.dl{display:inline-flex;align-items:center;margin-left:5px;font-size:10.5px;font-weight:800;line-height:1;padding:2px 5px;border-radius:6px;vertical-align:middle;white-space:nowrap}
+.dl.dlu{color:#15803D;background:#DCFCE7}.dl.dld{color:#B91C1C;background:#FEE2E2}.dl.dle{color:#64748B;background:#F1F5F9}
+.sync2 .hbtn{all:unset;cursor:pointer;margin-left:auto;font-size:11.5px;font-weight:800;color:#fff;background:var(--p);border-radius:999px;padding:4px 11px}
+.rnote{margin:-4px 2px 8px;font-size:10.5px;color:#8A98B0;font-weight:600}
+.row.go.wait{opacity:.6;background:#F8FAFC}.row.go.wait .nm small{font-size:11px;color:var(--mut)}
+#d40 .row.go .l40 b.v40,#d25 .row.go .l40 b.v40{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+#d40 .row.go .l40 b.v40 .dl,#d25 .row.go .l40 b.v40 .dl{margin:2px 0 0}
+.engdef{margin:0 2px 8px;font-size:11px;color:var(--mut);font-weight:600}
+.ecard{background:#F8FAFD;border-radius:14px;padding:10px 10px 8px;margin-top:8px}
+.ecard .eh{display:flex;align-items:center;gap:8px}
+.ecard .eh .av{width:32px;height:32px}
+.ecard .eh .nm{flex:1;min-width:0}.ecard .eh .nm b{display:block;font-size:13.5px}.ecard .eh .nm small{font-size:10.5px;color:var(--mut)}
+.ecard .ev{display:flex;align-items:center}.ecard .ev b{font-size:17px;color:var(--ink)}
+.ebar{height:5px;border-radius:3px;background:#E3ECFA;margin:7px 0 8px;overflow:hidden}.ebar i{display:block;height:100%;background:#6FA6F6;border-radius:3px}
+.e3{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:4px}
+.e3>span{display:flex;align-items:center;gap:3px;font-size:12px;color:#5B6B85;background:#fff;border-radius:9px;padding:5px 6px;flex-wrap:wrap}
+.e3 svg{width:13px;height:13px;flex:none}.e3>span:nth-child(1) svg{color:#EC4899}.e3>span:nth-child(2) svg{color:#3B82F6}.e3>span:nth-child(3) svg{color:#10B981}
+.e3 b{font-size:12.5px;color:var(--ink)}.e3 .dl{margin-left:0}
+.e3 .pc{flex-direction:column;align-items:flex-end;justify-content:center;gap:0;background:#EAF2FE}.e3 .pc small{font-size:9px;color:var(--mut)}.e3 .pc b{color:#2459C8}
+.etg{all:unset;cursor:pointer;display:block;margin-top:7px;font-size:11.5px;font-weight:800;color:#2459C8}
+.elist{margin-top:6px;border-top:1px solid #E3ECFA}
+.cr2{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #EEF2F8}
+.cr2 .ct{flex:1;min-width:0}
+.cr2 .ct b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.cr2 .ct b em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#F59E0B;border-radius:5px;padding:0 5px;margin-right:5px}
+.cr2 .ct small{display:flex;align-items:center;gap:3px;font-size:10.5px;color:var(--mut);margin-top:2px}
+.cr2 .ct small svg{width:12px;height:12px}.cr2 .nv{font-style:normal;color:#A3B0C4}
+.cr2 .em{display:flex;align-items:center;gap:3px;font-size:11px;color:#5B6B85;margin-top:2px;flex-wrap:wrap}
+.cr2 .em span{display:inline-flex;align-items:center;gap:3px;margin-left:6px}
+.cr2 .em svg{width:12px;height:12px}
+.cr2 .cgo{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--p);border-radius:999px;padding:5px 10px;text-decoration:none}
+.emore{all:unset;cursor:pointer;display:block;text-align:center;width:100%;padding:8px 0 2px;font-size:11.5px;font-weight:800;color:#2459C8}
+.hseg{display:flex;gap:4px;overflow-x:auto;margin:8px 0 10px;padding-bottom:2px}
+.hseg button{all:unset;cursor:pointer;flex:none;font-size:12px;font-weight:700;color:#5B6B85;background:#EEF2F8;border-radius:999px;padding:5px 11px}
+.hseg button.on{background:var(--p);color:#fff}
+.htbl{overflow-x:auto;border-radius:12px;border:1px solid #E3ECFA}
+.htbl table{border-collapse:collapse;font-size:11.5px;min-width:100%}
+.htbl th,.htbl td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #EEF2F8}
+.htbl thead th{background:#F5F8FD;font-size:10.5px;color:var(--mut);font-weight:700;line-height:1.25}
+.htbl tbody th{position:sticky;left:0;background:#fff;text-align:left;font-weight:800;display:flex;align-items:center;gap:6px;z-index:1}
+.htbl thead th:first-child{position:sticky;left:0;z-index:2;text-align:left}
+.htbl tbody th img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.htbl td b{display:block;color:var(--ink)}.htbl td .dl{margin:2px 0 0}
+.htbl td.sp{text-align:left}.htbl td.na{color:#CBD5E1}
+.spk{width:60px;height:20px;display:block}
+#d40 .row.go .l40 b.v40{font-size:13px!important}
+#d25 .row.go .l40 b.v40{font-size:13.5px!important}
+
+/* v41: engagement ตาราง */
+.etbl{border-radius:14px;overflow:hidden;border:1px solid #E3ECFA;background:#fff}
+.eth,.erw,.ecr{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 54px;align-items:center;gap:2px}
+.eth{background:#F5F8FD;padding:8px 8px;font-size:11px;font-weight:700;color:var(--mut)}
+.eth i{display:flex;justify-content:center}.eth svg{width:16px;height:16px}
+.eth i:nth-of-type(1){color:#EC4899}.eth i:nth-of-type(2){color:#3B82F6}.eth i:nth-of-type(3){color:#10B981}
+.erw{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 54px;gap:2px;width:100%;cursor:pointer;padding:7px 8px;border-top:1px solid #EEF2F8;align-items:center}
+.erw .n{display:flex;align-items:center;gap:7px;min-width:0}
+.erw .n .av{width:30px;height:30px;flex:none}
+.erw .n span{min-width:0}.erw .n b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.erw .n small{font-size:10px;color:var(--mut)}
+.erw i,.ecr i{font-style:normal;text-align:center;font-size:12px;font-weight:700;color:var(--ink);border-radius:7px;padding:3px 0}
+.erw i.emx{background:#DCFCE7;color:#15803D}.erw i.emn{background:#FEE2E2;color:#B91C1C}
+.erw.open{background:#F5F8FD}
+.erw.wait{opacity:.55;cursor:default}
+.egrp.g .erw{background:#FAFCFF}
+.ecl{background:#F8FAFD;border-top:1px solid #EEF2F8}
+.ecr{padding:6px 8px 6px 20px;border-bottom:1px solid #EEF2F8}
+.ecr .t{min-width:0}.ecr .t a,.ecr .t span{display:block;text-decoration:none;color:inherit}
+.ecr .t b{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.ecr .t b em{font-style:normal;font-size:9px;font-weight:800;color:#fff;background:#F59E0B;border-radius:4px;padding:0 4px;margin-right:4px}
+.ecr .t small{font-size:9.5px;color:var(--mut)}.ecr .t u{text-decoration:none;color:#2459C8;font-weight:800}
+.ecr i{font-size:11px;font-weight:600;color:#5B6B85}
+.ecl .emore{padding:8px 0}
+.elg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 2px 0;font-size:10.5px;color:var(--mut)}
+.elg span{flex:none;font-weight:800;border-radius:6px;padding:1px 7px}.elg .lmx{background:#DCFCE7;color:#15803D}.elg .lmn{background:#FEE2E2;color:#B91C1C}
+.phint{justify-content:flex-end}
+.eth span small{display:block;font-size:9.5px;font-weight:600;color:#8A98B0}
+
+/* v42: หน้าประวัติ */
+.hsub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:10.5px;color:var(--mut)}
+.hvt{display:flex;background:#EEF2F8;border-radius:999px;padding:2px}
+.hvt button{all:unset;cursor:pointer;font-size:11.5px;font-weight:800;color:#5B6B85;padding:4px 12px;border-radius:999px}
+.hvt button.on{background:#fff;color:#2459C8;box-shadow:0 1px 3px rgba(40,80,160,.15)}
+.hleg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;font-weight:700;color:#5B6B85;margin-bottom:6px}
+.hleg span{display:flex;align-items:center;gap:5px}
+.hleg i{width:18px;height:0;border-top:2.5px solid #2F6FEB}.hleg i.s{border-top:2px dashed #9DB6DD}
+.hwarn{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#FFF8E1;color:#8A6100;font-size:11px;line-height:1.5}
+.haxis{display:flex;justify-content:space-between;margin:0 0 2px 112px;font-size:9.5px;color:#8A98B0}
+.hrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #EEF2F8}
+.hn{flex:none;width:104px;display:flex;align-items:center;gap:6px;min-width:0}
+.hn img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
+.hn span{min-width:0}.hn b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hn small{font-size:11px;font-weight:800;color:#2459C8}
+.hc{position:relative;flex:1;height:64px}
+.hch{position:absolute;inset:0;width:100%;height:100%}
+.hdots{position:absolute;inset:0;pointer-events:none}
+.hdots i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#2F6FEB;border:1.5px solid #fff}
+.hdots i.s{background:#fff;border:1.5px solid #9DB6DD;width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+.sync2{flex-wrap:nowrap;gap:5px;font-size:10.5px}.sync2>span{min-width:0;line-height:1.25}.sync2 b{font-size:11.5px;white-space:nowrap}.sync2 .hbtn{flex:none;padding:4px 10px}
+/* v43: hint เรียบ */
+.phint{justify-content:flex-start!important;margin:-4px 2px 8px!important;color:#8A98B0!important;font-size:11px!important;font-weight:600!important;gap:6px}
+.phint i{width:7px!important;height:7px!important;border-radius:50%!important;background:#F87171!important}
+.sync2 .hlink{all:unset;cursor:pointer;margin-left:auto;flex:none;font-size:11.5px;font-weight:800;color:#2459C8;text-decoration:underline;text-underline-offset:2px}
+.hsample{position:relative;border:1px dashed #C9D6EC;border-radius:14px;padding:26px 10px 10px;background:repeating-linear-gradient(45deg,#FBFCFE 0 8px,#F4F7FC 8px 16px)}
+.hsample .tag{position:absolute;top:8px;left:10px;font-size:10.5px;font-weight:800;color:#8A6100;background:#FFF3C4;border-radius:999px;padding:2px 9px}
+.hsample svg{width:100%;height:auto;display:block}
+.hsample p{margin:6px 2px 0;font-size:11px;color:var(--mut);line-height:1.5}
+.hwarn b{color:#6B4E00}
+.hone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#A3B0C4}
+.hsample{padding:34px 10px 10px}.hsample .hrow{opacity:.85}.hsample .haxis{margin-left:112px}
+.sub.avgl{margin-top:14px}.sub.avgl span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.sub.avgl b{color:#2459C8}.sub.avgl em{font-style:normal;font-size:11px;font-weight:700;color:#DC2626}
+/* v44: หลอดซ้าย วง 60% / สมาชิก 40% */
+.g40{display:flex;gap:6px;align-items:stretch;margin-top:8px}
+.g40 .rail{flex:none;width:38px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center}
+.g40 .rail b{font-size:10px;font-weight:800;line-height:1.1}
+.g40 .rail span{font-family:'Prompt','Noto Sans Thai',sans-serif;font-style:italic;font-weight:900;font-size:13px;line-height:1}
+.g40 .rail.g{background:var(--p);color:#fff}.g40 .rail.g span{color:#FFE36A}
+.g40 .rail.m{background:#DCE8FB;color:#2459C8}
+.g40 .rows{flex:1;min-width:0}
+.g40 .rows>.row.go:first-child,.g40 .rows>.avgchip+.row.go{margin-top:0}
+.avgchip{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 2px 4px;font-size:10.5px;font-weight:600;color:#8A98B0}
+.avgchip b{color:#2459C8;font-weight:800}
+.g40 .rail{width:6px;border-radius:4px}.g40{gap:8px}
+.hc.smp{height:72px}
+.hlbl{position:absolute;inset:0;pointer-events:none}
+.hlbl em{position:absolute;transform:translate(-50%,-150%);font-style:normal;font-size:9px;font-weight:800;white-space:nowrap}
+.hlbl em.r{color:#15803D;font-size:10px}.hlbl em.s{color:#7CC79A}
+.hlbl em:first-child{transform:translate(-10%,-150%)}.hlbl em:last-child{transform:translate(-90%,-150%)}
+.hlbl em.s{transform:translate(-50%,-175%)!important}.hlbl em.s:last-child{transform:translate(-85%,-175%)!important}.hn small.rv{color:#15803D}
+.gopill.red{background:linear-gradient(180deg,#F87171,#DC2626)!important;box-shadow:0 3px 0 #B91C1C!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -1037,7 +1175,7 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
  zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
  zn:'ยอดดูรวมเท่ากัน แต่ดูครบ 7 คน <b>คะแนนสูงกว่าเกือบ 2 เท่า</b>',
- now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'เฉลี่ยแอคสมาชิก',lowest:'ยอดน้อยสุด',belowAvg:'ต่ำกว่าเฉลี่ย',gapTo:'ขาด {n}',pushHint:'<i></i><b>สีแดง = ยอดต่ำกว่าเฉลี่ย</b> ช่วยดันให้ถึงเส้นกัน',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
+ now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'ค่าเฉลี่ย',lowest:'ยอดน้อยสุด',belowAvg:'ต่ำกว่าเฉลี่ย',gapTo:'ขาด {n}',pushHint:'<i></i>แถบสีแดง = ต่ำกว่าค่าเฉลี่ย · ช่วยดันให้ค่าเฉลี่ยสูงขึ้น',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
  hint40:'แตะเพื่อเปิดโปรไฟล์ แล้วดูคลิปให้ครบทุกคน',helpFirst:'ช่วยก่อน',
  lead25:'ติดตาม<b>ให้ครบทุกคน</b>',before:'ก่อนกิจกรรม',nowW:'ตอนนี้',added:'ส่วนที่เพิ่ม',gnote:'ส่วนที่<b>เพิ่มขึ้น</b><br>คือคะแนน',
  eight:'',now25:'ผู้ติดตาม',act25:'ไปติดตาม',act25b:'ยอดผู้ติดตาม · กดติดตามทุกแอค',fol:'ผู้ติดตาม',hint25:'แตะเพื่อเปิดโปรไฟล์ แล้วกดติดตามในแอป',
@@ -1045,7 +1183,7 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  like:'ไลค์',cmt:'คอมเมนต์',share:'แชร์',now20:'ยอดแต่ละคลิป',tapName:'แตะเพื่อดู',total:'รวม',newB:'ใหม่',act20:'ไปกดไลค์ คอมเมนต์ แชร์คลิป',hint20:'แตะเพื่อเปิดโปรไฟล์ แล้วกดไลค์ คอมเมนต์ แชร์ คลิปใหม่',
  lead15:'ภารกิจประจำวันในหน้า H5',stOk:'ทำได้',stWait:'ต้องรอ',stNo:'ยังทำไม่ได้',
  act15:'ข้อ 2 ใช้หน้าคัดลอกโค้ด',act15h:'ภารกิจ <b>ข้อ 2 "ชวนเพื่อนมาช่วยสนับสนุน"</b> ทำได้ที่หน้าคัดลอกโค้ด H5',act15b:'ไปคัดลอกโค้ด H5 ›',
- goClip:'ดูคลิป',syncLbl:'ยอดจาก Kuaishou · อัปเดตล่าสุด',parts:'แบ่งเป็น 4 ส่วน',updAt:'ยอดจาก Kuaishou · อัปเดตเมื่อ {t}',goFol:'ติดตาม',goEng:'ไปกด',mainAcc:'แอคหลักของวง',sync:'ยอดจาก Kuaishou · sync ล่าสุด {t}',
+ goClip:'ดูคลิป',hist:'ประวัติ',addView:'เพิ่มวิว',railG:'วง',railM:'สมาชิก',redNote:'(สีแดงคือควรช่วยดันให้ค่าเฉลี่ยสูงขึ้น)',hR1:'รอบที่ 1',hR8:'รอบที่ 8',hFew:'ข้อมูลยังน้อยเกินไปที่จะเทียบ (มี {n} รอบ)',hFewS:'ต้องมีอย่างน้อย {m} รอบถึงจะเห็นแนวโน้ม · ตอนนี้ดูตัวเลขจริงได้ในแท็บ “ตาราง”',hSampleTag:'ภาพตัวอย่าง · แสดงข้อมูลจริงเมื่อมีเทียบมากกว่า 3 รอบ',hNow:'ตอนนี้ (จริง)',hLater:'รอบถัดๆ ไป (ตัวอย่าง)',hSampleCap:'เมื่อมีข้อมูลหลายรอบ จะเห็นกราฟของแต่ละแอคแบบนี้',hOne:'มีข้อมูล 1 รอบ',goLCS:'ไปไลค์ คอมเมนต์ แชร์',hReal:'ข้อมูลจริง ({n} รอบ)',hSim:'จำลอง · ไม่ใช่ข้อมูลจริง',hWarn:'ตอนนี้มีข้อมูลจริง {n} รอบ ส่วนที่เป็นลายทางกับเส้นประคือภาพจำลองว่าถ้าช่วยกันต่อเนื่อง ยอดควรขึ้นแบบนี้ จะถูกแทนด้วยข้อมูลจริงเมื่อมีครบ {m} รอบ',hFuture:'อนาคต (จำลอง)',hChart:'กราฟ',hTable:'ตาราง',hRounds:'ข้อมูลจริง {n} รอบ',avgPerClip:'ตัวเลข = ผลรวม / จำนวนคลิป',most:'มากสุด',least:'น้อยสุด',amongMem:'= เทียบในแอคสมาชิก · แตะแถวเพื่อดูรายคลิป',histT:'ประวัติการอัปเดต',mViews:'ยอดวิว',mFol:'ผู้ติดตาม',mEng:'Engagement',mLike:'ไลค์',mCmt:'คอมเมนต์',mShare:'แชร์',collecting:'กำลังเก็บข้อมูล',viewsCov:'{n}/{t} คลิป',engDef:'Engagement = ไลค์ + คอมเมนต์ + แชร์',perClip:'เฉลี่ย/คลิป',seeClips:'ดูรายคลิป ({n})',hideClips:'ซ่อนรายคลิป',newTag:'ใหม่',firstRound:'รอบแรก · ลูกศร ▲▼ จะขึ้นตั้งแต่รอบอัปเดตถัดไป',vsPrev:'▲▼ เทียบกับรอบก่อน',avgOf:'เฉลี่ยจาก {n} คนที่มีข้อมูล · x/y คลิป = คลิปที่อ่านยอดวิวได้',acct:'แอค',now:'ล่าสุด',chg:'เปลี่ยน',watch:'ดู',moreClips:'แสดงเพิ่ม',noView:'ไม่มียอดวิว',syncLbl:'ยอดจาก Kuaishou · อัปเดตล่าสุด',parts:'แบ่งเป็น 4 ส่วน',updAt:'ยอดจาก Kuaishou · อัปเดตเมื่อ {t}',goFol:'ติดตาม',goEng:'ไปกด',mainAcc:'แอคหลักของวง',sync:'ยอดจาก Kuaishou · sync ล่าสุด {t}',
  nowZ:'ตอนนี้',calZ:'ปฏิทินการแข่ง',roadZ:'เส้นทางสู่ชัยชนะ',rd1:'รอบ 1',rd2:'รอบ 2',rd3:'รอบ 3',annL:'ประกาศผล',msL:'เปิด/เริ่ม/จบ',
  live:'กำลังแข่ง',round:'รอบที่ {n}',days:'วัน',beforeClose:'ก่อนปิดรอบ',rStart:'เริ่มรอบ',rEnd:'ปิดรอบ',here:'อยู่ตรงนี้',ended:'จบแล้ว',ann:'ประกาศผล {d}',
  open:'เปิดหน้ากิจกรรม',start:'เริ่มเก็บคะแนน',finish:'สิ้นสุดกิจกรรมทั้งหมด',
@@ -1058,7 +1196,7 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
  zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
  zn:'Same total views, but watching all 7 <b>scores almost 2×</b>',
- now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Member average',lowest:'Lowest',belowAvg:'Below avg',gapTo:'{n} short',pushHint:'<i></i><b>Red = below average</b> · help them reach the line',avgLine:'Member average',
+ now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Average',lowest:'Lowest',belowAvg:'Below avg',gapTo:'{n} short',pushHint:'<i></i>Red bar = below average · help raise the average',avgLine:'Member average',
  hint40:'Tap to open a profile and watch everyone’s clips',helpFirst:'Help first',
  lead25:'Follow <b>everyone</b>',before:'Before',nowW:'Now',added:'Gained',gnote:'The <b>gain</b><br>is the score',
  eight:'',now25:'Followers',act25:'Follow',act25b:'Followers · follow every account',fol:'followers',hint25:'Tap to open a profile, then follow in the app',
@@ -1066,7 +1204,7 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  like:'Like',cmt:'Comment',share:'Share',now20:'Per clip',tapName:'Tap to view',total:'total',newB:'NEW',act20:'Go like, comment & share',hint20:'Tap to open a profile and engage with new clips',
  lead15:'Daily H5 missions',stOk:'Available',stWait:'Wait',stNo:'Not yet',
  act15:'Mission 2 uses code copy',act15h:'<b>Mission 2 “Invite friends to support”</b> is done on the H5 code copy page',act15b:'Go to H5 code copy ›',
- goClip:'Watch',syncLbl:'Kuaishou stats · last updated',parts:'split into 4 parts',updAt:'From Kuaishou · updated {t}',goFol:'Follow',goEng:'Engage',mainAcc:'Main group account',sync:'From Kuaishou · last sync {t}',
+ goClip:'Watch',hist:'History',addView:'Add views',railG:'Group',railM:'Members',redNote:'(red = help push up the average)',hR1:'Update 1',hR8:'Update 8',hFew:'Not enough data to compare yet ({n} update)',hFewS:'Trends appear after at least {m} updates · see real numbers in “Table”',hSampleTag:'Sample · real chart appears after 3+ updates',hNow:'Now (real)',hLater:'Next updates (sample)',hSampleCap:'With more updates, each account gets a chart like this',hOne:'1 update only',goLCS:'Like · comment · share',hReal:'Real data ({n} updates)',hSim:'Simulated · not real',hWarn:'{n} real update(s) so far. The striped area and dashed line show what growth could look like if we keep supporting; it will be replaced by real data up to {m} updates.',hFuture:'Future (simulated)',hChart:'Chart',hTable:'Table',hRounds:'{n} real updates',avgPerClip:'numbers = total / clips',most:'Most',least:'Least',amongMem:'= among members · tap a row to see clips',histT:'Update history',mViews:'Views',mFol:'Followers',mEng:'Engagement',mLike:'Likes',mCmt:'Comments',mShare:'Shares',collecting:'Collecting data',viewsCov:'{n}/{t} clips',engDef:'Engagement = likes + comments + shares',perClip:'avg/clip',seeClips:'See clips ({n})',hideClips:'Hide clips',newTag:'New',firstRound:'First round · ▲▼ appear from the next update',vsPrev:'▲▼ vs previous update',avgOf:'avg of {n} with data · x/y clips = clips with view counts',acct:'Account',now:'Latest',chg:'Change',watch:'Watch',moreClips:'Show more',noView:'no views',syncLbl:'Kuaishou stats · last updated',parts:'split into 4 parts',updAt:'From Kuaishou · updated {t}',goFol:'Follow',goEng:'Engage',mainAcc:'Main group account',sync:'From Kuaishou · last sync {t}',
  nowZ:'Now',calZ:'Calendar',roadZ:'Road to victory',rd1:'Round 1',rd2:'Round 2',rd3:'Round 3',annL:'Results',msL:'Open/Start/End',
  live:'Live now',round:'Round {n}',days:'days',beforeClose:'until round ends',rStart:'Start',rEnd:'End',here:'You are here',ended:'Ended',ann:'Results {d}',
  open:'Event page opens',start:'Scoring starts',finish:'Event ends',
@@ -1079,7 +1217,7 @@ zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+
  lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
  zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
  zn:'总播放相同，但7人都看 <b>得分高近2倍</b>',
- now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'成员号平均',lowest:'最低',belowAvg:'低于平均',gapTo:'差 {n}',pushHint:'<i></i><b>红色 = 低于平均</b> · 帮忙冲到平均线',avgLine:'成员平均线',
+ now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'平均值',lowest:'最低',belowAvg:'低于平均',gapTo:'差 {n}',pushHint:'<i></i>红色 = 低于平均 · 帮忙拉高平均值',avgLine:'成员平均线',
  hint40:'点击打开主页，每位成员的视频都要看',helpFirst:'先帮这位',
  lead25:'<b>关注每个账号</b>',before:'活动前',nowW:'现在',added:'新增',gnote:'<b>新增</b>部分<br>就是得分',
  eight:'',now25:'粉丝',act25:'去关注',act25b:'粉丝数 · 关注每个账号',fol:'粉丝',hint25:'点击打开主页，在快手里关注',
@@ -1087,7 +1225,7 @@ zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+
  like:'点赞',cmt:'评论',share:'转发',now20:'每个视频',tapName:'点开看',total:'合计',newB:'新',act20:'去点赞、评论、转发',hint20:'点击打开主页，给新视频点赞评论转发',
  lead15:'H5 每日任务',stOk:'可完成',stWait:'需等待',stNo:'暂不可',
  act15:'第2项用口令页面',act15h:'<b>第2项“邀请好友助力”</b>在 H5 口令页面完成',act15b:'去复制 H5 口令 ›',
- goClip:'看视频',syncLbl:'快手数据 · 最后更新',parts:'分为 4 部分',updAt:'快手数据 · 更新于 {t}',goFol:'关注',goEng:'去互动',mainAcc:'团体主账号',sync:'快手数据 · 最近同步 {t}',
+ goClip:'看视频',hist:'历史',addView:'去加播放',railG:'组合',railM:'成员',redNote:'（红色 = 需要帮忙拉高平均值）',hR1:'第 1 轮',hR8:'第 8 轮',hFew:'数据太少，暂无法比较（{n} 轮）',hFewS:'至少 {m} 轮才能看到趋势 · 真实数字请看“表格”',hSampleTag:'示意图 · 满 3 轮后显示真实数据',hNow:'现在（真实）',hLater:'之后几轮（示意）',hSampleCap:'数据多几轮后，每个账号都会有这样的曲线',hOne:'仅 1 轮',goLCS:'去点赞评论转发',hReal:'真实数据（{n} 轮）',hSim:'模拟 · 非真实数据',hWarn:'目前真实数据 {n} 轮。斜纹区与虚线是持续支持后的模拟趋势，满 {m} 轮后会被真实数据替代。',hFuture:'未来（模拟）',hChart:'图表',hTable:'表格',hRounds:'真实数据 {n} 轮',avgPerClip:'数字 = 总数 / 视频数',most:'最多',least:'最少',amongMem:'= 成员之间比较 · 点击查看视频',histT:'更新历史',mViews:'播放量',mFol:'粉丝',mEng:'互动量',mLike:'点赞',mCmt:'评论',mShare:'转发',collecting:'数据收集中',viewsCov:'{n}/{t} 条',engDef:'互动量 = 点赞 + 评论 + 转发',perClip:'每条平均',seeClips:'查看视频 ({n})',hideClips:'收起',newTag:'新',firstRound:'第一轮 · 下次更新起显示 ▲▼',vsPrev:'▲▼ 与上一轮相比',avgOf:'{n} 人平均 · x/y = 有播放量的视频数',acct:'账号',now:'最新',chg:'变化',watch:'看',moreClips:'加载更多',noView:'无播放量',syncLbl:'快手数据 · 最后更新',parts:'分为 4 部分',updAt:'快手数据 · 更新于 {t}',goFol:'关注',goEng:'去互动',mainAcc:'团体主账号',sync:'快手数据 · 最近同步 {t}',
  nowZ:'当前',calZ:'赛程日历',roadZ:'胜利之路',rd1:'第1轮',rd2:'第2轮',rd3:'第3轮',annL:'公布结果',msL:'开放/开始/结束',
  live:'进行中',round:'第{n}轮',days:'天',beforeClose:'本轮结束',rStart:'开始',rEnd:'结束',here:'当前位置',ended:'已结束',ann:'{d} 公布',
  open:'活动页开放',start:'开始计分',finish:'活动全部结束',
@@ -1111,19 +1249,33 @@ let ACC=[],CLIPS=[],SYNC=0,G,M;
 const safeImg=u=>{u=String(u||'');return /^images\/[\w\/.-]+$/.test(u)||/^https:\/\/[^\s"'<>()]+$/.test(u)?u:''};
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
 /* ยอดจากแอดมิน (ชีต accounts / clips) · ไม่มีข้อมูลก็แสดง 0 */
-function setStats(d){d=d||{};const by={};(d.accounts||[]).forEach(a=>by[a.id]=a);
- ACC=META.map(m=>{const a=by[m.id]||{};return{id:m.id,name:m.name,emoji:m.emoji,url:safeUrl(a.url)||m.url,fol:+a.fol||0,views:+a.views||0,clips:+a.clips||0}});
- CLIPS=(d.clips||[]).filter(c=>META.some(m=>m.id===c.acc)).map(c=>({acc:c.acc,title:String(c.title||''),date:String(c.date||''),url:safeUrl(c.url),thumb:safeImg(c.thumb),like:+c.like||0,cmt:+c.cmt||0,share:+c.share||0,fav:+c.fav||0}))
- .sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+const EVENT_DAY='2026-12-14';
+let ROUNDS=[];
+function setStats(d){d=d||{};
+ if(d.v!==2){ACC=META.map(m=>({id:m.id,name:m.name,emoji:m.emoji,url:m.url,has:false,cur:{},prev:null,hist:[],fol:0,views:0,clips:0}));CLIPS=[];SYNC=0;ROUNDS=[];G=ACC[0];M=ACC.slice(1);return}
+ ROUNDS=(d.rounds||[]).map(r=>({id:String(r.id),at:+r.at||0}));
+ const by=d.accounts||{};
+ ACC=META.map(m=>{const h=((by[m.id]||{}).hist||[]).map(x=>({...x,eng:(+x.likes||0)+(+x.comments||0)+(+x.shares||0)}));
+  const cur=h[h.length-1]||{},prev=h.length>1?h[h.length-2]:null;
+  return{id:m.id,name:m.name,emoji:m.emoji,url:m.url,has:h.length>0,cur,prev,hist:h,fol:+cur.followers||0,views:+cur.views||0,clips:+cur.clips||0}});
+ CLIPS=(d.clips||[]).filter(c=>META.some(m=>m.id===c.acc)).map(c=>({acc:c.acc,at:String(c.at||''),date:String(c.at||'').slice(0,10),title:String(c.title||''),url:safeUrl(c.url),
+  v:c.v==null?null:+c.v,like:+c.l||0,cmt:+c.c||0,share:+c.s||0,fav:+c.f||0,p:c.p||null,thumb:''}));
  SYNC=+d.sync||0;G=ACC[0];M=ACC.slice(1);}
+/* ▲▼ แบบหุ้น */
+const dl=(c,p)=>{if(p==null||c==null)return'';const d=c-p;return d>0?`<span class="dl dlu">▲${kh(d)}</span>`:d<0?`<span class="dl dld">▼${kh(-d)}</span>`:`<span class="dl dle">0</span>`};
+const kh=n=>n<1e5?nf(n):k(n);
+const MET={views:{k:'mViews',f:x=>+x.views||0},followers:{k:'mFol',f:x=>+x.followers||0},eng:{k:'mEng',f:x=>+x.eng||0},likes:{k:'mLike',f:x=>x.clips?Math.round((+x.likes||0)/x.clips):0,avg:1},comments:{k:'mCmt',f:x=>x.clips?Math.round((+x.comments||0)/x.clips):0,avg:1},shares:{k:'mShare',f:x=>x.clips?Math.round((+x.shares||0)/x.clips):0,avg:1}};
+const SHOW_HIST=()=>ROUNDS.length>=3;
+const dlA=(a,m)=>SHOW_HIST()&&a.prev?dl(MET[m].f(a.cur),MET[m].f(a.prev)):'';
 const $=id=>document.getElementById(id);
 const nf=n=>n.toLocaleString('en-US');
-const k=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(n);
+const k=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+'M':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(n);
 const href=a=>a.url?`href="${esc(a.url)}" target="_blank" rel="noopener"`:'';
 const av=a=>`<div class="av"><img src="images/av/${a.id}.jpg" alt="" loading="lazy"><span class="e emo">${a.emoji}</span></div>`;
 const IC={star:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.1l6.1-.7z"/></svg>',like:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
  cmt:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20.5l1-3.7C4.2 15.4 3 13.4 3 11.1 3 6.9 7 3.5 12 3.5z"/></svg>',
  share:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 4l8 7.5-8 7.5v-4.3c-5.3 0-8.6 1.6-11 5.3.8-5.6 3.9-10 11-11V4z"/></svg>',
+ eye:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11a4 4 0 110-8 4 4 0 010 8zm0-2.2a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z"/></svg>',
  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
  ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3FA672"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  wait:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F59E0B"/><path d="M12 6.5V12l3.5 2.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -1132,7 +1284,7 @@ const egs=o=>`<div class="eg"><span>${IC.like}${nf(o.like)}</span><span>${IC.cmt
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nameOf=a=>a.id==='group'?tr('grp')+' NexT1DE':a.name;
 const LOC={th:'th-TH',en:'en-GB',zh:'zh-CN'};
-const syncL=()=>SYNC?`<div class="sync2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${tr('syncLbl')}</span><b>${new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',year:'numeric'})} · ${new Date(SYNC).toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})}</b></div>`:`<div class="sync2 none"><span>${tr('noSync')}</span></div>`;
+const syncL=(m)=>SYNC?`<div class="sync2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${tr('syncLbl')}</span><b>${new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',year:'numeric'})} · ${new Date(SYNC).toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})}</b>${m?`<button class="hlink" onclick="openHist('${m}')">${tr('hist')} ›</button>`:''}</div>`:`<div class="sync2 none"><span>${tr('noSync')}</span></div>`;
 const cdate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?fd(d):esc(d);
 function actions(verb,lowId){return `<div class="grid">${M.map(a=>`<a class="tile${a.id===lowId?' hot':''}" ${href(a)}>${a.id===lowId?`<em class="hotT">${tr('helpFirst')}</em>`:''}${av(a)}<span>${a.name}</span><small>${verb} ›</small></a>`).join('')}<a class="tile grp" ${href(G)}>${av(G)}<span>NexT1DE</span><small>${verb} ›</small></a></div>`}
 
@@ -1140,22 +1292,29 @@ const ccard=(c,a)=>`<button class="cc2" onclick="openClip(${CLIPS.indexOf(c)})">
  <div class="ct2" style="background-image:url('${esc(c.thumb)}')">${a?`<img class="cav" src="images/av/${a.id}.jpg" alt="">`:''}<span class="lk">${IC.like}${k(c.like)}</span></div>
  <div class="cm2"><b>${esc(c.title)}</b><span>${IC.cmt}${k(c.cmt)}</span><span>${IC.share}${k(c.share)}</span><small>${cdate(c.date)}</small></div></button>`;
 function renderMain(){
- /* 40 */
- const hasV=M.some(a=>a.views)||G.views,LS={};CLIPS.forEach(c=>LS[c.acc]=(LS[c.acc]||0)+c.like);
- const vv=a=>hasV?(a.views||0):(LS[a.id]||0),unit=tr(hasV?'views':'likeSum');
- const avgV=Math.round(M.reduce((x,a)=>x+vv(a),0)/M.length),minV=Math.min(...M.map(vv)),mx=Math.max(1,...M.map(vv)),low=minV<mx?M.find(a=>vv(a)===minV):null;
- const r40=(a,isG)=>`<a class="row go${isG?' grp':''}${!isG&&vv(a)<avgV?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}<small class="cn">${tr('clips',{n:a.clips||0})}</small></b><b class="v40">${vv(a)?nf(vv(a)):'—'}${hasV?`<small> ${unit}</small>`:''}</b></div>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div><span class="gopill">${tr('goClip')} ›</span></a>`;
- $('d40').innerHTML=syncL()+`<div class="sub"><span>${tr('grp')} · 60%</span></div>${r40(G,true)}
- <div class="sub"><span>${tr('mem')} · 40%</span><span>${tr('avgNow')} <b>${nf(avgV)}</b> <i class="avgk"></i></span></div><p class="phint">${tr('pushHint')}</p>
- ${M.map(a=>r40(a)).join('')}`;
- /* 25 */
+ /* 40 · ยอดวิว */
+ const has=M.filter(a=>a.has),vv=a=>a.views,avgV=has.length?Math.round(has.reduce((x,a)=>x+vv(a),0)/has.length):0;
+ const mx=Math.max(1,...has.map(vv)),first=!ACC.some(a=>a.prev);
+ const note=SHOW_HIST()?`<p class="rnote">${tr('vsPrev')}</p>`:'';
+ const wait=a=>`<div class="row go wait">${av(a)}<div class="nm"><b>${nameOf(a)}</b><small>${tr('collecting')}…</small></div></div>`;
+ const r40=(a,isG)=>!a.has?wait(a):`<a class="row go${isG?' grp':''}${!isG&&vv(a)<avgV?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${isG?'NexT1DE':nameOf(a)}<small class="cn">${tr('clips',{n:a.clips})}</small></b><b class="v40">${nf(vv(a))}${dlA(a,'views')}</b></div>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div>${!isG&&vv(a)<avgV?`<span class="gopill red">${tr('addView')} ›</span>`:`<span class="gopill">${tr('goClip')} ›</span>`}</a>`;
+ $('d40').innerHTML=syncL('views')+note+`<div class="g40"><div class="rail g"></div><div class="rows">${r40(G,true)}</div></div>
+ <div class="g40"><div class="rail m"></div><div class="rows"><div class="avgchip"><i class="avgk"></i>${tr('avgNow')} <b>${k(avgV)}</b></div>${M.map(a=>r40(a)).join('')}</div></div>`;
+ /* 25 · ผู้ติดตาม */
  const fx=Math.max(1,...ACC.map(a=>a.fol));
- $('d25').innerHTML=syncL()+ACC.slice().sort((x,y)=>y.fol-x.fol).map(a=>`<a class="row go" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}</b><b class="v40">${a.fol?nf(a.fol):'—'}<small> ${tr('fol')}</small></b></div><div class="bar"><i style="width:${a.fol/fx*100}%"></i></div></div><span class="gopill">${tr('goFol')} ›</span></a>`).join('');
- /* 20 */
-  const lat=CLIPS.filter(c=>c.thumb).slice(0,20);
- $('d20').innerHTML=syncL()+(CLIPS.length?'':`<p class="act-h" style="margin:4px 0">${tr('noClips')}</p>`)+(lat.length?`<div class="sub"><span>${tr('latest')}</span><span style="font-weight:600">${tr('tapClip')}</span></div><div class="crow big">${lat.map(c=>ccard(c,ACC.find(a=>a.id===c.acc))).join('')}</div><div class="sub" style="margin-top:12px"><span>${tr('byAcc')}</span></div>`:'')+ACC.map(a=>{const cs=CLIPS.filter(c=>c.acc===a.id);if(!cs.length)return'';const t={like:0,cmt:0,share:0};cs.forEach(c=>{t.like+=c.like;t.cmt+=c.cmt;t.share+=c.share});
-  return `<div class="acc"><button onclick="this.parentNode.classList.toggle('open')">${av(a)}<div class="nm"><b>${nameOf(a)}<em class="cnt">${tr('clips',{n:cs.length})}</em></b>${egs(t)}</div><div class="val"><b>${nf(t.like+t.cmt+t.share)}</b><small>${tr('total')}</small></div><span class="chev">${IC.arrow}</span></button>
-  <div class="cl"><div>${cs.some(c=>c.thumb)?`<div class="crow">${cs.map(c=>c.thumb?ccard(c):'').join('')}</div>`:''}${cs.filter(c=>!c.thumb).map(c=>`<button class="ci ci2" onclick="openClip(${CLIPS.indexOf(c)})"><b>${esc(c.title)}</b><span>${cdate(c.date)}</span>${egs(c)}</button>`).join('')}</div></div></div>`}).join('');
+ $('d25').innerHTML=syncL('followers')+note+ACC.slice().sort((x,y)=>(y.has-x.has)||(y.fol-x.fol)).map(a=>!a.has?wait(a):`<a class="row go" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}</b><b class="v40">${nf(a.fol)}${dlA(a,'followers')}</b></div><div class="bar"><i style="width:${a.fol/fx*100}%"></i></div></div><span class="gopill">${tr('goFol')} ›</span></a>`).join('');
+ /* 20 · engagement (ตาราง) */
+ const EK=['like','cmt','share'],per=(x,v)=>x.clips?Math.round(v/x.clips):0,EV={like:x=>per(x,x.likes),cmt:x=>per(x,x.comments),share:x=>per(x,x.shares)};
+ const hm=M.filter(a=>a.has),ext={};EK.forEach(e=>{const v=hm.map(a=>EV[e](a.cur));ext[e]={mx:Math.max(...v),mn:Math.min(...v)}});
+ const mark=(a,e)=>a.id==='group'||hm.length<2?'':EV[e](a.cur)===ext[e].mx?' emx':EV[e](a.cur)===ext[e].mn?' emn':'';
+ const crow=c=>`<div class="ecr${c.date>=EVENT_DAY?' nw':''}"><div class="t">${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">`:'<span>'}<b>${c.date>=EVENT_DAY?`<em>${tr('newTag')}</em>`:''}${esc(c.title)||'—'}</b><small>${cdate(c.date)}${c.url?` · <u>${tr('goLCS')} ›</u>`:''}</small>${c.url?'</a>':'</span>'}</div><i>${k(c.like)}</i><i>${k(c.cmt)}</i><i>${k(c.share)}</i></div>`;
+ $('d20').innerHTML=syncL('likes')+note+`<div class="etbl"><div class="eth"><span>${tr('acct')}<small>${tr('avgPerClip')}</small></span><i title="${tr('like')}">${IC.like}</i><i title="${tr('cmt')}">${IC.cmt}</i><i title="${tr('share')}">${IC.share}</i></div>
+ ${ACC.map(a=>{if(!a.has)return `<div class="erw wait"><div class="n">${av(a)}<span><b>${nameOf(a)}</b><small>${tr('collecting')}…</small></span></div><i>—</i><i>—</i><i>—</i></div>`;
+  const cs=CLIPS.filter(c=>c.acc===a.id);
+  return `<div class="egrp${a.id==='group'?' g':''}" data-a="${a.id}"><button class="erw" onclick="togClips(this)"><div class="n">${av(a)}<span><b>${nameOf(a)}</b><small>${tr('clips',{n:a.clips})} ▾</small></span></div>${EK.map(e=>`<i class="${mark(a,e)}">${k(EV[e](a.cur))}</i>`).join('')}</button>
+  <div class="ecl" hidden>${cs.slice(0,10).map(crow).join('')}${cs.length>10?`<button class="emore" onclick="moreClips(this,'${a.id}')">${tr('moreClips')} (${cs.length-10})</button>`:''}</div></div>`}).join('')}</div>
+ <p class="elg"><span class="lmx">${tr('most')}</span><span class="lmn">${tr('least')}</span>${tr('amongMem')}</p>`;
+ window._crow=crow;
  $('a20').innerHTML=actions(tr('goEng'));
  /* 15 */
  $('mlist').innerHTML=tr('m').map((n,i)=>{const sub=tr('msub')[i];return `<div class="mi ${MS_ST[i]}${i===1?' hl':''}"><span class="st">${IC[MS_ST[i]]}</span><span class="mn"><i class="no">${i+1}.</i>${n}${sub?`<em class="ms-${MS_ST[i]}">${sub}</em>`:''}${i===1?`<em class="ms-cp" onclick="go('copy')">${tr('useCopy')} ›</em>`:''}</span><b class="disp">${MS_PT[i]}</b></div>`}).join('');
@@ -1163,6 +1322,59 @@ function renderMain(){
 }
 
 
+function togClips(b){const l=b.nextElementSibling;l.hidden=!l.hidden;b.classList.toggle('open',!l.hidden)}
+function moreClips(b,id){const cs=CLIPS.filter(c=>c.acc===id),n=b.parentNode.querySelectorAll('.ecr').length;b.insertAdjacentHTML('beforebegin',cs.slice(n,n+10).map(window._crow).join(''));if(n+10>=cs.length)b.remove();else b.textContent=tr('moreClips')+' ('+(cs.length-n-10)+')'}
+/* ---------- ประวัติย้อนหลัง: ตาราง + กราฟเส้นเล็ก ---------- */
+let HIST_M='views',HIST_V='chart';
+const HN=10; /* จำนวนรอบที่กราฟแสดง · ข้อมูลจริงน้อยกว่านี้ → เติมเส้นจำลอง */
+const GROW={views:.025,followers:.008,likes:.012,comments:.012,shares:.015};
+function simSeries(real,m,seed){ /* real = ค่าจริงเรียงเก่า→ใหม่ · คืน [{v,sim}] ยาว HN */
+ const out=real.map(v=>({v,sim:false}));let last=real[real.length-1]||0,r=seed*9301%233280;
+ while(out.length<HN){r=(r*9301+49297)%233280;const n=.6+(r/233280)*.8;last=Math.round(last*(1+GROW[m]*n));out.push({v:last,sim:true})}
+ return out.slice(-HN)}
+function hChart(ser){const W=300,H=64,P=4,vs=ser.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||Math.max(1,mx*.05);
+ const X=i=>P+i*(W-2*P)/(HN-1),Y=v=>H-P-(v-mn)/rg*(H-2*P-8)-4;
+ const ri=ser.filter(p=>!p.sim).length-1;
+ const line=(a,b)=>ser.slice(a,b+1).map((p,i)=>`${X(a+i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+ const zx=ri<HN-1?X(ri):W;
+ return `<svg class="hch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+  ${ri<HN-1?`<rect x="${zx}" y="0" width="${W-zx}" height="${H}" fill="url(#hatch)"/>`:''}
+  ${ri>0?`<polyline points="${line(0,ri)}" fill="none" stroke="#2F6FEB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:''}
+  ${ri<HN-1?`<polyline points="${line(ri,HN-1)}" fill="none" stroke="#9DB6DD" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`:''}
+ </svg><div class="hdots">${ser.map((p,i)=>`<i class="${p.sim?'s':'r'}" style="left:${X(i)/W*100}%;top:${Y(p.v)/H*100}%"></i>`).join('')}</div>`}
+const HMIN=3; /* ต้องมีอย่างน้อยกี่รอบถึงจะเทียบแนวโน้มได้ */
+function realChart(vals){const W=300,H=60,P=5,n=vals.length,mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||Math.max(1,mx*.05);
+ const X=i=>P+i*(W-2*P)/Math.max(1,n-1),Y=v=>H-P-(v-mn)/rg*(H-2*P);const up=vals[n-1]>=vals[0],c=up?'#16A34A':'#DC2626';
+ return `<svg class="hch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${vals.map((v,i)=>`<line x1="${X(i).toFixed(1)}" y1="${Y(v).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${c}" stroke-width="${i===vals.length-1?8:6}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`}
+function sampleChart(accs,f){ /* ภาพเสมือน: จุดแรก = ข้อมูลจริงล่าสุด · จุดถัดไป = ค่าจำลอง +x */
+ const N=6,W=300,H=70,P=8;
+ const rows=accs.map((a,ix)=>{const v=f(a.cur)||0;let r=(ix+7)*7919%233280;const vals=[v];
+  for(let i=1;i<N;i++){r=(r*9301+49297)%233280;vals.push(Math.round(vals[i-1]*(1+.012+(r/233280)*.012)))}
+  const mn=vals[0],mx=vals[N-1],rg=mx-mn||1,X=i=>P+i*(W-2*P)/(N-1),Y=x=>H-14-(x-mn)/rg*(H-30);
+  const pts=vals.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1)).join(' ');
+  const svg=`<svg class="hch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#86D4A2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${vals.map((x,i)=>`<line x1="${X(i).toFixed(1)}" y1="${Y(x).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(x).toFixed(1)}" stroke="${i?'#86D4A2':'#16A34A'}" stroke-width="${i?5:8}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+  const lbl=vals.map((x,i)=>i?`<em class="s" style="left:${X(i)/W*100}%;top:${Y(x)/H*100}%">+${k(x-v)}</em>`:'').join('');
+  return `<div class="hrow"><div class="hn"><img src="images/av/${a.id}.jpg" alt=""><span><b>${esc(a.id==='group'?'NexT1DE':a.name)}</b><small class="rv">${k(v)}</small></span></div><div class="hc smp">${svg}<div class="hlbl">${lbl}</div></div></div>`}).join('');
+ return `<div class="hsample"><span class="tag">${tr('hSampleTag')}</span><div class="haxis"><span>${tr('hNow')}</span><span>${tr('hLater')}</span></div>${rows}<p>${tr('hSampleCap')}</p></div>`}
+function openHist(m){HIST_M=m||HIST_M;const f=MET[HIST_M].f,real=ROUNDS.length;
+ const fmtR=r=>{const d=new Date(r.at);return d.toLocaleDateString(LOC[LANG],{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})};
+ const accs=ACC.filter(a=>a.has),R=ROUNDS.slice(-10);
+ const valsOf=a=>{const byR={};a.hist.forEach(h=>byR[h.round]=h);return R.map(r=>byR[r.id]?f(byR[r.id]):null).filter(v=>v!=null)};
+ let body='';
+ if(HIST_V==='chart'){
+  if(real<HMIN) body=`<div class="hwarn"><b>${tr('hFew',{n:real})}</b><br>${tr('hFewS',{m:HMIN})}</div>`+sampleChart(accs,f);
+  else body=`<div class="haxis"><span>${fmtR(R[0])}</span><span>${fmtR(R[R.length-1])}</span></div>`+accs.map(a=>{const v=valsOf(a);
+   return `<div class="hrow"><div class="hn"><img src="images/av/${a.id}.jpg" alt=""><span><b>${esc(a.id==='group'?'NexT1DE':a.name)}</b><small>${kh(v[v.length-1]||0)}</small></span></div><div class="hc">${v.length>1?realChart(v):`<span class="hone">${tr('hOne')}</span>`}</div></div>`}).join('');
+ }else{
+  const RR=ROUNDS.slice().reverse();
+  body=`<div class="htbl"><table><thead><tr><th>${tr('acct')}</th>${RR.map(r=>{const d=new Date(r.at);return `<th>${d.toLocaleDateString(LOC[LANG],{day:'numeric',month:'short'})}<br>${d.toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})}</th>`}).join('')}</tr></thead><tbody>${accs.map(a=>{const byR={};a.hist.forEach(h=>byR[h.round]=h);
+   return `<tr><th><img src="images/av/${a.id}.jpg" alt="">${esc(a.id==='group'?'NexT1DE':a.name)}</th>${RR.map((r,i)=>{const h=byR[r.id];if(!h)return'<td class="na">—</td>';const o=RR.slice(i+1).find(x=>byR[x.id]);return `<td><b>${kh(f(h))}</b>${o?dl(f(h),f(byR[o.id])):''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>`;
+ }
+ $('shBody').innerHTML=`<div class="sh-top"><div><b>${tr('histT')}</b></div><button class="sh-x" onclick="closeClip()" aria-label="${tr('close')}">✕</button></div>
+ <div class="hseg">${['views','followers','likes','comments','shares'].map(x=>`<button class="${x===HIST_M?'on':''}" onclick="openHist('${x}')">${tr(MET[x].k)}</button>`).join('')}</div>
+ <div class="hsub"><span>${MET[HIST_M].avg?tr('avgPerClip'):''}</span><div class="hvt"><button class="${HIST_V==='chart'?'on':''}" onclick="HIST_V='chart';openHist()">${tr('hChart')}</button><button class="${HIST_V==='table'?'on':''}" onclick="HIST_V='table';openHist()">${tr('hTable')}</button></div></div>
+ ${body}`;
+ $('sheet').hidden=false;document.body.style.overflow='hidden';}
 /* ---------- ดูรายละเอียดคลิป ---------- */
 let CUR_CLIP=-1;
 function openClip(i){const c=CLIPS[i];if(!c)return;CUR_CLIP=i;const a=ACC.find(x=>x.id===c.acc)||{};

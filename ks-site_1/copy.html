@@ -2110,7 +2110,9 @@ html,body{forced-color-adjust:none}
     let forceSave = false;
     function goGuide() { $('regGuide').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     function looksLikeCode(c) {
-      return c.length >= 25 && c.length <= 400 && /[A-Za-z]-[A-Za-z0-9]{8,}/.test(c);
+      // โค้ด H5 จริง เช่น 々X706gRWsV8sjJ0c々复制这段话… / ℉X26Va9tQHlcs1m2℉复制整段… / ₣X-6Xgn00DAMi91Zj₣复制全部消息…
+      // เงื่อนไข: ยาว 20–400 ตัวอักษร + มีตัวอักษรจีนอย่างน้อย 1 ตัว
+      return c.length >= 20 && c.length <= 400 && /[\u3400-\u9FFF]/.test(c);
     }
     $('codeInput').addEventListener('input', () => $('regErr').textContent = '');
 
