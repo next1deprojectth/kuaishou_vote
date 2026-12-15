@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ภารกิจดัน NexT1DE ใน KS</title>
+<title>ซัพพอร์ต NexT1DE บน Kuaishou</title>
 <meta name="theme-color" content="#3B82F6">
 <meta name="description" content="ภารกิจแฟนคลับ NexT1DE ในกิจกรรม 小团大战 บน Kuaishou">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -870,6 +870,22 @@ header h1{font-size:20px;margin-top:6px}
 .sbar.tl .nu b{font-size:16px}
 .sbar.tl .nu small{font-size:9px}
 .sbar.tl .lb{font-size:10px}
+
+/* v35: แถบ โค้ดเพื่อน/วิธีใช้ ค้างบนจอ */
+.cpbar{position:fixed;top:0;left:50%;z-index:30;width:100%;max-width:460px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:8px 12px;background:rgba(244,247,252,.96);backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 6px 16px rgba(40,80,160,.12);transform:translate(-50%,-115%);transition:transform .2s ease;pointer-events:none}
+.cpbar.show{transform:translate(-50%,0);pointer-events:auto}
+.cpbar .bk{all:unset;cursor:pointer;position:absolute;left:12px;width:34px;height:34px;border-radius:12px;background:#EAF2FE;color:#2459C8;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.cpbar .bk[hidden]{display:none}
+.cpbar .sg{display:flex;background:#E6EDF7;padding:3px;border-radius:999px}
+.cpbar .sg button{all:unset;cursor:pointer;padding:6px 18px;border-radius:999px;font-size:14px;font-weight:800;color:#6B7A90}
+.cpbar .sg button.on{background:#fff;color:#2459C8;box-shadow:0 2px 6px rgba(40,80,160,.12)}
+@media (prefers-reduced-motion:reduce){.cpbar{transition:none}}
+
+/* v36: ป้าย event ไม่มีกรอบ ชิดซ้าย */
+.htop .ev{border:0;background:none;padding:0;margin:0 0 0 -4px;font-size:11.5px;opacity:.95}
+
+.credit{text-align:center;font-size:11.5px;font-weight:600;color:#8A98B0;margin:6px 0 0;letter-spacing:.2px}
+.credit b{color:var(--pd);font-weight:800}
 </style>
 </head>
 <body>
@@ -970,6 +986,7 @@ header h1{font-size:20px;margin-top:6px}
   </div>
   <div class="zoomv" id="zoomv" hidden onclick="this.hidden=true"><img id="zoomI" alt=""><span>✕</span></div>
   <div class="foot" id="foot" data-i="foot"></div>
+  <div class="credit">by <b>NexT1DEProjectTH</b></div>
 
   <nav class="bnav">
     <button data-v="main" onclick="go('main')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h2.5v1.2A3 3 0 0 1 17 10.2M7 6H4.5v1.2A3 3 0 0 0 7 10.2"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5"/></svg><span data-i="navMain"></span></button>
@@ -982,8 +999,8 @@ header h1{font-size:20px;margin-top:6px}
 const STATS_URL = 'data/stats.json';
 const OLD_B64='';
 const I18N={
-th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปของทุกคน',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ภารกิจดัน <span>NexT1DE</span> ใน KS',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อไปที่หัวข้อ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
- s40:'ยอดรับชม',avgL:'ค่าเฉลี่ย',s15h:'คัดลอก H5',avg7:'คิดจากค่าเฉลี่ย 7 คน',s15:'คัดลอกโค้ด H5',part1:'ส่วนที่ 1 จาก 4',part2:'ส่วนที่ 2 จาก 4',part3:'ส่วนที่ 3 จาก 4',part4:'ส่วนที่ 4 จาก 4',s25:'ผู้ติดตาม',s20:'ไลค์เม้นแชร์',zHow:'กติกา',
+th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปของทุกคน',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ซัพพอร์ต <span>NexT1DE</span> บน Kuaishou',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อไปที่หัวข้อ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
+ s40:'ยอดรับชม',avgL:'ค่าเฉลี่ย',s15h:'ภารกิจ H5',avg7:'คิดจากค่าเฉลี่ย 7 คน',s15:'ภารกิจ H5',part1:'ส่วนที่ 1 จาก 4',part2:'ส่วนที่ 2 จาก 4',part3:'ส่วนที่ 3 จาก 4',part4:'ส่วนที่ 4 จาก 4',s25:'ผู้ติดตาม',s20:'ไลค์เม้นแชร์',zHow:'กติกา',
  lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
  zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
  zn:'ยอดดูรวมเท่ากัน แต่ดูครบ 7 คน <b>คะแนนสูงกว่าเกือบ 2 เท่า</b>',
@@ -1003,8 +1020,8 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
  m:['เช็กชื่อวันนี้','ชวนเพื่อนมาช่วยสนับสนุน','ชวนผู้ใช้ใหม่','โพสต์วิดีโอ #ดันวงสู้ศึกใหญ่','คอมเมนต์ในไลฟ์','จองไลฟ์','แชร์วิดีโอ NexT1DE','คอมเมนต์วิดีโอ NexT1DE','กดถูกใจวิดีโอ NexT1DE','รับชมวิดีโอ NexT1DE'],
  msub:['1/วัน','','','5/วัน','รอ NexT1DE มาไลฟ์','ครั้งเดียว รอไลฟ์ใหม่','3/วัน','3/วัน','3/วัน','3/วัน']},
-en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use H5 code copy',allc:'Do all 3 on every clip of everyone',ev:'小团大战 · Fan Missions',title:'Boost <span>NexT1DE</span> on KS',cap:'Total 100 points',tapHint:'Tap to jump',pt:'pts',ofHundred:'This part = {n} of 100 pts',
- s40:'Views',avgL:'average',s15h:'H5 copy',avg7:'average of 7',s15:'H5 code copy',part1:'Part 1 of 4',part2:'Part 2 of 4',part3:'Part 3 of 4',part4:'Part 4 of 4',s25:'Followers',s20:'Engagement',zHow:'Rule',
+en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use H5 code copy',allc:'Do all 3 on every clip of everyone',ev:'小团大战 · Fan Missions',title:'Support <span>NexT1DE</span> on Kuaishou',cap:'Total 100 points',tapHint:'Tap to jump',pt:'pts',ofHundred:'This part = {n} of 100 pts',
+ s40:'Views',avgL:'average',s15h:'H5 missions',avg7:'average of 7',s15:'H5 missions',part1:'Part 1 of 4',part2:'Part 2 of 4',part3:'Part 3 of 4',part4:'Part 4 of 4',s25:'Followers',s20:'Engagement',zHow:'Rule',
  lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
  zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
  zn:'Same total views, but watching all 7 <b>scores almost 2×</b>',
@@ -1024,8 +1041,8 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  wd:['S','M','T','W','T','F','S'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  m:['Daily check-in','Invite friends to support','Invite new users','Post a video #ดันวงสู้ศึกใหญ่','Comment in live','Reserve a live','Share a NexT1DE video','Comment on a NexT1DE video','Like a NexT1DE video','Watch a NexT1DE video'],
  msub:['1/day','','','5/day','Wait for NexT1DE live','Once · wait for new live','3/day','3/day','3/day','3/day']},
-zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用口令页面',allc:'每个人的每个视频，三样都做',ev:'小团大战 · 粉丝任务',title:'在快手为 <span>NexT1DE</span> 助力',cap:'满分 100 分',tapHint:'点击跳转',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
- s40:'播放量',avgL:'平均值',s15h:'H5 口令',avg7:'按 7 人平均',s15:'H5 口令',part1:'第 1 部分 / 共 4',part2:'第 2 部分 / 共 4',part3:'第 3 部分 / 共 4',part4:'第 4 部分 / 共 4',s25:'粉丝',s20:'赞评转',zHow:'规则',
+zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用口令页面',allc:'每个人的每个视频，三样都做',ev:'小团大战 · 粉丝任务',title:'在快手支持 <span>NexT1DE</span>',cap:'满分 100 分',tapHint:'点击跳转',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
+ s40:'播放量',avgL:'平均值',s15h:'H5 任务',avg7:'按 7 人平均',s15:'H5 任务',part1:'第 1 部分 / 共 4',part2:'第 2 部分 / 共 4',part3:'第 3 部分 / 共 4',part4:'第 4 部分 / 共 4',s25:'粉丝',s20:'赞评转',zHow:'规则',
  lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
  zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
  zn:'总播放相同，但7人都看 <b>得分高近2倍</b>',
@@ -1192,19 +1209,31 @@ function oldDoc(){try{return $('oldSite').contentDocument}catch(e){return null}}
 function sizeOld(){const f=$('oldSite'),d=oldDoc();if(!d||!d.body)return;
  const h=Math.max(d.body.scrollHeight,innerHeight-f.getBoundingClientRect().top-NAVH+scrollY*0);f.style.height=h+'px';syncOld();}
 function syncOld(){const f=$('oldSite'),d=oldDoc();if(!d||CURV!=='copy')return;const r=f.getBoundingClientRect();
- d.documentElement.style.setProperty('--st',Math.max(0,-r.top)+'px');
- d.documentElement.style.setProperty('--vh',(innerHeight-Math.max(0,r.top)-NAVH+8)+'px');}
+ const st=Math.max(0,-r.top)+'px';if(d.documentElement.style.getPropertyValue('--st')!==st)d.documentElement.style.setProperty('--st',st);
+ const vh=(innerHeight-Math.max(0,r.top)-NAVH-6)+'px';if(d.documentElement.style.getPropertyValue('--vh')!==vh)d.documentElement.style.setProperty('--vh',vh);}
 window.embedScroll=(y,smooth)=>{if(CURV!=='copy')return;const f=$('oldSite');
  const top=y<=0?0:f.getBoundingClientRect().top+scrollY+y;scrollTo({top,behavior:smooth?'smooth':'auto'});};
 $('oldSite').addEventListener('load',()=>{const d=oldDoc();if(!d)return;sizeOld();
  try{new ResizeObserver(sizeOld).observe(d.body)}catch(e){setInterval(sizeOld,800)}});
-addEventListener('scroll',syncOld,{passive:true});
+/* แถบ โค้ดเพื่อน/วิธีใช้ ค้างบนจอ: ทำสำเนาไว้ที่หน้าหลัก (position:fixed ของจริง ไม่ขยับด้วย JS) */
+const cpBar=document.createElement('div');cpBar.className='cpbar';document.querySelector('.app').appendChild(cpBar);
+function cpRender(){const d=oldDoc(),h=d&&d.querySelector('header.top');if(!h)return;
+ const bk=h.querySelector('#back'),sg=h.querySelector('.seg');
+ cpBar.innerHTML=`<button class="bk"${bk&&!bk.hidden?'':' hidden'} aria-label="Back">‹</button><div class="sg">${[...sg.querySelectorAll('button')].map(b=>`<button data-t="${b.id.replace('tab-','')}" class="${b.classList.contains('on')?'on':''}">${b.textContent}</button>`).join('')}</div>`;
+ cpBar.querySelector('.bk').onclick=()=>{try{$('oldSite').contentWindow.goBack()}catch(e){}};
+ cpBar.querySelectorAll('.sg button').forEach(b=>b.onclick=()=>{try{$('oldSite').contentWindow.tab(b.dataset.t)}catch(e){}});}
+function cpShow(){const d=oldDoc(),h=d&&d.querySelector('header.top');if(!h||CURV!=='copy'){cpBar.classList.remove('show');return}
+ const top=$('oldSite').getBoundingClientRect().top+h.getBoundingClientRect().bottom;cpBar.classList.toggle('show',top<0);}
+$('oldSite').addEventListener('load',()=>{const d=oldDoc(),h=d&&d.querySelector('header.top');if(!h)return;cpRender();
+ try{new MutationObserver(cpRender).observe(h,{subtree:true,attributes:true,childList:true,characterData:true})}catch(e){}});
+addEventListener('scroll',()=>{if(CURV==='copy')cpShow();else cpBar.classList.remove('show')},{passive:true});
+let syncRAF=0;addEventListener('scroll',()=>{if(CURV!=='copy'||syncRAF)return;syncRAF=requestAnimationFrame(()=>{syncRAF=0;syncOld()})},{passive:true});
 /* เมนูล่าง: เลื่อนอ่านต่อ (ปัดขึ้น) ซ่อน · ปัดลงกลับมา · อยู่บนสุด/ล่างสุดแสดงเสมอ */
 let lastY=scrollY;
 addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY,n=document.querySelector('.bnav'),end=y+innerHeight>=document.documentElement.scrollHeight-4;
  if(Math.abs(dy)<6&&!end)return;
- n.classList.toggle('hide',dy>0&&y>60&&!end);lastY=y;if(CURV==='copy')syncOld();},{passive:true});
-function go(v){CURV=v;$('vMain').hidden=v!=='main';$('vCopy').hidden=v!=='copy';$('vTL').hidden=v!=='tl';$('foot').hidden=v==='copy';
+ n.classList.toggle('hide',dy>0&&y>60&&!end);lastY=y;},{passive:true});
+function go(v){CURV=v;if(window.cpBar)cpBar.classList.remove('show');$('vMain').hidden=v!=='main';$('vCopy').hidden=v!=='copy';$('vTL').hidden=v!=='tl';$('foot').hidden=v==='copy';
  document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  $('pageT').textContent=v==='main'?'':tr(v==='tl'?'navTL':'navCopy');
  scrollTo({top:0,behavior:'smooth'});if(v==='tl'){renderTL();renderCal();}if(v==='copy'){loadOld();setTimeout(sizeOld,50);}if(v!=='main'&&window.resetMini)resetMini();
