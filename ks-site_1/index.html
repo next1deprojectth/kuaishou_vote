@@ -968,9 +968,9 @@ html,body{forced-color-adjust:none}
 .htbl table{border-collapse:collapse;font-size:11.5px;min-width:100%}
 .htbl th,.htbl td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #EEF2F8}
 .htbl thead th{background:#F5F8FD;font-size:10.5px;color:var(--mut);font-weight:700;line-height:1.25}
-.htbl tbody th{position:sticky;left:0;background:#fff;text-align:left;font-weight:800;display:flex;align-items:center;gap:6px;z-index:1}
+.htbl tbody th{position:sticky;left:0;background:#fff;text-align:left;font-weight:800;vertical-align:middle;z-index:1}
 .htbl thead th:first-child{position:sticky;left:0;z-index:2;text-align:left}
-.htbl tbody th img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.htbl tbody th img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
 .htbl td b{display:block;color:var(--ink)}.htbl td .dl{margin:2px 0 0}
 .htbl td.sp{text-align:left}.htbl td.na{color:#CBD5E1}
 .spk{width:60px;height:20px;display:block}
@@ -1375,14 +1375,15 @@ function openHist(m){HIST_M=m||HIST_M;const f=MET[HIST_M].f,real=ROUNDS.length;
   else{const PCT=Math.max(.001,...accs.map(a=>{const v=valsOf(a);return v.length>1&&Math.min(...v)>0?(Math.max(...v)-Math.min(...v))/Math.min(...v):0}));body=`<div class="haxis"><span>${fmtR(R[0])}</span><span>${fmtR(R[R.length-1])}</span></div>`+accs.map(a=>{const v=valsOf(a);
    return `<div class="hrow"><div class="hn"><img src="images/av/${a.id}.jpg" alt=""><span><b>${esc(a.id==='group'?'NexT1DE':a.name)}</b><small>${kh(v[v.length-1]||0)}</small>${v.length>1?`<i class="hdl ${v[v.length-1]-v[0]>0?'u':v[v.length-1]-v[0]<0?'d':''}">${v[v.length-1]-v[0]>0?'+':v[v.length-1]-v[0]<0?'−':'±'}${k(Math.abs(v[v.length-1]-v[0]))}</i>`:''}</span></div><div class="hc">${v.length>1?realChart(v,PCT):`<span class="hone">${tr('hOne')}</span>`}</div></div>`}).join('');}
  }else{
-  const RR=ROUNDS.slice().reverse();
+  const RR=ROUNDS.slice(); /* เก่า → ใหม่ (ซ้าย → ขวา) */
   body=`<div class="htbl"><table><thead><tr><th>${tr('acct')}</th>${RR.map(r=>{const d=new Date(r.at);return `<th>${d.toLocaleDateString(LOC[LANG],{day:'numeric',month:'short'})}<br>${d.toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})}</th>`}).join('')}</tr></thead><tbody>${accs.map(a=>{const byR={};a.hist.forEach(h=>byR[h.round]=h);
-   return `<tr><th><img src="images/av/${a.id}.jpg" alt="">${esc(a.id==='group'?'NexT1DE':a.name)}</th>${RR.map((r,i)=>{const h=byR[r.id];if(!h)return'<td class="na">—</td>';const o=RR.slice(i+1).find(x=>byR[x.id]);return `<td><b>${kh(f(h))}</b>${o?dl(f(h),f(byR[o.id])):''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>`;
+   return `<tr><th><img src="images/av/${a.id}.jpg" alt="">${esc(a.id==='group'?'NexT1DE':a.name)}</th>${RR.map((r,i)=>{const h=byR[r.id];if(!h)return'<td class="na">—</td>';const o=RR.slice(0,i).reverse().find(x=>byR[x.id]);return `<td><b>${kh(f(h))}</b>${o?dl(f(h),f(byR[o.id])):''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>`;
  }
  $('shBody').innerHTML=`<div class="sh-top"><div><b>${tr('histT')}</b></div><button class="sh-x" onclick="closeClip()" aria-label="${tr('close')}">✕</button></div>
  <div class="hseg">${['views','followers','likes','comments','shares'].map(x=>`<button class="${x===HIST_M?'on':''}" onclick="openHist('${x}')">${tr(MET[x].k)}</button>`).join('')}</div>
  <div class="hsub"><span>${MET[HIST_M].avg?tr('avgPerClip'):''}</span><div class="hvt"><button class="${HIST_V==='chart'?'on':''}" onclick="HIST_V='chart';openHist()">${tr('hChart')}</button><button class="${HIST_V==='table'?'on':''}" onclick="HIST_V='table';openHist()">${tr('hTable')}</button></div></div>
  ${body}`;
+ {const t=document.querySelector('#shBody .htbl');if(t)t.scrollLeft=t.scrollWidth;}
  $('sheet').hidden=false;document.body.style.overflow='hidden';}
 /* ---------- ดูรายละเอียดคลิป ---------- */
 let CUR_CLIP=-1;
