@@ -1,0 +1,926 @@
+{
+  "updated_at": "2026-12-16T00:57:07",
+  "account": {
+    "account": "NexT1DE-THI-O",
+    "followers": 11000,
+    "followers_raw": "11.0k",
+    "following": 2,
+    "total_likes": 121300,
+    "posts": 54,
+    "scraped_at": "2026-12-16T00:34:44"
+  },
+  "scrape": {
+    "started_at": "2026-12-16T00:34:44",
+    "finished_at": "2026-12-16T00:57:07",
+    "status": "done",
+    "range": {
+      "from": 1,
+      "to": 54,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "saved": 47
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-12-15 20:04",
+      "title": "初雪的天 #Thio #小团大战 #冬日星愿季",
+      "link": "https://v.kuaishou.com/K3JVaYgI",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 5039,
+        "views_raw": "5039",
+        "views_status": "ok",
+        "likes": 369,
+        "comments": 66,
+        "collects": 54,
+        "shares": 197
+      },
+      "caption": "初雪的天 #Thio #小团大战 #冬日星愿季",
+      "share_text": "https://v.kuaishou.com/K3JVaYgI 初雪的天 \"Thio \"小团大战 \"冬日星愿季 This work has been played 5039 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:35:03"
+    },
+    {
+      "no": 2,
+      "posted_at": "2026-12-15 11:08",
+      "title": "不以掌声的多少，衡量热爱的分量 。\"小团大战",
+      "link": "https://v.kuaishou.com/JmGulttT",
+      "author": "NexT1DE-THI…﻿",
+      "stats": {
+        "views": 7487,
+        "views_raw": "7487",
+        "views_status": "ok",
+        "likes": 1500,
+        "comments": 100,
+        "collects": 101,
+        "shares": 256
+      },
+      "caption": "不以掌声的多少，衡量热爱的分量 。#小团大战",
+      "share_text": "https://v.kuaishou.com/JmGulttT 不以掌声的多少，衡量热爱的分量 。\"小团大战 This work has been played 7487 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:35:57"
+    },
+    {
+      "no": 3,
+      "posted_at": "2026-12-14 19:15",
+      "title": "Early Jinglebell #Thio #圣诞节 #小团大战 #冬日星愿季",
+      "link": "https://v.kuaishou.com/JcFqsISx",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 9172,
+        "views_raw": "9172",
+        "views_status": "ok",
+        "likes": 1200,
+        "comments": 78,
+        "collects": 65,
+        "shares": 176
+      },
+      "caption": "Early Jinglebell 🎄 @NexT1DE-唐奥玛(O5196592224) #Thio #圣诞节 #小团大战​",
+      "share_text": "https://v.kuaishou.com/JcFqsISx Early Jinglebell \"Thio \"圣诞节 \"小团大战 \"冬日星愿季 This work has been played 9172 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:36:16"
+    },
+    {
+      "no": 4,
+      "posted_at": "2026-12-12 17:00",
+      "title": "事业暂未开花，但我的舞台绝不认输。\"小团大战",
+      "link": "https://v.kuaishou.com/JyAIM0Iy",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 32000,
+        "views_raw": "3.2Ten thousand",
+        "views_status": "ok",
+        "likes": 631,
+        "comments": 60,
+        "collects": 63,
+        "shares": 101
+      },
+      "caption": "事业暂未开花，但我的舞台绝不认输。#小团大战",
+      "share_text": "https://v.kuaishou.com/JyAIM0Iy 事业暂未开花，但我的舞台绝不认输。\"小团大战 This work has been played 3.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:36:34"
+    },
+    {
+      "no": 5,
+      "posted_at": "2026-12-11 17:07",
+      "title": "我会认真准备每一次表演。今天，也认真把这份心意写给你。\"小团大战",
+      "link": "https://v.kuaishou.com/JaXeVQTb",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 61000,
+        "views_raw": "6.1Ten thousand",
+        "views_status": "ok",
+        "likes": 340,
+        "comments": 52,
+        "collects": 47,
+        "shares": 79
+      },
+      "caption": "我会认真准备每一次表演。今天，也认真把这份心意写给你。🎤",
+      "share_text": "https://v.kuaishou.com/JaXeVQTb 我会认真准备每一次表演。今天，也认真把这份心意写给你。\"小团大战 This work has been played 6.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:36:51"
+    },
+    {
+      "no": 6,
+      "posted_at": "2026-12-11 11:00",
+      "title": "不管有多少人看，我都会认真准备每一次表演。很开心在这里认识你！\"小团大战",
+      "link": "https://v.kuaishou.com/KJ9i62JJ",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 9257,
+        "views_raw": "9257",
+        "views_status": "ok",
+        "likes": 141,
+        "comments": 43,
+        "collects": 48,
+        "shares": 62
+      },
+      "caption": "不管有多少人看，我都会认真准备每一次表演。很开心在这里认识",
+      "share_text": "https://v.kuaishou.com/KJ9i62JJ 不管有多少人看，我都会认真准备每一次表演。很开心在这里认识你！\"小团大战 This work has been played 9257 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:37:26"
+    },
+    {
+      "no": 7,
+      "posted_at": "2026-12-08 20:30",
+      "title": "under arrest #Thio",
+      "link": "https://v.kuaishou.com/Kb39ezQR",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 11000,
+        "views_raw": "1.1Ten thousand",
+        "views_status": "ok",
+        "likes": 801,
+        "comments": 28,
+        "collects": 38,
+        "shares": 53
+      },
+      "caption": "under arrest 🚨👮 @NexT1DE-胡烨韬(O5198728448) #Thio",
+      "share_text": "https://v.kuaishou.com/Kb39ezQR under arrest \"Thio This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:37:45"
+    },
+    {
+      "no": 8,
+      "posted_at": "2026-11-24 19:28",
+      "title": "动起来就不冷了 #Thio #外国人 #冬日暖男",
+      "link": "https://v.kuaishou.com/KlAMLA8t",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 17000,
+        "views_raw": "1.7Ten thousand",
+        "views_status": "ok",
+        "likes": 1200,
+        "comments": 29,
+        "collects": 41,
+        "shares": 76
+      },
+      "caption": "动起来就不冷了🥶 #Thio #外国人 #冬日暖男",
+      "share_text": "https://v.kuaishou.com/KlAMLA8t 动起来就不冷了 \"Thio \"外国人 \"冬日暖男 This work has been played 1.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:38:04"
+    },
+    {
+      "no": 9,
+      "posted_at": "2026-09-28 19:36",
+      "title": "我是你的…\"小狗耳朵 #Thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/nMg7NTTp",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 26000,
+        "views_raw": "2.6Ten thousand",
+        "views_status": "ok",
+        "likes": 1600,
+        "comments": 29,
+        "collects": 57,
+        "shares": 72
+      },
+      "caption": "我是你的…#小狗耳朵 #Thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/nMg7NTTp 我是你的…\"小狗耳朵 \"Thio \"NexT1DE星动陪伴企划 This work has been played 2.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:38:23"
+    },
+    {
+      "no": 10,
+      "posted_at": "2026-09-10 19:30",
+      "title": "爱为痴狂 (thi-o 🌻 cover) #thiosongforyou #Thio #翻唱",
+      "link": null,
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 77000,
+        "views_raw": "77000",
+        "views_status": "estimated",
+        "likes": 1800,
+        "comments": 89,
+        "collects": 171,
+        "shares": 222
+      },
+      "caption": "爱为痴狂 (thi-o 🌻 cover) #thiosongforyou #Thio #翻唱",
+      "share_text": null,
+      "scraped_at": "2026-12-16T00:39:20"
+    },
+    {
+      "no": 11,
+      "posted_at": "2026-09-10 15:43",
+      "title": "come ~come ~\"Thio #氛围感帅哥",
+      "link": "https://v.kuaishou.com/nP9nzSiX",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 81000,
+        "views_raw": "8.1Ten thousand",
+        "views_status": "ok",
+        "likes": 2200,
+        "comments": 66,
+        "collects": 150,
+        "shares": 140
+      },
+      "caption": "come~ come~ #Thio #氛围感帅哥",
+      "share_text": "https://v.kuaishou.com/nP9nzSiX come ~come ~\"Thio \"氛围感帅哥 This work has been played 8.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:39:38"
+    },
+    {
+      "no": 12,
+      "posted_at": "2026-09-02 14:09",
+      "title": "不好意思哈哈哈哈 #NexT1DE星动陪伴企划 #Thio",
+      "link": "https://v.kuaishou.com/JhT3LNkV",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 14000,
+        "views_raw": "1.4Ten thousand",
+        "views_status": "ok",
+        "likes": 1200,
+        "comments": 28,
+        "collects": 35,
+        "shares": 52
+      },
+      "caption": "不好意思哈哈哈哈 #NexT1DE星动陪伴企划 #Thio",
+      "share_text": "https://v.kuaishou.com/JhT3LNkV 不好意思哈哈哈哈 \"NexT1DE星动陪伴企划 \"Thio This work has been played 1.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:39:56"
+    },
+    {
+      "no": 13,
+      "posted_at": "2026-08-29 12:15",
+      "title": "来一盘棋局吗 #明星陪你过暑期 #下一秒星动 #拼出我的夏日碎片 #Thio",
+      "link": "https://v.kuaishou.com/KvvLjHpp",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 433000,
+        "views_raw": "43.3Ten thousand",
+        "views_status": "ok",
+        "likes": 2300,
+        "comments": 306,
+        "collects": 148,
+        "shares": 377
+      },
+      "caption": "来一盘棋局吗♟️#明星陪你过暑期 #下一秒星动 #拼出我的夏日碎​",
+      "share_text": "https://v.kuaishou.com/KvvLjHpp 来一盘棋局吗 \"明星陪你过暑期 \"下一秒星动 \"拼出我的夏日碎片 \"Thio This work has been played 43.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:40:32"
+    },
+    {
+      "no": 14,
+      "posted_at": "2026-08-25 11:03",
+      "title": "我的音乐电台营业啦 8月26日21点，我们直播间不见不散！\"明星陪你过暑期 #Thio",
+      "link": "https://v.kuaishou.com/7afG1Iuz",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 15000,
+        "views_raw": "1.5Ten thousand",
+        "views_status": "ok",
+        "likes": 275,
+        "comments": 45,
+        "collects": 42,
+        "shares": 97
+      },
+      "caption": "我的音乐电台营业啦🎧8月26日21点，我们直播间不见不散！#​",
+      "share_text": "https://v.kuaishou.com/7afG1Iuz 我的音乐电台营业啦 8月26日21点，我们直播间不见不散！\"明星陪你过暑期 \"Thio This work has been played 1.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:40:50"
+    },
+    {
+      "no": 15,
+      "posted_at": "2026-08-19 17:51",
+      "title": "七夕节快乐 一起定格拍拍 今天也要开心过节呀 #心动七夕 #明星陪你过暑期 #Thio",
+      "link": "https://v.kuaishou.com/nsu1dtqc",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 21000,
+        "views_raw": "2.1Ten thousand",
+        "views_status": "ok",
+        "likes": 644,
+        "comments": 53,
+        "collects": 54,
+        "shares": 85
+      },
+      "caption": "七夕节快乐～ 一起定格拍拍👋今天也要开心过节呀～ #心动七夕 #​",
+      "share_text": "https://v.kuaishou.com/nsu1dtqc 七夕节快乐 一起定格拍拍 今天也要开心过节呀 \"心动七夕 \"明星陪你过暑期 \"Thio This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:41:43"
+    },
+    {
+      "no": 16,
+      "posted_at": "2026-07-15 18:22",
+      "title": "咳咳 #Thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/KZhR2luL",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 20000,
+        "views_raw": "2Ten thousand",
+        "views_status": "ok",
+        "likes": 1100,
+        "comments": 40,
+        "collects": 61,
+        "shares": 92
+      },
+      "caption": "咳咳 #Thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/KZhR2luL 咳咳 \"Thio \"NexT1DE星动陪伴企划 This work has been played 2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:42:18"
+    },
+    {
+      "no": 17,
+      "posted_at": "2026-07-08 10:13",
+      "title": "马上见！\"THIO零食试吃大会 #明星陪你过暑期 #快手星朋友 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JEYJJFTT",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 40000,
+        "views_raw": "4Ten thousand",
+        "views_status": "ok",
+        "likes": 873,
+        "comments": 43,
+        "collects": 80,
+        "shares": 124
+      },
+      "caption": "马上见！#THIO零食试吃大会 #明星陪你过暑期 #快手星朋友 #N​",
+      "share_text": "https://v.kuaishou.com/JEYJJFTT 马上见！\"THIO零食试吃大会 \"明星陪你过暑期 \"快手星朋友 \"NexT1DE星动陪伴企划 This work has been played 4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:42:35"
+    },
+    {
+      "no": 18,
+      "posted_at": "2026-06-27 20:06",
+      "title": "EZ #dorn #thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/J3yG2fVa",
+      "author": "NexT1DE-DO…﻿",
+      "stats": {
+        "views": 23000,
+        "views_raw": "2.3Ten thousand",
+        "views_status": "ok",
+        "likes": 1900,
+        "comments": 206,
+        "collects": 132,
+        "shares": 1200
+      },
+      "caption": "EZ🕹️ #dorn #thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/J3yG2fVa EZ \"dorn \"thio \"NexT1DE星动陪伴企划 This work has been played 2.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:43:25"
+    },
+    {
+      "no": 19,
+      "posted_at": "2026-06-14 21:59",
+      "title": "我期待 #Thio #氛围感帅哥",
+      "link": "https://v.kuaishou.com/Klw1ZZfH",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 21000,
+        "views_raw": "2.1Ten thousand",
+        "views_status": "ok",
+        "likes": 1700,
+        "comments": 36,
+        "collects": 78,
+        "shares": 117
+      },
+      "caption": "我期待😊 #Thio #氛围感帅哥",
+      "share_text": "https://v.kuaishou.com/Klw1ZZfH 我期待 \"Thio \"氛围感帅哥 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:43:43"
+    },
+    {
+      "no": 20,
+      "posted_at": "2026-06-07 20:37",
+      "title": "宠我吧 #Thio #手势舞",
+      "link": "https://v.kuaishou.com/K6wamY0L",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 83000,
+        "views_raw": "8.3Ten thousand",
+        "views_status": "ok",
+        "likes": 2300,
+        "comments": 197,
+        "collects": 103,
+        "shares": 233
+      },
+      "caption": "宠我吧❤️ #Thio #手势舞",
+      "share_text": "https://v.kuaishou.com/K6wamY0L 宠我吧 \"Thio \"手势舞 This work has been played 8.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:44:02"
+    },
+    {
+      "no": 21,
+      "posted_at": "2026-06-03 15:59",
+      "title": "You are my love #Thio",
+      "link": "https://v.kuaishou.com/nQqUyA31",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 111000,
+        "views_raw": "11.1Ten thousand",
+        "views_status": "ok",
+        "likes": 2100,
+        "comments": 67,
+        "collects": 171,
+        "shares": 225
+      },
+      "caption": "You are my love❤️ #Thio",
+      "share_text": "https://v.kuaishou.com/nQqUyA31 You are my love \"Thio This work has been played 11.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:45:04"
+    },
+    {
+      "no": 22,
+      "posted_at": "2026-05-30 12:45",
+      "title": "完了 #Thio #帅哥",
+      "link": "https://v.kuaishou.com/JFdfQqrx",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 17000,
+        "views_raw": "1.7Ten thousand",
+        "views_status": "ok",
+        "likes": 784,
+        "comments": 36,
+        "collects": 55,
+        "shares": 59
+      },
+      "caption": "完了 #Thio #帅哥",
+      "share_text": "https://v.kuaishou.com/JFdfQqrx 完了 \"Thio \"帅哥 This work has been played 1.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:45:22"
+    },
+    {
+      "no": 23,
+      "posted_at": "2026-05-21 17:04",
+      "title": "园游会 - 周杰伦 ( thi - o cover ) 你们喜欢吗 #Thio #翻唱",
+      "link": "https://v.kuaishou.com/nlesX11t",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 16000,
+        "views_raw": "1.6Ten thousand",
+        "views_status": "ok",
+        "likes": 959,
+        "comments": 31,
+        "collects": 61,
+        "shares": 81
+      },
+      "caption": "园游会 - 周杰伦 (thi-o 🌻 cover) 你们喜欢吗 #Thio #翻唱",
+      "share_text": "https://v.kuaishou.com/nlesX11t 园游会 - 周杰伦 ( thi - o cover ) 你们喜欢吗 \"Thio \"翻唱 This work has been played 1.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:45:42"
+    },
+    {
+      "no": 24,
+      "posted_at": "2026-05-20 17:58",
+      "title": "看这里！\"Thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/K3luoSeR",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 63000,
+        "views_raw": "6.3Ten thousand",
+        "views_status": "ok",
+        "likes": 1700,
+        "comments": 53,
+        "collects": 57,
+        "shares": 110
+      },
+      "caption": "看这里！ #Thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/K3luoSeR 看这里！\"Thio \"NexT1DE星动陪伴企划 This work has been played 6.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:46:01"
+    },
+    {
+      "no": 25,
+      "posted_at": "2026-05-01 14:18",
+      "title": "party like it’s 3012 tonight #Thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JI14pveX",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 187000,
+        "views_raw": "18.7Ten thousand",
+        "views_status": "ok",
+        "likes": 2000,
+        "comments": 56,
+        "collects": 131,
+        "shares": 191
+      },
+      "caption": "party like it’s 3012 tonight #Thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/JI14pveX party like it’s 3012 tonight \"Thio \"NexT1DE星动陪伴企划 This work has been played 18.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:46:19"
+    },
+    {
+      "no": 26,
+      "posted_at": "2026-04-07 21:32",
+      "title": "对你讲 #NexT1DE星动陪伴企划 #春日星引力",
+      "link": "https://v.kuaishou.com/Jt97S59a",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 100000,
+        "views_raw": "10Ten thousand",
+        "views_status": "ok",
+        "likes": 732,
+        "comments": 56,
+        "collects": 86,
+        "shares": 128
+      },
+      "caption": "对你讲❤️❤️ #NexT1DE星动陪伴企划 #春日星引力",
+      "share_text": "https://v.kuaishou.com/Jt97S59a 对你讲 \"NexT1DE星动陪伴企划 \"春日星引力 This work has been played 10Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:46:36"
+    },
+    {
+      "no": 27,
+      "posted_at": "2026-04-03 23:25",
+      "title": "knock knock #NexT1DE星动陪伴企划 #春日星引力 #Thio",
+      "link": "https://v.kuaishou.com/KKx2U2lP",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 78000,
+        "views_raw": "7.8Ten thousand",
+        "views_status": "ok",
+        "likes": 2500,
+        "comments": 66,
+        "collects": 155,
+        "shares": 122
+      },
+      "caption": "knock knock #NexT1DE星动陪伴企划 #春日星引力 #Thio",
+      "share_text": "https://v.kuaishou.com/KKx2U2lP knock knock \"NexT1DE星动陪伴企划 \"春日星引力 \"Thio This work has been played 7.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:47:12"
+    },
+    {
+      "no": 28,
+      "posted_at": "2026-03-29 19:45",
+      "title": "SWIM #Thio #林锦雄 #NexT1DE星动陪伴企划 #swim",
+      "link": "https://v.kuaishou.com/JnyFPn9p",
+      "author": "NexT1DE-THI…﻿",
+      "stats": {
+        "views": 58000,
+        "views_raw": "5.8Ten thousand",
+        "views_status": "ok",
+        "likes": 1600,
+        "comments": 54,
+        "collects": 99,
+        "shares": 138
+      },
+      "caption": "SWIM 🏊 #Thio #林锦雄 #NexT1DE星动陪伴企划 #swim",
+      "share_text": "https://v.kuaishou.com/JnyFPn9p SWIM \"Thio \"林锦雄 \"NexT1DE星动陪伴企划 \"swim This work has been played 5.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:47:30"
+    },
+    {
+      "no": 29,
+      "posted_at": "2026-03-14 21:35",
+      "title": "p thio来了啊啊啊啊啊 #NexT1DE星动陪伴企划 #Thio",
+      "link": "https://v.kuaishou.com/JKTwS1TT",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 16000,
+        "views_raw": "1.6Ten thousand",
+        "views_status": "ok",
+        "likes": 917,
+        "comments": 60,
+        "collects": 72,
+        "shares": 105
+      },
+      "caption": "p thio来了啊啊啊啊啊 #NexT1DE星动陪伴企划 #Thio",
+      "share_text": "https://v.kuaishou.com/JKTwS1TT p thio来了啊啊啊啊啊 \"NexT1DE星动陪伴企划 \"Thio This work has been played 1.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:47:50"
+    },
+    {
+      "no": 30,
+      "posted_at": "2026-03-07 19:22",
+      "title": "才不会讨厌你 #Thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/K18x6p2Y",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 56000,
+        "views_raw": "5.6Ten thousand",
+        "views_status": "ok",
+        "likes": 940,
+        "comments": 53,
+        "collects": 90,
+        "shares": 97
+      },
+      "caption": "才不会讨厌你 #Thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/K18x6p2Y 才不会讨厌你 \"Thio \"NexT1DE星动陪伴企划 This work has been played 5.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:48:08"
+    },
+    {
+      "no": 31,
+      "posted_at": "2026-03-06 12:44",
+      "title": "可爱的笨蛋吗？哈哈哈 #Thio #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JNVoIAY5",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 230000,
+        "views_raw": "23Ten thousand",
+        "views_status": "ok",
+        "likes": 743,
+        "comments": 57,
+        "collects": 111,
+        "shares": 262
+      },
+      "caption": "可爱的笨蛋吗？哈哈哈🤣 #Thio #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/JNVoIAY5 可爱的笨蛋吗？哈哈哈 \"Thio \"NexT1DE星动陪伴企划 This work has been played 23Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:49:01"
+    },
+    {
+      "no": 32,
+      "posted_at": "2026-02-11 22:35",
+      "title": "请爱我多一点\"新年星好运 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/Kop7dsvL",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 81000,
+        "views_raw": "8.1Ten thousand",
+        "views_status": "ok",
+        "likes": 1800,
+        "comments": 61,
+        "collects": 128,
+        "shares": 157
+      },
+      "caption": "请爱我多一点#新年星好运 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/Kop7dsvL 请爱我多一点\"新年星好运 \"NexT1DE星动陪伴企划 This work has been played 8.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:49:34"
+    },
+    {
+      "no": 33,
+      "posted_at": "2026-02-10 10:31",
+      "title": "镜头加载完成，新年快乐 #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/KZlnQ46P",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 1085000,
+        "views_raw": "108.5Ten thousand",
+        "views_status": "ok",
+        "likes": 4300,
+        "comments": 346,
+        "collects": 444,
+        "shares": 473
+      },
+      "caption": "📷镜头加载完成，新年快乐  #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/KZlnQ46P 镜头加载完成，新年快乐 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 108.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:49:51"
+    },
+    {
+      "no": 34,
+      "posted_at": "2026-02-07 17:08",
+      "title": "浅跳一段 #套马进行曲 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JPk9Sogz",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 2090000,
+        "views_raw": "209Ten thousand",
+        "views_status": "ok",
+        "likes": 4400,
+        "comments": 335,
+        "collects": 695,
+        "shares": 661
+      },
+      "caption": "浅跳一段 ✌🏻#套马进行曲 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/JPk9Sogz 浅跳一段 \"套马进行曲 \"NexT1DE星动陪伴企划 This work has been played 209Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:50:30"
+    },
+    {
+      "no": 35,
+      "posted_at": "2026-02-05 12:46",
+      "title": "2026，携一束光奔赴远方 #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/ntIoj4WZ",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 568000,
+        "views_raw": "56.8Ten thousand",
+        "views_status": "ok",
+        "likes": 3900,
+        "comments": 89,
+        "collects": 262,
+        "shares": 320
+      },
+      "caption": "2026，携一束光奔赴远方🎉 #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/ntIoj4WZ 2026，携一束光奔赴远方 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 56.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:51:24"
+    },
+    {
+      "no": 36,
+      "posted_at": "2026-02-01 22:01",
+      "title": "你觉得可爱jeans 还是酷jeans ?\"明星陪你过大年 #NexT1DE星动陪伴企划 #Thio",
+      "link": "https://v.kuaishou.com/Jze11Dpb",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 18000,
+        "views_raw": "1.8Ten thousand",
+        "views_status": "ok",
+        "likes": 471,
+        "comments": 70,
+        "collects": 98,
+        "shares": 135
+      },
+      "caption": "你觉得可爱jeans 还是酷jeans? #明星陪你过大年 #NexT1DE星​",
+      "share_text": "https://v.kuaishou.com/Jze11Dpb 你觉得可爱jeans 还是酷jeans ?\"明星陪你过大年 \"NexT1DE星动陪伴企划 \"Thio This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:51:43"
+    },
+    {
+      "no": 37,
+      "posted_at": "2026-01-29 19:06",
+      "title": "冬天结算画面\"thio #NexT1DE星动陪伴企划 #明星陪你过大年",
+      "link": "https://v.kuaishou.com/JJfZo1ER",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 90000,
+        "views_raw": "9Ten thousand",
+        "views_status": "ok",
+        "likes": 7500,
+        "comments": 129,
+        "collects": 180,
+        "shares": 308
+      },
+      "caption": "冬天结算画面#thio #NexT1DE星动陪伴企划 #明星陪你过大年",
+      "share_text": "https://v.kuaishou.com/JJfZo1ER 冬天结算画面\"thio \"NexT1DE星动陪伴企划 \"明星陪你过大年 This work has been played 9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:52:02"
+    },
+    {
+      "no": 38,
+      "posted_at": "2026-01-28 20:46",
+      "title": "Yours #新年星好运 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/Kt5Lrsf2",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 18000,
+        "views_raw": "1.8Ten thousand",
+        "views_status": "ok",
+        "likes": 977,
+        "comments": 59,
+        "collects": 96,
+        "shares": 104
+      },
+      "caption": "Yours 🎸 #新年星好运 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/Kt5Lrsf2 Yours \"新年星好运 \"NexT1DE星动陪伴企划 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:52:38"
+    },
+    {
+      "no": 39,
+      "posted_at": "2026-01-22 22:38",
+      "title": "你好南京！\"Thio #新年星好运 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JNdQhhb1",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 254000,
+        "views_raw": "25.4Ten thousand",
+        "views_status": "ok",
+        "likes": 788,
+        "comments": 90,
+        "collects": 125,
+        "shares": 217
+      },
+      "caption": "你好南京！#Thio #新年星好运 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/JNdQhhb1 你好南京！\"Thio \"新年星好运 \"NexT1DE星动陪伴企划 This work has been played 25.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:52:57"
+    },
+    {
+      "no": 40,
+      "posted_at": "2026-01-09 22:52",
+      "title": "JAJAJA #新年星好运 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/Knqzlk22",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 184000,
+        "views_raw": "18.4Ten thousand",
+        "views_status": "ok",
+        "likes": 1800,
+        "comments": 173,
+        "collects": 199,
+        "shares": 271
+      },
+      "caption": "JAJAJA🫰 #新年星好运 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/Knqzlk22 JAJAJA \"新年星好运 \"NexT1DE星动陪伴企划 This work has been played 18.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:53:17"
+    },
+    {
+      "no": 41,
+      "posted_at": "2026-01-02 14:11",
+      "title": "这个 是不能吃的 #快手跨年蹦迪大会 #不一般年度热力派对 #格莱美慢镜头",
+      "link": "https://v.kuaishou.com/KI6U7FD8",
+      "author": "NexT1DE-T…﻿﻿﻿",
+      "stats": {
+        "views": 164000,
+        "views_raw": "16.4Ten thousand",
+        "views_status": "ok",
+        "likes": 2100,
+        "comments": 144,
+        "collects": 180,
+        "shares": 274
+      },
+      "caption": "这个🍗是不能吃的 #快手跨年蹦迪大会 #不一般年度热力派对 #格​",
+      "share_text": "https://v.kuaishou.com/KI6U7FD8 这个 是不能吃的 \"快手跨年蹦迪大会 \"不一般年度热力派对 \"格莱美慢镜头 This work has been played 16.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:53:49"
+    },
+    {
+      "no": 42,
+      "posted_at": "2025-12-31 20:20",
+      "title": "2026，用新的旋律，谱写我们新的序曲吧！\"NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
+      "link": "https://v.kuaishou.com/JKMAZ9rR",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 185000,
+        "views_raw": "18.5Ten thousand",
+        "views_status": "ok",
+        "likes": 1200,
+        "comments": 113,
+        "collects": 175,
+        "shares": 195
+      },
+      "caption": "2026，用新的旋律，谱写我们新的序曲吧！🎵 #NexT1DE星动陪​",
+      "share_text": "https://v.kuaishou.com/JKMAZ9rR 2026，用新的旋律，谱写我们新的序曲吧！\"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 18.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:54:07"
+    },
+    {
+      "no": 43,
+      "posted_at": "2025-12-30 20:39",
+      "title": "最近有点感觉 #NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
+      "link": "https://v.kuaishou.com/Kx8u9fhZ",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 70000,
+        "views_raw": "7Ten thousand",
+        "views_status": "ok",
+        "likes": 2000,
+        "comments": 118,
+        "collects": 150,
+        "shares": 223
+      },
+      "caption": "最近有点感觉 #NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
+      "share_text": "https://v.kuaishou.com/Kx8u9fhZ 最近有点感觉 \"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:54:25"
+    },
+    {
+      "no": 44,
+      "posted_at": "2025-12-27 13:03",
+      "title": "快和我一起\"蹦蹦摇 12月31日晚9点 我在\"快手跨年蹦迪大会 等你！\"NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JLHiUArR",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 440000,
+        "views_raw": "44Ten thousand",
+        "views_status": "ok",
+        "likes": 4900,
+        "comments": 236,
+        "collects": 419,
+        "shares": 512
+      },
+      "caption": "快和我一起#蹦蹦摇 🥳12月31日晚9点 我在#快手跨年蹦迪大会",
+      "share_text": "https://v.kuaishou.com/JLHiUArR 快和我一起\"蹦蹦摇 12月31日晚9点 我在\"快手跨年蹦迪大会 等你！\"NexT1DE星动陪伴企划 This work has been played 44Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:54:43"
+    },
+    {
+      "no": 45,
+      "posted_at": "2025-12-25 23:14",
+      "title": "Mistletoe - Justin Bieber ( special cover ) #thiosongforyou #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
+      "link": "https://v.kuaishou.com/n2iGgUR5",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 0,
+        "views_raw": "0",
+        "views_status": "manual",
+        "likes": 1800,
+        "comments": 86,
+        "collects": 152,
+        "shares": 155
+      },
+      "caption": "Mistletoe - Justin Bieber (special 🎄❤️ cover) #thiosongforyou​",
+      "share_text": "https://v.kuaishou.com/n2iGgUR5 Mistletoe - Justin Bieber ( special cover ) \"thiosongforyou \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 Click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:55:35"
+    },
+    {
+      "no": 46,
+      "posted_at": "2025-12-24 11:00",
+      "title": "ohna们请接受我的冬日特别邀请 一起参与挑战吧 #冬日摇 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JEqqUboP",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 1376000,
+        "views_raw": "137.6Ten thousand",
+        "views_status": "ok",
+        "likes": 11300,
+        "comments": 544,
+        "collects": 708,
+        "shares": 928
+      },
+      "caption": "ohna们请接受我的冬日特别邀请 🤲🏻一起参与挑战吧🎄 #冬日摇​",
+      "share_text": "https://v.kuaishou.com/JEqqUboP ohna们请接受我的冬日特别邀请 一起参与挑战吧 \"冬日摇 \"NexT1DE星动陪伴企划 This work has been played 137.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T00:55:54"
+    },
+    {
+      "no": 47,
+      "posted_at": "2025-12-18 11:00",
+      "title": "听说冬天和烤红薯很搭🍠我来快手啦，我们一起甜蜜过冬",
+      "link": null,
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 4362000,
+        "views_raw": "4362000",
+        "views_status": "estimated",
+        "likes": 19900,
+        "comments": 2000,
+        "collects": 1500,
+        "shares": 2100
+      },
+      "caption": "听说冬天和烤红薯很搭🍠我来快手啦，我们一起甜蜜过冬",
+      "share_text": null,
+      "scraped_at": "2026-12-16T00:56:50"
+    }
+  ],
+  "manual_edits": [
+    {
+      "at": "2026-12-16T13:55:00",
+      "note": "เติมค่าที่ขาด · estimated = ค่าประมาณจากรอบถัดไป · manual = ผู้ใช้กรอก"
+    }
+  ]
+}
