@@ -315,9 +315,9 @@
       "link": null,
       "author": "NexT1DE-申义晟",
       "stats": {
-        "views": null,
-        "views_raw": null,
-        "views_status": "stale_copy",
+        "views": 0,
+        "views_raw": "0",
+        "views_status": "manual",
         "likes": 1500,
         "comments": 25,
         "collects": 39,
@@ -573,6 +573,12 @@
       "caption": "我来快手啦！约定全体ohna们，一起完成一次冬日热身，我们一起",
       "share_text": "https://v.kuaishou.com/JX70szbN 我来快手啦！约定全体ohna们，一起完成一次冬日热身，我们一起变得更好吧 \"NexT1DE全员入驻快手 \"NexT1DE星动陪伴企划 This work has been played 445Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "scraped_at": "2026-12-16T01:28:57"
+    }
+  ],
+  "manual_edits": [
+    {
+      "at": "2026-12-16T13:55:00",
+      "note": "เติมค่าที่ขาด · estimated = ค่าประมาณจากรอบถัดไป · manual = ผู้ใช้กรอก"
     }
   ]
 }

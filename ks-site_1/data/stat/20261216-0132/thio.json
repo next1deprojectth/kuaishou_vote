@@ -201,9 +201,9 @@
       "link": null,
       "author": "NexT1DE-THI-O",
       "stats": {
-        "views": null,
-        "views_raw": null,
-        "views_status": "stale_copy",
+        "views": 77000,
+        "views_raw": "77000",
+        "views_status": "estimated",
         "likes": 1800,
         "comments": 89,
         "collects": 171,
@@ -866,9 +866,9 @@
       "link": "https://v.kuaishou.com/n2iGgUR5",
       "author": "NexT1DE-THI-O",
       "stats": {
-        "views": null,
-        "views_raw": null,
-        "views_status": "not_shown",
+        "views": 0,
+        "views_raw": "0",
+        "views_status": "manual",
         "likes": 1800,
         "comments": 86,
         "collects": 152,
@@ -904,9 +904,9 @@
       "link": null,
       "author": "NexT1DE-THI-O",
       "stats": {
-        "views": null,
-        "views_raw": null,
-        "views_status": "stale_copy",
+        "views": 4362000,
+        "views_raw": "4362000",
+        "views_status": "estimated",
         "likes": 19900,
         "comments": 2000,
         "collects": 1500,
@@ -915,6 +915,12 @@
       "caption": "听说冬天和烤红薯很搭🍠我来快手啦，我们一起甜蜜过冬",
       "share_text": null,
       "scraped_at": "2026-12-16T00:56:50"
+    }
+  ],
+  "manual_edits": [
+    {
+      "at": "2026-12-16T13:55:00",
+      "note": "เติมค่าที่ขาด · estimated = ค่าประมาณจากรอบถัดไป · manual = ผู้ใช้กรอก"
     }
   ]
 }

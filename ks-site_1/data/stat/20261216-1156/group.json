@@ -827,9 +827,9 @@
       "link": "https://v.kuaishou.com/nRmY3t39",
       "author": "直播活动君",
       "stats": {
-        "views": null,
-        "views_raw": null,
-        "views_status": "not_shown",
+        "views": 0,
+        "views_raw": "0",
+        "views_status": "manual",
         "likes": 943,
         "comments": 197,
         "collects": 69,
@@ -960,9 +960,9 @@
       "link": "https://v.kuaishou.com/JKN4hiww",
       "author": "NexT1DE组合",
       "stats": {
-        "views": null,
-        "views_raw": null,
-        "views_status": "not_shown",
+        "views": 0,
+        "views_raw": "0",
+        "views_status": "manual",
         "likes": 451,
         "comments": 32,
         "collects": 39,
@@ -1807,6 +1807,31 @@
       "caption": "💫⭐️🌟✨ #NexT1DE #NexT1DE全员入驻快手 #NexT1DE星动陪伴企划",
       "share_text": "https://v.kuaishou.com/JKdYJSeH \"NexT1DE \"NexT1DE全员入驻快手 \"NexT1DE星动陪伴企划 This work has been played 11.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "scraped_at": "2026-12-16T09:59:55"
+    },
+    {
+      "no": 94,
+      "posted_at": "2025-12-18 11:00",
+      "title": "快手的ohna们，接到我们打来的电话了吗📞陪伴不止冬日，让我",
+      "link": "https://v.kuaishou.com/Jwh8Yj3p",
+      "author": "NexT1DE组合",
+      "stats": {
+        "views": 4403000,
+        "views_raw": "4403000",
+        "views_status": "manual",
+        "likes": 19200,
+        "comments": 1900,
+        "collects": 1600,
+        "shares": 1900
+      },
+      "caption": "快手的ohna们，接到我们打来的电话了吗📞陪伴不止冬日，让我",
+      "share_text": null,
+      "scraped_at": "2026-12-16T13:30:00"
+    }
+  ],
+  "manual_edits": [
+    {
+      "at": "2026-12-16T13:30:00",
+      "note": "เติมค่าที่ขาดตามที่ผู้ใช้ส่งมา · estimated = ค่าประมาณจากรอบถัดไป · manual = ผู้ใช้กรอก"
     }
   ]
 }
