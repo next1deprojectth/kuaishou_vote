@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>จัดการโดเนท · สนับสนุน NT1 ใน KS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--p:#3B82F6;--pd:#2459C8;--ps:#EAF2FE;--ink:#1B2740;--mut:#6B7A90;--line:#E6EDF7;--ok:#16A34A;--no:#DC2626;--wait:#B7791F}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:#F4F7FC;color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px 40px}
+input{font:inherit;font-size:15px;border:1.5px solid #D6E2F3;border-radius:12px;padding:10px 12px;background:#F8FBFF;color:var(--ink);outline:none;width:100%}
+input:focus{border-color:var(--p);background:#fff}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:11px 16px;border-radius:12px;background:var(--p);color:#fff;font-weight:800;font-size:14px;text-align:center}
+.btn.g{background:#EEF3FB;color:var(--pd)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.err{color:var(--no);font-size:12px;margin-top:8px;min-height:16px}
+.login{max-width:340px;margin:70px auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(30,60,120,.08)}
+.login h1{font-size:18px;margin:0 0 4px}.login p{font-size:12px;color:var(--mut);margin:0 0 14px}
+.login .btn{width:100%;margin-top:10px}
+.top{position:sticky;top:0;z-index:5;background:#F4F7FC;padding:12px 0 10px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.sum div{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px rgba(30,60,120,.06)}
+.sum span{font-size:10.5px;color:var(--mut);font-weight:700}.sum b{display:block;font-size:17px;color:var(--pd)}
+.sum div:last-child b{color:var(--ok)}
+.tabs{display:flex;gap:4px;background:#E6EDF8;border-radius:999px;padding:4px}
+.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 0;border-radius:999px;font-size:14px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--pd);box-shadow:0 2px 6px rgba(30,60,120,.1)}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.fl button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;background:#fff;color:var(--mut);font-size:12px;font-weight:800;border:1px solid var(--line)}
+.fl button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.it{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;margin-top:10px;box-shadow:0 2px 10px rgba(30,60,120,.06)}
+.slip{width:120px;flex:none;aspect-ratio:9/16;border-radius:10px;background:#EEF3FB;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;cursor:zoom-in}
+.slip img{width:100%;height:100%;object-fit:cover;object-position:top}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.info .amt{font-size:22px;font-weight:900;color:var(--pd)}
+.info .nm{font-size:14px;font-weight:800}
+.info small{font-size:12px;color:var(--mut)}
+.tag{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;margin-top:2px}
+.t-ok{background:#E7F6EC;color:var(--ok)}.t-wait{background:#FFF4DB;color:var(--wait)}.t-no{background:#FDECEC;color:var(--no)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.acts button{all:unset;cursor:pointer;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:10px;background:#EEF3FB;color:var(--pd)}
+.acts .a-ok{background:#E7F6EC;color:var(--ok)}.acts .a-no{background:#FDECEC;color:var(--no)}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:30px 0}
+.sp{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 2px 10px rgba(30,60,120,.06)}
+.sp .d{flex:1;min-width:0}.sp b{display:block;font-size:14px}.sp small{font-size:12px;color:var(--mut)}
+.sp .a{font-size:17px;font-weight:900;color:var(--no);white-space:nowrap}
+.sp button{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--no);padding:4px 8px;border-radius:8px;background:#FDECEC}
+.big{width:100%;margin-top:12px}
+.mdl{position:fixed;inset:0;z-index:20;background:rgba(15,25,45,.6);display:flex;align-items:flex-end;justify-content:center}
+.mdl[hidden]{display:none}
+.box{width:100%;max-width:480px;max-height:94vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+.box h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center}
+.box h2 button{all:unset;cursor:pointer;margin-left:auto;width:32px;height:32px;border-radius:50%;background:#EEF3FB;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.box label{display:block;font-size:12.5px;font-weight:800;margin:12px 0 5px}
+.box .hint{font-size:12px;color:var(--mut);margin-top:5px}.box .hint b{color:var(--ok)}
+.box .btn{width:100%;margin-top:14px}
+.zoom{position:fixed;inset:0;z-index:30;background:rgba(10,15,30,.9);display:flex;align-items:center;justify-content:center;padding:14px}
+.zoom[hidden]{display:none}.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.bar{background:#3B82F6;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:9px 12px calc(9px);letter-spacing:.2px}
+.it.s-ok{background:#E3F8EA;border:2px solid #22C55E}
+.it.s-no{background:#FDE8E8;border:2px solid #EF4444}
+.it.s-ok .tag{background:#16A34A;color:#fff}.it.s-no .tag{background:#DC2626;color:#fff}
+.it.s-no .amt{color:#B91C1C;text-decoration:line-through}
+.it:not(.s-ok):not(.s-no) .tag{background:#EEF2F7;color:#64748B}
+.it{border:2px solid transparent}
+.rj label small{font-weight:600;color:var(--mut)}
+.rjInfo{display:flex;align-items:center;gap:10px;background:#F5F8FD;border-radius:12px;padding:8px;margin-top:6px}
+.rjInfo img{width:44px;height:60px;object-fit:cover;object-position:top;border-radius:6px;background:#E6EDF8}
+.rjInfo b{display:block;font-size:16px;color:var(--pd)}.rjInfo span{font-size:12.5px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;border:1.5px solid #F2C9C9;background:#fff;color:#B91C1C;font-size:13px;font-weight:700}
+.chips button.on{background:#DC2626;border-color:#DC2626;color:#fff}
+textarea{font:inherit;font-size:14px;border:1.5px solid #D6E2F3;border-radius:12px;padding:10px 12px;background:#F8FBFF;color:var(--ink);outline:none;width:100%;resize:vertical}
+textarea:focus{border-color:#EF4444;background:#fff}
+.btn.danger{background:#DC2626}
+.acts .a-re{background:#fff;color:#475569;border:1.5px solid #CBD5E1}
+</style>
+</head>
+<body>
+<div class="bar">หน้าจัดการโดเนทสนับสนุน NT1 ใน KS</div>
+<div class="wrap">
+  <div id="app">
+    <div class="top">
+      <div class="sum"><div><span>ยอดเข้า (ตรวจผ่าน)</span><b id="sIn">–</b></div><div><span>ใช้บูสต์แล้ว</span><b id="sOut">–</b></div><div><span>คงเหลือ</span><b id="sLeft">–</b></div></div>
+      <div class="tabs"><button data-t="in" class="on" onclick="tab('in')">รับ <span id="nIn"></span></button><button data-t="out" onclick="tab('out')">จ่าย <span id="nOut"></span></button></div>
+    </div>
+    <div id="pIn">
+      <div class="fl" id="fl"></div>
+      <div id="list"></div>
+    </div>
+    <div id="pOut" hidden>
+      <button class="btn big" onclick="openSpend()">+ แจ้งบูสต์โพสต์</button>
+      <div id="spList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mdl" id="spM" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="box">
+    <h2>แจ้งบูสต์โพสต์<button onclick="spM.hidden=true">✕</button></h2>
+    <label>วันที่</label><input type="date" id="spD">
+    <label>ยอดที่ใช้ (บาท)</label><input type="number" id="spA" inputmode="decimal" min="0" step="any" oninput="chk()">
+    <div class="hint">ใส่ได้ไม่เกินยอดคงเหลือ <b id="spMax"></b></div>
+    <label>รายละเอียด</label><input type="text" id="spN" maxlength="200" placeholder="เช่น บูสต์คลิป Dorn 15 ธ.ค.">
+    <button class="btn" id="spBtn" onclick="addSpend()">บันทึก</button>
+    <div class="err" id="spErr"></div>
+  </div>
+</div>
+<div class="mdl" id="rjM" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="box rj">
+    <h2>ไม่ผ่าน · ระบุเหตุผล<button onclick="rjM.hidden=true">✕</button></h2>
+    <div class="rjInfo" id="rjInfo"></div>
+    <label>เลือกเหตุผล</label>
+    <div class="chips" id="rjChips"></div>
+    <label>หรือพิมพ์เอง <small>(ไม่ใส่ก็ได้)</small></label>
+    <textarea id="rjNote" rows="3" maxlength="200" placeholder="เช่น ยอดในสลิปไม่ตรงกับที่แจ้ง"></textarea>
+    <button class="btn danger" id="rjBtn" onclick="rjGo()">ยืนยัน ไม่ผ่าน</button>
+  </div>
+</div>
+<div class="zoom" id="zoom" hidden onclick="this.hidden=true"><img id="zoomI" alt=""></div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbzXyth662FzCk2emGLQmtQJ_6iof9G1E81UWOyymtuKqwz9ROXlsPq4YR6DMKHsNE34/exec';
+const OK='ยืนยันแล้ว',WAIT='รอตรวจ',NO='ไม่ผ่าน';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>'฿'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const when=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let D=null,T='in',F='all';const SLIP={};
+const left=()=>Math.round((D.in-D.out)*100)/100;
+
+async function call(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||'error'); return j.data;
+}
+function cacheD(){try{localStorage.setItem('dn_admin_cache',JSON.stringify(D))}catch(e){}}
+async function load(){
+  try{ D=await call({action:'donate_admin'}); show(); cacheD(); }
+  catch(e){ $('list').innerHTML='<div class="empty">โหลดไม่สำเร็จ: '+esc(e.message)+'</div>'; }
+}
+function tab(t){T=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('pIn').hidden=t!=='in';$('pOut').hidden=t!=='out';scrollTo(0,0)}
+function show(){
+  $('sIn').textContent=baht(D.in); $('sOut').textContent=baht(D.out); $('sLeft').textContent=baht(left());
+  $('nIn').textContent='('+D.rows.length+')'; $('nOut').textContent='('+D.spend.length+')';
+  const n={all:D.rows.length}; D.rows.forEach(r=>n[r.status]=(n[r.status]||0)+1);
+  $('fl').innerHTML=[['all','ทั้งหมด'],[WAIT,'รอตรวจ'],[OK,'ผ่านแล้ว'],[NO,'ไม่ผ่าน']].map(([k,l])=>`<button class="${F===k?'on':''}" onclick="F='${k}';show()">${l} ${n[k]||0}</button>`).join('');
+  const rows=D.rows.filter(r=>F==='all'||r.status===F);
+  $('list').innerHTML=rows.length?rows.map(r=>`<div class="it ${r.status===OK?'s-ok':r.status===NO?'s-no':''}">
+    <div class="slip" data-id="${r.id}" onclick="zoomS('${r.id}')">${(SLIP[r.id]||r.thumb)?`<img src="${SLIP[r.id]||r.thumb}" alt="">`:'กำลังโหลด…'}</div>
+    <div class="info">
+      <div class="amt">${baht(r.amount)}</div>
+      <div class="nm">${esc(r.anon?'ไม่ระบุชื่อ':r.name)}</div>
+      <small>${when(r.at)}</small>
+      ${r.note?`<small>หมายเหตุ: ${esc(r.note)}</small>`:''}
+      <span class="tag ${r.status===OK?'t-ok':r.status===NO?'t-no':'t-wait'}">${r.status===OK?'ตรวจผ่าน':r.status===NO?'ไม่ผ่าน':'รอตรวจ'}</span>
+      <div class="acts">${r.status===WAIT?`<button class="a-ok" onclick="setS('${r.id}','${OK}')">ตรวจผ่าน</button><button class="a-no" onclick="setS('${r.id}','${NO}')">ไม่ผ่าน</button>`:`<button class="a-re" onclick="setS('${r.id}','${WAIT}')">↺ ตรวจใหม่</button>`}</div>
+    </div></div>`).join(''):'<div class="empty">ไม่มีรายการ</div>';
+  observe();
+  $('spList').innerHTML=D.spend.length?D.spend.map(s=>`<div class="sp"><div class="d"><b>${esc(s.note||'บูสต์โพสต์')}</b><small>${new Date(s.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="a">−${baht(s.amount).slice(1)}</div><button onclick="delSpend('${s.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการจ่าย</div>';
+}
+/* โหลดสลิปทีละรูปเมื่อเลื่อนมาถึง */
+let IO=null,Q=[],busy=false;
+function observe(){
+  if(!IO) IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);const id=e.target.dataset.id;if(!SLIP[id]&&Q.indexOf(id)<0){Q.push(id);pump()}}}),{rootMargin:'300px'});
+  document.querySelectorAll('.slip').forEach(el=>{const r=D.rows.find(x=>x.id===el.dataset.id);if(!SLIP[el.dataset.id]&&!(r&&r.thumb))IO.observe(el)});
+}
+let ACT=0;
+async function getSlip(id){try{const d=await call({action:'donate_slip',id});SLIP[id]=d.img;}catch(e){SLIP[id]='';}
+  document.querySelectorAll(`.slip[data-id="${id}"]`).forEach(el=>el.innerHTML=SLIP[id]?`<img src="${SLIP[id]}" alt="">`:'ไม่มีสลิป');}
+function pump(){while(ACT<3&&Q.length){const id=Q.shift();ACT++;getSlip(id).finally(()=>{ACT--;pump()})}}
+async function zoomS(id){const r=D.rows.find(x=>x.id===id);const src=SLIP[id]||(r&&r.thumb);if(!src&&SLIP[id]==='')return;$('zoomI').src=src||'';$('zoom').hidden=false;if(!SLIP[id]){await getSlip(id);if(SLIP[id]&&!$('zoom').hidden)$('zoomI').src=SLIP[id]}}
+const RJ=['สลิปซ้ำ','ยอดไม่ตรงกับสลิป','สลิปไม่ชัด','ไม่พบยอดเข้าบัญชี','ไม่ใช่สลิปโอนเงิน'];let RJ_ID='';
+function askReject(id){RJ_ID=id;const r=D.rows.find(x=>x.id===id);
+ $('rjInfo').innerHTML=`${(r.thumb||SLIP[id])?`<img src="${SLIP[id]||r.thumb}" alt="">`:''}<div><b>${baht(r.amount)}</b><span>${esc(r.anon?'ไม่ระบุชื่อ':r.name)} · ${when(r.at)}</span></div>`;
+ $('rjChips').innerHTML=RJ.map(t=>`<button onclick="this.classList.toggle('on')">${t}</button>`).join('');
+ $('rjNote').value='';$('rjM').hidden=false}
+function rjGo(){const picked=[...document.querySelectorAll('#rjChips .on')].map(b=>b.textContent),t=$('rjNote').value.trim();
+ $('rjM').hidden=true;setS(RJ_ID,NO,[...picked,t].filter(Boolean).join(' · '))}
+async function setS(id,st,note){
+  if(st===NO&&note===undefined){askReject(id);return}
+  const r=D.rows.find(x=>x.id===id);if(!r)return;const was=r.status,wasNote=r.note;
+  r.status=st;if(note!=null)r.note=note;if(st!==NO&&was===NO)r.note='';
+  if(was===OK&&st!==OK)D.in-=r.amount; if(was!==OK&&st===OK)D.in+=r.amount; show(); cacheD();
+  try{ await call({action:'donate_set',id,status:st,note:note==null?(st!==NO&&was===NO?'':null):note}); }
+  catch(e){ r.status=was;r.note=wasNote; if(was===OK&&st!==OK)D.in+=r.amount; if(was!==OK&&st===OK)D.in-=r.amount; show(); alert('บันทึกไม่สำเร็จ: '+e.message); }
+}
+function openSpend(){$('spA').value='';$('spN').value='';$('spErr').textContent='';$('spMax').textContent=baht(left());$('spD').value=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);$('spM').hidden=false;setTimeout(()=>$('spA').focus(),50)}
+function chk(){const a=Number($('spA').value);$('spErr').textContent=a>left()?'เกินยอดคงเหลือ ('+baht(left())+')':'';$('spBtn').disabled=a>left()}
+async function addSpend(){
+  const d=$('spD').value,a=Number($('spA').value),n=$('spN').value.trim(); $('spErr').textContent='';
+  if(!(a>0)){ $('spErr').textContent='ใส่ยอดที่ใช้'; return; }
+  if(a>left()){ $('spErr').textContent='เกินยอดคงเหลือ ('+baht(left())+')'; return; }
+  $('spBtn').disabled=true;
+  try{ await call({action:'donate_spend',date:d,amount:a,note:n}); $('spM').hidden=true; await load(); }
+  catch(e){ $('spErr').textContent=e.message; }
+  $('spBtn').disabled=false;
+}
+async function delSpend(id){ if(!confirm('ลบรายการนี้?')) return; try{ await call({action:'donate_spend_del',id}); await load(); }catch(e){ alert(e.message); } }
+try{const c=JSON.parse(localStorage.getItem('dn_admin_cache')||'null');if(c){D=c;show()}}catch(e){}
+if(!D)$('list').innerHTML='<div class="empty">กำลังโหลด…</div>';load();
+</script>
+</body>
+</html>
