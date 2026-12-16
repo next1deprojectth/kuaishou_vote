@@ -2,7 +2,7 @@
 // - หน้าเว็บ (index.html, copy.html): ดึงของใหม่ก่อน ถ้าเน็ตช้า/หลุดใช้ของที่เก็บไว้ (แยกเก็บทีละหน้า)
 // - รูป + ฟอนต์: ใช้ของที่เก็บไว้ทันที แล้วค่อยอัปเดตเบื้องหลัง
 // - ข้อมูลจาก Apps Script: ไม่เก็บที่นี่ (หน้าเว็บจัดการแคชเอง)
-const CACHE = 'ks-v72';
+const CACHE = 'ks-v80';
 const CORE = ['./', './index.html', './copy.html', './images/guide-copy.webp', './images/guide-use.webp'];
 
 self.addEventListener('install', e => {

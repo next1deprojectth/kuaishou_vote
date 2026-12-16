@@ -1463,17 +1463,67 @@ html,body{forced-color-adjust:none}
  :root{color-scheme:only light}
  html{background:#F3F6FB}
 }
+    .phelp{font-size:12px;color:var(--mut);background:#F5F8FD;border-radius:10px;padding:8px 10px;margin-top:6px;line-height:1.55}
+    .pnote{font-size:11.5px;color:var(--mut);margin-top:5px}
+    #profInput{width:100%;box-sizing:border-box;font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#F8FBFF;outline:none;color:inherit}
+    #profInput:focus{border-color:#2F6FEB;background:#fff}
+    .profcta{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:10px;padding:9px 12px;border-radius:12px;background:#FFF6D6;color:#8A5A00;font-size:12.5px;font-weight:700;text-align:center}
+    .profcta[hidden]{display:none}
+    .fintro{text-align:center}
+    .fintro .ik{display:inline-block;margin:0 0 2px;font-size:11px;font-weight:800;color:#2459C8;background:#EAF2FE;padding:3px 10px;border-radius:999px}
+    .fintro .ft{font-size:17px;font-weight:800;margin:6px 0 4px}
+    .fintro .ft b{color:#2F6FEB}
+    .fintro .ip2{font-size:12.5px;color:var(--mut);margin:4px 0 0;line-height:1.55}.fintro .ip2 b{color:#2F6FEB}
+    .fsvg{width:100%;max-width:300px;height:auto;display:block;margin:2px auto}
+    .fsvg .sv-me{font-size:12px;font-weight:800;fill:#fff}
+    .fsvg .sv-sh{font-size:11px;font-weight:800;fill:#7A5200}
+    .fsvg .sv-x{font-size:18px;font-weight:900;fill:#2F6FEB}.fsvg .sv-xs{font-size:9.5px;font-weight:700;fill:#6B7A90}
+    .fme{display:flex;align-items:center;gap:10px;font-size:13px}
+    .fme .fm{flex:1;min-width:0}.fme .fm b{display:block;font-size:14px}.fme .fm small{color:var(--mut);font-size:12px}
+    .fme .mebtn{flex:none}
+    .row .fbtn{all:unset;cursor:pointer;flex:none;padding:8px 14px;border-radius:999px;background:#2F6FEB;color:#fff;font-size:13px;font-weight:800}
+    .row.fol .fbtn{background:#EEF3FB;color:#6B7A90;font-weight:700}
+    .row.fol .av{background:#E7F6EC;color:#15803D}
+    .fsub{font-size:12px;color:var(--mut)}
+    .fq{position:fixed;inset:0;z-index:80;background:rgba(15,25,45,.55);display:flex;align-items:flex-end;justify-content:center}
+    .fq[hidden]{display:none}
+    html.embed .fq{position:absolute;inset:auto 0 auto 0;top:var(--st,0);height:var(--vh,100vh)}
+    .fqb{width:100%;max-width:460px;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}
+    .fqb .av.big{width:56px;height:56px;font-size:22px;margin:0 auto 8px}
+    .fqt{font-size:17px;font-weight:800;margin-bottom:4px}.fqs{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+    .fqb .btn{width:100%}
+    .fqno{all:unset;cursor:pointer;display:block;width:100%;margin-top:8px;padding:10px 0;font-size:14px;font-weight:700;color:#6B7A90}
+    .fintro{background:linear-gradient(150deg,#3B82F6 0%,#2459C8 100%)!important;color:#fff;border:0!important;box-shadow:0 8px 22px rgba(36,89,200,.25)!important}
+    .fintro .ik{background:rgba(255,255,255,.2)!important;color:#fff!important}
+    .fintro .ft{color:#fff}.fintro .ft b{color:#FFE27A!important}
+    .fintro .fsvg circle[fill="#2F6FEB"]{fill:#fff}.fintro .fsvg .sv-me{fill:#2459C8}
+    .fintro .fsvg g[fill="#DCE8FB"]{fill:rgba(255,255,255,.85);stroke:rgba(255,255,255,0)}
+    .fintro .fsvg g[stroke="#9DBEF5"]{stroke:rgba(255,255,255,.7)}
+    .fintro .fsvg .sv-x{fill:#FFE27A}.fintro .fsvg .sv-xs{fill:rgba(255,255,255,.85)}
+    .fq{align-items:center!important;padding:20px}
+    .fqb{border-radius:22px!important;max-width:340px!important;padding:22px 18px 14px!important;box-shadow:0 20px 50px rgba(10,20,50,.3);animation:fqIn .22s cubic-bezier(.2,.9,.3,1.2)}
+    @keyframes fqIn{from{transform:scale(.9);opacity:0}}
 </style>
 </head>
 
 <body>
   <div class="loading" id="loading"></div>
+  <div class="fq" id="fq" hidden>
+    <div class="fqb">
+      <div class="av big" id="fqAv"></div>
+      <div class="fqt" id="fqT"></div>
+      <div class="fqs" data-i18n="fqS">ถ้ากดติดตามในแอปแล้ว กดยืนยันเพื่อบันทึก</div>
+      <button class="btn" onclick="fqAns(true)" data-i18n="fqYes">✓ ติดตามแล้ว</button>
+      <button class="fqno" onclick="fqAns(false)" data-i18n="fqNo">ยังไม่ได้ติดตาม</button>
+    </div>
+  </div>
 
   <header class="top">
     <button class="back" id="back" hidden onclick="goBack()" aria-label="Back">‹</button>
     <h1 data-i18n="appTitle">ภารกิจเพิ่มเพื่อน KS&nbsp;🌊</h1>
     <div class="seg">
       <button id="tab-codes" class="on" onclick="tab('codes')" data-i18n="tabCodes">โค้ดเพื่อน</button>
+      <button id="tab-follow" onclick="tab('follow')" data-i18n="tabFollow">ติดตามเพื่อน</button>
       <button id="tab-guide" onclick="tab('guide')" data-i18n="tabGuide">วิธีใช้</button>
     </div>
     <select class="lang" id="lang" aria-label="Language" onchange="setLang(this.value)">
@@ -1542,6 +1592,10 @@ html,body{forced-color-adjust:none}
           <div class="flx" style="font-size:12px;color:var(--mut);margin:12px 0 4px"><span data-i18n="newCode">โค้ดใหม่</span><button class="lnk" onclick="goGuide()" data-i18n="howFind">หาโค้ดของตัวเองยังไง?</button></div>
         </div>
         <textarea id="codeInput" placeholder="วางโค้ดที่คัดลอกมาจากแอป Kuaishou" data-i18n-ph="codePh"></textarea>
+        <div class="fl flx" style="margin-top:14px"><span data-i18n="profX">ลิงก์โปรไฟล์ Kuaishou ของคุณ</span><button class="lnk" onclick="$('profHelp').hidden=!$('profHelp').hidden" data-i18n="profHow">หาลิงก์ยังไง?</button></div>
+        <input id="profInput" inputmode="url" autocomplete="off" placeholder="วางลิงก์โปรไฟล์ เช่น https://v.kuaishou.com/…" data-i18n-ph="profPh">
+        <div class="phelp" id="profHelp" hidden data-i18n-html="profHelp"></div>
+        <div class="pnote" data-i18n="profNote">ให้เพื่อนกดติดตามคุณได้ในแท็บ “ติดตามเพื่อน”</div>
         <div class="err" id="regErr"></div>
         <button class="btn" id="regBtn" onclick="submitCode()">บันทึก</button>
         <div class="hist" id="histWrap" hidden>
@@ -1569,6 +1623,7 @@ html,body{forced-color-adjust:none}
           </div>
           <button class="chip" id="codeChip" onclick="editCode()">โค้ดของฉัน</button>
         </div>
+        <button class="profcta" id="profCta" hidden onclick="editCode()"><span data-i18n="profCta">เพิ่มลิงก์โปรไฟล์ ให้เพื่อนติดตามคุณได้</span> ›</button>
         <div class="sum" onclick="toggleMore()">
           <div><b id="sDone">0</b><small id="sAll">/0</small><span data-i18n="sumDone">คัดลอกเพื่อน</span></div>
           <div class="me"><b id="sMe">0</b><span data-i18n="sumMe">เพื่อนคัดลอกคุณ</span></div>
@@ -1623,6 +1678,28 @@ html,body{forced-color-adjust:none}
           id="sortNote" data-i18n="sortNote">(เรียงตามคนโดนคัดลอกน้อยสุด)</span></div>
       <div class="list" id="todo"></div>
       <div class="list" id="done" style="display:none"></div>
+    </section>
+
+    <!-- ติดตามเพื่อน -->
+    <section class="screen" id="s-follow">
+      <div class="card fintro">
+        <p class="ik" data-i18n="fK">เพิ่มเพื่อนใน Kuaishou</p>
+        <div class="ft" data-i18n-html="fT">มีเพื่อน 10 คน · แชร์ 1 ครั้ง = <b>เห็น 10 ครั้ง</b></div>
+        <svg class="fsvg" viewBox="0 0 300 92" aria-hidden="true">
+          <circle cx="40" cy="46" r="22" fill="#2F6FEB"/><text x="40" y="51" text-anchor="middle" class="sv-me" data-i18n="inYou">คุณ</text>
+          <rect x="72" y="34" width="56" height="24" rx="12" fill="#FFE27A"/><text x="100" y="50" text-anchor="middle" class="sv-sh" data-i18n="fShare1">แชร์ 1</text>
+          <g stroke="#9DBEF5" stroke-width="1.6" stroke-dasharray="2 3" fill="none">
+            <path d="M130 46 C170 46 175 12 205 12"/><path d="M130 46 C170 46 175 30 205 30"/><path d="M130 46 C170 46 175 46 205 46"/><path d="M130 46 C170 46 175 62 205 62"/><path d="M130 46 C170 46 175 80 205 80"/>
+          </g>
+          <g fill="#DCE8FB" stroke="#fff" stroke-width="1.5">
+            <circle cx="214" cy="12" r="7"/><circle cx="234" cy="12" r="7"/><circle cx="214" cy="30" r="7"/><circle cx="234" cy="30" r="7"/><circle cx="214" cy="46" r="7"/><circle cx="234" cy="46" r="7"/><circle cx="214" cy="62" r="7"/><circle cx="234" cy="62" r="7"/><circle cx="214" cy="80" r="7"/><circle cx="234" cy="80" r="7"/>
+          </g>
+          <text x="270" y="44" text-anchor="middle" class="sv-x">×10</text><text x="270" y="60" text-anchor="middle" class="sv-xs" data-i18n="fSee">คนเห็น</text>
+        </svg>
+      </div>
+      <div class="card fme" id="fMe"></div>
+      <div class="sec"><h3 id="fHead"></h3></div>
+      <div class="list" id="fList"></div>
     </section>
 
     <!-- วิธีใช้ -->
@@ -1686,9 +1763,9 @@ html,body{forced-color-adjust:none}
     const LIMIT = 10; // วันนี้ (เวลาจีน) โค้ดปัจจุบันถูกคัดลอกครบกี่ครั้งแล้วให้เตือนเปลี่ยนโค้ด
 
     // ใส่ URL ของ Apps Script Web app (ลงท้ายด้วย /exec)
-    const API = 'https://script.google.com/macros/s/AKfycbzXyth662FzCk2emGLQmtQJ_6iof9G1E81UWOyymtuKqwz9ROXlsPq4YR6DMKHsNE34/exec';
+    const API = 'https://script.google.com/macros/s/AKfycbwcTjzSeZ3xdOQ6YZjt8PXmPPkrnI35g2UOckCd15VycAwBnUmg-_KrqP-uDyXNloHObA/exec';
 
-    const EMPTY = { users: [], copies: {}, hits: {}, history: {} };
+    const EMPTY = { users: [], copies: {}, hits: {}, history: {}, follows: {} };
     let DATA = Object.assign({}, EMPTY, readJSON('ks_data') || {}); // ข้อมูลล่าสุดที่เคยโหลด → แสดงได้ทันที
     let ME = null, regMode = 'new', pendingName = '', toastTimer = null, lastRefresh = 0;
 
@@ -1707,6 +1784,17 @@ html,body{forced-color-adjust:none}
       th: {
         sumDone: 'คัดลอกเพื่อน', sumMe: 'เพื่อนคัดลอกคุณ', sumPt: 'คะแนน', moreD: 'รายละเอียด', lessD: 'ย่อ',
         appTitle: 'ภารกิจเพิ่มเพื่อน KS\u00a0🌊', tabCodes: 'โค้ดเพื่อน', tabGuide: 'วิธีใช้',
+        tabFollow: 'ติดตามเพื่อน', profX: 'ลิงก์โปรไฟล์ Kuaishou ของคุณ', profHow: 'หาลิงก์ยังไง?', profPh: 'วางลิงก์โปรไฟล์ เช่น https://v.kuaishou.com/…',
+        profHelp: 'ในแอป Kuaishou เข้า<b>หน้าโปรไฟล์ของคุณ</b> › กด <b>⋯</b> หรือปุ่มแชร์ › <b>复制链接 / Copy Link</b> แล้วกลับมาวาง (วางข้อความทั้งก้อนได้ ระบบดึงลิงก์ให้เอง)',
+        profNote: 'ไม่บังคับ · ใส่แล้วเพื่อนจะกดติดตามคุณได้ในแท็บ “ติดตามเพื่อน”', profCta: 'เพิ่มลิงก์โปรไฟล์ ให้เพื่อนติดตามคุณได้',
+        errProf: 'ลิงก์โปรไฟล์ต้องเป็นลิงก์ Kuaishou (เช่น https://v.kuaishou.com/…)', profSaved: 'บันทึกลิงก์โปรไฟล์แล้ว', profSavedS: 'เพื่อนจะเห็นคุณในแท็บ ติดตามเพื่อน',
+        fK: 'เพิ่มเพื่อนใน Kuaishou', fT: 'มีเพื่อน 10 คน · แชร์ 1 ครั้ง = <b>เห็น 10 ครั้ง</b>', fShare1: 'แชร์ 1', fSee: 'คนเห็น',
+        fTip: 'ติดตามกันไว้ ทุกครั้งที่แชร์คลิป NexT1DE เพื่อนทุกคนจะเห็น · <b>ยิ่งเพื่อนมาก engagement ยิ่งเยอะ</b>',
+        fNeedMe: 'เลือกชื่อของคุณก่อน', fNeedMeS: 'ไปที่แท็บ โค้ดเพื่อน แล้วเลือกชื่อ', fPick: 'เลือกชื่อ',
+        fNoProf: 'ยังไม่มีลิงก์โปรไฟล์ · เพื่อนยังติดตามคุณไม่ได้', fAddProf: '+ เพิ่มลิงก์', fMyFans: 'เพื่อนติดตามคุณแล้ว {n} คน', fEditProf: 'แก้ลิงก์',
+        fHead: 'ยังไม่ได้ติดตาม {a} · ติดตามแล้ว {b}', fFans: 'มีเพื่อนติดตาม {n} คน', fDone: 'ติดตามแล้ว ✓', fGo: 'ติดตาม ›', fOpen: 'เปิดดู',
+        fEmpty: 'ยังไม่มีใครใส่ลิงก์โปรไฟล์', fqT: 'ติดตาม {n} สำเร็จไหม?', fqS: 'ถ้ากดติดตามในแอปแล้ว กดยืนยันเพื่อบันทึก', fqYes: '✓ ติดตามแล้ว', fqNo: 'ยังไม่ได้ติดตาม', fSaved: 'บันทึกแล้ว ติดตาม {n}',
+        
         addMember: '＋ เพิ่มสมาชิกใหม่', inK: 'ภารกิจเพิ่มคะแนน (ข้อ 2)', inA: 'คุณช่วยเพื่อน', inB: 'เพื่อนช่วยคุณ', inT: 'ช่วยได้ 5 · <b>รับได้ไม่จำกัด</b>', inYou: 'คุณ', inFr: 'เพื่อน', inCopy: 'คัดลอกโค้ด', inFrPt: 'เพื่อน +1', inMePt: 'คุณ +1', in5: 'วันละ 5 คน', inInf: 'ไม่จำกัด', inTip: 'ใครคัดลอกโค้ดคุณ <b>คุณได้ +1 ทุกครั้ง</b>', addMemberT: 'เพิ่มสมาชิกใหม่', resumeAs: 'เข้าใช้ต่อในชื่อ', allMembers: 'สมาชิกทั้งหมด',
         searchPh: '🔍 พิมพ์ชื่อของคุณ (หากเคยเพิ่มโค้ดในนี้แล้ว)', whoT: 'คุณคือใคร?', whoS: 'พิมพ์ชื่อของคุณ แล้วแตะที่ชื่อตัวเองเพื่อเข้าใช้งาน',
         h1: 'กด<br><em>คัดลอก</em>', h2: 'เปิดแอป<br>Kuaishou', iosOnly: 'เฉพาะ iPhone', h4: 'กดปุ่ม<br><span class="yb">冲榜助力</span>', h5: 'คัดลอกโค้ด<br>เพื่อนสำเร็จ',
@@ -1745,6 +1833,17 @@ html,body{forced-color-adjust:none}
       en: {
         sumDone: 'You copied', sumMe: 'Copied you', sumPt: 'Points', moreD: 'Details', lessD: 'Hide',
         appTitle: 'KS Friend Mission\u00a0🌊', tabCodes: 'Friend codes', tabGuide: 'Guide',
+        tabFollow: 'Follow friends', profX: 'Your Kuaishou profile link', profHow: 'How to find it?', profPh: 'Paste your profile link, e.g. https://v.kuaishou.com/…',
+        profHelp: 'In Kuaishou open <b>your profile</b> › tap <b>⋯</b> or Share › <b>复制链接 / Copy Link</b>, then paste here (the whole share text is fine)',
+        profNote: 'Optional · friends can follow you from the “Follow friends” tab', profCta: 'Add your profile link so friends can follow you',
+        errProf: 'Must be a Kuaishou link (e.g. https://v.kuaishou.com/…)', profSaved: 'Profile link saved', profSavedS: 'Friends will see you in Follow friends',
+        fK: 'Add friends on Kuaishou', fT: '10 friends · 1 share = <b>10 views</b>', fShare1: 'Share 1', fSee: 'see it',
+        fTip: 'Follow each other so every NexT1DE clip you share reaches everyone · <b>more friends, more engagement</b>',
+        fNeedMe: 'Pick your name first', fNeedMeS: 'Go to Friend codes and pick your name', fPick: 'Pick name',
+        fNoProf: 'No profile link yet · friends can’t follow you', fAddProf: '+ Add link', fMyFans: '{n} friends follow you', fEditProf: 'Edit link',
+        fHead: 'Not followed {a} · Followed {b}', fFans: '{n} friends follow', fDone: 'Followed ✓', fGo: 'Follow ›', fOpen: 'Open',
+        fEmpty: 'No one has added a profile link yet', fqT: 'Did you follow {n}?', fqS: 'If you followed in the app, confirm to save', fqYes: '✓ Followed', fqNo: 'Not yet', fSaved: 'Saved · following {n}',
+        
         addMember: '＋ Add new member', inK: 'Bonus mission (No. 2)', inA: 'You help friends', inB: 'Friends help you', inT: 'Help 5 · <b>receive unlimited</b>', inYou: 'You', inFr: 'Friend', inCopy: 'copies code', inFrPt: 'Friend +1', inMePt: 'You +1', in5: '5 a day', inInf: 'no limit', inTip: 'Anyone who copies your code = <b>you +1 every time</b>', addMemberT: 'Add new member', resumeAs: 'Continue as', allMembers: 'All members',
         searchPh: '🔍 Type your name (if you added a code here before)', whoT: 'Who are you?', whoS: 'Type your name, then tap your own name to continue.',
         h1: 'Tap<br><em>Copy</em>', h2: 'Open<br>Kuaishou', iosOnly: 'iPhone only', h4: 'Tap<br><span class="yb">冲榜助力</span>', h5: 'Friend\'s code<br>copied',
@@ -1783,6 +1882,17 @@ html,body{forced-color-adjust:none}
       zh: {
         sumDone: '已复制好友', sumMe: '被复制', sumPt: '积分', moreD: '详情', lessD: '收起',
         appTitle: 'KS 加好友任务\u00a0🌊', tabCodes: '好友口令', tabGuide: '使用说明',
+        tabFollow: '互关好友', profX: '你的快手主页链接', profHow: '怎么找？', profPh: '粘贴主页链接，如 https://v.kuaishou.com/…',
+        profHelp: '在快手打开<b>你的主页</b> › 点 <b>⋯</b> 或分享 › <b>复制链接</b>，回来粘贴（整段分享文字也可以）',
+        profNote: '选填 · 填写后好友可在“互关好友”关注你', profCta: '添加主页链接，让好友关注你',
+        errProf: '请填写快手链接（如 https://v.kuaishou.com/…）', profSaved: '已保存主页链接', profSavedS: '好友会在互关好友看到你',
+        fK: '快手加好友', fT: '10 个好友 · 分享 1 次 = <b>10 人看到</b>', fShare1: '分享 1', fSee: '人看到',
+        fTip: '互相关注，每次分享 NexT1DE 视频大家都能看到 · <b>好友越多互动越多</b>',
+        fNeedMe: '请先选择你的名字', fNeedMeS: '去好友口令选择名字', fPick: '选择名字',
+        fNoProf: '还没有主页链接 · 好友无法关注你', fAddProf: '+ 添加链接', fMyFans: '已有 {n} 位好友关注你', fEditProf: '修改链接',
+        fHead: '未关注 {a} · 已关注 {b}', fFans: '{n} 位好友已关注', fDone: '已关注 ✓', fGo: '去关注 ›', fOpen: '打开',
+        fEmpty: '还没有人填写主页链接', fqT: '关注 {n} 成功了吗？', fqS: '如果已在快手关注，请确认保存', fqYes: '✓ 已关注', fqNo: '还没有', fSaved: '已保存 · 关注 {n}',
+        
         addMember: '＋ 添加新成员', inK: '加分任务（第 2 项）', inA: '你帮好友', inB: '好友帮你', inT: '帮 5 位 · <b>被帮不限</b>', inYou: '你', inFr: '好友', inCopy: '复制口令', inFrPt: '好友 +1', inMePt: '你 +1', in5: '每天 5 位', inInf: '不限次数', inTip: '谁复制你的口令 <b>你每次 +1</b>', addMemberT: '添加新成员', resumeAs: '继续使用', allMembers: '全部成员',
         searchPh: '🔍 输入你的名字（如果之前已在这里添加口令）', whoT: '你是谁？', whoS: '输入你的名字，然后点击自己的名字进入。',
         h1: '点击<br><em>复制</em>', h2: '打开<br>快手', iosOnly: '仅 iPhone', h4: '点击<br><span class="yb">冲榜助力</span>', h5: '好友口令<br>使用成功',
@@ -1927,7 +2037,7 @@ html,body{forced-color-adjust:none}
     function fetchData() {
       syncLabel('busy');
       return api('data').then(j => {
-        loadFailed = false; setData(j.data); render(); renderMembers(); syncLabel('ok'); flushQueue(); autoEnter(); return true;
+        loadFailed = false; setData(j.data); render(); renderMembers(); if (cur === 's-follow') renderFollow(); syncLabel('ok'); flushQueue(); autoEnter(); return true;
       }).catch(() => { loadFailed = true; renderMembers(); syncLabel('fail'); return false; });
     }
 
@@ -1936,14 +2046,16 @@ html,body{forced-color-adjust:none}
     function show(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
       cur = id;
-      if (id !== 's-guide') lastMain = id;
-      $('back').hidden = id === 's-name';
+      if (id !== 's-guide' && id !== 's-follow') lastMain = id;
+      $('back').hidden = id === 's-name' || id === 's-follow';
       window.scrollTo(0, 0);
     }
     function goScore() { tab('guide'); setTimeout(() => { const g = $('g-score'); if (g) window.scrollTo({ top: g.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }, 60); }
     function tab(t) {
       $('tab-codes').classList.toggle('on', t === 'codes');
       $('tab-guide').classList.toggle('on', t === 'guide');
+      $('tab-follow').classList.toggle('on', t === 'follow');
+      if (t === 'follow') { renderFollow(); show('s-follow'); return; }
       show(t === 'guide' ? 's-guide' : lastMain);
     }
 
@@ -2050,6 +2162,8 @@ html,body{forced-color-adjust:none}
       $('curWrap').hidden = !(edit && u);
       if (edit && u) { $('curCode').textContent = u.code; $('curHits').textContent = tr('copiedN', { n: DATA.hits[norm(name)] || 0 }); }
       $('codeInput').value = '';
+      $('profInput').value = (edit && u && u.profile) || '';
+      $('profHelp').hidden = true;
       $('regErr').textContent = '';
       $('regBtn').textContent = edit ? tr('saveNew') : tr('save');
       renderHistory(edit ? name : null);
@@ -2077,8 +2191,12 @@ html,body{forced-color-adjust:none}
         pendingName = n;
       }
       const c = $('codeInput').value.trim();
-      if (!c) { $('regErr').textContent = tr('errCode'); return; }
       const u = findUser(pendingName);
+      const pRaw = $('profInput').value.trim(), prof = profileUrl(pRaw);
+      if (pRaw && !prof) { $('regErr').textContent = tr('errProf'); return; }
+      // แก้แค่ลิงก์โปรไฟล์ (ไม่เปลี่ยนโค้ด)
+      if (regMode === 'edit' && u && (!c || u.code === c) && prof && prof !== (u.profile || '')) return saveProfile(u, prof);
+      if (!c) { $('regErr').textContent = tr('errCode'); return; }
       if (u && u.code === c) { $('regErr').textContent = tr('errSame'); return; }
       // เช็ครูปแบบโค้ด H5 (เช่น ₣X-6Xgn00DAMi91Zj₣复制… ยาวราว 40–80 ตัวอักษร) · ไม่ใช่ → บอกให้ไปคัดลอกจาก Kuaishou ก่อน
       if (!looksLikeCode(c) && !forceSave) {
@@ -2093,12 +2211,12 @@ html,body{forced-color-adjust:none}
       if (u) {
         const k = norm(u.name);
         (DATA.history[k] = DATA.history[k] || []).push({ code: u.code, at: now, n: DATA.hits[k] || 0 });
-        u.code = c; u.upd = now;
-      } else DATA.users.push({ name, code: c, upd: now });
+        u.code = c; u.upd = now; if (prof) u.profile = prof;
+      } else DATA.users.push({ name, code: c, upd: now, profile: prof || '' });
       save('ks_data', JSON.stringify(DATA));
       if (mode !== 'edit') { pick(name); toast(tr('added'), tr('welcome', { n: name })); }
       else { enter(name); toast(tr('savedNew'), tr('savedNewS')); }
-      const send = (tries) => api('register', { name, code: c })
+      const send = (tries) => api('register', { name, code: c, profile: prof || '' })
         .then(j => setData(j.data))
         .catch(() => {
           if (tries > 0) return new Promise(r => setTimeout(r, 2500)).then(() => send(tries - 1));
@@ -2126,6 +2244,7 @@ html,body{forced-color-adjust:none}
       if (!ME) return;
       $('meName').textContent = ME;
       $('meAv').textContent = ME.trim().charAt(0).toUpperCase();
+      { const me = findUser(ME); $('profCta').hidden = !me || !!me.profile; }
       const friends = DATA.users.filter(u => norm(u.name) !== norm(ME));
       const todo = [], done = [];
       friends.forEach(f => { const t = copiedAt(f); (t === null ? todo : done).push({ f, t }); });
@@ -2249,6 +2368,71 @@ html,body{forced-color-adjust:none}
     function closeModal() { $('modal').classList.remove('on'); }
     function closeIntro() { $('intro').hidden = true; save('ks_intro', '1'); }
     if (read('ks_intro') === '1' && $('intro')) $('intro').hidden = true;
+
+    /* ---------- ติดตามเพื่อน ---------- */
+    function profileUrl(v) {
+      const m = String(v || '').match(/https?:\/\/[^\s"'<>，。]+/);
+      if (!m) return '';
+      const u = m[0].replace(/^http:/, 'https:');
+      return /^https:\/\/([\w-]+\.)*(kuaishou\.com|kwai\.com|gifshow\.com|chenzhongtech\.com)\//i.test(u) ? u : '';
+    }
+    function saveProfile(u, prof) {
+      const old = u.profile || '';
+      u.profile = prof; save('ks_data', JSON.stringify(DATA));
+      enter(u.name); toast(tr('profSaved'), tr('profSavedS'));
+      const send = t => api('profile', { name: u.name, profile: prof }).then(j => setData(j.data)).catch(() => {
+        if (t > 0) return new Promise(r => setTimeout(r, 2500)).then(() => send(t - 1));
+        u.profile = old; save('ks_data', JSON.stringify(DATA)); render(); toast(tr('saveFail'), tr('saveFailS'));
+      });
+      send(2);
+    }
+    const isFollowed = f => !!ME && key(ME, f.name) in (DATA.follows || {});
+    function renderFollow() {
+      const me = ME && findUser(ME);
+      const fol = DATA.follows || {};
+      const fansOf = n => Object.keys(fol).filter(k => k.slice(k.lastIndexOf('|') + 1) === norm(n)).length;
+      if (!ME) $('fMe').innerHTML = `<div class="fm"><b>${tr('fNeedMe')}</b><small>${tr('fNeedMeS')}</small></div><button class="mebtn" onclick="tab('codes')">${tr('fPick')}</button>`;
+      else if (!me || !me.profile) $('fMe').innerHTML = `<div class="av">${initial(ME)}</div><div class="fm"><b>${esc(ME)}</b><small>${tr('fNoProf')}</small></div><button class="mebtn" onclick="tab('codes');editCode()">${tr('fAddProf')}</button>`;
+      else $('fMe').innerHTML = `<div class="av">${initial(ME)}</div><div class="fm"><b>${esc(ME)}</b><small>${tr('fMyFans', { n: fansOf(ME) })}</small></div><button class="mebtn" onclick="tab('codes');editCode()">${tr('fEditProf')}</button>`;
+      const list = DATA.users.filter(u => u.profile && (!ME || norm(u.name) !== norm(ME)));
+      const todo = list.filter(f => !isFollowed(f)).sort((a, b) => fansOf(a.name) - fansOf(b.name));
+      const done = list.filter(isFollowed).sort((a, b) => (fol[key(ME, b.name)] || 0) - (fol[key(ME, a.name)] || 0));
+      $('fHead').innerHTML = tr('fHead', { a: '<span class="n">' + todo.length + '</span>', b: done.length });
+      $('fList').innerHTML = list.length ? [...todo, ...done].map(f => {
+        const ok = isFollowed(f);
+        return `<div class="row${ok ? ' fol' : ''}"><div class="av">${ok ? '✓' : initial(f.name)}</div>
+        <div class="rm"><div class="rn">${esc(f.name)}</div><div class="fsub">${ok ? tr('fDone') : tr('fFans', { n: fansOf(f.name) })}</div></div>
+        <button class="fbtn" data-n="${esc(f.name)}" onclick="goFollow(this.dataset.n)">${ok ? tr('fOpen') : tr('fGo')}</button></div>`;
+      }).join('') : `<div class="empty">${tr('fEmpty')}</div>`;
+    }
+    let FQ = null;
+    function goFollow(name) {
+      const f = findUser(name); if (!f || !f.profile) return;
+      if (!isFollowed(f)) { FQ = { name: f.name, t: Date.now() }; save('ks_fq', JSON.stringify(FQ)); }
+      const w = window.open(f.profile, '_blank');
+      if (w) { try { w.opener = null; } catch (e) { } } else location.href = f.profile;
+    }
+    function askFollow() {
+      if (!FQ) { const s = readJSON('ks_fq'); if (s && Date.now() - s.t < 30 * 60e3) FQ = s; }
+      if (!FQ || Date.now() - FQ.t < 1200) return;
+      const f = findUser(FQ.name); if (!f || isFollowed(f)) { FQ = null; save('ks_fq', ''); return; }
+      $('fqAv').textContent = f.name.trim().charAt(0).toUpperCase();
+      $('fqT').textContent = tr('fqT', { n: f.name });
+      $('fq').hidden = false;
+    }
+    function fqAns(yes) {
+      $('fq').hidden = true;
+      const q = FQ; FQ = null; save('ks_fq', '');
+      if (!yes || !q) return;
+      if (!ME) { toast(tr('fNeedMe'), tr('fNeedMeS')); return; }
+      DATA.follows = DATA.follows || {};
+      DATA.follows[key(ME, q.name)] = Date.now(); save('ks_data', JSON.stringify(DATA));
+      renderFollow(); toast(tr('fSaved', { n: q.name }), ' ');
+      const send = t => api('follow', { who: ME, target: q.name }).catch(() => { if (t > 0) setTimeout(() => send(t - 1), 2500); });
+      send(2);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(askFollow, 300); });
+    window.addEventListener('focus', () => setTimeout(askFollow, 300));
     function toast(title, sub, go) {
       $('toastT').textContent = title;
       $('toast').querySelector('.tx span').textContent = sub || '';
@@ -2264,7 +2448,7 @@ html,body{forced-color-adjust:none}
     function zoom(img) { $('zoomImg').src = img.src; $('zoom').classList.add('on'); }
     function goBack() {
       if ($('zoom').classList.contains('on')) return closeZoom();
-      if (cur === 's-guide') return tab('codes');
+      if (cur === 's-guide' || cur === 's-follow') return tab('codes');
       if (cur === 's-reg') return backFromReg();
       if (cur === 's-list') changeName();
     }
@@ -2290,6 +2474,7 @@ html,body{forced-color-adjust:none}
     syncLabel(lastRefresh ? 'ok' : 'busy');
     show('s-name');
     autoEnter();
+    setTimeout(askFollow, 800);
 
     // เก็บหน้าเว็บ รูป และฟอนต์ไว้ในเครื่อง (sw.js) → เปิดครั้งถัดไปเร็วขึ้น
     // ใช้เฉพาะบนเว็บจริง (https) · บน localhost ปิดไว้ แก้ไฟล์แล้วรีเฟรชเห็นทันที
@@ -2311,6 +2496,7 @@ html,body{forced-color-adjust:none}
           } else DATA.users.push({ name: p.name, code: p.code, upd: now });
           return res({ ok: true, data: DATA });
         }
+        if (action === 'profile') { const u = findUser(p.name); if (u) u.profile = p.profile; return res({ ok: true, data: DATA }); }
         res({ ok: true, time: Date.now() });
       }, 300));
     }

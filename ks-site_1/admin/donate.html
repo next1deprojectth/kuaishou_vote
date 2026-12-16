@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="only light">
-<title>จัดการโดเนท · สนับสนุน NT1 ใน KS</title>
+<title>จัดการยอดสนับสนุน · NT1 ใน KS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -79,10 +79,18 @@ textarea{font:inherit;font-size:14px;border:1.5px solid #D6E2F3;border-radius:12
 textarea:focus{border-color:#EF4444;background:#fff}
 .btn.danger{background:#DC2626}
 .acts .a-re{background:#fff;color:#475569;border:1.5px solid #CBD5E1}
+.btn.g2{background:#fff;color:var(--pd);border:1.5px dashed #9DBDF0;margin-top:10px}
+.up{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:110px;border:2px dashed #BFD3F2;border-radius:14px;background:#F8FBFF;color:var(--pd);font-size:13px;cursor:pointer;overflow:hidden;outline:none}
+.up:focus{border-color:var(--p)}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up img{max-height:260px;max-width:100%;display:block;border-radius:10px}
+.up small{color:var(--mut);font-size:11.5px}
+.box label small{font-weight:600;color:var(--mut)}
+.mtag{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#EEF2F7;color:#475569}
 </style>
 </head>
 <body>
-<div class="bar">หน้าจัดการโดเนทสนับสนุน NT1 ใน KS</div>
+<div class="bar">หน้าจัดการยอดสนับสนุน NT1 ใน KS</div>
 <div class="wrap">
   <div id="app">
     <div class="top">
@@ -90,6 +98,7 @@ textarea:focus{border-color:#EF4444;background:#fff}
       <div class="tabs"><button data-t="in" class="on" onclick="tab('in')">รับ <span id="nIn"></span></button><button data-t="out" onclick="tab('out')">จ่าย <span id="nOut"></span></button></div>
     </div>
     <div id="pIn">
+      <button class="btn big g2" onclick="openMan()">+ เพิ่มยอดที่ไม่ได้แจ้งโอน</button>
       <div class="fl" id="fl"></div>
       <div id="list"></div>
     </div>
@@ -122,10 +131,23 @@ textarea:focus{border-color:#EF4444;background:#fff}
     <button class="btn danger" id="rjBtn" onclick="rjGo()">ยืนยัน ไม่ผ่าน</button>
   </div>
 </div>
+<div class="mdl" id="mnM" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="box">
+    <h2>เพิ่มยอดที่ไม่ได้แจ้งโอน<button onclick="mnM.hidden=true">✕</button></h2>
+    <div class="hint">ใช้กรณีมียอดเข้าบัญชี แต่ไม่มีใครแจ้ง · บันทึกแล้วนับเป็น <b>ตรวจผ่าน</b> ทันที</div>
+    <label>ภาพหน้าจอ K PLUS</label>
+    <div class="up" id="mnUp" tabindex="0"><input type="file" id="mnFile" accept="image/*" onchange="mnPick(this.files[0])"><span id="mnUpT"><b>แตะเพื่อเลือกรูป</b><br><small>หรือคัดลอกภาพแล้วกด ⌘V / Ctrl+V วางได้เลย</small></span></div>
+    <label>ยอดเงิน (บาท)</label><input type="number" id="mnA" inputmode="decimal" min="0" step="any">
+    <label>ชื่อผู้โอน <small>(ไม่จำเป็น · ไม่ใส่ = ไม่ระบุชื่อ)</small></label><input type="text" id="mnN" maxlength="40" placeholder="เช่น ชื่อที่เห็นใน K PLUS">
+    <label>วันเวลาที่โอน</label><input type="datetime-local" id="mnT">
+    <button class="btn" id="mnBtn" onclick="saveMan()">บันทึก</button>
+    <div class="err" id="mnErr"></div>
+  </div>
+</div>
 <div class="zoom" id="zoom" hidden onclick="this.hidden=true"><img id="zoomI" alt=""></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbzXyth662FzCk2emGLQmtQJ_6iof9G1E81UWOyymtuKqwz9ROXlsPq4YR6DMKHsNE34/exec';
+const API='https://script.google.com/macros/s/AKfycbwcTjzSeZ3xdOQ6YZjt8PXmPPkrnI35g2UOckCd15VycAwBnUmg-_KrqP-uDyXNloHObA/exec';
 const OK='ยืนยันแล้ว',WAIT='รอตรวจ',NO='ไม่ผ่าน';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,7 +178,8 @@ function show(){
       <div class="amt">${baht(r.amount)}</div>
       <div class="nm">${esc(r.anon?'ไม่ระบุชื่อ':r.name)}</div>
       <small>${when(r.at)}</small>
-      ${r.note?`<small>หมายเหตุ: ${esc(r.note)}</small>`:''}
+      ${r.note&&!(r.manual&&/^แอดมินเพิ่มเอง/.test(r.note))?`<small>หมายเหตุ: ${esc(r.note)}</small>`:''}
+      ${r.manual?'<span class="mtag">แอดมินเพิ่มเอง · ไม่ได้แจ้งโอน</span>':''}
       <span class="tag ${r.status===OK?'t-ok':r.status===NO?'t-no':'t-wait'}">${r.status===OK?'ตรวจผ่าน':r.status===NO?'ไม่ผ่าน':'รอตรวจ'}</span>
       <div class="acts">${r.status===WAIT?`<button class="a-ok" onclick="setS('${r.id}','${OK}')">ตรวจผ่าน</button><button class="a-no" onclick="setS('${r.id}','${NO}')">ไม่ผ่าน</button>`:`<button class="a-re" onclick="setS('${r.id}','${WAIT}')">↺ ตรวจใหม่</button>`}</div>
     </div></div>`).join(''):'<div class="empty">ไม่มีรายการ</div>';
@@ -189,6 +212,28 @@ async function setS(id,st,note){
   try{ await call({action:'donate_set',id,status:st,note:note==null?(st!==NO&&was===NO?'':null):note}); }
   catch(e){ r.status=was;r.note=wasNote; if(was===OK&&st!==OK)D.in+=r.amount; if(was!==OK&&st===OK)D.in-=r.amount; show(); alert('บันทึกไม่สำเร็จ: '+e.message); }
 }
+
+/* เพิ่มยอดที่ไม่ได้แจ้งโอน */
+let MN_IMG='',MN_TH='';
+function openMan(){MN_IMG='';MN_TH='';$('mnA').value='';$('mnN').value='';$('mnErr').textContent='';$('mnFile').value='';
+ $('mnUpT').innerHTML='<b>แตะเพื่อเลือกรูป</b><br><small>หรือคัดลอกภาพแล้วกด ⌘V / Ctrl+V วางได้เลย</small>';
+ const d=new Date(Date.now()+7*3600e3);$('mnT').value=d.toISOString().slice(0,16);$('mnM').hidden=false}
+function mnPick(f){if(!f||!/^image\//.test(f.type))return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+ const sc=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);MN_IMG=c.toDataURL('image/jpeg',.72);
+ const t=document.createElement('canvas'),ts=Math.min(1,320/Math.max(c.width,c.height));t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);MN_TH=t.toDataURL('image/jpeg',.6);
+ $('mnUpT').innerHTML=`<img src="${MN_IMG}" alt="">`;$('mnErr').textContent=''};im.src=rd.result};rd.readAsDataURL(f)}
+addEventListener('paste',e=>{if($('mnM').hidden)return;const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();mnPick(it.getAsFile())}});
+async function saveMan(){const a=Number($('mnA').value),n=$('mnN').value.trim(),tv=$('mnT').value;$('mnErr').textContent='';
+ if(!MN_IMG){$('mnErr').textContent='แนบภาพหน้าจอ K PLUS ก่อน';return}
+ if(!(a>0)){$('mnErr').textContent='ใส่ยอดเงิน';$('mnA').focus();return}
+ const at=tv?new Date(tv+':00+07:00').getTime():Date.now();
+ $('mnBtn').disabled=true;$('mnBtn').textContent='กำลังบันทึก…';
+ try{const d=await call({action:'donate_manual',name:n,anon:!n,amount:a,at,image:MN_IMG,thumb:MN_TH});
+  D.rows.unshift({id:d.id,at,name:n||'(ไม่ระบุชื่อ)',anon:!n,amount:a,status:OK,url:'',fileId:'',note:'แอดมินเพิ่มเอง (ไม่ได้แจ้งโอน)',thumb:MN_TH,manual:true});
+  SLIP[d.id]=MN_IMG;D.in+=a;$('mnM').hidden=true;show();cacheD();setTimeout(load,1500)}
+ catch(e){$('mnErr').textContent='บันทึกไม่สำเร็จ: '+e.message}
+ $('mnBtn').disabled=false;$('mnBtn').textContent='บันทึก'}
 function openSpend(){$('spA').value='';$('spN').value='';$('spErr').textContent='';$('spMax').textContent=baht(left());$('spD').value=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);$('spM').hidden=false;setTimeout(()=>$('spA').focus(),50)}
 function chk(){const a=Number($('spA').value);$('spErr').textContent=a>left()?'เกินยอดคงเหลือ ('+baht(left())+')':'';$('spBtn').disabled=a>left()}
 async function addSpend(){
