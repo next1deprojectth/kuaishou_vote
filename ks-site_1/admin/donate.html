@@ -94,8 +94,8 @@ textarea:focus{border-color:#EF4444;background:#fff}
 <div class="wrap">
   <div id="app">
     <div class="top">
-      <div class="sum"><div><span>ยอดเข้า (ตรวจผ่าน)</span><b id="sIn">–</b></div><div><span>ใช้บูสต์แล้ว</span><b id="sOut">–</b></div><div><span>คงเหลือ</span><b id="sLeft">–</b></div></div>
-      <div class="tabs"><button data-t="in" class="on" onclick="tab('in')">รับ <span id="nIn"></span></button><button data-t="out" onclick="tab('out')">จ่าย <span id="nOut"></span></button></div>
+      <div class="sum"><div><span>ยอดเข้า (ตรวจผ่าน)</span><b id="sIn">–</b></div><div><span>ใช้สนับสนุนแล้ว</span><b id="sOut">–</b></div><div><span>คงเหลือ</span><b id="sLeft">–</b></div></div>
+      <div class="tabs"><button data-t="in" class="on" onclick="tab('in')">รับ <span id="nIn"></span></button><button data-t="out" onclick="tab('out')">ใช้ <span id="nOut"></span></button></div>
     </div>
     <div id="pIn">
       <button class="btn big g2" onclick="openMan()">+ เพิ่มยอดที่ไม่ได้แจ้งโอน</button>
@@ -103,7 +103,7 @@ textarea:focus{border-color:#EF4444;background:#fff}
       <div id="list"></div>
     </div>
     <div id="pOut" hidden>
-      <button class="btn big" onclick="openSpend()">+ แจ้งบูสต์โพสต์</button>
+      <button class="btn big" onclick="openSpend()">+ แจ้งใช้ยอดสนับสนุน</button>
       <div id="spList"></div>
     </div>
   </div>
@@ -111,11 +111,11 @@ textarea:focus{border-color:#EF4444;background:#fff}
 
 <div class="mdl" id="spM" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="box">
-    <h2>แจ้งบูสต์โพสต์<button onclick="spM.hidden=true">✕</button></h2>
+    <h2>แจ้งใช้ยอดสนับสนุน<button onclick="spM.hidden=true">✕</button></h2>
     <label>วันที่</label><input type="date" id="spD">
     <label>ยอดที่ใช้ (บาท)</label><input type="number" id="spA" inputmode="decimal" min="0" step="any" oninput="chk()">
     <div class="hint">ใส่ได้ไม่เกินยอดคงเหลือ <b id="spMax"></b></div>
-    <label>รายละเอียด</label><input type="text" id="spN" maxlength="200" placeholder="เช่น บูสต์คลิป Dorn 15 ธ.ค.">
+    <label>รายละเอียด</label><input type="text" id="spN" maxlength="200" placeholder="เช่น สนับสนุนคลิป Dorn 15 ธ.ค.">
     <button class="btn" id="spBtn" onclick="addSpend()">บันทึก</button>
     <div class="err" id="spErr"></div>
   </div>
@@ -147,7 +147,7 @@ textarea:focus{border-color:#EF4444;background:#fff}
 <div class="zoom" id="zoom" hidden onclick="this.hidden=true"><img id="zoomI" alt=""></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbwcTjzSeZ3xdOQ6YZjt8PXmPPkrnI35g2UOckCd15VycAwBnUmg-_KrqP-uDyXNloHObA/exec';
+const API='https://script.google.com/macros/s/AKfycbxrytPfoP0UNnHMtr2Lom8mr4WmZXhAJTN_llmnhb7PAQs0_yTM2HydZXG957JGh2H3Cw/exec';
 const OK='ยืนยันแล้ว',WAIT='รอตรวจ',NO='ไม่ผ่าน';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -184,7 +184,7 @@ function show(){
       <div class="acts">${r.status===WAIT?`<button class="a-ok" onclick="setS('${r.id}','${OK}')">ตรวจผ่าน</button><button class="a-no" onclick="setS('${r.id}','${NO}')">ไม่ผ่าน</button>`:`<button class="a-re" onclick="setS('${r.id}','${WAIT}')">↺ ตรวจใหม่</button>`}</div>
     </div></div>`).join(''):'<div class="empty">ไม่มีรายการ</div>';
   observe();
-  $('spList').innerHTML=D.spend.length?D.spend.map(s=>`<div class="sp"><div class="d"><b>${esc(s.note||'บูสต์โพสต์')}</b><small>${new Date(s.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="a">−${baht(s.amount).slice(1)}</div><button onclick="delSpend('${s.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการจ่าย</div>';
+  $('spList').innerHTML=D.spend.length?D.spend.map(s=>`<div class="sp"><div class="d"><b>${esc(s.note||'ใช้สนับสนุน')}</b><small>${new Date(s.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="a">−${baht(s.amount).slice(1)}</div><button onclick="delSpend('${s.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการใช้</div>';
 }
 /* โหลดสลิปทีละรูปเมื่อเลื่อนมาถึง */
 let IO=null,Q=[],busy=false;
