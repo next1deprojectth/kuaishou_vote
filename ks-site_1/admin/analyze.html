@@ -109,7 +109,7 @@ tr.us td{color:var(--pd);font-weight:800}
 .nd{margin-top:10px;background:#F5F8FD;border-radius:12px;padding:10px}.nd>b{display:block;font-size:12.5px;margin-bottom:6px}
 .nd>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nd span{background:#fff;border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--mut);font-weight:700}
 .nd span b{display:block;font-size:15px;color:var(--pd);font-weight:900}
-.pc2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}.pc2 .seg{flex:none;margin:0;width:170px}.pc2 select{font:inherit;font-size:12px;border:1.5px solid #D6E2F3;border-radius:9px;padding:5px 6px;background:#F8FBFF;flex:1;min-width:110px}.pc2>span{color:var(--mut)}
+.pc2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-bottom:8px}.pc2 .seg{grid-column:1/-1;margin:0}.pc2 select{font:inherit;font-size:12.5px;border:1.5px solid #D6E2F3;border-radius:9px;padding:6px 6px;background:#F8FBFF;min-width:0;width:100%}.pc2>span{color:var(--mut)}
 .gsum{font-size:12px;color:var(--mut);margin:2px 0 6px}.gsum b{color:var(--pd)}
 .grw{display:grid;grid-template-columns:86px 1fr 108px;align-items:center;gap:8px;padding:5px 0}
 .grw>b{font-size:13px;white-space:nowrap}.grw.gp>b{color:var(--pd)}
@@ -134,7 +134,8 @@ tr.us td{color:var(--pd);font-weight:800}
 .s3sl{margin-top:10px}.s3sl>small{font-size:11.5px;font-weight:800;color:var(--mut)}
 .slr{display:grid;grid-template-columns:78px 1fr 62px;align-items:center;gap:8px;margin-top:2px}.slr span{font-size:12px;font-weight:700}.slr b{text-align:right;font-size:12.5px;color:var(--pd)}
 .slr input{width:100%;accent-color:#3B82F6;margin:4px 0}
-.res3{margin-top:8px;border-top:1px dashed #E1E8F3;padding-top:8px}
+.res3{margin-top:10px}
+.s3sl{border-top:1px dashed #E1E8F3;padding-top:8px}
 .r3{display:grid;grid-template-columns:16px 92px 1fr 40px;align-items:center;gap:6px;margin-top:4px;font-size:12px}
 .r3>span{color:var(--mut);font-weight:800}.r3 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3.us b{color:var(--pd)}
 .r3 .tr{height:10px;background:#EEF3FB;border-radius:999px;position:relative;overflow:hidden}.r3 .tr i{position:absolute;inset:0 auto 0 0;border-radius:999px}
@@ -166,6 +167,15 @@ tr.us td{color:var(--pd);font-weight:800}
 .dg3 p{margin:4px 0 0;padding:5px 7px;border-radius:8px;display:flex;flex-direction:column}
 .dg3 p span{font-size:10.5px;font-weight:800}.dg3 p em{font-style:normal;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
 .dg3 p.n{background:#FDECEC;color:var(--no)}.dg3 p.p{background:#E3F6EA;color:var(--ok)}
+.ghd{display:grid;grid-template-columns:52px 1fr 56px 92px;gap:8px;font-size:10px;color:var(--mut);font-weight:700;margin-bottom:2px}.ghd span:last-child{text-align:center}
+.grw2{display:grid;grid-template-columns:52px 1fr 56px 92px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #F0F4FA}
+.grw2>b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grw2.gp>b{color:var(--pd)}
+.grw2 .gb{height:10px}.grw2.gp .gb i{background:#1E3A8A}.grw2.lw .gb i{background:#F59E0B}
+.grw2 em{font-style:normal;text-align:right;font-weight:900;font-size:13px;font-variant-numeric:tabular-nums}.grw2.lw em{color:#B45309}
+.spw{display:flex;align-items:flex-end;gap:6px}
+.sp{display:flex;align-items:flex-end;gap:2px;height:22px}.sp span{width:6px;border-radius:2px 2px 0 0;background:#9DBDF0}.sp span:last-child{background:var(--s1)}
+.grw2.lw .sp span{background:#F8CF8A}.grw2.lw .sp span:last-child{background:#F59E0B}
+.spv{font-size:10.5px;font-weight:800;white-space:nowrap;color:#5B6B85}.spv i{font-style:normal;margin-left:2px}.spv .up{color:var(--ok)}.spv .dn{color:var(--no)}.spv .eq{color:#94A3B8}
 @media (min-width:700px){.wrap{max-width:640px}}
 @media (max-width:560px){.sm{grid-template-columns:1fr}.sim{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1}}
 </style>
@@ -182,13 +192,13 @@ const nf=n=>Math.round(n||0).toLocaleString('en-US');
 const k=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e6?(a/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':a>=1e3?(a/1e3).toFixed(1).replace(/\.0$/,'')+'k':Math.round(a))};
 const sg=v=>(v>=0?'+':'')+k(v);
 const isUs=n=>/next1de/i.test(n||'');
-const short=n=>isUs(n)?'NexT1DE':n;
+const short=n=>{if(isUs(n))return'NexT1DE';const m=String(n||'').match(/[A-Za-z][A-Za-z0-9]+/);return m?m[0]:n}; // 奔赴少年CIIU → CIIU · ADD男团 → ADD
 const W={views:40,fans:25,eng:20};
 const MN={views:'ยอดวิวสะสม',fans:'ผู้ติดตามเพิ่ม',eng:'อินเทอแอคชัน'};
 const ACCN={group:'วง',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
 const ds=x=>new Date(x+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-let DAYS=[],ST=null,COL={},SIM={v:0,f:0,e:0,d:1,a:0,o:1},CT='rise',OV='now',CA='all',PF=null,PT=null,TM='views';
+let DAYS=[],ST=null,COL={},SIM={v:0,f:0,e:0,d:1,a:0,o:1},CT='rise',PMET='views',OV='now',CA='all',PF=null,PT=null,TM='views';
 const TMN={views:'วิว',followers:'ผู้ติดตาม',likes:'ไลค์',comments:'คอมเมนต์',shares:'แชร์'};
 const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
 const rdl=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
@@ -264,15 +274,15 @@ function render(){
     <div class="aq"><span>คู่แข่ง</span><div class="ao" id="sA"></div></div>
     <div class="aq"><span>เรา</span><div class="ao" id="sO"></div></div></div>
    <div id="need"></div>
+   <div class="res3" id="simR"></div>
    <div class="s3sl"><small>ลองใส่ยอดที่ทำเพิ่มได้</small>
     <div class="slr"><span>วิว</span><input type="range" id="rv" min="0" max="400000" step="5000" value="${SIM.v}"><b id="lv"></b></div>
     <div class="slr"><span>ผู้ติดตาม</span><input type="range" id="rf" min="0" max="5000" step="50" value="${SIM.f}"><b id="lf"></b></div>
     <div class="slr"><span>อินเทอแอคชัน</span><input type="range" id="re" min="0" max="500000" step="5000" value="${SIM.e}"><b id="le"></b></div></div>
-   <div class="res3" id="simR"></div>
   </div>`;
   // ---- 3 ยอดวิวโต (รวมแอคไหนกำลังขึ้น)
-  h+=`<h2><i>3</i>ยอดวิวโตรายแอค</h2>
-  <div class="card"><div class="pc2"><div class="seg" id="pQ"><button data-q="all">ทั้งหมด</button><button data-q="last">รอบล่าสุด</button></div><select id="pF"></select><span>→</span><select id="pT"></select></div><div id="poster"></div></div>`;
+  h+=`<h2><i>3</i>ยอดรายแอค</h2>
+  <div class="card"><div class="tabs" id="pM2">${[['views','วิว'],['followers','ผู้ติดตาม'],['eng','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${PMET===m?'on':''}">${t}</button>`).join('')}</div><div id="poster"></div></div>`;
   // ---- 4 ตารางรายรอบ
   h+=`<h2><i>4</i>ตารางรายรอบ</h2>
   <div class="card"><div class="tabs" id="tM">${Object.entries(TMN).map(([m,t])=>`<button data-m="${m}" class="${TM===m?'on':''}">${t}</button>`).join('')}</div><div class="tw" id="tbl"></div></div>`;
@@ -346,21 +356,24 @@ function simInit(gs){
 
 /* ---------- ยอดวิวโต รายแอค (กะทัดรัด) ---------- */
 function posterInit(){const R=(ST&&ST.rounds)||[];if(R.length<2){$('poster').innerHTML='<div class="empty">ต้องมียอดที่เก็บเองอย่างน้อย 2 รอบ</div>';return}
-  if(PF==null)PF=0;if(PT==null)PT=R.length-1;
-  const fill=()=>{const opt=sel=>R.map((r,i)=>`<option value="${i}"${i===sel?' selected':''}>${rdl(r.at)}</option>`).join('');$('pF').innerHTML=opt(PF);$('pT').innerHTML=opt(PT);
-    $('pQ').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.q==='all'&&PF===0&&PT===R.length-1)||(b.dataset.q==='last'&&PF===R.length-2&&PT===R.length-1)))};
-  $('pF').onchange=e=>{PF=+e.target.value;fill();poster()};$('pT').onchange=e=>{PT=+e.target.value;fill();poster()};
-  $('pQ').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.q==='all'){PF=0;PT=R.length-1}else{PF=R.length-2;PT=R.length-1}fill();poster()});
-  fill();poster()}
-function poster(){const R=ST.rounds;let a=Math.min(PF,PT),b=Math.max(PF,PT);if(a===b){$('poster').innerHTML='<div class="empty">เลือกรอบให้ต่างกัน</div>';return}
-  const ra=R[a],rb=R[b],hrs=(rb.at-ra.at)/36e5;
-  const rows=ORD.filter(id=>ST.accounts[id]).map(id=>{const hs=ST.accounts[id].hist||[],x=hs.find(h=>h.round===ra.id),y=hs.find(h=>h.round===rb.id);if(!x||!y)return null;
-    const g=y.views-x.views;return{id,g,p:x.views?g/x.views*100:0}}).filter(Boolean).sort((p,q)=>q.g-p.g);
+  PF=0;PT=R.length-1;$('pM2').querySelectorAll('button').forEach(b=>b.onclick=()=>{PMET=b.dataset.m;$('pM2').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));poster()});poster()}
+function poster(){const R=ST.rounds,ra=R[0],rb=R[R.length-1],hrs=(rb.at-ra.at)/36e5;
+  const V=h=>PMET==='eng'?(h.likes||0)+(h.comments||0)+(h.shares||0):(h[PMET]||0),U={views:'วิว',followers:'คน',eng:''}[PMET];
+  const rows=ORD.filter(id=>ST.accounts[id]).map(id=>{const hs=ST.accounts[id].hist||[],get=r=>hs.find(h=>h.round===r.id);const x=get(ra),y=get(rb);if(!x||!y)return null;
+    const rates=R.slice(1).map((r,i)=>{const a=get(R[i]),b=get(r);return a&&b?(V(b)-V(a))/((r.at-R[i].at)/36e5):null});
+    return{id,g:V(y)-V(x),rates}}).filter(Boolean).sort((p,q)=>q.g-p.g);
   const mem=rows.filter(r=>r.id!=='group'),low=mem.slice().sort((p,q)=>p.g-q.g).slice(0,3).map(r=>r.id),mx=Math.max(...rows.map(r=>r.g),1);
-  const avg=mem.reduce((s,r)=>s+r.g,0)/(mem.length||1),pc=v=>v>=1?v.toFixed(2):v.toFixed(3);
-  $('poster').innerHTML=`<div class="gsum">${Math.round(hrs)} ชม. · ค่าเฉลี่ยเมมเบอร์ <b>+${nf(avg)}</b> วิว (${nf(avg/hrs)}/ชม.)</div>`+
-   rows.map(r=>{const lw=low.includes(r.id);return `<div class="grw${lw?' lw':''}${r.id==='group'?' gp':''}"><b>${r.id==='group'?'วง NexT1DE':ACCN[r.id]}</b><div class="gb"><i style="width:${Math.max(1.5,r.g/mx*100)}%"></i>${r.id!=='group'?`<s style="left:${avg/mx*100}%"></s>`:''}</div><em>+${nf(r.g)}<small>${nf(r.g/hrs)}/ชม. · ${pc(r.p)}%</small></em></div>`}).join('')+
-   `<div class="gcta">ควรช่วยดูคลิป <b>${low.map(id=>ACCN[id]).join(' · ')}</b> <small>(วิวเพิ่มน้อยสุดในช่วงนี้ · เส้นตั้ง = ค่าเฉลี่ยเมมเบอร์)</small></div>`}
+  const rmx=Math.max(1,...rows.flatMap(r=>r.rates.filter(v=>v!=null)));
+  const avg=mem.reduce((s,r)=>s+r.g,0)/(mem.length||1);
+  const iv=R.slice(1).map((r,i)=>`${new Date(R[i].at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}→${new Date(r.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}`);
+  const sg2=v=>(v>=0?'+':'−')+k(Math.abs(v));
+  const spark=r=>{const n=r.rates.length,last=r.rates[n-1],prev=r.rates[n-2];const tr=last==null||prev==null?'':last>prev*1.1?'<i class="up">▲</i>':last<prev*0.9?'<i class="dn">▼</i>':'<i class="eq">–</i>';
+    return `<div class="sp">${r.rates.map((v,i)=>`<span title="${iv[i]} · ${v==null?'—':nf(v)+'/ชม.'}" style="height:${v==null?2:Math.max(2,Math.max(0,v)/rmx*22)}px"></span>`).join('')}</div><small class="spv">${last==null?'—':(last!==0&&last<10&&last>-10?last.toFixed(1):k(last))+'/ชม.'}${tr}</small>`};
+  const act={views:'ดูคลิป',followers:'กดติดตาม',eng:'กดไลค์ คอมเมนต์ แชร์'}[PMET];
+  $('poster').innerHTML=`<div class="gsum">${rdl(ra.at)} → ${rdl(rb.at)} (${Math.round(hrs)} ชม.) · เฉลี่ยเมมเบอร์ <b>${sg2(avg)}</b> ${U}</div>
+   <div class="ghd"><span></span><span>เพิ่มทั้งช่วง</span><span></span><span>ต่อ ชม. แต่ละรอบ</span></div>`+
+   rows.map(r=>{const lw=low.includes(r.id);return `<div class="grw2${lw?' lw':''}${r.id==='group'?' gp':''}"><b>${r.id==='group'?'วง':ACCN[r.id]}</b><div class="gb"><i style="width:${Math.max(1.5,Math.max(0,r.g)/mx*100)}%"></i>${r.id!=='group'?`<s style="left:${Math.max(0,avg)/mx*100}%"></s>`:''}</div><em>${sg2(r.g)}</em><div class="spw">${spark(r)}</div></div>`}).join('')+
+   `<div class="gcta">ควรช่วย${act} <b>${low.map(id=>ACCN[id]).join(' · ')}</b>${PMET==='views'?'':` <small>· ${PMET==='followers'?'ผู้ติดตาม Kuaishou ปัดหลักร้อย':'ไลค์รายคลิปถูกปัดเลข'} ใช้ดูแนวโน้มคร่าว ๆ</small>`}</div>`}
 
 /* ---------- ตารางรายรอบ ---------- */
 function table(){const el=$('tbl'),R=(ST&&ST.rounds)||[];if(!R.length){el.innerHTML='<div class="empty">ไม่มียอดที่เก็บเอง</div>';return}
@@ -386,7 +399,6 @@ function clips(){const el=$('clips');let C=(ST&&ST.clips)||[];const T=(ST&&ST.ro
   if(CT==='new')L=C.filter(c=>(c.at||'')>='2026-12-14').sort((a,b)=>(b.at||'').localeCompare(a.at||'')).map((c,i)=>row(c,i,k(c.v),c.p?`${sg(c.v-c.p.v)} รอบล่าสุด`:'วิว'));
   el.innerHTML=L.length?L.join(''):'<div class="empty">ไม่มีคลิปในหมวดนี้</div>'}
 
-addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(render,200)});
 load();
 </script>
 </body>

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261216-2102",
+  "created_at": "2026-12-16T21:02:14+07:00",
+  "exported_at": "2026-12-16T22:17:42+07:00",
+  "ready": "8/8",
+  "total_clips": 417,
+  "total_views": 124602716,
+  "accounts": [
+    {
+      "account_id": "group",
+      "name": "NexT1DE组合",
+      "label": "วง",
+      "file": "group.json",
+      "sha256": "8c07874d57e45f264281248aeeaf25107dc0e13e490cc1423d77ab358572212e",
+      "posts": 95,
+      "posts_expected": 95,
+      "views_ok": 93,
+      "manual": 0,
+      "level": "info"
+    },
+    {
+      "account_id": "dorn",
+      "name": "NexT1DE-DORN",
+      "label": "Dorn 🐉",
+      "file": "dorn.json",
+      "sha256": "e20c9366e3615d10bc75109be0bd733e7810d9fef0d778bd255c99fe39dfd680",
+      "posts": 45,
+      "posts_expected": 45,
+      "views_ok": 45,
+      "manual": 0,
+      "level": "info"
+    },
+    {
+      "account_id": "thio",
+      "name": "NexT1DE-THI-O",
+      "label": "Thio 🌻",
+      "file": "thio.json",
+      "sha256": "f46019f504b8797ebe48d3f7f19a27dc1cbe9d1f3794ce53ffb85a27c764dc9a",
+      "posts": 48,
+      "posts_expected": 48,
+      "views_ok": 47,
+      "manual": 0,
+      "level": "info"
+    },
+    {
+      "account_id": "tao",
+      "name": "NexT1DE-胡烨韬",
+      "label": "Tao 🐰",
+      "file": "tao.json",
+      "sha256": "1b47a68b6a8fc542bf6de6e1bbb7c356785655b8310422053310643a7b95092d",
+      "posts": 39,
+      "posts_expected": 39,
+      "views_ok": 39,
+      "manual": 0,
+      "level": "ok"
+    },
+    {
+      "account_id": "shen",
+      "name": "NexT1DE-申义晟",
+      "label": "Shen 🐶",
+      "file": "shen.json",
+      "sha256": "ac7b8bb5924a11796823e6f6cb5871615cacd9191e4c2cfb6c05e666c3dfeadf",
+      "posts": 29,
+      "posts_expected": 29,
+      "views_ok": 28,
+      "manual": 0,
+      "level": "info"
+    },
+    {
+      "account_id": "omar",
+      "name": "NexT1DE-唐奥玛",
+      "label": "Omar 🦖",
+      "file": "omar.json",
+      "sha256": "7e852a78f2a6fbcc01137ecc767f025b0ee47ea33fe5bc0789e7e4a0afdaee8d",
+      "posts": 62,
+      "posts_expected": 62,
+      "views_ok": 62,
+      "manual": 0,
+      "level": "info"
+    },
+    {
+      "account_id": "xiong",
+      "name": "NexT1DE-林锦雄",
+      "label": "Xiong 🐻",
+      "file": "xiong.json",
+      "sha256": "4081054a8a6851fb09a6554e434b85c1428481c0c70887524433c4ab3eb59aea",
+      "posts": 47,
+      "posts_expected": 47,
+      "views_ok": 47,
+      "manual": 0,
+      "level": "ok"
+    },
+    {
+      "account_id": "zihao",
+      "name": "NexT1DE-姚梓豪",
+      "label": "Zihao 🦄",
+      "file": "zihao.json",
+      "sha256": "6a1f985f5bc2c3db0a1dccbcc60e48b399b7cf99ba36eb0f22fba2aa82e592cd",
+      "posts": 52,
+      "posts_expected": 52,
+      "views_ok": 52,
+      "manual": 0,
+      "level": "info"
+    }
+  ]
+}
