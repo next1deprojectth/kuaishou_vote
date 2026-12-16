@@ -1,0 +1,913 @@
+{
+  "updated_at": "2026-12-16T11:45:11",
+  "batch_id": "20261216-0933",
+  "account_id": "xiong",
+  "label": "Xiong 🐻",
+  "account": {
+    "account": "NexT1DE-林锦雄",
+    "followers": 11900,
+    "followers_raw": "11.9k",
+    "following": 9,
+    "total_likes": 171900,
+    "posts": 47,
+    "scraped_at": "2026-12-16T11:43:48"
+  },
+  "scrape": {
+    "started_at": "2026-12-16T11:06:53",
+    "finished_at": "2026-12-16T11:45:11",
+    "range": {
+      "from": 1,
+      "to": 47,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 46,
+    "repairs": [
+      {
+        "at": "2026-12-16T11:43:48",
+        "clips": [
+          47
+        ]
+      }
+    ]
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-07-13 16:42",
+      "title": "#印度咳嗽手势舞 #林锦雄 #明星陪你过暑期 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/J5j2Ae22",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 235000,
+        "views_raw": "23.5Ten thousand",
+        "views_status": "ok",
+        "likes": 30400,
+        "comments": 201,
+        "collects": 539,
+        "shares": 1400
+      },
+      "caption": "🧸 #印度咳嗽手势舞 #林锦雄 #明星陪你过暑期 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/J5j2Ae22 \"印度咳嗽手势舞 \"林锦雄 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 23.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:07:02"
+    },
+    {
+      "no": 2,
+      "posted_at": "2026-12-15 11:01",
+      "title": "被纯粹的爱托举，也想成为这份爱的骄傲。#小团大战",
+      "link": "https://v.kuaishou.com/nopaUyHJ",
+      "author": "NexT1DE-林…﻿",
+      "stats": {
+        "views": 31000,
+        "views_raw": "3.1Ten thousand",
+        "views_status": "ok",
+        "likes": 1400,
+        "comments": 159,
+        "collects": 106,
+        "shares": 669
+      },
+      "caption": "被纯粹的爱托举，也想成为这份爱的骄傲。#小团大战",
+      "share_text": "https://v.kuaishou.com/nopaUyHJ 被纯粹的爱托举，也想成为这份爱的骄傲。\"小团大战 This work has been played 3.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:07:15"
+    },
+    {
+      "no": 3,
+      "posted_at": "2026-12-12 17:00",
+      "title": "既然还差N步，那就一步都不退。#小团大战",
+      "link": "https://v.kuaishou.com/K1ulHbQX",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 31000,
+        "views_raw": "3.1Ten thousand",
+        "views_status": "ok",
+        "likes": 678,
+        "comments": 57,
+        "collects": 60,
+        "shares": 137
+      },
+      "caption": "既然还差N步，那就一步都不退。#小团大战",
+      "share_text": "https://v.kuaishou.com/K1ulHbQX 既然还差N步，那就一步都不退。\"小团大战 This work has been played 3.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:07:25"
+    },
+    {
+      "no": 4,
+      "posted_at": "2026-12-11 17:14",
+      "title": "也许这一封信没有办法让你认识我，了解我，欣赏我，但希望如果有机会，有更多的人可以知道NexT1DE林锦雄。#小团大战",
+      "link": "https://v.kuaishou.com/n7vPalYF",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 890,
+        "views_raw": "890",
+        "views_status": "ok",
+        "likes": 165,
+        "comments": 39,
+        "collects": 27,
+        "shares": 61
+      },
+      "caption": "也许这一封信没有办法让你认识我，了解我，欣赏我，但希望如果有",
+      "share_text": "https://v.kuaishou.com/n7vPalYF 也许这一封信没有办法让你认识我，了解我，欣赏我，但希望如果有机会，有更多的人可以知道NexT1DE林锦雄。\"小团大战 This work has been played 890 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:07:35"
+    },
+    {
+      "no": 5,
+      "posted_at": "2026-12-11 11:00",
+      "title": "舞台要一分分磨好，名字也希望被一次次念熟。这一次，先从认识我开始。#小团大战",
+      "link": "https://v.kuaishou.com/JT8SbdrL",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 7257,
+        "views_raw": "7257",
+        "views_status": "ok",
+        "likes": 183,
+        "comments": 43,
+        "collects": 28,
+        "shares": 41
+      },
+      "caption": "舞台要一分分磨好，名字也希望被一次次念熟。这一次，先从认识我",
+      "share_text": "https://v.kuaishou.com/JT8SbdrL 舞台要一分分磨好，名字也希望被一次次念熟。这一次，先从认识我开始。\"小团大战 This work has been played 7257 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:07:43"
+    },
+    {
+      "no": 6,
+      "posted_at": "2026-12-10 17:13",
+      "title": "怎么这样 #冬日星愿季 #冬至 #NexT1DE #林锦雄",
+      "link": "https://v.kuaishou.com/n23vcqqz",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 13000,
+        "views_raw": "1.3Ten thousand",
+        "views_status": "ok",
+        "likes": 1800,
+        "comments": 122,
+        "collects": 51,
+        "shares": 134
+      },
+      "caption": "怎么这样💢👊🏻 #冬日星愿季 #冬至 #NexT1DE #林锦雄",
+      "share_text": "https://v.kuaishou.com/n23vcqqz 怎么这样 \"冬日星愿季 \"冬至 \"NexT1DE \"林锦雄 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:07:52"
+    },
+    {
+      "no": 7,
+      "posted_at": "2026-12-01 16:28",
+      "title": "不潮不用花钱 #不潮不用花钱舞蹈 #林锦雄 #NexT1DE",
+      "link": "https://v.kuaishou.com/Kg9LcaFN",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 11000,
+        "views_raw": "1.1Ten thousand",
+        "views_status": "ok",
+        "likes": 1500,
+        "comments": 46,
+        "collects": 42,
+        "shares": 93
+      },
+      "caption": "不潮不用花钱🍎 #不潮不用花钱舞蹈 #林锦雄 #NexT1DE",
+      "share_text": "https://v.kuaishou.com/Kg9LcaFN 不潮不用花钱 \"不潮不用花钱舞蹈 \"林锦雄 \"NexT1DE This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:03"
+    },
+    {
+      "no": 8,
+      "posted_at": "2026-11-29 16:32",
+      "title": "kissmysoul #kissmysoul手势舞 #kissmysoul #林锦雄",
+      "link": "https://v.kuaishou.com/J79aJZ72",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 8577,
+        "views_raw": "8577",
+        "views_status": "ok",
+        "likes": 1400,
+        "comments": 224,
+        "collects": 70,
+        "shares": 1100
+      },
+      "caption": "kissmysoul🫦#kissmysoul手势舞 #kissmysoul #林锦雄",
+      "share_text": "https://v.kuaishou.com/J79aJZ72 kissmysoul \"kissmysoul手势舞 \"kissmysoul \"林锦雄 This work has been played 8577 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:12"
+    },
+    {
+      "no": 9,
+      "posted_at": "2026-11-21 17:31",
+      "title": "练习 #如诗一般的形容你 #清唱",
+      "link": "https://v.kuaishou.com/KunKZyR1",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 9549,
+        "views_raw": "9549",
+        "views_status": "ok",
+        "likes": 1300,
+        "comments": 49,
+        "collects": 34,
+        "shares": 77
+      },
+      "caption": "练习 #如诗一般的形容你 #清唱",
+      "share_text": "https://v.kuaishou.com/KunKZyR1 练习 \"如诗一般的形容你 \"清唱 This work has been played 9549 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:22"
+    },
+    {
+      "no": 10,
+      "posted_at": "2026-11-17 17:24",
+      "title": "#你话钟意听我讲白话 #对口型 #林锦雄 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/nt00w7oI",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 7352,
+        "views_raw": "7352",
+        "views_status": "ok",
+        "likes": 1300,
+        "comments": 47,
+        "collects": 36,
+        "shares": 81
+      },
+      "caption": "👂#你话钟意听我讲白话 #对口型 #林锦雄 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/nt00w7oI \"你话钟意听我讲白话 \"对口型 \"林锦雄 \"NexT1DE星动陪伴企划 This work has been played 7352 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:32"
+    },
+    {
+      "no": 11,
+      "posted_at": "2026-10-22 14:28",
+      "title": "猜猜我是什么身份？记得来我直播间揭晓谜底！#一起见面吧 #星朋友狼人杀局独家直播 #狼人杀",
+      "link": "https://v.kuaishou.com/Kv1jhaoz",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 2122,
+        "views_raw": "2122",
+        "views_status": "ok",
+        "likes": 219,
+        "comments": 49,
+        "collects": 17,
+        "shares": 70
+      },
+      "caption": "猜猜我是什么身份？记得来我直播间揭晓谜底！#一起见面吧 #星朋友​",
+      "share_text": "https://v.kuaishou.com/Kv1jhaoz 猜猜我是什么身份？记得来我直播间揭晓谜底！\"一起见面吧 \"星朋友狼人杀局独家直播 \"狼人杀 This work has been played 2122 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:41"
+    },
+    {
+      "no": 12,
+      "posted_at": "2026-10-06 18:29",
+      "title": "想通电话 问你最近还好吗？#对口型 #对口型飙演技 #国庆星游记 #在快手迎中秋庆国庆",
+      "link": "https://v.kuaishou.com/nUYT9App",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 11000,
+        "views_raw": "1.1Ten thousand",
+        "views_status": "ok",
+        "likes": 1300,
+        "comments": 114,
+        "collects": 60,
+        "shares": 164
+      },
+      "caption": "想通电话 问你最近还好吗？ #对口型 #对口型飙演技 #国庆星游记",
+      "share_text": "https://v.kuaishou.com/nUYT9App 想通电话 问你最近还好吗？\"对口型 \"对口型飙演技 \"国庆星游记 \"在快手迎中秋庆国庆 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:49"
+    },
+    {
+      "no": 13,
+      "posted_at": "2026-10-04 18:03",
+      "title": "#NexT1DE星动陪伴企划 #国庆星游记 #在快手迎中秋庆国庆",
+      "link": "https://v.kuaishou.com/7Is1iZ1N",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 649000,
+        "views_raw": "64.9Ten thousand",
+        "views_status": "ok",
+        "likes": 3800,
+        "comments": 371,
+        "collects": 397,
+        "shares": 553
+      },
+      "caption": "@NexT1DE-唐奥玛(O5196592224) #NexT1DE星动陪伴企划 #国庆星游记 #在快手​",
+      "share_text": "https://v.kuaishou.com/7Is1iZ1N \"NexT1DE星动陪伴企划 \"国庆星游记 \"在快手迎中秋庆国庆 This work has been played 64.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:08:59"
+    },
+    {
+      "no": 14,
+      "posted_at": "2026-09-28 19:38",
+      "title": "#letmeknow #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/njpQ2o35",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 5155,
+        "views_raw": "5155",
+        "views_status": "ok",
+        "likes": 380,
+        "comments": 30,
+        "collects": 37,
+        "shares": 99
+      },
+      "caption": "🤎 #letmeknow #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/njpQ2o35 \"letmeknow \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 5155 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:09:08"
+    },
+    {
+      "no": 15,
+      "posted_at": "2026-09-13 17:37",
+      "title": "#boyinluv #将太郎 #下一秒星动 #秋日随星记",
+      "link": "https://v.kuaishou.com/JQRTmJA5",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 10000,
+        "views_raw": "1Ten thousand",
+        "views_status": "ok",
+        "likes": 396,
+        "comments": 31,
+        "collects": 37,
+        "shares": 69
+      },
+      "caption": "💜 #boyinluv #将太郎 #下一秒星动 #秋日随星记",
+      "share_text": "https://v.kuaishou.com/JQRTmJA5 \"boyinluv \"将太郎 \"下一秒星动 \"秋日随星记 This work has been played 1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:09:17"
+    },
+    {
+      "no": 16,
+      "posted_at": "2026-08-29 14:02",
+      "title": "都就位了吗 #明星陪你过暑期 #下一秒星动 #拼出我的夏日碎片",
+      "link": "https://v.kuaishou.com/Jy0e5jF9",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 266000,
+        "views_raw": "26.6Ten thousand",
+        "views_status": "ok",
+        "likes": 2200,
+        "comments": 95,
+        "collects": 159,
+        "shares": 262
+      },
+      "caption": "都就位了吗😎#明星陪你过暑期 #下一秒星动 #拼出我的夏日碎片",
+      "share_text": "https://v.kuaishou.com/Jy0e5jF9 都就位了吗 \"明星陪你过暑期 \"下一秒星动 \"拼出我的夏日碎片 This work has been played 26.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:09:25"
+    },
+    {
+      "no": 17,
+      "posted_at": "2026-08-27 15:26",
+      "title": "今天的状态有点不受控 #明星陪你过暑期 #暑期玩法班 #下一秒星动",
+      "link": "https://v.kuaishou.com/Ju7pjjJw",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 102000,
+        "views_raw": "10.2Ten thousand",
+        "views_status": "ok",
+        "likes": 439,
+        "comments": 42,
+        "collects": 53,
+        "shares": 106
+      },
+      "caption": "今天的状态有点不受控🫢#明星陪你过暑期 #暑期玩法班 #下一秒星动",
+      "share_text": "https://v.kuaishou.com/Ju7pjjJw 今天的状态有点不受控 \"明星陪你过暑期 \"暑期玩法班 \"下一秒星动 This work has been played 10.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:09:35"
+    },
+    {
+      "no": 18,
+      "posted_at": "2026-08-23 19:30",
+      "title": "#姐姐真漂亮 #NexT1DE #林锦雄 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JvwsLEWZ",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 7406,
+        "views_raw": "7406",
+        "views_status": "ok",
+        "likes": 335,
+        "comments": 74,
+        "collects": 35,
+        "shares": 118
+      },
+      "caption": "🩵 #姐姐真漂亮 #NexT1DE #林锦雄 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/JvwsLEWZ \"姐姐真漂亮 \"NexT1DE \"林锦雄 \"NexT1DE星动陪伴企划 This work has been played 7406 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:09:44"
+    },
+    {
+      "no": 19,
+      "posted_at": "2026-08-19 17:54",
+      "title": "七夕限定大头贴 #心动七夕 #明星陪你过暑期",
+      "link": "https://v.kuaishou.com/J02XHhun",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 142000,
+        "views_raw": "14.2Ten thousand",
+        "views_status": "ok",
+        "likes": 2600,
+        "comments": 327,
+        "collects": 153,
+        "shares": 260
+      },
+      "caption": "七夕限定大头贴🌹#心动七夕 #明星陪你过暑期",
+      "share_text": "https://v.kuaishou.com/J02XHhun 七夕限定大头贴 \"心动七夕 \"明星陪你过暑期 This work has been played 14.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:09:52"
+    },
+    {
+      "no": 20,
+      "posted_at": "2026-08-09 16:34",
+      "title": "LOVE SCENARIO #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/nrLmxn0n",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 27000,
+        "views_raw": "2.7Ten thousand",
+        "views_status": "ok",
+        "likes": 1200,
+        "comments": 238,
+        "collects": 74,
+        "shares": 271
+      },
+      "caption": "LOVE SCENARIO🤍 #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/nrLmxn0n LOVE SCENARIO \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 2.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:10:01"
+    },
+    {
+      "no": 21,
+      "posted_at": "2026-08-03 18:26",
+      "title": "#社会情歌 #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/ndaZ6FH1",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 7629,
+        "views_raw": "7629",
+        "views_status": "ok",
+        "likes": 457,
+        "comments": 61,
+        "collects": 39,
+        "shares": 128
+      },
+      "caption": "🌧️ #社会情歌 #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/ndaZ6FH1 \"社会情歌 \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 7629 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:10:22"
+    },
+    {
+      "no": 22,
+      "posted_at": "2026-07-27 18:54",
+      "title": "#醋意摇 #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/nL22uZ15",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 7719,
+        "views_raw": "7719",
+        "views_status": "ok",
+        "likes": 516,
+        "comments": 57,
+        "collects": 50,
+        "shares": 134
+      },
+      "caption": "🧸👤 #醋意摇 #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/nL22uZ15 \"醋意摇 \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 7719 times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:10:31"
+    },
+    {
+      "no": 23,
+      "posted_at": "2026-07-11 18:47",
+      "title": "7月12日来我的快手直播间，来一场深夜美食局的约定！#明星陪你过暑期 #快手星朋友 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/nT0ao3cb",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 394000,
+        "views_raw": "39.4Ten thousand",
+        "views_status": "ok",
+        "likes": 3700,
+        "comments": 201,
+        "collects": 202,
+        "shares": 379
+      },
+      "caption": "7月12日来我的快手直播间，来一场深夜美食局的约定！#明星陪你​",
+      "share_text": "https://v.kuaishou.com/nT0ao3cb 7月12日来我的快手直播间，来一场深夜美食局的约定！\"明星陪你过暑期 \"快手星朋友 \"NexT1DE星动陪伴企划 This work has been played 39.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:10:40"
+    },
+    {
+      "no": 24,
+      "posted_at": "2026-06-19 17:39",
+      "title": "GGGG EZEZ #ggez #林锦雄 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/Jhve1XHb",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 20000,
+        "views_raw": "2Ten thousand",
+        "views_status": "ok",
+        "likes": 461,
+        "comments": 48,
+        "collects": 39,
+        "shares": 112
+      },
+      "caption": "GGGG EZEZ #ggez #林锦雄 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/Jhve1XHb GGGG EZEZ \"ggez \"林锦雄 \"NexT1DE星动陪伴企划 This work has been played 2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:10:49"
+    },
+    {
+      "no": 25,
+      "posted_at": "2026-05-27 22:58",
+      "title": "123456789…TEN #10count #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/nqY26MU3",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 25000,
+        "views_raw": "2.5Ten thousand",
+        "views_status": "ok",
+        "likes": 2100,
+        "comments": 28,
+        "collects": 37,
+        "shares": 107
+      },
+      "caption": "123456789…TEN #10count #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/nqY26MU3 123456789…TEN \"10count \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 2.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:10:58"
+    },
+    {
+      "no": 26,
+      "posted_at": "2026-05-20 19:42",
+      "title": "好困好累好想你 #好困好累好想你 #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/JXqppJvR",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 84000,
+        "views_raw": "8.4Ten thousand",
+        "views_status": "ok",
+        "likes": 5500,
+        "comments": 86,
+        "collects": 235,
+        "shares": 581
+      },
+      "caption": "“好困好累好想你 #好困好累好想你 #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/JXqppJvR 好困好累好想你 \"好困好累好想你 \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 8.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:11:07"
+    },
+    {
+      "no": 27,
+      "posted_at": "2026-05-17 15:00",
+      "title": "you are my love #林锦雄 #baby手势舞 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/K3MKhLjx",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 54000,
+        "views_raw": "5.4Ten thousand",
+        "views_status": "ok",
+        "likes": 1500,
+        "comments": 142,
+        "collects": 100,
+        "shares": 302
+      },
+      "caption": "you are my love🖤 #林锦雄 #baby手势舞 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/K3MKhLjx you are my love \"林锦雄 \"baby手势舞 \"NexT1DE星动陪伴企划 This work has been played 5.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:11:16"
+    },
+    {
+      "no": 28,
+      "posted_at": "2026-04-30 17:26",
+      "title": "在路边坐在清唱一下 #我落泪情绪零碎翻唱 #周杰伦 #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/J5RTAQAJ",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 131000,
+        "views_raw": "13.1Ten thousand",
+        "views_status": "ok",
+        "likes": 5600,
+        "comments": 83,
+        "collects": 317,
+        "shares": 741
+      },
+      "caption": "🌃🚶🏻在路边坐在清唱一下 #我落泪情绪零碎翻唱 #周杰伦 #NexT1DE​",
+      "share_text": "https://v.kuaishou.com/J5RTAQAJ 在路边坐在清唱一下 \"我落泪情绪零碎翻唱 \"周杰伦 \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 13.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:11:24"
+    },
+    {
+      "no": 29,
+      "posted_at": "2026-04-12 13:47",
+      "title": "#NexT1DE周年EP主打曲Reckless #快听音乐计划 #林锦雄",
+      "link": "https://v.kuaishou.com/J0Vnjm9F",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 56000,
+        "views_raw": "5.6Ten thousand",
+        "views_status": "ok",
+        "likes": 1900,
+        "comments": 60,
+        "collects": 57,
+        "shares": 147
+      },
+      "caption": "#NexT1DE周年EP主打曲Reckless #快听音乐计划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/J0Vnjm9F \"NexT1DE周年EP主打曲Reckless \"快听音乐计划 \"林锦雄 This work has been played 5.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:11:34"
+    },
+    {
+      "no": 30,
+      "posted_at": "2026-03-29 19:45",
+      "title": "SWIM #Thio #林锦雄 #NexT1DE星动陪伴企划 #swim",
+      "link": "https://v.kuaishou.com/JVdZrd23",
+      "author": "NexT1DE-THI…﻿",
+      "stats": {
+        "views": 58000,
+        "views_raw": "5.8Ten thousand",
+        "views_status": "ok",
+        "likes": 1600,
+        "comments": 54,
+        "collects": 99,
+        "shares": 141
+      },
+      "caption": "SWIM 🏊 #Thio #林锦雄 #NexT1DE星动陪伴企划 #swim",
+      "share_text": "https://v.kuaishou.com/JVdZrd23 SWIM \"Thio \"林锦雄 \"NexT1DE星动陪伴企划 \"swim This work has been played 5.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:11:42"
+    },
+    {
+      "no": 31,
+      "posted_at": "2026-03-26 19:24",
+      "title": "VVS #dorn #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/nKyE18wT",
+      "author": "NexT1DE-DO…﻿",
+      "stats": {
+        "views": 139000,
+        "views_raw": "13.9Ten thousand",
+        "views_status": "ok",
+        "likes": 6500,
+        "comments": 94,
+        "collects": 253,
+        "shares": 404
+      },
+      "caption": "VVS #dorn #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/nKyE18wT VVS \"dorn \"NexT1DE星动陪伴企划 This work has been played 13.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:11:52"
+    },
+    {
+      "no": 32,
+      "posted_at": "2026-03-02 17:08",
+      "title": "low low low #low #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/J6pfRiu3",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 91000,
+        "views_raw": "9.1Ten thousand",
+        "views_status": "ok",
+        "likes": 1500,
+        "comments": 136,
+        "collects": 80,
+        "shares": 239
+      },
+      "caption": "low low low😈 #low #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/J6pfRiu3 low low low \"low \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 9.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:00"
+    },
+    {
+      "no": 33,
+      "posted_at": "2026-02-20 12:12",
+      "title": "#小鹿乱撞 #明星陪你过大年 #NexT1DE #林锦雄",
+      "link": "https://v.kuaishou.com/7FoRhNay",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 255000,
+        "views_raw": "25.5Ten thousand",
+        "views_status": "ok",
+        "likes": 5200,
+        "comments": 253,
+        "collects": 217,
+        "shares": 822
+      },
+      "caption": "🦌💋 #小鹿乱撞 #明星陪你过大年 #NexT1DE #林锦雄",
+      "share_text": "https://v.kuaishou.com/7FoRhNay \"小鹿乱撞 \"明星陪你过大年 \"NexT1DE \"林锦雄 This work has been played 25.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:09"
+    },
+    {
+      "no": 34,
+      "posted_at": "2026-02-18 17:52",
+      "title": "Enjoy #明星陪你过大年 #林锦雄 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/J4lNxZen",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 144000,
+        "views_raw": "14.4Ten thousand",
+        "views_status": "ok",
+        "likes": 2100,
+        "comments": 83,
+        "collects": 113,
+        "shares": 224
+      },
+      "caption": "Enjoy🕺 #明星陪你过大年 #林锦雄 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/J4lNxZen Enjoy \"明星陪你过大年 \"林锦雄 \"NexT1DE星动陪伴企划 This work has been played 14.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:18"
+    },
+    {
+      "no": 35,
+      "posted_at": "2026-02-11 18:23",
+      "title": "#不灵不灵 #NexT1DE星动陪伴企划 #明星陪你过大年 #林锦雄",
+      "link": "https://v.kuaishou.com/nAxuo291",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 152000,
+        "views_raw": "15.2Ten thousand",
+        "views_status": "ok",
+        "likes": 2600,
+        "comments": 175,
+        "collects": 201,
+        "shares": 415
+      },
+      "caption": "📞🧸 #不灵不灵 #NexT1DE星动陪伴企划 #明星陪你过大年 #林锦雄",
+      "share_text": "https://v.kuaishou.com/nAxuo291 \"不灵不灵 \"NexT1DE星动陪伴企划 \"明星陪你过大年 \"林锦雄 This work has been played 15.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:27"
+    },
+    {
+      "no": 36,
+      "posted_at": "2026-02-10 10:31",
+      "title": "镜头开启，新年第一帧 #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/nXdhelfx",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 1248000,
+        "views_raw": "124.8Ten thousand",
+        "views_status": "ok",
+        "likes": 5900,
+        "comments": 349,
+        "collects": 554,
+        "shares": 551
+      },
+      "caption": "镜头开启，新年第一帧📷#明星陪你过大年 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/nXdhelfx 镜头开启，新年第一帧 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 124.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:36"
+    },
+    {
+      "no": 37,
+      "posted_at": "2026-02-07 17:32",
+      "title": "马年先跳 #套马进行曲 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/n7wJt98t",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 2144000,
+        "views_raw": "214.4Ten thousand",
+        "views_status": "ok",
+        "likes": 6200,
+        "comments": 628,
+        "collects": 728,
+        "shares": 829
+      },
+      "caption": "马年先跳 #套马进行曲 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/n7wJt98t 马年先跳 \"套马进行曲 \"NexT1DE星动陪伴企划 This work has been played 214.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:45"
+    },
+    {
+      "no": 38,
+      "posted_at": "2026-02-05 12:54",
+      "title": "向光而行，撞入满程的晴朗 #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/J2LGFp1F",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 2376000,
+        "views_raw": "237.6Ten thousand",
+        "views_status": "ok",
+        "likes": 9600,
+        "comments": 494,
+        "collects": 845,
+        "shares": 863
+      },
+      "caption": "向光而行，撞入满程的晴朗☀️ #明星陪你过大年 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/J2LGFp1F 向光而行，撞入满程的晴朗 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 237.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:12:54"
+    },
+    {
+      "no": 39,
+      "posted_at": "2026-02-02 16:28",
+      "title": "#新年星好运 #NexT1DE星动陪伴企划 #林锦雄",
+      "link": "https://v.kuaishou.com/n79WKEt9",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 74000,
+        "views_raw": "7.4Ten thousand",
+        "views_status": "ok",
+        "likes": 1600,
+        "comments": 157,
+        "collects": 101,
+        "shares": 271
+      },
+      "caption": "🍀🧸💞 #新年星好运 #NexT1DE星动陪伴企划 #林锦雄",
+      "share_text": "https://v.kuaishou.com/n79WKEt9 \"新年星好运 \"NexT1DE星动陪伴企划 \"林锦雄 This work has been played 7.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:13:03"
+    },
+    {
+      "no": 40,
+      "posted_at": "2026-01-25 15:25",
+      "title": "你发的娃娃脸 #名井南进行曲 #娃娃脸手势舞 #新年星好运 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/KPKoW6rZ",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 121000,
+        "views_raw": "12.1Ten thousand",
+        "views_status": "ok",
+        "likes": 2600,
+        "comments": 349,
+        "collects": 181,
+        "shares": 1300
+      },
+      "caption": "你发的娃娃脸🧸 #名井南进行曲 #娃娃脸手势舞 #新年星好运 #NexT​",
+      "share_text": "https://v.kuaishou.com/KPKoW6rZ 你发的娃娃脸 \"名井南进行曲 \"娃娃脸手势舞 \"新年星好运 \"NexT1DE星动陪伴企划 This work has been played 12.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:13:13"
+    },
+    {
+      "no": 41,
+      "posted_at": "2026-01-06 20:20",
+      "title": "#NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
+      "link": "https://v.kuaishou.com/J5ScZgEZ",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 102000,
+        "views_raw": "10.2Ten thousand",
+        "views_status": "ok",
+        "likes": 3600,
+        "comments": 171,
+        "collects": 171,
+        "shares": 420
+      },
+      "caption": "🤦🏻 #NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
+      "share_text": "https://v.kuaishou.com/J5ScZgEZ \"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 10.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:13:36"
+    },
+    {
+      "no": 42,
+      "posted_at": "2026-01-02 15:24",
+      "title": "跟大家打新年的第一个招呼 #快手跨年蹦迪大会 #不一般年度热力派对 #格莱美慢镜头 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JnpbtXkH",
+      "author": "NexT1DE-林…﻿",
+      "stats": {
+        "views": 1164000,
+        "views_raw": "116.4Ten thousand",
+        "views_status": "ok",
+        "likes": 4900,
+        "comments": 370,
+        "collects": 461,
+        "shares": 601
+      },
+      "caption": "跟大家打新年的第一个招呼🧸#快手跨年蹦迪大会 #不一般年度热力​",
+      "share_text": "https://v.kuaishou.com/JnpbtXkH 跟大家打新年的第一个招呼 \"快手跨年蹦迪大会 \"不一般年度热力派对 \"格莱美慢镜头 \"NexT1DE星动陪伴企划 This work has been played 116.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:13:45"
+    },
+    {
+      "no": 43,
+      "posted_at": "2025-12-31 20:31",
+      "title": "我的2025纪念册，每一页都写满了你们，2026我们继续相互照亮吧！#NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
+      "link": "https://v.kuaishou.com/nZUmSlUn",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 213000,
+        "views_raw": "21.3Ten thousand",
+        "views_status": "ok",
+        "likes": 1500,
+        "comments": 198,
+        "collects": 167,
+        "shares": 233
+      },
+      "caption": "我的2025纪念册，每一页都写满了你们，2026我们继续相互照亮吧",
+      "share_text": "https://v.kuaishou.com/nZUmSlUn 我的2025纪念册，每一页都写满了你们，2026我们继续相互照亮吧！\"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 21.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:13:54"
+    },
+    {
+      "no": 44,
+      "posted_at": "2025-12-27 13:03",
+      "title": "谁还没一起#蹦蹦摇 12月31日晚9点 来#快手跨年蹦迪大会 和我一起跨年 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/JSTD7QX5",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 561000,
+        "views_raw": "56.1Ten thousand",
+        "views_status": "ok",
+        "likes": 11900,
+        "comments": 400,
+        "collects": 472,
+        "shares": 930
+      },
+      "caption": "谁还没一起#蹦蹦摇 12月31日晚9点 来#快手跨年蹦迪大会 和我一起",
+      "share_text": "https://v.kuaishou.com/JSTD7QX5 谁还没一起\"蹦蹦摇 12月31日晚9点 来\"快手跨年蹦迪大会 和我一起跨年 \"NexT1DE星动陪伴企划 This work has been played 56.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:14:03"
+    },
+    {
+      "no": 45,
+      "posted_at": "2025-12-24 11:00",
+      "title": "和我一起奔赴一次暖冬之约吧 #冬日摇 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/Kr8xvr99",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 861000,
+        "views_raw": "86.1Ten thousand",
+        "views_status": "ok",
+        "likes": 10400,
+        "comments": 463,
+        "collects": 459,
+        "shares": 762
+      },
+      "caption": "和我一起奔赴一次暖冬之约吧 🙌 #冬日摇 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/Kr8xvr99 和我一起奔赴一次暖冬之约吧 \"冬日摇 \"NexT1DE星动陪伴企划 This work has been played 86.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:14:11"
+    },
+    {
+      "no": 46,
+      "posted_at": "2025-12-22 18:00",
+      "title": "卡点听起来很爽 #卡点舞 #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
+      "link": "https://v.kuaishou.com/nrLv2mFb",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 84000,
+        "views_raw": "8.4Ten thousand",
+        "views_status": "ok",
+        "likes": 4800,
+        "comments": 237,
+        "collects": 234,
+        "shares": 387
+      },
+      "caption": "卡点听起来很爽💥 #卡点舞 #NexT1DE星动陪伴企划 #星​",
+      "share_text": "https://v.kuaishou.com/nrLv2mFb 卡点听起来很爽 \"卡点舞 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 8.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "scraped_at": "2026-12-16T11:14:21"
+    }
+  ]
+}
