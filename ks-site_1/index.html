@@ -1614,8 +1614,8 @@ function renderMain(){
  $('a20').innerHTML=actions(tr('goEng'));
  if(!ANA){ /* ซ่อนสถิติเชิงวิเคราะห์ เหลือปุ่มไปแอค */
   const pr=(a,isG,lbl)=>`<a class="row go${isG?' grp':''}" ${href(a)}>${av(a)}<div class="nm"><b>${isG?'NexT1DE':nameOf(a)}</b></div><span class="gopill">${lbl} ›</span></a>`;
-  $('d40').innerHTML=`<div class="rows plain">${pr(G,true,tr('goClip'))}${M.map(a=>pr(a,false,tr('goClip'))).join('')}</div>`;
-  $('d25').innerHTML=`<div class="rows plain">${ACC.map(a=>pr(a,a.id==='group',tr('goFol'))).join('')}</div>`;
+  $('d40').innerHTML=actions(tr('goClip'));
+  $('d25').innerHTML=actions(tr('goFol'));
   const z20=$('d20').closest('.zone');if(z20)z20.hidden=true;
  }
  renum();
