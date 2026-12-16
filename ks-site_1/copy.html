@@ -1499,7 +1499,10 @@ html,body{forced-color-adjust:none}
     .pms{margin:0 0 12px;padding:10px 12px 10px 30px;background:#F2F7FF;border-radius:14px;font-size:13.5px;line-height:1.75;color:#334}
     .pms b{color:#2459C8}
     .pmPaste{width:100%;margin-bottom:8px}
-    #pmIn{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#F8FBFF;outline:none;color:inherit}
+    .pmInW{position:relative}
+    .pmClr{all:unset;cursor:pointer;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#E2E8F0;color:#5B6B85;font-size:17px;line-height:26px;text-align:center}
+    .pmClr[hidden]{display:none}
+    #pmIn{padding-right:42px!important;width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#F8FBFF;outline:none;color:inherit}
     #pmIn:focus{border-color:#2F6FEB;background:#fff}
     .pmOk{min-height:18px;margin:6px 2px 10px;font-size:12.5px;font-weight:700}
     .pmOk.ok{color:#1E8E4E}.pmOk.bad{color:#D14343}
@@ -1573,7 +1576,7 @@ html,body{forced-color-adjust:none}
         <li data-i18n-html="pm3">กลับมาที่นี่ แล้วกด <b>วางลิงก์</b></li>
       </ol>
       <button class="btn pmPaste" onclick="pmPaste()" data-i18n="pmPaste">วางลิงก์</button>
-      <input id="pmIn" inputmode="url" autocomplete="off" oninput="pmCheck()" data-i18n-ph="pmPh" placeholder="หรือแตะค้างตรงนี้แล้วเลือก วาง">
+      <div class="pmInW"><input id="pmIn" inputmode="url" autocomplete="off" oninput="pmCheck()" data-i18n-ph="pmPh" placeholder="หรือแตะค้างตรงนี้แล้วเลือก วาง"><button type="button" class="pmClr" id="pmClr" hidden onclick="pmClear()" aria-label="clear">×</button></div>
       <div class="pmOk" id="pmOk"></div>
       <button class="btn pmSave" id="pmSave" disabled onclick="pmSave()" data-i18n="pmSave">บันทึก</button>
     </div>
@@ -2476,6 +2479,7 @@ html,body{forced-color-adjust:none}
       const u = findUser(ME);
       $('pmIn').value = (u && u.profile) || ''; pmCheck(); $('pm').hidden = false;
     }
+    function pmClear() { $('pmIn').value = ''; pmCheck(); $('pmIn').focus(); }
     function pmClose() { $('pm').hidden = true; }
     async function pmPaste() {
       try { const t = await navigator.clipboard.readText(); if (t) { $('pmIn').value = t; pmCheck(); return; } } catch (e) { }
@@ -2484,7 +2488,7 @@ html,body{forced-color-adjust:none}
     function pmCheck() {
       let v = $('pmIn').value.trim(); const p = profileUrl(v), el = $('pmOk');
       if (p && v !== p) { $('pmIn').value = p; v = p; } // ตัดข้อความแชร์ที่เกินมา เหลือแค่ลิงก์
-      el.className = 'pmOk' + (v ? (p ? ' ok' : ' bad') : '');
+      el.className = 'pmOk' + (v ? (p ? ' ok' : ' bad') : ''); $('pmClr').hidden = !v;
       el.textContent = !v ? '' : p ? tr('pmGood') : tr('pmBadL');
       const u = ME && findUser(ME);
       $('pmSave').disabled = !p || !!(u && u.profile === p);
