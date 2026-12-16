@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T12:08:43",
-  "batch_id": "20261216-0933",
+  "updated_at": "2026-12-16T19:25:03",
+  "batch_id": "20261216-1832",
   "account_id": "omar",
   "label": "Omar 🦖",
   "account": {
@@ -8,13 +8,13 @@
     "followers": 13700,
     "followers_raw": "13.7k",
     "following": 2,
-    "total_likes": 226000,
+    "total_likes": 226500,
     "posts": 66,
-    "scraped_at": "2026-12-16T12:05:48"
+    "scraped_at": "2026-12-16T19:14:59"
   },
   "scrape": {
-    "started_at": "2026-12-16T10:54:46",
-    "finished_at": "2026-12-16T12:08:43",
+    "started_at": "2026-12-16T19:14:59",
+    "finished_at": "2026-12-16T19:25:03",
     "range": {
       "from": 1,
       "to": 66,
@@ -25,167 +25,141 @@
     "device": "android-app",
     "status": "done",
     "saved": 61,
-    "repairs": [
-      {
-        "at": "2026-12-16T11:38:47",
-        "clips": [
-          33,
-          34,
-          41,
-          43,
-          46,
-          52,
-          53,
-          54,
-          61,
-          62,
-          63,
-          64,
-          65,
-          66
-        ]
-      },
-      {
-        "at": "2026-12-16T12:05:48",
-        "clips": [
-          33,
-          34,
-          41,
-          43,
-          46,
-          52,
-          53,
-          54,
-          61,
-          62,
-          63,
-          64,
-          65,
-          66
-        ]
-      }
-    ]
+    "found": 61,
+    "end_reached": true
   },
   "posts": [
     {
       "no": 1,
       "posted_at": "2026-12-15 11:11",
       "title": "看见现实的褶皱，但也依然怀揣理想，向往还未抵达的未来。#小团大战",
-      "link": "https://v.kuaishou.com/nZ27kzvV",
+      "link": "https://v.kuaishou.com/KDDZUGL5",
       "author": "NexT1DE-唐…﻿",
       "stats": {
-        "views": 13000,
-        "views_raw": "1.3Ten thousand",
+        "views": 14000,
+        "views_raw": "1.4Ten thousand",
         "views_status": "ok",
         "likes": 1400,
-        "comments": 85,
-        "collects": 77,
-        "shares": 308
+        "comments": 89,
+        "collects": 82,
+        "shares": 1000
       },
       "caption": "看见现实的褶皱，但也依然怀揣理想，向往还未抵达的未来。#​",
-      "share_text": "https://v.kuaishou.com/nZ27kzvV 看见现实的褶皱，但也依然怀揣理想，向往还未抵达的未来。\"小团大战 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:54:55"
+      "share_text": "https://v.kuaishou.com/KDDZUGL5 看见现实的褶皱，但也依然怀揣理想，向往还未抵达的未来。\"小团大战 This work has been played 1.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:15:09"
     },
     {
       "no": 2,
       "posted_at": "2026-12-12 21:16",
       "title": "面具之下…#蜘蛛侠 #变装",
-      "link": "https://v.kuaishou.com/Kuj9sPb5",
+      "link": "https://v.kuaishou.com/nj5qv0s8",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 23000,
-        "views_raw": "2.3Ten thousand",
+        "views": 25000,
+        "views_raw": "2.5Ten thousand",
         "views_status": "ok",
-        "likes": 3200,
-        "comments": 56,
-        "collects": 58,
-        "shares": 205
+        "likes": 3400,
+        "comments": 63,
+        "collects": 69,
+        "shares": 262
       },
       "caption": "面具之下…#蜘蛛侠 #变装",
-      "share_text": "https://v.kuaishou.com/Kuj9sPb5 面具之下…\"蜘蛛侠 \"变装 This work has been played 2.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:55:06"
+      "share_text": "https://v.kuaishou.com/nj5qv0s8 面具之下…\"蜘蛛侠 \"变装 This work has been played 2.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:15:18"
     },
     {
       "no": 3,
       "posted_at": "2026-12-12 17:00",
       "title": "不被年龄限制，也不向所谓的瓶颈低头，我的未来，刚刚开始。#小团大战",
-      "link": "https://v.kuaishou.com/npvQT30L",
+      "link": "https://v.kuaishou.com/J2SQWhgP",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 40000,
         "views_raw": "4Ten thousand",
         "views_status": "ok",
-        "likes": 599,
+        "likes": 607,
         "comments": 31,
-        "collects": 35,
-        "shares": 84
+        "collects": 39,
+        "shares": 103
       },
       "caption": "不被年龄限制，也不向所谓的瓶颈低头，我的未来，刚刚开始。#小团大战",
-      "share_text": "https://v.kuaishou.com/npvQT30L 不被年龄限制，也不向所谓的瓶颈低头，我的未来，刚刚开始。\"小团大战 This work has been played 4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:55:15"
+      "share_text": "https://v.kuaishou.com/J2SQWhgP 不被年龄限制，也不向所谓的瓶颈低头，我的未来，刚刚开始。\"小团大战 This work has been played 4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:15:27"
     },
     {
       "no": 4,
       "posted_at": "2026-12-11 17:06",
       "title": "想说的太多了，一封信根本写不下！#小团大战",
-      "link": "https://v.kuaishou.com/nKNIo4za",
+      "link": "https://v.kuaishou.com/K8xzsIHY",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 62000,
         "views_raw": "6.2Ten thousand",
         "views_status": "ok",
-        "likes": 792,
-        "comments": 45,
-        "collects": 57,
-        "shares": 110
+        "likes": 797,
+        "comments": 46,
+        "collects": 58,
+        "shares": 118
       },
       "caption": "想说的太多了，一封信根本写不下！ 💌  #小团大战",
-      "share_text": "https://v.kuaishou.com/nKNIo4za 想说的太多了，一封信根本写不下！\"小团大战 This work has been played 6.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:55:25"
+      "share_text": "https://v.kuaishou.com/K8xzsIHY 想说的太多了，一封信根本写不下！\"小团大战 This work has been played 6.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:15:36"
     },
     {
       "no": 5,
       "posted_at": "2026-12-11 11:00",
       "title": "团是我的底气，想变得更好是我的动力。接下来，和哥哥们一起上场！#小团大战",
-      "link": "https://v.kuaishou.com/JgzWTDN1",
+      "link": "https://v.kuaishou.com/JrHm0Xex",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 3687,
-        "views_raw": "3687",
+        "views": 3730,
+        "views_raw": "3730",
         "views_status": "ok",
-        "likes": 175,
-        "comments": 34,
-        "collects": 20,
-        "shares": 33
+        "likes": 179,
+        "comments": 33,
+        "collects": 21,
+        "shares": 44
       },
       "caption": "团是我的底气，想变得更好是我的动力。接下来，和哥哥们一起上",
-      "share_text": "https://v.kuaishou.com/JgzWTDN1 团是我的底气，想变得更好是我的动力。接下来，和哥哥们一起上场！\"小团大战 This work has been played 3687 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:55:34"
+      "share_text": "https://v.kuaishou.com/JrHm0Xex 团是我的底气，想变得更好是我的动力。接下来，和哥哥们一起上场！\"小团大战 This work has been played 3730 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:15:45"
     },
     {
       "no": 6,
       "posted_at": "2026-12-01 12:50",
       "title": "#redred #赵雨凡编舞",
-      "link": "https://v.kuaishou.com/KWLxWI4I",
+      "link": "https://v.kuaishou.com/KFZsNsaF",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 4855,
-        "views_raw": "4855",
+        "views": 4897,
+        "views_raw": "4897",
         "views_status": "ok",
-        "likes": 688,
+        "likes": 692,
         "comments": 26,
-        "collects": 16,
-        "shares": 48
+        "collects": 18,
+        "shares": 73
       },
       "caption": "🙅‍♂️🙅‍♀️🙅#redred #赵雨凡编舞",
-      "share_text": "https://v.kuaishou.com/KWLxWI4I \"redred \"赵雨凡编舞 This work has been played 4855 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:55:43"
+      "share_text": "https://v.kuaishou.com/KFZsNsaF \"redred \"赵雨凡编舞 This work has been played 4897 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:15:53"
     },
     {
       "no": 7,
       "posted_at": "2026-11-14 20:06",
       "title": "狡猾的#唐奥玛 #dance",
-      "link": "https://v.kuaishou.com/J4XdaF9N",
+      "link": "https://v.kuaishou.com/KV897WRy",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 17000,
@@ -193,113 +167,125 @@
         "views_status": "ok",
         "likes": 2200,
         "comments": 57,
-        "collects": 24,
-        "shares": 87
+        "collects": 25,
+        "shares": 114
       },
       "caption": "狡猾的#唐奥玛 #dance",
-      "share_text": "https://v.kuaishou.com/J4XdaF9N 狡猾的\"唐奥玛 \"dance This work has been played 1.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:55:53"
+      "share_text": "https://v.kuaishou.com/KV897WRy 狡猾的\"唐奥玛 \"dance This work has been played 1.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:16:03"
     },
     {
       "no": 8,
       "posted_at": "2026-11-01 20:55",
       "title": "#顺拐舞 #唐奥玛 #酷",
-      "link": "https://v.kuaishou.com/JE3aenqI",
+      "link": "https://v.kuaishou.com/Kf3xkf91",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 6592,
-        "views_raw": "6592",
+        "views": 6622,
+        "views_raw": "6622",
         "views_status": "ok",
-        "likes": 557,
+        "likes": 560,
         "comments": 58,
-        "collects": 34,
-        "shares": 146
+        "collects": 35,
+        "shares": 163
       },
       "caption": "🌃#顺拐舞 #唐奥玛 #酷",
-      "share_text": "https://v.kuaishou.com/JE3aenqI \"顺拐舞 \"唐奥玛 \"酷 This work has been played 6592 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:02"
+      "share_text": "https://v.kuaishou.com/Kf3xkf91 \"顺拐舞 \"唐奥玛 \"酷 This work has been played 6622 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:16:13"
     },
     {
       "no": 9,
       "posted_at": "2026-10-24 10:23",
       "title": "you #alliwantisyou",
-      "link": "https://v.kuaishou.com/71mWAgDx",
+      "link": "https://v.kuaishou.com/KGhHXj91",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 7972,
-        "views_raw": "7972",
+        "views": 8003,
+        "views_raw": "8003",
         "views_status": "ok",
-        "likes": 638,
+        "likes": 641,
         "comments": 49,
-        "collects": 41,
-        "shares": 196
+        "collects": 42,
+        "shares": 214
       },
       "caption": "you👆#alliwantisyou",
-      "share_text": "https://v.kuaishou.com/71mWAgDx you \"alliwantisyou This work has been played 7972 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:11"
+      "share_text": "https://v.kuaishou.com/KGhHXj91 you \"alliwantisyou This work has been played 8003 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:16:21"
     },
     {
       "no": 10,
       "posted_at": "2026-10-17 18:15",
       "title": "#comeback #唐奥玛 #Dance",
-      "link": "https://v.kuaishou.com/J4LUNQgR",
+      "link": "https://v.kuaishou.com/K3ihth2x",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 6793,
-        "views_raw": "6793",
+        "views": 6821,
+        "views_raw": "6821",
         "views_status": "ok",
-        "likes": 536,
+        "likes": 539,
         "comments": 33,
-        "collects": 23,
-        "shares": 87
+        "collects": 24,
+        "shares": 111
       },
       "caption": "💡#comeback #唐奥玛 #Dance",
-      "share_text": "https://v.kuaishou.com/J4LUNQgR \"comeback \"唐奥玛 \"Dance This work has been played 6793 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:21"
+      "share_text": "https://v.kuaishou.com/K3ihth2x \"comeback \"唐奥玛 \"Dance This work has been played 6821 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:16:31"
     },
     {
       "no": 11,
       "posted_at": "2026-09-26 19:31",
       "title": "我的头发在悄悄比心 #letmeknow #手势舞",
-      "link": "https://v.kuaishou.com/JphlwFo1",
+      "link": "https://v.kuaishou.com/n5EPZl7z",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 51000,
-        "views_raw": "5.1Ten thousand",
+        "views": 52000,
+        "views_raw": "5.2Ten thousand",
         "views_status": "ok",
         "likes": 2200,
-        "comments": 260,
-        "collects": 106,
-        "shares": 1300
+        "comments": 318,
+        "collects": 110,
+        "shares": 1500
       },
       "caption": "我的头发在悄悄比心🫶 #letmeknow #手势舞",
-      "share_text": "https://v.kuaishou.com/JphlwFo1 我的头发在悄悄比心 \"letmeknow \"手势舞 This work has been played 5.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:29"
+      "share_text": "https://v.kuaishou.com/n5EPZl7z 我的头发在悄悄比心 \"letmeknow \"手势舞 This work has been played 5.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:16:41"
     },
     {
       "no": 12,
       "posted_at": "2026-09-04 20:16",
       "title": "super hign！#NexT1DE星动陪伴企划 #唐奥玛 #男高中生",
-      "link": "https://v.kuaishou.com/nXWuS11A",
+      "link": "https://v.kuaishou.com/KeHdZl8N",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 7510,
-        "views_raw": "7510",
+        "views": 7533,
+        "views_raw": "7533",
         "views_status": "ok",
-        "likes": 397,
+        "likes": 398,
         "comments": 44,
         "collects": 30,
-        "shares": 81
+        "shares": 102
       },
       "caption": "super hign！🪂 #NexT1DE星动陪伴企划 #唐奥玛 #男高中生",
-      "share_text": "https://v.kuaishou.com/nXWuS11A super hign！\"NexT1DE星动陪伴企划 \"唐奥玛 \"男高中生 This work has been played 7510 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:39"
+      "share_text": "https://v.kuaishou.com/KeHdZl8N super hign！\"NexT1DE星动陪伴企划 \"唐奥玛 \"男高中生 This work has been played 7533 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:16:50"
     },
     {
       "no": 13,
       "posted_at": "2026-08-31 19:23",
       "title": "#唐奥玛 #NexT1DE星动陪伴企划 #快手光合大会 #明星陪你过暑期",
-      "link": "https://v.kuaishou.com/J7pSmYPb",
+      "link": "https://v.kuaishou.com/nY0hXN9N",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 100000,
@@ -308,36 +294,40 @@
         "likes": 4400,
         "comments": 120,
         "collects": 108,
-        "shares": 340
+        "shares": 352
       },
       "caption": "👔 #唐奥玛 #NexT1DE星动陪伴企划 #快手光合大会 #明星陪你过暑期",
-      "share_text": "https://v.kuaishou.com/J7pSmYPb \"唐奥玛 \"NexT1DE星动陪伴企划 \"快手光合大会 \"明星陪你过暑期 This work has been played 10Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:48"
+      "share_text": "https://v.kuaishou.com/nY0hXN9N \"唐奥玛 \"NexT1DE星动陪伴企划 \"快手光合大会 \"明星陪你过暑期 This work has been played 10Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:00"
     },
     {
       "no": 14,
       "posted_at": "2026-08-30 16:45",
       "title": "#NexT1DE星动陪伴企划 #唐奥玛 #快手光合大会",
-      "link": "https://v.kuaishou.com/nmZbo8Z1",
+      "link": "https://v.kuaishou.com/JST1XxAN",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 17000,
         "views_raw": "1.7Ten thousand",
         "views_status": "ok",
-        "likes": 459,
-        "comments": 61,
+        "likes": 464,
+        "comments": 63,
         "collects": 39,
-        "shares": 112
+        "shares": 115
       },
       "caption": "#NexT1DE星动陪伴企划 #唐奥玛 #快手光合大会",
-      "share_text": "https://v.kuaishou.com/nmZbo8Z1 \"NexT1DE星动陪伴企划 \"唐奥玛 \"快手光合大会 This work has been played 1.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:56:58"
+      "share_text": "https://v.kuaishou.com/JST1XxAN \"NexT1DE星动陪伴企划 \"唐奥玛 \"快手光合大会 This work has been played 1.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:09"
     },
     {
       "no": 15,
       "posted_at": "2026-08-29 12:12",
       "title": "等一等，下一幕来了 #明星陪你过暑期 #下一秒星动 #拼出我的夏日碎片 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JR89w25N",
+      "link": "https://v.kuaishou.com/JGx75kh3",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 284000,
@@ -346,36 +336,40 @@
         "likes": 1700,
         "comments": 77,
         "collects": 114,
-        "shares": 187
+        "shares": 190
       },
       "caption": "等一等，下一幕来了✨#明星陪你过暑期 #下一秒星动 #拼出我的夏​",
-      "share_text": "https://v.kuaishou.com/JR89w25N 等一等，下一幕来了 \"明星陪你过暑期 \"下一秒星动 \"拼出我的夏日碎片 \"NexT1DE星动陪伴企划 This work has been played 28.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:57:07"
+      "share_text": "https://v.kuaishou.com/JGx75kh3 等一等，下一幕来了 \"明星陪你过暑期 \"下一秒星动 \"拼出我的夏日碎片 \"NexT1DE星动陪伴企划 This work has been played 28.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:17"
     },
     {
       "no": 16,
       "posted_at": "2026-08-23 19:27",
       "title": "依旧 #顺拐舞 #唐奥玛",
-      "link": "https://v.kuaishou.com/K2Zw47Zn",
+      "link": "https://v.kuaishou.com/J1fh54GV",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 9446,
-        "views_raw": "9446",
+        "views": 9464,
+        "views_raw": "9464",
         "views_status": "ok",
-        "likes": 501,
+        "likes": 502,
         "comments": 46,
         "collects": 28,
-        "shares": 96
+        "shares": 99
       },
       "caption": "依旧 #顺拐舞 #唐奥玛",
-      "share_text": "https://v.kuaishou.com/K2Zw47Zn 依旧 \"顺拐舞 \"唐奥玛 This work has been played 9446 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:57:16"
+      "share_text": "https://v.kuaishou.com/J1fh54GV 依旧 \"顺拐舞 \"唐奥玛 This work has been played 9464 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:26"
     },
     {
       "no": 17,
       "posted_at": "2026-08-19 18:38",
       "title": "七夕节快乐！#心动七夕 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/7c3EMZVF",
+      "link": "https://v.kuaishou.com/JQ0sJhg1",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 123000,
@@ -384,17 +378,19 @@
         "likes": 1900,
         "comments": 122,
         "collects": 133,
-        "shares": 179
+        "shares": 182
       },
       "caption": "七夕节快乐！ #心动七夕 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/7c3EMZVF 七夕节快乐！\"心动七夕 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 12.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:57:25"
+      "share_text": "https://v.kuaishou.com/JQ0sJhg1 七夕节快乐！\"心动七夕 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 12.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:35"
     },
     {
       "no": 18,
       "posted_at": "2026-08-10 18:07",
       "title": "咯吱咯吱 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JjDJ73Sx",
+      "link": "https://v.kuaishou.com/JdH9r59T",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 38000,
@@ -403,17 +399,19 @@
         "likes": 1100,
         "comments": 60,
         "collects": 50,
-        "shares": 145
+        "shares": 148
       },
       "caption": "咯吱咯吱 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/JjDJ73Sx 咯吱咯吱 \"NexT1DE星动陪伴企划 This work has been played 3.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:57:34"
+      "share_text": "https://v.kuaishou.com/JdH9r59T 咯吱咯吱 \"NexT1DE星动陪伴企划 This work has been played 3.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:45"
     },
     {
       "no": 19,
       "posted_at": "2026-08-09 19:03",
       "title": "#唐奥玛 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nuVVIg91",
+      "link": "https://v.kuaishou.com/nHlz5Rxt",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 32000,
@@ -422,36 +420,40 @@
         "likes": 1600,
         "comments": 74,
         "collects": 51,
-        "shares": 166
+        "shares": 169
       },
       "caption": "💥，💥，💥～ #唐奥玛 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nuVVIg91 \"唐奥玛 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 3.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:57:43"
+      "share_text": "https://v.kuaishou.com/nHlz5Rxt \"唐奥玛 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 3.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:17:54"
     },
     {
       "no": 20,
       "posted_at": "2026-08-01 18:31",
       "title": "#唐奥玛 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KY9cVZRJ",
+      "link": "https://v.kuaishou.com/nZ62XPJa",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 29000,
         "views_raw": "2.9Ten thousand",
         "views_status": "ok",
-        "likes": 678,
+        "likes": 679,
         "comments": 30,
         "collects": 40,
-        "shares": 128
+        "shares": 131
       },
       "caption": "🌃🕷️#唐奥玛 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KY9cVZRJ \"唐奥玛 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 2.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:57:52"
+      "share_text": "https://v.kuaishou.com/nZ62XPJa \"唐奥玛 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 2.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:18:04"
     },
     {
       "no": 21,
       "posted_at": "2026-07-27 20:03",
       "title": "#唐奥玛 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nNi8rcfR",
+      "link": "https://v.kuaishou.com/K4ckuZVw",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 36000,
@@ -460,17 +462,19 @@
         "likes": 1500,
         "comments": 55,
         "collects": 63,
-        "shares": 257
+        "shares": 260
       },
       "caption": "#唐奥玛 #明星陪你过暑期 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nNi8rcfR \"唐奥玛 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 3.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:58:09"
+      "share_text": "https://v.kuaishou.com/K4ckuZVw \"唐奥玛 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 3.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:18:23"
     },
     {
       "no": 22,
       "posted_at": "2026-07-12 21:37",
       "title": "#NexT1DE星动陪伴企划 #唐奥玛",
-      "link": "https://v.kuaishou.com/KV8UpJdc",
+      "link": "https://v.kuaishou.com/nuhIq84I",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 23000,
@@ -479,17 +483,19 @@
         "likes": 2900,
         "comments": 58,
         "collects": 49,
-        "shares": 194
+        "shares": 197
       },
       "caption": "#NexT1DE星动陪伴企划 #唐奥玛",
-      "share_text": "https://v.kuaishou.com/KV8UpJdc \"NexT1DE星动陪伴企划 \"唐奥玛 This work has been played 2.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:58:18"
+      "share_text": "https://v.kuaishou.com/nuhIq84I \"NexT1DE星动陪伴企划 \"唐奥玛 This work has been played 2.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:18:33"
     },
     {
       "no": 23,
       "posted_at": "2026-06-30 17:09",
       "title": "#NexT1DE星动陪伴企划 #ggez #唐奥玛",
-      "link": "https://v.kuaishou.com/K3zA77T9",
+      "link": "https://v.kuaishou.com/Ji9e6128",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 191000,
@@ -501,14 +507,16 @@
         "shares": 1400
       },
       "caption": "🎮#NexT1DE星动陪伴企划 #ggez #唐奥玛",
-      "share_text": "https://v.kuaishou.com/K3zA77T9 \"NexT1DE星动陪伴企划 \"ggez \"唐奥玛 This work has been played 19.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:58:28"
+      "share_text": "https://v.kuaishou.com/Ji9e6128 \"NexT1DE星动陪伴企划 \"ggez \"唐奥玛 This work has been played 19.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:18:41"
     },
     {
       "no": 24,
       "posted_at": "2026-06-28 13:55",
       "title": "打败敌人后要说一句对不起 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KNLetWzA",
+      "link": "https://v.kuaishou.com/JvZpQEEc",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 28000,
@@ -517,17 +525,19 @@
         "likes": 4500,
         "comments": 32,
         "collects": 68,
-        "shares": 220
+        "shares": 224
       },
       "caption": "打败敌人后要说一句对不起 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KNLetWzA 打败敌人后要说一句对不起 \"NexT1DE星动陪伴企划 This work has been played 2.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:58:36"
+      "share_text": "https://v.kuaishou.com/JvZpQEEc 打败敌人后要说一句对不起 \"NexT1DE星动陪伴企划 This work has been played 2.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:18:50"
     },
     {
       "no": 25,
       "posted_at": "2026-06-14 20:46",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JtD2cQDL",
+      "link": "https://v.kuaishou.com/7F3nZYZ1",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 14000,
@@ -536,17 +546,19 @@
         "likes": 1800,
         "comments": 20,
         "collects": 34,
-        "shares": 124
+        "shares": 127
       },
       "caption": "#NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/JtD2cQDL \"NexT1DE星动陪伴企划 This work has been played 1.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:58:46"
+      "share_text": "https://v.kuaishou.com/7F3nZYZ1 \"NexT1DE星动陪伴企划 This work has been played 1.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:18:59"
     },
     {
       "no": 26,
       "posted_at": "2026-06-10 20:35",
       "title": "#NexT1DE星动陪伴企划 #唐奥玛",
-      "link": "https://v.kuaishou.com/ndzinPxw",
+      "link": "https://v.kuaishou.com/nJr2ZXyT",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 21000,
@@ -554,18 +566,20 @@
         "views_status": "ok",
         "likes": 2800,
         "comments": 30,
-        "collects": 50,
-        "shares": 157
+        "collects": 51,
+        "shares": 162
       },
       "caption": "🎩#NexT1DE星动陪伴企划 #唐奥玛",
-      "share_text": "https://v.kuaishou.com/ndzinPxw \"NexT1DE星动陪伴企划 \"唐奥玛 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:58:56"
+      "share_text": "https://v.kuaishou.com/nJr2ZXyT \"NexT1DE星动陪伴企划 \"唐奥玛 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:19:08"
     },
     {
       "no": 27,
       "posted_at": "2026-06-07 19:34",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/K0SMK0xN",
+      "link": "https://v.kuaishou.com/JHTJ8op9",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 29000,
@@ -574,36 +588,40 @@
         "likes": 2100,
         "comments": 72,
         "collects": 50,
-        "shares": 157
+        "shares": 160
       },
       "caption": "#NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/K0SMK0xN \"NexT1DE星动陪伴企划 This work has been played 2.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:59:05"
+      "share_text": "https://v.kuaishou.com/JHTJ8op9 \"NexT1DE星动陪伴企划 This work has been played 2.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:19:18"
     },
     {
       "no": 28,
       "posted_at": "2026-06-02 19:11",
       "title": "我又变黑啦 #NexT1DE星动陪伴企划 #男高中生",
-      "link": "https://v.kuaishou.com/n8u2EK3a",
+      "link": "https://v.kuaishou.com/J9uaHkjX",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 21000,
-        "views_raw": "2.1Ten thousand",
+        "views": 22000,
+        "views_raw": "2.2Ten thousand",
         "views_status": "ok",
         "likes": 2600,
-        "comments": 212,
-        "collects": 74,
-        "shares": 1100
+        "comments": 269,
+        "collects": 77,
+        "shares": 1400
       },
       "caption": "我又变黑啦 #NexT1DE星动陪伴企划 #男高中生",
-      "share_text": "https://v.kuaishou.com/n8u2EK3a 我又变黑啦 \"NexT1DE星动陪伴企划 \"男高中生 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:59:14"
+      "share_text": "https://v.kuaishou.com/J9uaHkjX 我又变黑啦 \"NexT1DE星动陪伴企划 \"男高中生 This work has been played 2.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:19:27"
     },
     {
       "no": 29,
       "posted_at": "2026-06-01 20:09",
       "title": "是玛哥 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/n9sL1S5w",
+      "link": "https://v.kuaishou.com/nhv2Lwin",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 11000,
@@ -612,17 +630,19 @@
         "likes": 1200,
         "comments": 17,
         "collects": 21,
-        "shares": 82
+        "shares": 85
       },
       "caption": "是玛哥 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/n9sL1S5w 是玛哥 \"NexT1DE星动陪伴企划 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:59:23"
+      "share_text": "https://v.kuaishou.com/nhv2Lwin 是玛哥 \"NexT1DE星动陪伴企划 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:19:37"
     },
     {
       "no": 30,
       "posted_at": "2026-05-31 14:28",
       "title": "bombom #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nJZKQZkV",
+      "link": "https://v.kuaishou.com/J56RyiZI",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 21000,
@@ -631,17 +651,19 @@
         "likes": 1200,
         "comments": 120,
         "collects": 37,
-        "shares": 132
+        "shares": 135
       },
       "caption": "bombom #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nJZKQZkV bombom \"NexT1DE星动陪伴企划 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:59:32"
+      "share_text": "https://v.kuaishou.com/J56RyiZI bombom \"NexT1DE星动陪伴企划 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:19:46"
     },
     {
       "no": 31,
       "posted_at": "2026-05-25 18:35",
       "title": "小动物集合 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KN8k72jI",
+      "link": "https://v.kuaishou.com/ntd2g2vX",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 18000,
@@ -650,17 +672,19 @@
         "likes": 2600,
         "comments": 45,
         "collects": 75,
-        "shares": 200
+        "shares": 203
       },
       "caption": "小动物集合 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KN8k72jI 小动物集合 \"NexT1DE星动陪伴企划 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:59:41"
+      "share_text": "https://v.kuaishou.com/ntd2g2vX 小动物集合 \"NexT1DE星动陪伴企划 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:19:56"
     },
     {
       "no": 32,
       "posted_at": "2026-05-24 17:51",
       "title": "#baby手势舞 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JQU8tNyA",
+      "link": "https://v.kuaishou.com/JxJ06SNb",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 51000,
@@ -669,37 +693,40 @@
         "likes": 1900,
         "comments": 68,
         "collects": 51,
-        "shares": 172
+        "shares": 175
       },
       "caption": "#baby手势舞 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/JQU8tNyA \"baby手势舞 \"NexT1DE星动陪伴企划 This work has been played 5.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T10:59:50"
+      "share_text": "https://v.kuaishou.com/JxJ06SNb \"baby手势舞 \"NexT1DE星动陪伴企划 This work has been played 5.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:20:05"
     },
     {
       "no": 33,
       "posted_at": "2026-05-23 12:16",
       "title": "初夏的阳光",
-      "link": "https://v.kuaishou.com/JrHitckH",
+      "link": "https://v.kuaishou.com/JsHaXhkn",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 20000,
         "views_raw": "2Ten thousand",
         "views_status": "ok",
         "likes": 2200,
-        "comments": 38,
+        "comments": 39,
         "collects": 34,
-        "shares": 150
+        "shares": 153
       },
       "caption": "#NexT1DE星动陪伴企划 初夏的阳光",
-      "share_text": "https://v.kuaishou.com/JrHitckH 初夏的阳光 This work has been played 2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/JsHaXhkn 初夏的阳光 This work has been played 2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:05:59"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:20:14"
     },
     {
       "no": 34,
       "posted_at": "2026-05-17 12:40",
       "title": "手腕灵活",
-      "link": "https://v.kuaishou.com/Jxgm3r8T",
+      "link": "https://v.kuaishou.com/K5nV81v1",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 58000,
@@ -708,18 +735,19 @@
         "likes": 1300,
         "comments": 171,
         "collects": 62,
-        "shares": 159
+        "shares": 162
       },
       "caption": "#NexT1DE星动陪伴企划 手腕灵活",
-      "share_text": "https://v.kuaishou.com/Jxgm3r8T 手腕灵活 This work has been played 5.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/K5nV81v1 手腕灵活 This work has been played 5.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:06:08"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:20:24"
     },
     {
       "no": 35,
       "posted_at": "2026-05-09 16:41",
       "title": "redred #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nRDyFX11",
+      "link": "https://v.kuaishou.com/nRzN4vTY",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 83000,
@@ -728,17 +756,19 @@
         "likes": 1500,
         "comments": 50,
         "collects": 79,
-        "shares": 218
+        "shares": 221
       },
       "caption": "redred #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nRDyFX11 redred \"NexT1DE星动陪伴企划 This work has been played 8.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:00:49"
+      "share_text": "https://v.kuaishou.com/nRzN4vTY redred \"NexT1DE星动陪伴企划 This work has been played 8.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:20:33"
     },
     {
       "no": 36,
       "posted_at": "2026-04-27 20:33",
       "title": "#NexT1DE星动陪伴企划 #next1de #唐奥玛",
-      "link": "https://v.kuaishou.com/KKeM2GoL",
+      "link": "https://v.kuaishou.com/KKVdXXsI",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 197000,
@@ -747,17 +777,19 @@
         "likes": 5200,
         "comments": 265,
         "collects": 178,
-        "shares": 503
+        "shares": 506
       },
       "caption": "#NexT1DE星动陪伴企划 #next1de #唐奥玛",
-      "share_text": "https://v.kuaishou.com/KKeM2GoL \"NexT1DE星动陪伴企划 \"next1de \"唐奥玛 This work has been played 19.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:00:59"
+      "share_text": "https://v.kuaishou.com/KKVdXXsI \"NexT1DE星动陪伴企划 \"next1de \"唐奥玛 This work has been played 19.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:20:42"
     },
     {
       "no": 37,
       "posted_at": "2026-04-10 21:30",
       "title": "reckless #NexT1DE周年EP主打曲Reckless #快听音乐计划 #唐奥玛 #next1de",
-      "link": "https://v.kuaishou.com/JN10tYGn",
+      "link": "https://v.kuaishou.com/K1dyi0wF",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 71000,
@@ -766,17 +798,19 @@
         "likes": 1100,
         "comments": 61,
         "collects": 66,
-        "shares": 115
+        "shares": 121
       },
       "caption": "reckless🖤#NexT1DE周年EP主打曲Reckless #快听音乐计划 #唐​",
-      "share_text": "https://v.kuaishou.com/JN10tYGn reckless \"NexT1DE周年EP主打曲Reckless \"快听音乐计划 \"唐奥玛 \"next1de This work has been played 7.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:01:09"
+      "share_text": "https://v.kuaishou.com/K1dyi0wF reckless \"NexT1DE周年EP主打曲Reckless \"快听音乐计划 \"唐奥玛 \"next1de This work has been played 7.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:20:51"
     },
     {
       "no": 38,
       "posted_at": "2026-04-08 17:31",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/Jrvzxx3w",
+      "link": "https://v.kuaishou.com/nZxU2ymx",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 13000,
@@ -785,17 +819,19 @@
         "likes": 2100,
         "comments": 27,
         "collects": 28,
-        "shares": 126
+        "shares": 130
       },
       "caption": "#NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/Jrvzxx3w \"NexT1DE星动陪伴企划 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:01:18"
+      "share_text": "https://v.kuaishou.com/nZxU2ymx \"NexT1DE星动陪伴企划 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:21:01"
     },
     {
       "no": 39,
       "posted_at": "2026-03-31 17:27",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nPlrc1Ht",
+      "link": "https://v.kuaishou.com/nKi5QzZX",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 21000,
@@ -804,17 +840,19 @@
         "likes": 1300,
         "comments": 34,
         "collects": 67,
-        "shares": 136
+        "shares": 139
       },
       "caption": "#NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nPlrc1Ht \"NexT1DE星动陪伴企划 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:01:26"
+      "share_text": "https://v.kuaishou.com/nKi5QzZX \"NexT1DE星动陪伴企划 This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:21:10"
     },
     {
       "no": 40,
       "posted_at": "2026-03-29 17:28",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JD9QA7ez",
+      "link": "https://v.kuaishou.com/71lSWpo8",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 84000,
@@ -823,17 +861,19 @@
         "likes": 2200,
         "comments": 44,
         "collects": 65,
-        "shares": 144
+        "shares": 147
       },
       "caption": "#NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/JD9QA7ez \"NexT1DE星动陪伴企划 This work has been played 8.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:01:36"
+      "share_text": "https://v.kuaishou.com/71lSWpo8 \"NexT1DE星动陪伴企划 This work has been played 8.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:21:20"
     },
     {
       "no": 41,
       "posted_at": "2026-03-23 16:29",
       "title": "跳成湿发",
-      "link": "https://v.kuaishou.com/JZR3kcRY",
+      "link": "https://v.kuaishou.com/JVZvkwvP",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 70000,
@@ -842,18 +882,19 @@
         "likes": 1900,
         "comments": 30,
         "collects": 36,
-        "shares": 116
+        "shares": 119
       },
       "caption": "#NexT1DE星动陪伴企划 跳成湿发",
-      "share_text": "https://v.kuaishou.com/JZR3kcRY 跳成湿发 This work has been played 7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/JVZvkwvP 跳成湿发 This work has been played 7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:06:17"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:21:38"
     },
     {
       "no": 42,
       "posted_at": "2026-03-15 15:33",
       "title": "明亮版 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/J4YzPq0H",
+      "link": "https://v.kuaishou.com/JgtdnVpN",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 61000,
@@ -862,17 +903,19 @@
         "likes": 1400,
         "comments": 121,
         "collects": 57,
-        "shares": 194
+        "shares": 201
       },
       "caption": "明亮版 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/J4YzPq0H 明亮版 \"NexT1DE星动陪伴企划 This work has been played 6.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:02:19"
+      "share_text": "https://v.kuaishou.com/JgtdnVpN 明亮版 \"NexT1DE星动陪伴企划 This work has been played 6.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:21:47"
     },
     {
       "no": 43,
       "posted_at": "2026-03-11 13:04",
       "title": "酷帽子",
-      "link": "https://v.kuaishou.com/KjA89H2V",
+      "link": "https://v.kuaishou.com/JrZu9Hix",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 31000,
@@ -881,18 +924,19 @@
         "likes": 2000,
         "comments": 30,
         "collects": 50,
-        "shares": 120
+        "shares": 123
       },
       "caption": "#NexT1DE星动陪伴企划 酷帽子",
-      "share_text": "https://v.kuaishou.com/KjA89H2V 酷帽子 This work has been played 3.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/JrZu9Hix 酷帽子 This work has been played 3.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:06:26"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:21:56"
     },
     {
       "no": 44,
       "posted_at": "2026-03-04 16:24",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JyznQTSL",
+      "link": "https://v.kuaishou.com/KWozcM4P",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 35000,
@@ -901,36 +945,40 @@
         "likes": 2100,
         "comments": 38,
         "collects": 53,
-        "shares": 139
+        "shares": 142
       },
       "caption": "#NexT1DE星动陪伴企划 🏀",
-      "share_text": "https://v.kuaishou.com/JyznQTSL \"NexT1DE星动陪伴企划 This work has been played 3.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:02:53"
+      "share_text": "https://v.kuaishou.com/KWozcM4P \"NexT1DE星动陪伴企划 This work has been played 3.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:22:04"
     },
     {
       "no": 45,
       "posted_at": "2026-03-04 16:22",
       "title": "#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KyPSIuxy",
+      "link": "https://v.kuaishou.com/nu2EUiMP",
       "author": "NexT1DE-唐奥玛",
       "stats": {
-        "views": 196000,
-        "views_raw": "19.6Ten thousand",
+        "views": 197000,
+        "views_raw": "19.7Ten thousand",
         "views_status": "ok",
         "likes": 3100,
         "comments": 121,
         "collects": 258,
-        "shares": 337
+        "shares": 340
       },
       "caption": "#NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KyPSIuxy \"NexT1DE星动陪伴企划 This work has been played 19.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:03:02"
+      "share_text": "https://v.kuaishou.com/nu2EUiMP \"NexT1DE星动陪伴企划 This work has been played 19.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:22:13"
     },
     {
       "no": 46,
       "posted_at": "2026-02-25 18:12",
       "title": "白菜对我笑",
-      "link": "https://v.kuaishou.com/nHz2UoJ9",
+      "link": "https://v.kuaishou.com/n1aSisIN",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 397000,
@@ -939,18 +987,19 @@
         "likes": 3500,
         "comments": 149,
         "collects": 209,
-        "shares": 588
+        "shares": 591
       },
       "caption": "#NexT1DE星动陪伴企划 白菜对我笑搜",
-      "share_text": "https://v.kuaishou.com/nHz2UoJ9 白菜对我笑 This work has been played 39.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/n1aSisIN 白菜对我笑 This work has been played 39.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:06:35"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:22:22"
     },
     {
       "no": 47,
       "posted_at": "2026-02-14 23:14",
       "title": "#小鹿乱撞 #唐奥玛 #next1de #NexT1DE星动陪伴",
-      "link": "https://v.kuaishou.com/JDST72zY",
+      "link": "https://v.kuaishou.com/JFPbvtlR",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 121000,
@@ -959,17 +1008,19 @@
         "likes": 3900,
         "comments": 115,
         "collects": 166,
-        "shares": 379
+        "shares": 382
       },
       "caption": "#小鹿乱撞 #唐奥玛 #next1de #NexT1DE星动陪伴",
-      "share_text": "https://v.kuaishou.com/JDST72zY \"小鹿乱撞 \"唐奥玛 \"next1de \"NexT1DE星动陪伴 This work has been played 12.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:03:37"
+      "share_text": "https://v.kuaishou.com/JFPbvtlR \"小鹿乱撞 \"唐奥玛 \"next1de \"NexT1DE星动陪伴 This work has been played 12.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:22:32"
     },
     {
       "no": 48,
       "posted_at": "2026-02-10 10:30",
       "title": "2026，保持热爱，奔赴山海 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/72lh9mYJ",
+      "link": "https://v.kuaishou.com/71I219Rt",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 2312000,
@@ -978,17 +1029,19 @@
         "likes": 10600,
         "comments": 599,
         "collects": 1100,
-        "shares": 913
+        "shares": 916
       },
       "caption": "2026，保持热爱，奔赴山海🎆#明星陪你过大年 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/72lh9mYJ 2026，保持热爱，奔赴山海 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 231.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:03:46"
+      "share_text": "https://v.kuaishou.com/71I219Rt 2026，保持热爱，奔赴山海 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 231.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:22:41"
     },
     {
       "no": 49,
       "posted_at": "2026-02-07 16:51",
       "title": "已经被洗脑了 #套马进行曲 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/K9f3qmjR",
+      "link": "https://v.kuaishou.com/KA90N8Lt",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 2183000,
@@ -997,17 +1050,19 @@
         "likes": 5800,
         "comments": 261,
         "collects": 764,
-        "shares": 780
+        "shares": 783
       },
       "caption": "已经被洗脑了🧠#套马进行曲 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/K9f3qmjR 已经被洗脑了 \"套马进行曲 \"NexT1DE星动陪伴企划 This work has been played 218.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:03:56"
+      "share_text": "https://v.kuaishou.com/KA90N8Lt 已经被洗脑了 \"套马进行曲 \"NexT1DE星动陪伴企划 This work has been played 218.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:22:51"
     },
     {
       "no": 50,
       "posted_at": "2026-02-05 11:00",
       "title": "新年就位，势不可挡 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KL8fahq1",
+      "link": "https://v.kuaishou.com/7INE9SYb",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 2438000,
@@ -1016,17 +1071,19 @@
         "likes": 9500,
         "comments": 317,
         "collects": 884,
-        "shares": 696
+        "shares": 699
       },
       "caption": "新年就位，势不可挡🎉 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KL8fahq1 新年就位，势不可挡 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 243.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:04:04"
+      "share_text": "https://v.kuaishou.com/7INE9SYb 新年就位，势不可挡 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 243.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:00"
     },
     {
       "no": 51,
       "posted_at": "2026-01-31 16:51",
       "title": "当你在拍摄的时候碰巧有了一个泡泡糖",
-      "link": "https://v.kuaishou.com/JaLFVXqn",
+      "link": "https://v.kuaishou.com/KmLi2hd1",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 131000,
@@ -1035,17 +1092,19 @@
         "likes": 2400,
         "comments": 92,
         "collects": 80,
-        "shares": 268
+        "shares": 271
       },
       "caption": "当你在拍摄的时候碰巧有了一个泡泡糖",
-      "share_text": "https://v.kuaishou.com/JaLFVXqn 当你在拍摄的时候碰巧有了一个泡泡糖 This work has been played 13.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:04:13"
+      "share_text": "https://v.kuaishou.com/KmLi2hd1 当你在拍摄的时候碰巧有了一个泡泡糖 This work has been played 13.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:10"
     },
     {
       "no": 52,
       "posted_at": "2026-01-22 11:52",
       "title": "库存一波",
-      "link": "https://v.kuaishou.com/K6UwvjSR",
+      "link": "https://v.kuaishou.com/KKuqrL2J",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 88000,
@@ -1054,18 +1113,19 @@
         "likes": 2000,
         "comments": 131,
         "collects": 117,
-        "shares": 248
+        "shares": 251
       },
       "caption": "#新年星好运 #NexT1DE星动陪伴企划 #NexT1DE唐奥玛 库存一波",
-      "share_text": "https://v.kuaishou.com/K6UwvjSR 库存一波 This work has been played 8.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/KKuqrL2J 库存一波 This work has been played 8.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:06:45"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:19"
     },
     {
       "no": 53,
       "posted_at": "2026-01-13 13:35",
       "title": "加速版",
-      "link": "https://v.kuaishou.com/JXItQLSI",
+      "link": "https://v.kuaishou.com/JDdi1E2Z",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 33000,
@@ -1074,18 +1134,19 @@
         "likes": 1900,
         "comments": 76,
         "collects": 76,
-        "shares": 171
+        "shares": 174
       },
       "caption": "#新年星好运 #NexT1DE星动陪伴企划 加速版",
-      "share_text": "https://v.kuaishou.com/JXItQLSI 加速版 This work has been played 3.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/JDdi1E2Z 加速版 This work has been played 3.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:06:54"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:28"
     },
     {
       "no": 54,
       "posted_at": "2026-01-09 21:09",
       "title": "太阳下山了！",
-      "link": "https://v.kuaishou.com/Kjs7vzvV",
+      "link": "https://v.kuaishou.com/JfR5Rf2Z",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 246000,
@@ -1094,18 +1155,19 @@
         "likes": 2900,
         "comments": 160,
         "collects": 170,
-        "shares": 279
+        "shares": 282
       },
       "caption": "#新年星好运 #NexT1DE星动陪伴企划 太阳下山了！",
-      "share_text": "https://v.kuaishou.com/Kjs7vzvV 太阳下山了！ This work has been played 24.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/JfR5Rf2Z 太阳下山了！ This work has been played 24.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 0,
-      "scraped_at": "2026-12-16T12:07:03"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:37"
     },
     {
       "no": 55,
       "posted_at": "2026-01-02 17:05",
       "title": "敢不敢来和我battle一下？#快手跨年蹦迪大会 #不一般年度热力派对 #格莱美慢镜头 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JhgXJ0ZT",
+      "link": "https://v.kuaishou.com/JuENSSL5",
       "author": "NexT1DE-唐…﻿",
       "stats": {
         "views": 184000,
@@ -1114,17 +1176,19 @@
         "likes": 2600,
         "comments": 174,
         "collects": 173,
-        "shares": 289
+        "shares": 292
       },
       "caption": "敢不敢来和我battle一下？🥊 #快手跨年蹦迪大会 #不一般年度热力​",
-      "share_text": "https://v.kuaishou.com/JhgXJ0ZT 敢不敢来和我battle一下？\"快手跨年蹦迪大会 \"不一般年度热力派对 \"格莱美慢镜头 \"NexT1DE星动陪伴企划 This work has been played 18.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:05:39"
+      "share_text": "https://v.kuaishou.com/JuENSSL5 敢不敢来和我battle一下？\"快手跨年蹦迪大会 \"不一般年度热力派对 \"格莱美慢镜头 \"NexT1DE星动陪伴企划 This work has been played 18.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:45"
     },
     {
       "no": 56,
       "posted_at": "2025-12-31 20:22",
       "title": "感谢过去一年的陪伴！2026要一起笑得更灿烂哦！#NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
-      "link": "https://v.kuaishou.com/7Ib4HR1A",
+      "link": "https://v.kuaishou.com/Jnz6WRd2",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 223000,
@@ -1133,17 +1197,19 @@
         "likes": 1900,
         "comments": 170,
         "collects": 175,
-        "shares": 277
+        "shares": 280
       },
       "caption": "感谢过去一年的陪伴！2026要一起笑得更灿烂哦！ #NexT1DE星动陪​",
-      "share_text": "https://v.kuaishou.com/7Ib4HR1A 感谢过去一年的陪伴！2026要一起笑得更灿烂哦！\"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 22.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:05:49"
+      "share_text": "https://v.kuaishou.com/Jnz6WRd2 感谢过去一年的陪伴！2026要一起笑得更灿烂哦！\"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 22.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:23:55"
     },
     {
       "no": 57,
       "posted_at": "2025-12-27 12:58",
       "title": "跨年就要蹦蹦蹦 #蹦蹦摇 12月31日晚9点 我在#快手蹦迪大会 期待和大家见面！#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JwqvpYXw",
+      "link": "https://v.kuaishou.com/JhJlXJWP",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 644000,
@@ -1152,17 +1218,19 @@
         "likes": 9800,
         "comments": 285,
         "collects": 696,
-        "shares": 950
+        "shares": 955
       },
       "caption": "跨年就要蹦蹦蹦😎#蹦蹦摇 12月31日晚9点 我在#快手蹦迪大会 期待和",
-      "share_text": "https://v.kuaishou.com/JwqvpYXw 跨年就要蹦蹦蹦 \"蹦蹦摇 12月31日晚9点 我在\"快手蹦迪大会 期待和大家见面！\"NexT1DE星动陪伴企划 This work has been played 64.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:05:57"
+      "share_text": "https://v.kuaishou.com/JhJlXJWP 跨年就要蹦蹦蹦 \"蹦蹦摇 12月31日晚9点 我在\"快手蹦迪大会 期待和大家见面！\"NexT1DE星动陪伴企划 This work has been played 64.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:24:04"
     },
     {
       "no": 58,
       "posted_at": "2025-12-25 20:46",
       "title": "圣诞节快乐！#冬日摇 #NexT1DE星动陪伴企划 #手势舞",
-      "link": "https://v.kuaishou.com/nKcFy1d3",
+      "link": "https://v.kuaishou.com/nv28dV5T",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 216000,
@@ -1171,17 +1239,19 @@
         "likes": 5200,
         "comments": 87,
         "collects": 250,
-        "shares": 246
+        "shares": 249
       },
       "caption": "圣诞节快乐！#冬日摇 #NexT1DE星动陪伴企划 #手势舞",
-      "share_text": "https://v.kuaishou.com/nKcFy1d3 圣诞节快乐！\"冬日摇 \"NexT1DE星动陪伴企划 \"手势舞 This work has been played 21.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:06:07"
+      "share_text": "https://v.kuaishou.com/nv28dV5T 圣诞节快乐！\"冬日摇 \"NexT1DE星动陪伴企划 \"手势舞 This work has been played 21.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:24:13"
     },
     {
       "no": 59,
       "posted_at": "2025-12-24 11:00",
       "title": "冬日特别节奏已开启 ohna们的冬日记忆记得发给我哦 #冬日摇 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KiIafm9w",
+      "link": "https://v.kuaishou.com/JPTWcx1T",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 1064000,
@@ -1193,14 +1263,16 @@
         "shares": 1200
       },
       "caption": "冬日特别节奏已开启🥳ohna们的冬日记忆记得发给我哦～ #冬日摇​",
-      "share_text": "https://v.kuaishou.com/KiIafm9w 冬日特别节奏已开启 ohna们的冬日记忆记得发给我哦 \"冬日摇 \"NexT1DE星动陪伴企划 This work has been played 106.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:06:16"
+      "share_text": "https://v.kuaishou.com/JPTWcx1T 冬日特别节奏已开启 ohna们的冬日记忆记得发给我哦 \"冬日摇 \"NexT1DE星动陪伴企划 This work has been played 106.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:24:23"
     },
     {
       "no": 60,
       "posted_at": "2025-12-19 21:11",
       "title": "耶 #INeedAGirl #NexT1DE #唐奥玛 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nrA0fSZ2",
+      "link": "https://v.kuaishou.com/nn5Dvf5t",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 555000,
@@ -1212,14 +1284,16 @@
         "shares": 1200
       },
       "caption": "耶～#INeedAGirl #NexT1DE #唐奥玛 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nrA0fSZ2 耶 \"INeedAGirl \"NexT1DE \"唐奥玛 \"NexT1DE星动陪伴企划 This work has been played 55.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:06:25"
+      "share_text": "https://v.kuaishou.com/nn5Dvf5t 耶 \"INeedAGirl \"NexT1DE \"唐奥玛 \"NexT1DE星动陪伴企划 This work has been played 55.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:24:33"
     },
     {
       "no": 61,
       "posted_at": "2025-12-18 11:00",
       "title": "叮 你的第一份冬日礼物已送达 我来快手啦，准备好接收我的更多小惊喜了吗 #NexT1DE全员入驻快手 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/JHwWwwQV",
+      "link": "https://v.kuaishou.com/J05ZpmSP",
       "author": "NexT1DE-唐奥玛",
       "stats": {
         "views": 4389000,
@@ -1231,9 +1305,10 @@
         "shares": 2600
       },
       "caption": "叮🔔你的第一份冬日礼物已送达🤲🏻我来快手啦，准备好接收我的更多",
-      "share_text": "https://v.kuaishou.com/JHwWwwQV 叮 你的第一份冬日礼物已送达 我来快手啦，准备好接收我的更多小惊喜了吗 \"NexT1DE全员入驻快手 \"NexT1DE星动陪伴企划 This work has been played 438.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_text": "https://v.kuaishou.com/J05ZpmSP 叮 你的第一份冬日礼物已送达 我来快手啦，准备好接收我的更多小惊喜了吗 \"NexT1DE全员入驻快手 \"NexT1DE星动陪伴企划 This work has been played 438.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
       "share_match": 1,
-      "scraped_at": "2026-12-16T12:07:12"
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:24:54"
     }
   ]
 }

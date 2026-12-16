@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-16T11:46:51",
-  "batch_id": "20261216-0933",
+  "updated_at": "2026-12-16T19:41:35",
+  "batch_id": "20261216-1832",
   "account_id": "zihao",
   "label": "Zihao 🦄",
   "account": {
     "account": "NexT1DE-姚梓豪",
-    "followers": 12300,
-    "followers_raw": "12.3k",
+    "followers": 12400,
+    "followers_raw": "12.4k",
     "following": 20,
-    "total_likes": 128600,
+    "total_likes": 129000,
     "posts": 54,
-    "scraped_at": "2026-12-16T11:45:19"
+    "scraped_at": "2026-12-16T19:33:09"
   },
   "scrape": {
-    "started_at": "2026-12-16T11:14:41",
-    "finished_at": "2026-12-16T11:46:51",
+    "started_at": "2026-12-16T19:33:09",
+    "finished_at": "2026-12-16T19:41:35",
     "range": {
       "from": 1,
       "to": 54,
@@ -24,138 +24,142 @@
     "with_views": true,
     "device": "android-app",
     "status": "done",
-    "saved": 51,
-    "repairs": [
-      {
-        "at": "2026-12-16T11:45:19",
-        "clips": [
-          52,
-          53,
-          54
-        ]
-      }
-    ]
+    "saved": 52,
+    "found": 52,
+    "end_reached": true
   },
   "posts": [
     {
       "no": 1,
       "posted_at": "2026-12-15 18:42",
       "title": "多喝温水噢！#姚梓豪驾到 #小团大战 #冬日星愿季",
-      "link": "https://v.kuaishou.com/nqRnX45F",
+      "link": "https://v.kuaishou.com/nP7zIA31",
       "author": "NexT1DE-姚梓豪",
       "stats": {
-        "views": 9385,
-        "views_raw": "9385",
+        "views": 9677,
+        "views_raw": "9677",
         "views_status": "ok",
-        "likes": 852,
-        "comments": 57,
-        "collects": 41,
-        "shares": 174
+        "likes": 886,
+        "comments": 67,
+        "collects": 54,
+        "shares": 1000
       },
       "caption": "多喝温水噢！ #姚梓豪驾到 #小团大战 #冬日星愿季",
-      "share_text": "https://v.kuaishou.com/nqRnX45F 多喝温水噢！\"姚梓豪驾到 \"小团大战 \"冬日星愿季 This work has been played 9385 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:14:50"
+      "share_text": "https://v.kuaishou.com/nP7zIA31 多喝温水噢！\"姚梓豪驾到 \"小团大战 \"冬日星愿季 This work has been played 9677 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:33:17"
     },
     {
       "no": 2,
       "posted_at": "2026-12-15 11:05",
       "title": "不等世界给予掌声，我自有沸腾的理由。#小团大战",
-      "link": "https://v.kuaishou.com/KTM6RgDZ",
+      "link": "https://v.kuaishou.com/nQ8I3lT1",
       "author": "NexT1DE-姚…﻿",
       "stats": {
-        "views": 22000,
-        "views_raw": "2.2Ten thousand",
+        "views": 23000,
+        "views_raw": "2.3Ten thousand",
         "views_status": "ok",
         "likes": 1600,
-        "comments": 70,
-        "collects": 69,
-        "shares": 213
+        "comments": 87,
+        "collects": 78,
+        "shares": 1600
       },
       "caption": "不等世界给予掌声，我自有沸腾的理由。#小团大战",
-      "share_text": "https://v.kuaishou.com/KTM6RgDZ 不等世界给予掌声，我自有沸腾的理由。\"小团大战 This work has been played 2.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:03"
+      "share_text": "https://v.kuaishou.com/nQ8I3lT1 不等世界给予掌声，我自有沸腾的理由。\"小团大战 This work has been played 2.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:33:26"
     },
     {
       "no": 3,
       "posted_at": "2026-12-14 17:19",
       "title": "一起打篮球嘛！#姚梓豪驾到 #小团大战 #冬日星愿季",
-      "link": "https://v.kuaishou.com/nXhDbq9J",
+      "link": "https://v.kuaishou.com/JTzIhvpw",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 18000,
         "views_raw": "1.8Ten thousand",
         "views_status": "ok",
         "likes": 1600,
-        "comments": 142,
+        "comments": 155,
         "collects": 88,
-        "shares": 376
+        "shares": 1000
       },
       "caption": "一起打篮球嘛！ #姚梓豪驾到 #小团大战 #冬日星愿季",
-      "share_text": "https://v.kuaishou.com/nXhDbq9J 一起打篮球嘛！\"姚梓豪驾到 \"小团大战 \"冬日星愿季 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:12"
+      "share_text": "https://v.kuaishou.com/JTzIhvpw 一起打篮球嘛！\"姚梓豪驾到 \"小团大战 \"冬日星愿季 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:33:36"
     },
     {
       "no": 4,
       "posted_at": "2026-12-12 17:00",
       "title": "满分不代表通关，新手村也困不住我！#小团大战",
-      "link": "https://v.kuaishou.com/nsenAZDn",
+      "link": "https://v.kuaishou.com/KHe27WIA",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 24000,
         "views_raw": "2.4Ten thousand",
         "views_status": "ok",
-        "likes": 547,
+        "likes": 555,
         "comments": 28,
-        "collects": 35,
-        "shares": 69
+        "collects": 39,
+        "shares": 138
       },
       "caption": "满分不代表通关，新手村也困不住我！#小团大战",
-      "share_text": "https://v.kuaishou.com/nsenAZDn 满分不代表通关，新手村也困不住我！\"小团大战 This work has been played 2.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:21"
+      "share_text": "https://v.kuaishou.com/KHe27WIA 满分不代表通关，新手村也困不住我！\"小团大战 This work has been played 2.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:33:45"
     },
     {
       "no": 5,
       "posted_at": "2026-12-11 17:10",
       "title": "还有目标、还有野心、我也不知道我该如何定义“我”但是接下来我们一起加油，一起努力，一起向前奔跑吧！#小团大战",
-      "link": "https://v.kuaishou.com/JKaFwNdL",
+      "link": "https://v.kuaishou.com/K9wtNXoz",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 57000,
         "views_raw": "5.7Ten thousand",
         "views_status": "ok",
-        "likes": 443,
-        "comments": 23,
-        "collects": 54,
-        "shares": 69
+        "likes": 447,
+        "comments": 22,
+        "collects": 57,
+        "shares": 78
       },
       "caption": "还有目标、还有野心、我也不知道我该如何定义“我”。但是接下来我们",
-      "share_text": "https://v.kuaishou.com/JKaFwNdL 还有目标、还有野心、我也不知道我该如何定义“我”但是接下来我们一起加油，一起努力，一起向前奔跑吧！\"小团大战 This work has been played 5.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:30"
+      "share_text": "https://v.kuaishou.com/K9wtNXoz 还有目标、还有野心、我也不知道我该如何定义“我”但是接下来我们一起加油，一起努力，一起向前奔跑吧！\"小团大战 This work has been played 5.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:33:55"
     },
     {
       "no": 6,
       "posted_at": "2026-12-11 11:00",
       "title": "烦恼放一边，舞台先认真准备。记住我了吗？没记住的话，后面还有机会！#小团大战",
-      "link": "https://v.kuaishou.com/Ky4oTMmR",
+      "link": "https://v.kuaishou.com/Jxu15648",
       "author": "NexT1DE-姚梓豪",
       "stats": {
-        "views": 4055,
-        "views_raw": "4055",
+        "views": 4100,
+        "views_raw": "4100",
         "views_status": "ok",
-        "likes": 96,
+        "likes": 103,
         "comments": 22,
-        "collects": 20,
-        "shares": 27
+        "collects": 22,
+        "shares": 31
       },
       "caption": "烦恼放一边，舞台先认真准备。记住我了吗？没记住的话，后面还有",
-      "share_text": "https://v.kuaishou.com/Ky4oTMmR 烦恼放一边，舞台先认真准备。记住我了吗？没记住的话，后面还有机会！\"小团大战 This work has been played 4055 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:41"
+      "share_text": "https://v.kuaishou.com/Jxu15648 烦恼放一边，舞台先认真准备。记住我了吗？没记住的话，后面还有机会！\"小团大战 This work has been played 4100 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:03"
     },
     {
       "no": 7,
       "posted_at": "2026-12-03 19:29",
       "title": "生活想将我嚼烂 还好我顽强的像金针菇 #姚梓豪驾到 #拖下巴手势舞 #冬日心愿季",
-      "link": "https://v.kuaishou.com/KljpTR7L",
+      "link": "https://v.kuaishou.com/JiJ10WoI",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 11000,
@@ -164,17 +168,19 @@
         "likes": 1300,
         "comments": 22,
         "collects": 41,
-        "shares": 64
+        "shares": 110
       },
       "caption": "生活想将我嚼烂 还好我顽强的像金针菇 #姚梓豪驾到 #拖下巴手势舞 #​",
-      "share_text": "https://v.kuaishou.com/KljpTR7L 生活想将我嚼烂 还好我顽强的像金针菇 \"姚梓豪驾到 \"拖下巴手势舞 \"冬日心愿季 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:50"
+      "share_text": "https://v.kuaishou.com/JiJ10WoI 生活想将我嚼烂 还好我顽强的像金针菇 \"姚梓豪驾到 \"拖下巴手势舞 \"冬日心愿季 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:12"
     },
     {
       "no": 8,
       "posted_at": "2026-12-01 18:28",
       "title": "别急 后面有反转 第一次尝试转场视频 还可以吧 #姚梓豪驾到 #冬日心愿季",
-      "link": "https://v.kuaishou.com/Kqb0nnmI",
+      "link": "https://v.kuaishou.com/7aD1KHjx",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 11000,
@@ -182,170 +188,188 @@
         "views_status": "ok",
         "likes": 1400,
         "comments": 25,
-        "collects": 31,
-        "shares": 48
+        "collects": 33,
+        "shares": 64
       },
       "caption": "别急 后面有反转 第一次尝试转场视频 还可以吧 #姚梓豪驾到 #冬日心愿季",
-      "share_text": "https://v.kuaishou.com/Kqb0nnmI 别急 后面有反转 第一次尝试转场视频 还可以吧 \"姚梓豪驾到 \"冬日心愿季 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:15:59"
+      "share_text": "https://v.kuaishou.com/7aD1KHjx 别急 后面有反转 第一次尝试转场视频 还可以吧 \"姚梓豪驾到 \"冬日心愿季 This work has been played 1.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:21"
     },
     {
       "no": 9,
       "posted_at": "2026-11-30 18:32",
       "title": "好洗脑 #姚梓豪驾到 #MeQuedo #冬日心愿季 #手势舞",
-      "link": "https://v.kuaishou.com/K84kSaER",
+      "link": "https://v.kuaishou.com/nmsT3mZT",
       "author": "NexT1DE-姚梓豪",
       "stats": {
-        "views": 12000,
-        "views_raw": "1.2Ten thousand",
+        "views": 13000,
+        "views_raw": "1.3Ten thousand",
         "views_status": "ok",
-        "likes": 1000,
+        "likes": 1100,
         "comments": 16,
-        "collects": 32,
-        "shares": 62
+        "collects": 35,
+        "shares": 77
       },
       "caption": "好洗脑 #姚梓豪驾到 #MeQuedo #冬日心愿季 #手势舞",
-      "share_text": "https://v.kuaishou.com/K84kSaER 好洗脑 \"姚梓豪驾到 \"MeQuedo \"冬日心愿季 \"手势舞 This work has been played 1.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:16:08"
+      "share_text": "https://v.kuaishou.com/nmsT3mZT 好洗脑 \"姚梓豪驾到 \"MeQuedo \"冬日心愿季 \"手势舞 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:30"
     },
     {
       "no": 10,
       "posted_at": "2026-11-29 20:16",
       "title": "抱一抱 #姚梓豪驾到 #要抱抱手势舞 #冬日心愿季",
-      "link": "https://v.kuaishou.com/K9wEjVs2",
+      "link": "https://v.kuaishou.com/JR2qwiZp",
       "author": "NexT1DE-姚梓豪",
       "stats": {
-        "views": 8045,
-        "views_raw": "8045",
+        "views": 8083,
+        "views_raw": "8083",
         "views_status": "ok",
         "likes": 1600,
-        "comments": 20,
-        "collects": 15,
-        "shares": 46
+        "comments": 19,
+        "collects": 16,
+        "shares": 73
       },
       "caption": "抱一抱 #姚梓豪驾到 #要抱抱手势舞 #冬日心愿季",
-      "share_text": "https://v.kuaishou.com/K9wEjVs2 抱一抱 \"姚梓豪驾到 \"要抱抱手势舞 \"冬日心愿季 This work has been played 8045 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:16:17"
+      "share_text": "https://v.kuaishou.com/JR2qwiZp 抱一抱 \"姚梓豪驾到 \"要抱抱手势舞 \"冬日心愿季 This work has been played 8083 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:39"
     },
     {
       "no": 11,
       "posted_at": "2026-11-18 19:36",
       "title": "泪水打湿双汇肠 发誓要做王中王#姚梓豪驾到 #冬日星愿季 #手势舞 #KissMySoul",
-      "link": "https://v.kuaishou.com/KkJa87e8",
+      "link": "https://v.kuaishou.com/nLjlNLpN",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 10000,
         "views_raw": "1Ten thousand",
         "views_status": "ok",
         "likes": 1500,
-        "comments": 23,
-        "collects": 28,
-        "shares": 49
+        "comments": 22,
+        "collects": 29,
+        "shares": 66
       },
       "caption": "泪水打湿双汇肠 发誓要做王中王#姚梓豪驾到 #冬日星愿季 #手势舞​",
-      "share_text": "https://v.kuaishou.com/KkJa87e8 泪水打湿双汇肠 发誓要做王中王\"姚梓豪驾到 \"冬日星愿季 \"手势舞 \"KissMySoul This work has been played 1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:16:26"
+      "share_text": "https://v.kuaishou.com/nLjlNLpN 泪水打湿双汇肠 发誓要做王中王\"姚梓豪驾到 \"冬日星愿季 \"手势舞 \"KissMySoul This work has been played 1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:48"
     },
     {
       "no": 12,
       "posted_at": "2026-11-17 21:44",
       "title": "冬天来了 #姚梓豪驾到 #快和我一起拍 #冬日星愿季 #手势舞",
-      "link": "https://v.kuaishou.com/7c61bEFY",
+      "link": "https://v.kuaishou.com/JDoFrk3a",
       "author": "NexT1DE-姚梓豪",
       "stats": {
-        "views": 6994,
-        "views_raw": "6994",
+        "views": 8909,
+        "views_raw": "8909",
         "views_status": "ok",
-        "likes": 902,
-        "comments": 20,
-        "collects": 21,
-        "shares": 34
+        "likes": 1100,
+        "comments": 21,
+        "collects": 24,
+        "shares": 41
       },
       "caption": "冬天来了～ #姚梓豪驾到 #快和我一起拍 #冬日星愿季 #手势舞",
-      "share_text": "https://v.kuaishou.com/7c61bEFY 冬天来了 \"姚梓豪驾到 \"快和我一起拍 \"冬日星愿季 \"手势舞 This work has been played 6994 times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:16:35"
+      "share_text": "https://v.kuaishou.com/JDoFrk3a 冬天来了 \"姚梓豪驾到 \"快和我一起拍 \"冬日星愿季 \"手势舞 This work has been played 8909 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:34:57"
     },
     {
       "no": 13,
       "posted_at": "2026-11-08 17:44",
       "title": "#姚梓豪驾到 #心如止水手势舞 #秋日随星记",
-      "link": "https://v.kuaishou.com/KwTArwuH",
+      "link": "https://v.kuaishou.com/JqFSHgrL",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 13000,
         "views_raw": "1.3Ten thousand",
         "views_status": "ok",
-        "likes": 149,
-        "comments": 17,
-        "collects": 12,
-        "shares": 30
+        "likes": 152,
+        "comments": 16,
+        "collects": 13,
+        "shares": 34
       },
       "caption": "#姚梓豪驾到 #心如止水手势舞 #秋日随星记",
-      "share_text": "https://v.kuaishou.com/KwTArwuH \"姚梓豪驾到 \"心如止水手势舞 \"秋日随星记 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:16:44"
+      "share_text": "https://v.kuaishou.com/JqFSHgrL \"姚梓豪驾到 \"心如止水手势舞 \"秋日随星记 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:35:07"
     },
     {
       "no": 14,
       "posted_at": "2026-10-22 11:01",
       "title": "猜猜我是什么身份？记得来我直播间揭晓谜底！#天黑请闭眼 #狼人杀转场 #星朋友狼人杀局独家直播",
-      "link": "https://v.kuaishou.com/nvjLiG71",
+      "link": "https://v.kuaishou.com/Jk4iM65J",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 12000,
         "views_raw": "1.2Ten thousand",
         "views_status": "ok",
-        "likes": 165,
+        "likes": 167,
         "comments": 11,
         "collects": 7,
-        "shares": 23
+        "shares": 26
       },
       "caption": "猜猜我是什么身份？记得来我直播间揭晓谜底！ #天黑请闭眼 #狼人​",
-      "share_text": "https://v.kuaishou.com/nvjLiG71 猜猜我是什么身份？记得来我直播间揭晓谜底！\"天黑请闭眼 \"狼人杀转场 \"星朋友狼人杀局独家直播 This work has been played 1.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:16:53"
+      "share_text": "https://v.kuaishou.com/Jk4iM65J 猜猜我是什么身份？记得来我直播间揭晓谜底！\"天黑请闭眼 \"狼人杀转场 \"星朋友狼人杀局独家直播 This work has been played 1.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:35:16"
     },
     {
       "no": 15,
       "posted_at": "2026-08-31 19:24",
       "title": "你当我是空气啊！#明星陪你过暑期 #姚梓豪驾到 #快手光合大会 #呀吖摇",
-      "link": "https://v.kuaishou.com/JPUbInAN",
+      "link": "https://v.kuaishou.com/72vtcNfR",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 19000,
         "views_raw": "1.9Ten thousand",
         "views_status": "ok",
-        "likes": 165,
-        "comments": 26,
+        "likes": 167,
+        "comments": 25,
         "collects": 14,
-        "shares": 30
+        "shares": 34
       },
       "caption": "你当我是空气啊！！！ #明星陪你过暑期 #姚梓豪驾到 #快手光合大​",
-      "share_text": "https://v.kuaishou.com/JPUbInAN 你当我是空气啊！\"明星陪你过暑期 \"姚梓豪驾到 \"快手光合大会 \"呀吖摇 This work has been played 1.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:17:01"
+      "share_text": "https://v.kuaishou.com/72vtcNfR 你当我是空气啊！\"明星陪你过暑期 \"姚梓豪驾到 \"快手光合大会 \"呀吖摇 This work has been played 1.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:35:26"
     },
     {
       "no": 16,
       "posted_at": "2026-08-29 12:35",
       "title": "棋盘流转之间#明星陪你过暑期 #下一秒星动 #拼出我的夏日碎片",
-      "link": "https://v.kuaishou.com/JqLwikxT",
+      "link": "https://v.kuaishou.com/KZ4jFy73",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 262000,
         "views_raw": "26.2Ten thousand",
         "views_status": "ok",
-        "likes": 1400,
+        "likes": 1500,
         "comments": 100,
-        "collects": 121,
-        "shares": 177
+        "collects": 122,
+        "shares": 181
       },
       "caption": "棋盘流转之间#明星陪你过暑期 #下一秒星动 #拼出我的夏日碎片",
-      "share_text": "https://v.kuaishou.com/JqLwikxT 棋盘流转之间\"明星陪你过暑期 \"下一秒星动 \"拼出我的夏日碎片 This work has been played 26.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:17:11"
+      "share_text": "https://v.kuaishou.com/KZ4jFy73 棋盘流转之间\"明星陪你过暑期 \"下一秒星动 \"拼出我的夏日碎片 This work has been played 26.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:35:35"
     },
     {
       "no": 17,
       "posted_at": "2026-08-26 20:23",
       "title": "吧啦棒吧啦棒 #姚梓豪驾到 #明星陪你过暑期 #暑期玩法班 #下一秒星动",
-      "link": "https://v.kuaishou.com/K0Mwz6nA",
+      "link": "https://v.kuaishou.com/JGvkNhAJ",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 742000,
@@ -353,18 +377,20 @@
         "views_status": "ok",
         "likes": 2500,
         "comments": 385,
-        "collects": 255,
-        "shares": 576
+        "collects": 256,
+        "shares": 580
       },
       "caption": "吧啦棒吧啦棒 #姚梓豪驾到 #明星陪你过暑期 #暑期玩法班 #下一秒星动",
-      "share_text": "https://v.kuaishou.com/K0Mwz6nA 吧啦棒吧啦棒 \"姚梓豪驾到 \"明星陪你过暑期 \"暑期玩法班 \"下一秒星动 This work has been played 74.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:17:20"
+      "share_text": "https://v.kuaishou.com/JGvkNhAJ 吧啦棒吧啦棒 \"姚梓豪驾到 \"明星陪你过暑期 \"暑期玩法班 \"下一秒星动 This work has been played 74.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:35:44"
     },
     {
       "no": 18,
       "posted_at": "2026-08-19 16:48",
       "title": "哦 哦 哦 一起来跳#夏晚摇 #明星陪你过暑期 #姚梓豪驾到 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/n1hHWtQP",
+      "link": "https://v.kuaishou.com/n99kXKqR",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 1180000,
@@ -373,17 +399,19 @@
         "likes": 2000,
         "comments": 323,
         "collects": 310,
-        "shares": 602
+        "shares": 605
       },
       "caption": "📷 哦～哦～哦～一起来跳#夏晚摇 #明星陪你过暑期 #姚梓豪驾到​",
-      "share_text": "https://v.kuaishou.com/n1hHWtQP 哦 哦 哦 一起来跳\"夏晚摇 \"明星陪你过暑期 \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 118Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:17:30"
+      "share_text": "https://v.kuaishou.com/n99kXKqR 哦 哦 哦 一起来跳\"夏晚摇 \"明星陪你过暑期 \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 118Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:35:54"
     },
     {
       "no": 19,
       "posted_at": "2026-08-09 19:50",
       "title": "还可以 微疼 下次还犯 #姚梓豪驾到 #疼 #NexT1DE星动陪伴企划 #明星陪你过暑期",
-      "link": "https://v.kuaishou.com/J0EaKL8w",
+      "link": "https://v.kuaishou.com/JxUP2ZzT",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 41000,
@@ -392,55 +420,61 @@
         "likes": 1000,
         "comments": 34,
         "collects": 40,
-        "shares": 91
+        "shares": 94
       },
       "caption": "还可以 微疼 下次还犯 #姚梓豪驾到 #疼 #NexT1DE星动陪伴企划 #明星​",
-      "share_text": "https://v.kuaishou.com/J0EaKL8w 还可以 微疼 下次还犯 \"姚梓豪驾到 \"疼 \"NexT1DE星动陪伴企划 \"明星陪你过暑期 This work has been played 4.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:17:39"
+      "share_text": "https://v.kuaishou.com/JxUP2ZzT 还可以 微疼 下次还犯 \"姚梓豪驾到 \"疼 \"NexT1DE星动陪伴企划 \"明星陪你过暑期 This work has been played 4.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:36:03"
     },
     {
       "no": 20,
       "posted_at": "2026-08-03 18:41",
       "title": "你是我永远唱不上去的高音 #明星陪你过暑假 #周旋翻唱 #艾热王以太 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/Jv7iZ4P5",
+      "link": "https://v.kuaishou.com/nr1MVUNJ",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 32000,
         "views_raw": "3.2Ten thousand",
         "views_status": "ok",
-        "likes": 662,
+        "likes": 664,
         "comments": 36,
-        "collects": 20,
-        "shares": 48
+        "collects": 21,
+        "shares": 54
       },
       "caption": "你是我永远唱不上去的高音 #明星陪你过暑假 #周旋翻唱 #艾热王以​",
-      "share_text": "https://v.kuaishou.com/Jv7iZ4P5 你是我永远唱不上去的高音 \"明星陪你过暑假 \"周旋翻唱 \"艾热王以太 \"NexT1DE星动陪伴企划 This work has been played 3.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:17:47"
+      "share_text": "https://v.kuaishou.com/nr1MVUNJ 你是我永远唱不上去的高音 \"明星陪你过暑假 \"周旋翻唱 \"艾热王以太 \"NexT1DE星动陪伴企划 This work has been played 3.2Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:36:11"
     },
     {
       "no": 21,
       "posted_at": "2026-08-01 13:51",
       "title": "天黑请闭眼！狼人杀直播高能上线 全员演技上线！悍跳、倒钩、疯狂甩锅轮番上演！好人与狼人极限拉扯，每一轮都有新反转 明晚八点来直播间，和我们一起在线抓狼！#明星陪你过暑期 #星朋友狼人杀局独家直播 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/JaFGohnT",
+      "link": "https://v.kuaishou.com/ndYh62VN",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 120000,
         "views_raw": "12Ten thousand",
         "views_status": "ok",
-        "likes": 593,
+        "likes": 595,
         "comments": 39,
         "collects": 82,
-        "shares": 77
+        "shares": 80
       },
       "caption": "🌙天黑请闭眼！狼人杀直播高能上线🐺 全员演技上线！悍跳、倒钩",
-      "share_text": "https://v.kuaishou.com/JaFGohnT 天黑请闭眼！狼人杀直播高能上线 全员演技上线！悍跳、倒钩、疯狂甩锅轮番上演！好人与狼人极限拉扯，每一轮都有新反转 明晚八点来直播间，和我们一起在线抓狼！\"明星陪你过暑期 \"星朋友狼人杀局独家直播 \"姚梓豪驾到 This work has been played 12Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:18:07"
+      "share_text": "https://v.kuaishou.com/ndYh62VN 天黑请闭眼！狼人杀直播高能上线 全员演技上线！悍跳、倒钩、疯狂甩锅轮番上演！好人与狼人极限拉扯，每一轮都有新反转 明晚八点来直播间，和我们一起在线抓狼！\"明星陪你过暑期 \"星朋友狼人杀局独家直播 \"姚梓豪驾到 This work has been played 12Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:36:31"
     },
     {
       "no": 22,
       "posted_at": "2026-07-27 19:09",
       "title": "今天的生日愿望是 #NexT1DE星动陪伴企划 #姚梓豪驾到 #明星陪你过暑假",
-      "link": "https://v.kuaishou.com/KmhnbTG2",
+      "link": "https://v.kuaishou.com/JLJL6GRT",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 90000,
@@ -449,17 +483,19 @@
         "likes": 2900,
         "comments": 190,
         "collects": 137,
-        "shares": 228
+        "shares": 231
       },
       "caption": "今天的生日愿望是～ #NexT1DE星动陪伴企划 #姚梓豪驾到 #明星陪你过暑假",
-      "share_text": "https://v.kuaishou.com/KmhnbTG2 今天的生日愿望是 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 \"明星陪你过暑假 This work has been played 9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:18:15"
+      "share_text": "https://v.kuaishou.com/JLJL6GRT 今天的生日愿望是 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 \"明星陪你过暑假 This work has been played 9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:36:40"
     },
     {
       "no": 23,
       "posted_at": "2026-07-03 18:41",
       "title": "有时候睁一眼闭一眼，就当wink了 #姚梓豪驾到 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/ndp4d1sI",
+      "link": "https://v.kuaishou.com/nvKIczH1",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 39000,
@@ -468,17 +504,19 @@
         "likes": 3900,
         "comments": 43,
         "collects": 150,
-        "shares": 142
+        "shares": 145
       },
       "caption": "有时候睁一眼闭一眼，就当wink了 #姚梓豪驾到 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/ndp4d1sI 有时候睁一眼闭一眼，就当wink了 \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 3.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:18:25"
+      "share_text": "https://v.kuaishou.com/nvKIczH1 有时候睁一眼闭一眼，就当wink了 \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 3.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:36:49"
     },
     {
       "no": 24,
       "posted_at": "2026-06-24 14:41",
       "title": "#姚梓豪驾到 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KpFhkyMI",
+      "link": "https://v.kuaishou.com/JE0GKTWR",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 30000,
@@ -487,17 +525,19 @@
         "likes": 1800,
         "comments": 15,
         "collects": 37,
-        "shares": 52
+        "shares": 55
       },
       "caption": "❤️‍🔥 #姚梓豪驾到 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KpFhkyMI \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:18:34"
+      "share_text": "https://v.kuaishou.com/JE0GKTWR \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:36:58"
     },
     {
       "no": 25,
       "posted_at": "2026-06-21 21:03",
       "title": "一起去散步 #脆脆摇 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/JPfGY4oI",
+      "link": "https://v.kuaishou.com/KDzou1oH",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 66000,
@@ -506,17 +546,19 @@
         "likes": 7400,
         "comments": 74,
         "collects": 293,
-        "shares": 194
+        "shares": 197
       },
       "caption": "一起去散步 #脆脆摇 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "share_text": "https://v.kuaishou.com/JPfGY4oI 一起去散步 \"脆脆摇 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 6.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:18:43"
+      "share_text": "https://v.kuaishou.com/KDzou1oH 一起去散步 \"脆脆摇 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 6.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:37:08"
     },
     {
       "no": 26,
       "posted_at": "2026-06-18 21:11",
       "title": "好吃好吃！6月20号18 : 00点快来直播间和我一起吃吃吃吃啊啊啊啊！#明星夜校 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/KuQ4ztiL",
+      "link": "https://v.kuaishou.com/nlqzZZcb",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 24000,
@@ -525,17 +567,19 @@
         "likes": 1700,
         "comments": 17,
         "collects": 22,
-        "shares": 79
+        "shares": 82
       },
       "caption": "好吃好吃！6月20号18:00点快来直播间和我一起吃吃吃吃啊啊啊啊！！",
-      "share_text": "https://v.kuaishou.com/KuQ4ztiL 好吃好吃！6月20号18 : 00点快来直播间和我一起吃吃吃吃啊啊啊啊！\"明星夜校 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 2.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:18:52"
+      "share_text": "https://v.kuaishou.com/nlqzZZcb 好吃好吃！6月20号18 : 00点快来直播间和我一起吃吃吃吃啊啊啊啊！\"明星夜校 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 2.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:37:17"
     },
     {
       "no": 27,
       "posted_at": "2026-06-17 19:20",
       "title": "迷人的笑脸 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/n8eXRtxb",
+      "link": "https://v.kuaishou.com/KqExRDiz",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 35000,
@@ -544,93 +588,103 @@
         "likes": 1500,
         "comments": 26,
         "collects": 51,
-        "shares": 70
+        "shares": 73
       },
       "caption": "迷人的笑脸～～ #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "share_text": "https://v.kuaishou.com/n8eXRtxb 迷人的笑脸 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 3.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:00"
+      "share_text": "https://v.kuaishou.com/KqExRDiz 迷人的笑脸 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 3.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:37:27"
     },
     {
       "no": 28,
       "posted_at": "2026-04-20 19:12",
       "title": "我唱！",
-      "link": "https://v.kuaishou.com/J7ua0nkV",
+      "link": "https://v.kuaishou.com/nmiTmzu1",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 21000,
         "views_raw": "2.1Ten thousand",
         "views_status": "ok",
-        "likes": 854,
-        "comments": 34,
-        "collects": 14,
-        "shares": 54
+        "likes": 857,
+        "comments": 37,
+        "collects": 15,
+        "shares": 57
       },
       "caption": "我唱！",
-      "share_text": "https://v.kuaishou.com/J7ua0nkV 我唱！ This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:10"
+      "share_text": "https://v.kuaishou.com/nmiTmzu1 我唱！ This work has been played 2.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": null,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:37:36"
     },
     {
       "no": 29,
       "posted_at": "2026-04-11 17:14",
       "title": "我们无坚不摧！#NexT1DE周年EP主打曲Reckless #快听音乐计划",
-      "link": "https://v.kuaishou.com/J5Qkwt9N",
+      "link": "https://v.kuaishou.com/nHXcf0vL",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 38000,
         "views_raw": "3.8Ten thousand",
         "views_status": "ok",
         "likes": 1400,
-        "comments": 46,
+        "comments": 47,
         "collects": 38,
-        "shares": 55
+        "shares": 59
       },
       "caption": "我们无坚不摧！ #NexT1DE周年EP主打曲Reckless #快听音乐计划",
-      "share_text": "https://v.kuaishou.com/J5Qkwt9N 我们无坚不摧！\"NexT1DE周年EP主打曲Reckless \"快听音乐计划 This work has been played 3.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:18"
+      "share_text": "https://v.kuaishou.com/nHXcf0vL 我们无坚不摧！\"NexT1DE周年EP主打曲Reckless \"快听音乐计划 This work has been played 3.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:37:45"
     },
     {
       "no": 30,
       "posted_at": "2026-03-06 18:39",
       "title": "啦啦啦啦 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/nKYM47GP",
+      "link": "https://v.kuaishou.com/KcbTctwy",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 187000,
         "views_raw": "18.7Ten thousand",
         "views_status": "ok",
-        "likes": 1600,
+        "likes": 1700,
         "comments": 59,
         "collects": 71,
-        "shares": 197
+        "shares": 200
       },
       "caption": "啦啦啦啦 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "share_text": "https://v.kuaishou.com/nKYM47GP 啦啦啦啦 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 18.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:28"
+      "share_text": "https://v.kuaishou.com/KcbTctwy 啦啦啦啦 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 18.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:37:53"
     },
     {
       "no": 31,
       "posted_at": "2026-03-03 18:09",
       "title": "和我一起牵手去旅行 #明星陪你过大年 #NexT1DE星动陪伴企划 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/J3e5VIrX",
+      "link": "https://v.kuaishou.com/K5IP0rD3",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 36000,
         "views_raw": "3.6Ten thousand",
         "views_status": "ok",
         "likes": 2700,
-        "comments": 36,
-        "collects": 113,
-        "shares": 113
+        "comments": 37,
+        "collects": 114,
+        "shares": 116
       },
       "caption": "和我一起牵手去旅行～ #明星陪你过大年 #NexT1DE星动陪伴企划 #​",
-      "share_text": "https://v.kuaishou.com/J3e5VIrX 和我一起牵手去旅行 \"明星陪你过大年 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 3.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:37"
+      "share_text": "https://v.kuaishou.com/K5IP0rD3 和我一起牵手去旅行 \"明星陪你过大年 \"NexT1DE星动陪伴企划 \"姚梓豪驾到 This work has been played 3.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:03"
     },
     {
       "no": 32,
       "posted_at": "2026-02-18 14:56",
       "title": "新年快乐 #明星陪你过大年",
-      "link": "https://v.kuaishou.com/7cMUDLJN",
+      "link": "https://v.kuaishou.com/n8AERQTJ",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 78000,
@@ -639,17 +693,19 @@
         "likes": 2300,
         "comments": 37,
         "collects": 69,
-        "shares": 104
+        "shares": 107
       },
       "caption": "新年快乐🎆🎆🎆 #明星陪你过大年",
-      "share_text": "https://v.kuaishou.com/7cMUDLJN 新年快乐 \"明星陪你过大年 This work has been played 7.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:47"
+      "share_text": "https://v.kuaishou.com/n8AERQTJ 新年快乐 \"明星陪你过大年 This work has been played 7.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:12"
     },
     {
       "no": 33,
       "posted_at": "2026-02-13 19:47",
       "title": "欢迎 #明星陪你过大年 #Vlog日常 #姚梓豪驾到 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/K5RTJ0nA",
+      "link": "https://v.kuaishou.com/KPRboMiz",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 143000,
@@ -657,18 +713,20 @@
         "views_status": "ok",
         "likes": 1200,
         "comments": 29,
-        "collects": 43,
-        "shares": 75
+        "collects": 45,
+        "shares": 79
       },
       "caption": "欢迎👏👏👏 #明星陪你过大年 #Vlog日常 #姚梓豪驾到 #NexT1DE星​",
-      "share_text": "https://v.kuaishou.com/K5RTJ0nA 欢迎 \"明星陪你过大年 \"Vlog日常 \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 14.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:19:55"
+      "share_text": "https://v.kuaishou.com/KPRboMiz 欢迎 \"明星陪你过大年 \"Vlog日常 \"姚梓豪驾到 \"NexT1DE星动陪伴企划 This work has been played 14.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:20"
     },
     {
       "no": 34,
       "posted_at": "2026-02-10 10:32",
       "title": "镜头就位，新年启程 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/Kmblbh6z",
+      "link": "https://v.kuaishou.com/JkAZWl08",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 1218000,
@@ -677,17 +735,19 @@
         "likes": 5200,
         "comments": 266,
         "collects": 515,
-        "shares": 556
+        "shares": 559
       },
       "caption": "📷镜头就位，新年启程 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/Kmblbh6z 镜头就位，新年启程 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 121.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:04"
+      "share_text": "https://v.kuaishou.com/JkAZWl08 镜头就位，新年启程 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 121.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:29"
     },
     {
       "no": 35,
       "posted_at": "2026-02-07 17:33",
       "title": "安排上啦 #套马进行曲 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KtgK5Thz",
+      "link": "https://v.kuaishou.com/72JRzF3b",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 2168000,
@@ -696,36 +756,40 @@
         "likes": 6600,
         "comments": 371,
         "collects": 944,
-        "shares": 760
+        "shares": 763
       },
       "caption": "安排上啦🐎 #套马进行曲 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/KtgK5Thz 安排上啦 \"套马进行曲 \"NexT1DE星动陪伴企划 This work has been played 216.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:13"
+      "share_text": "https://v.kuaishou.com/72JRzF3b 安排上啦 \"套马进行曲 \"NexT1DE星动陪伴企划 This work has been played 216.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:38"
     },
     {
       "no": 36,
       "posted_at": "2026-02-06 18:49",
       "title": "我勒个松弛感 #姚梓豪驾到 #松弛感 #NexT1DE星动陪伴企划 #明星陪你过大年",
-      "link": "https://v.kuaishou.com/KMa22ghI",
+      "link": "https://v.kuaishou.com/KTzScNap",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 15000,
         "views_raw": "1.5Ten thousand",
         "views_status": "ok",
-        "likes": 252,
+        "likes": 254,
         "comments": 24,
         "collects": 20,
-        "shares": 44
+        "shares": 47
       },
       "caption": "我勒个松弛感 #姚梓豪驾到 #松弛感 #NexT1DE星动陪伴企划 #明星​",
-      "share_text": "https://v.kuaishou.com/KMa22ghI 我勒个松弛感 \"姚梓豪驾到 \"松弛感 \"NexT1DE星动陪伴企划 \"明星陪你过大年 This work has been played 1.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:21"
+      "share_text": "https://v.kuaishou.com/KTzScNap 我勒个松弛感 \"姚梓豪驾到 \"松弛感 \"NexT1DE星动陪伴企划 \"明星陪你过大年 This work has been played 1.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:47"
     },
     {
       "no": 37,
       "posted_at": "2026-02-05 12:26",
       "title": "新岁序章，以热烈开场 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/nphLADPA",
+      "link": "https://v.kuaishou.com/KsaxZljV",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 719000,
@@ -734,36 +798,40 @@
         "likes": 3100,
         "comments": 92,
         "collects": 241,
-        "shares": 295
+        "shares": 298
       },
       "caption": "新岁序章，以热烈开场✨ #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/nphLADPA 新岁序章，以热烈开场 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 71.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:30"
+      "share_text": "https://v.kuaishou.com/KsaxZljV 新岁序章，以热烈开场 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 71.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:38:56"
     },
     {
       "no": 38,
       "posted_at": "2026-02-03 17:24",
       "title": "小鹿乱撞 #手势舞 #姚梓豪驾到 #明星陪你过大年 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/Jvbe7r08",
+      "link": "https://v.kuaishou.com/Kh5gZkFJ",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 18000,
         "views_raw": "1.8Ten thousand",
         "views_status": "ok",
-        "likes": 339,
+        "likes": 341,
         "comments": 26,
         "collects": 19,
-        "shares": 47
+        "shares": 50
       },
       "caption": "小鹿乱撞💓 #手势舞 #姚梓豪驾到 #明星陪你过大年 #NexT1DE星动​",
-      "share_text": "https://v.kuaishou.com/Jvbe7r08 小鹿乱撞 \"手势舞 \"姚梓豪驾到 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:39"
+      "share_text": "https://v.kuaishou.com/Kh5gZkFJ 小鹿乱撞 \"手势舞 \"姚梓豪驾到 \"明星陪你过大年 \"NexT1DE星动陪伴企划 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:39:06"
     },
     {
       "no": 39,
       "posted_at": "2026-02-01 22:02",
       "title": "我真的特别爱你！#我真的特别爱你手势舞 #NexT1DE星动陪伴企划 #新年星好运 #姚梓豪驾到",
-      "link": "https://v.kuaishou.com/JQwxf91a",
+      "link": "https://v.kuaishou.com/KhFbF7yt",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 139000,
@@ -772,17 +840,19 @@
         "likes": 2400,
         "comments": 69,
         "collects": 105,
-        "shares": 177
+        "shares": 180
       },
       "caption": "我真的特别爱你！ #我真的特别爱你手势舞 #NexT1DE星动陪伴企划",
-      "share_text": "https://v.kuaishou.com/JQwxf91a 我真的特别爱你！\"我真的特别爱你手势舞 \"NexT1DE星动陪伴企划 \"新年星好运 \"姚梓豪驾到 This work has been played 13.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:48"
+      "share_text": "https://v.kuaishou.com/KhFbF7yt 我真的特别爱你！\"我真的特别爱你手势舞 \"NexT1DE星动陪伴企划 \"新年星好运 \"姚梓豪驾到 This work has been played 13.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:39:15"
     },
     {
       "no": 40,
       "posted_at": "2026-01-29 17:59",
       "title": "鼻嘎 #新年星好运 #NexT1DE星动陪伴企划 #帅哥 #帅爆了",
-      "link": "https://v.kuaishou.com/KoMJZIbA",
+      "link": "https://v.kuaishou.com/KtMzJg3p",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 47000,
@@ -791,17 +861,19 @@
         "likes": 4000,
         "comments": 36,
         "collects": 134,
-        "shares": 130
+        "shares": 133
       },
       "caption": "鼻嘎～ #新年星好运 #NexT1DE星动陪伴企划 #帅哥 #帅爆了",
-      "share_text": "https://v.kuaishou.com/KoMJZIbA 鼻嘎 \"新年星好运 \"NexT1DE星动陪伴企划 \"帅哥 \"帅爆了 This work has been played 4.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:20:58"
+      "share_text": "https://v.kuaishou.com/KtMzJg3p 鼻嘎 \"新年星好运 \"NexT1DE星动陪伴企划 \"帅哥 \"帅爆了 This work has been played 4.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:39:24"
     },
     {
       "no": 41,
       "posted_at": "2026-01-12 20:26",
       "title": "好疼啊 #NexT1DE星动陪伴企划 #星朋友暖冬派对 #星动盛典时刻",
-      "link": "https://v.kuaishou.com/JvEzT6tb",
+      "link": "https://v.kuaishou.com/J82d0aIF",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 40000,
@@ -809,18 +881,20 @@
         "views_status": "ok",
         "likes": 1000,
         "comments": 30,
-        "collects": 36,
-        "shares": 104
+        "collects": 37,
+        "shares": 107
       },
       "caption": "好疼啊 #NexT1DE星动陪伴企划 #星朋友暖冬派对 #星动盛典时刻",
-      "share_text": "https://v.kuaishou.com/JvEzT6tb 好疼啊 \"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"星动盛典时刻 This work has been played 4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:21:18"
+      "share_text": "https://v.kuaishou.com/J82d0aIF 好疼啊 \"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"星动盛典时刻 This work has been played 4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:39:45"
     },
     {
       "no": 42,
       "posted_at": "2026-01-11 19:21",
       "title": "好吓人 #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
-      "link": "https://v.kuaishou.com/K1eQr9SL",
+      "link": "https://v.kuaishou.com/72iNNJx1",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 167000,
@@ -829,17 +903,19 @@
         "likes": 1600,
         "comments": 63,
         "collects": 94,
-        "shares": 120
+        "shares": 123
       },
       "caption": "好吓人 #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
-      "share_text": "https://v.kuaishou.com/K1eQr9SL 好吓人 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 16.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:21:27"
+      "share_text": "https://v.kuaishou.com/72iNNJx1 好吓人 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 16.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:39:53"
     },
     {
       "no": 43,
       "posted_at": "2026-01-02 14:10",
       "title": "来数一数我拿了几个 #快手跨年蹦迪大会 #不一般年度热力派对 #格莱美慢镜头 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/Jc0uR0Nt",
+      "link": "https://v.kuaishou.com/KjuDmT3Y",
       "author": "NexT1DE-姚…﻿",
       "stats": {
         "views": 189000,
@@ -848,17 +924,19 @@
         "likes": 1700,
         "comments": 100,
         "collects": 118,
-        "shares": 170
+        "shares": 173
       },
       "caption": "来数一数我拿了几个🎈 #快手跨年蹦迪大会 #不一般年度热力派对 #​",
-      "share_text": "https://v.kuaishou.com/Jc0uR0Nt 来数一数我拿了几个 \"快手跨年蹦迪大会 \"不一般年度热力派对 \"格莱美慢镜头 \"NexT1DE星动陪伴企划 This work has been played 18.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:21:36"
+      "share_text": "https://v.kuaishou.com/KjuDmT3Y 来数一数我拿了几个 \"快手跨年蹦迪大会 \"不一般年度热力派对 \"格莱美慢镜头 \"NexT1DE星动陪伴企划 This work has been played 18.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:03"
     },
     {
       "no": 44,
       "posted_at": "2026-01-01 17:53",
       "title": "极致的风景 局促的我 #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
-      "link": "https://v.kuaishou.com/JLyp51LY",
+      "link": "https://v.kuaishou.com/J0MxyY1Y",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 86000,
@@ -867,55 +945,61 @@
         "likes": 4600,
         "comments": 70,
         "collects": 135,
-        "shares": 158
+        "shares": 161
       },
       "caption": "极致的风景 局促的我 #NexT1DE星动陪伴企划 #星动盛典时刻 #星​",
-      "share_text": "https://v.kuaishou.com/JLyp51LY 极致的风景 局促的我 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 8.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:21:45"
+      "share_text": "https://v.kuaishou.com/J0MxyY1Y 极致的风景 局促的我 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 8.6Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:12"
     },
     {
       "no": 45,
       "posted_at": "2025-12-31 20:37",
       "title": "报告！2025的快乐指标超标，原因：ohna。2026，申请继续超额完成！#NexT1DE星动陪伴企划 #星朋友暖冬派对 #新年星好运",
-      "link": "https://v.kuaishou.com/K6s19THY",
+      "link": "https://v.kuaishou.com/KUyt7PQ1",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 131000,
         "views_raw": "13.1Ten thousand",
         "views_status": "ok",
-        "likes": 640,
+        "likes": 642,
         "comments": 46,
         "collects": 65,
-        "shares": 81
+        "shares": 84
       },
       "caption": "报告！2025的快乐指标超标，原因：ohna。2026，申请继续超额完",
-      "share_text": "https://v.kuaishou.com/K6s19THY 报告！2025的快乐指标超标，原因：ohna。2026，申请继续超额完成！\"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 13.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:21:53"
+      "share_text": "https://v.kuaishou.com/KUyt7PQ1 报告！2025的快乐指标超标，原因：ohna。2026，申请继续超额完成！\"NexT1DE星动陪伴企划 \"星朋友暖冬派对 \"新年星好运 This work has been played 13.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:21"
     },
     {
       "no": 46,
       "posted_at": "2025-12-29 19:25",
       "title": "好冷哎 #NexT1DE星动陪伴企划 #星动盛典时刻 #Riize #love119",
-      "link": "https://v.kuaishou.com/KtrgAinA",
+      "link": "https://v.kuaishou.com/KZPAcRSc",
       "author": "NexT1DE-姚梓豪",
       "stats": {
-        "views": 103000,
-        "views_raw": "10.3Ten thousand",
+        "views": 104000,
+        "views_raw": "10.4Ten thousand",
         "views_status": "ok",
         "likes": 1200,
         "comments": 59,
         "collects": 50,
-        "shares": 80
+        "shares": 83
       },
       "caption": "好冷哎 #NexT1DE星动陪伴企划 #星动盛典时刻 #Riize #love119",
-      "share_text": "https://v.kuaishou.com/KtrgAinA 好冷哎 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"Riize \"love119 This work has been played 10.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:22:03"
+      "share_text": "https://v.kuaishou.com/KZPAcRSc 好冷哎 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"Riize \"love119 This work has been played 10.4Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:30"
     },
     {
       "no": 47,
       "posted_at": "2025-12-27 13:01",
       "title": "主打一个蹦一蹦#蹦蹦摇 12月31日晚9点 我在#快手跨年蹦迪大会 等你！#NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KUJuNstJ",
+      "link": "https://v.kuaishou.com/JZQ1I1lz",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 443000,
@@ -924,17 +1008,19 @@
         "likes": 4600,
         "comments": 170,
         "collects": 280,
-        "shares": 495
+        "shares": 499
       },
       "caption": "主打一个蹦一蹦#蹦蹦摇 12月31日晚9点 我在#快手跨年蹦迪大会 等",
-      "share_text": "https://v.kuaishou.com/KUJuNstJ 主打一个蹦一蹦\"蹦蹦摇 12月31日晚9点 我在\"快手跨年蹦迪大会 等你！\"NexT1DE星动陪伴企划 This work has been played 44.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:22:12"
+      "share_text": "https://v.kuaishou.com/JZQ1I1lz 主打一个蹦一蹦\"蹦蹦摇 12月31日晚9点 我在\"快手跨年蹦迪大会 等你！\"NexT1DE星动陪伴企划 This work has been played 44.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:39"
     },
     {
       "no": 48,
       "posted_at": "2025-12-25 17:46",
       "title": "喵 #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
-      "link": "https://v.kuaishou.com/7c1PNf7X",
+      "link": "https://v.kuaishou.com/n1525Wh3",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 197000,
@@ -943,17 +1029,19 @@
         "likes": 2800,
         "comments": 140,
         "collects": 138,
-        "shares": 223
+        "shares": 226
       },
       "caption": "喵🐱 #NexT1DE星动陪伴企划 #星动盛典时刻 #星朋友暖冬派对",
-      "share_text": "https://v.kuaishou.com/7c1PNf7X 喵 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 19.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:22:21"
+      "share_text": "https://v.kuaishou.com/n1525Wh3 喵 \"NexT1DE星动陪伴企划 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 19.7Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:48"
     },
     {
       "no": 49,
       "posted_at": "2025-12-24 11:00",
       "title": "叮咚！您有一份冬日特别邀请请查收 #冬日摇 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KaervcSx",
+      "link": "https://v.kuaishou.com/KX0XFakR",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 858000,
@@ -962,17 +1050,19 @@
         "likes": 10900,
         "comments": 257,
         "collects": 348,
-        "shares": 556
+        "shares": 559
       },
       "caption": "叮咚！您有一份冬日特别邀请请查收 💌 #冬日摇 #NexT1DE星​",
-      "share_text": "https://v.kuaishou.com/KaervcSx 叮咚！您有一份冬日特别邀请请查收 \"冬日摇 \"NexT1DE星动陪伴企划 This work has been played 85.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:22:31"
+      "share_text": "https://v.kuaishou.com/KX0XFakR 叮咚！您有一份冬日特别邀请请查收 \"冬日摇 \"NexT1DE星动陪伴企划 This work has been played 85.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:40:58"
     },
     {
       "no": 50,
       "posted_at": "2025-12-22 19:23",
       "title": "快来帮我拍前面叭！#NexT1DE星动陪伴企划 #终于忘记你的时候你出现在我梦里 #星动盛典时刻 #星朋友暖冬派对",
-      "link": "https://v.kuaishou.com/Kvag9HoH",
+      "link": "https://v.kuaishou.com/KEGl8vXT",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 179000,
@@ -981,17 +1071,19 @@
         "likes": 2000,
         "comments": 72,
         "collects": 80,
-        "shares": 219
+        "shares": 222
       },
       "caption": "快来帮我拍前面叭！ #NexT1DE星动陪伴企划 #终于忘记你的时候你出​",
-      "share_text": "https://v.kuaishou.com/Kvag9HoH 快来帮我拍前面叭！\"NexT1DE星动陪伴企划 \"终于忘记你的时候你出现在我梦里 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 17.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:22:40"
+      "share_text": "https://v.kuaishou.com/KEGl8vXT 快来帮我拍前面叭！\"NexT1DE星动陪伴企划 \"终于忘记你的时候你出现在我梦里 \"星动盛典时刻 \"星朋友暖冬派对 This work has been played 17.9Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:41:07"
     },
     {
       "no": 51,
       "posted_at": "2025-12-19 21:07",
       "title": "大背头 bb机 舞池里的007 #NexT1DE星动陪伴企划 #野狼disco",
-      "link": "https://v.kuaishou.com/K3fdt18F",
+      "link": "https://v.kuaishou.com/KjWUU8WP",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 491000,
@@ -1000,36 +1092,34 @@
         "likes": 6000,
         "comments": 191,
         "collects": 203,
-        "shares": 821
+        "shares": 825
       },
       "caption": "大背头 bb机 舞池里的007 #NexT1DE星动陪伴企划 #野狼disco",
-      "share_text": "https://v.kuaishou.com/K3fdt18F 大背头 bb机 舞池里的007 \"NexT1DE星动陪伴企划 \"野狼disco This work has been played 49.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T11:22:50"
+      "share_text": "https://v.kuaishou.com/KjWUU8WP 大背头 bb机 舞池里的007 \"NexT1DE星动陪伴企划 \"野狼disco This work has been played 49.1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:41:17"
     },
     {
       "no": 52,
       "posted_at": "2025-12-18 11:00",
       "title": "快手的朋友们我来啦！你的冬日歌单记得在评论区告诉我哦 #NexT1DE全员入驻快手 #NexT1DE星动陪伴企划",
-      "link": "https://v.kuaishou.com/KhkkUZUH",
+      "link": "https://v.kuaishou.com/JS0IM1jL",
       "author": "NexT1DE-姚梓豪",
       "stats": {
         "views": 4408000,
-        "views_raw": "4408000",
-        "views_status": "manual",
+        "views_raw": "440.8Ten thousand",
+        "views_status": "ok",
         "likes": 18200,
         "comments": 1300,
         "collects": 1600,
         "shares": 1900
       },
-      "caption": "快手的朋友们我来啦！🎧你的冬日歌单记得在评论区告诉我哦～",
-      "share_text": "https://v.kuaishou.com/KhkkUZUH 快手的朋友们我来啦！你的冬日歌单记得在评论区告诉我哦 \"NexT1DE全员入驻快手 \"NexT1DE星动陪伴企划 This work has been played 440.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
-      "scraped_at": "2026-12-16T13:55:00"
-    }
-  ],
-  "manual_edits": [
-    {
-      "at": "2026-12-16T13:55:00",
-      "note": "เติมค่าที่ขาด · estimated = ค่าประมาณจากรอบถัดไป · manual = ผู้ใช้กรอก"
+      "caption": "快手的朋友们我来啦！🎧你的冬日歌单记得在评论区告诉我哦～🎵",
+      "share_text": "https://v.kuaishou.com/JS0IM1jL 快手的朋友们我来啦！你的冬日歌单记得在评论区告诉我哦 \"NexT1DE全员入驻快手 \"NexT1DE星动陪伴企划 This work has been played 440.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-16T19:41:27"
     }
   ]
 }

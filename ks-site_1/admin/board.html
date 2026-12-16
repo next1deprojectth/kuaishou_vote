@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>จัดการผลประจำวัน · NT1 ใน KS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--p:#3B82F6;--pd:#2459C8;--ps:#EAF2FE;--ink:#1B2740;--mut:#6B7A90;--line:#E6EDF7;--ok:#16A34A;--no:#DC2626}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+::placeholder{color:#B8C4D6}
+body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:#F4F7FC;color:var(--ink)}
+.bar{background:#3B82F6;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:9px 12px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 60px}
+h2{font-size:16px;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+h2 small{font-size:12px;color:var(--mut);font-weight:600}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(30,60,120,.07)}
+label{display:block;font-size:12px;font-weight:800;margin:0 0 4px;color:#334}
+label small{font-weight:600;color:var(--mut)}
+input,select{font:inherit;font-size:15px;border:1.5px solid #D6E2F3;border-radius:11px;padding:9px 11px;background:#F8FBFF;color:var(--ink);outline:none;width:100%}
+input:focus,select:focus{border-color:var(--p);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:12px 16px;border-radius:12px;background:var(--p);color:#fff;font-weight:800;font-size:14.5px;text-align:center}
+.btn.g{background:#EEF3FB;color:var(--pd)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.grp{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:12px;display:grid;grid-template-columns:132px 1fr;gap:12px}
+.grp.us{border-color:#93B8F5;background:#F5F9FF}
+.gh{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--pd)}
+.gh .rk{width:24px;height:24px;border-radius:50%;background:var(--ps);display:flex;align-items:center;justify-content:center;font-size:12px}
+.gh button{all:unset;cursor:pointer;margin-left:auto;font-size:12px;color:var(--no);font-weight:800}
+.up{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:3/4;border:2px dashed #BFD3F2;border-radius:12px;background:#F8FBFF;color:var(--pd);font-size:12px;cursor:pointer;overflow:hidden;line-height:1.5;padding:6px}
+.up.on{border-style:solid;border-color:#BFD3F2;padding:0}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up img{width:100%;height:100%;object-fit:cover;object-position:top}
+.up small{color:var(--mut);font-size:11px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-content:start}
+.f .w{grid-column:1/-1}
+.chg{display:flex;gap:6px}.chg select{width:66px;flex:none;padding:9px 6px}
+.acts{display:flex;gap:8px;margin-top:14px}.acts .btn{flex:1}
+.msg{font-size:13px;margin-top:10px;min-height:18px;font-weight:700}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.tip{font-size:12px;color:var(--mut);margin:8px 2px 0;line-height:1.6}
+.day{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-top:8px;box-shadow:0 2px 10px rgba(30,60,120,.06)}
+.day .d{flex:1;min-width:0}.day b{font-size:14px}.day small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .us{color:var(--pd);font-weight:800}
+.day button{all:unset;cursor:pointer;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:10px;background:#EEF3FB;color:var(--pd)}
+.day button.del{background:#FDECEC;color:var(--no)}
+.day button.del.sure{background:var(--no);color:#fff}
+.mode{display:flex;gap:4px;background:#E6EDF8;border-radius:999px;padding:4px;margin-top:12px}
+.mode button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 0;border-radius:999px;font-size:13.5px;font-weight:800;color:var(--mut)}
+.mode button.on{background:#fff;color:var(--pd);box-shadow:0 2px 6px rgba(30,60,120,.1)}
+#jBox{margin-top:10px}
+textarea{font:13px/1.5 ui-monospace,Menlo,monospace;width:100%;border:1.5px solid #D6E2F3;border-radius:12px;padding:10px 12px;background:#F8FBFF;color:var(--ink);outline:none;resize:vertical}
+textarea:focus{border-color:var(--p);background:#fff}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:24px 0}
+@media (max-width:420px){.grp{grid-template-columns:104px 1fr}}
+</style>
+</head>
+<body>
+<div class="bar">หน้าจัดการผลประจำวัน NT1 ใน KS</div>
+<div class="wrap">
+  <h2 id="formT">เพิ่มผลประจำวัน</h2>
+  <div class="card">
+    <div class="row2">
+      <div><label>วันที่อัปเดต <small>(วันที่ประกาศ)</small></label><input type="date" id="fDate"></div>
+      <div><label>ช่วงข้อมูล <small>(ไม่ใส่ก็ได้)</small></label><input id="fRange" placeholder="เช่น 14 ธ.ค. – 15 ธ.ค."></div>
+    </div>
+    <div class="mode"><button id="mF" class="on" onclick="setMode('f')">กรอกแยกช่อง</button><button id="mJ" onclick="setMode('j')">วาง JSON</button></div>
+    <div id="jBox" hidden>
+      <textarea id="jIn" rows="9" spellcheck="false" placeholder='{"date":"2026-12-16","range":"14–15 ธ.ค.","groups":[{"name":"NexT1DE","score":56.37,"views":185631,"fans":2965,"eng":28163}, …]}'></textarea>
+      <p class="tip">วาง JSON 1 วัน แล้วกด <b>เติมลงฟอร์ม</b> → ใส่รูป → บันทึก · ถ้าวางหลายวันเป็น [ … ] จะบันทึกตัวเลขทุกวันทันที (ไม่มีรูป)</p>
+      <button class="btn" style="width:100%" onclick="useJson()">เติมลงฟอร์ม</button>
+    </div>
+    <div id="fBox">
+    <div id="groups"></div>
+    <button class="btn g" style="width:100%;margin-top:10px" onclick="addGroup()">+ เพิ่มวง</button>
+    </div>
+    <p class="tip">แตะกรอบรูปเพื่อเลือกรูป หรือกด ⌘V / Ctrl+V วางรูปที่คัดลอกไว้ (ใส่ช่องว่างช่องแรกให้เอง) · อันดับคำนวณจาก "คะแนนรวม" และ ↑↓ เทียบเมื่อวานคำนวณให้เองจากวันก่อนหน้า</p>
+    <div class="acts"><button class="btn g" id="cancelB" hidden onclick="resetForm()">ยกเลิกแก้ไข</button><button class="btn" id="saveB" onclick="save()">บันทึก</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <h2>ที่บันทึกแล้ว <small id="nDays"></small></h2>
+  <div id="days"><div class="empty">กำลังโหลด…</div></div>
+</div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbx8dz2H_ZDLid7CtMwKDEuZ-7Vy8XStn7AyOw5G5n_19FD-5pF6ARjuFR8Y3Lv7XcRPDA/exec';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n||0).toLocaleString('en-US');
+const isUs=n=>/next1de/i.test(n||'');
+const imgUrl=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1400';
+const DEF=['奔赴少年CIIU','ADD男团','NexT1DE'];
+let DAYS=[],G=[],EDIT='';
+
+async function call(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||'error'); return j.data;
+}
+async function load(){
+  try{const r=await fetch(API+'?action=board&t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error);DAYS=j.data.days||[];showDays();if(!EDIT)resetForm()}
+  catch(e){$('days').innerHTML='<div class="empty">โหลดไม่สำเร็จ: '+esc(e.message)+'</div>'}
+}
+function today(){return new Date(Date.now()+7*36e5).toISOString().slice(0,10)}
+function resetForm(){
+  EDIT='';$('formT').textContent='เพิ่มผลประจำวัน';$('cancelB').hidden=true;$('msg').textContent='';
+  $('fDate').value=today();$('fRange').value='';
+  const names=(DAYS[0]&&DAYS[0].groups.length?DAYS[0].groups.slice().sort((a,b)=>a.rank-b.rank).map(g=>g.name):DEF);
+  G=names.map(n=>({name:n,score:'',chg:0,views:'',fans:'',eng:'',img:'',image:''}));
+  drawGroups();
+}
+function edit(date){
+  const d=DAYS.find(x=>x.date===date);if(!d)return;
+  EDIT=date;$('formT').textContent='แก้ไขวันที่ '+date;$('cancelB').hidden=false;$('msg').textContent='';
+  $('fDate').value=d.date;$('fRange').value=d.range||'';
+  G=d.groups.slice().sort((a,b)=>a.rank-b.rank).map(g=>({...g,image:''}));
+  drawGroups();window.scrollTo({top:0,behavior:'smooth'});
+}
+function drawGroups(){
+  $('groups').innerHTML=G.map((g,i)=>{
+    const src=g.image||(g.img?imgUrl(g.img):'');
+    return `<div class="grp${isUs(g.name)?' us':''}">
+      <div class="gh"><span class="rk">${i+1}</span>วงที่ ${i+1}${G.length>1?`<button onclick="rmGroup(${i})">ลบวงนี้</button>`:''}</div>
+      <label class="up${src?' on':''}" id="up${i}">${src?`<img src="${esc(src)}" alt="">`:'<span>แตะเพื่อเลือกรูป<br><small>หรือวาง ⌘V</small></span>'}<input type="file" accept="image/*" onchange="pick(${i},this.files[0])"></label>
+      <div class="f">
+        <div class="w"><label>ชื่อวง <small>团体</small></label><input value="${esc(g.name)}" oninput="G[${i}].name=this.value;this.closest('.grp').classList.toggle('us',isUs(this.value))"></div>
+        <div><label>คะแนนรวม <small>综合分</small></label><input inputmode="decimal" value="${esc(g.score)}" oninput="G[${i}].score=this.value" placeholder="56.37"></div>
+        <div><label>ยอดวิวสะสม <small>播放量</small></label><input inputmode="numeric" value="${esc(g.views)}" oninput="G[${i}].views=this.value" placeholder="185,631"></div>
+        <div><label>ผู้ติดตามเพิ่ม <small>涨粉量</small></label><input inputmode="numeric" value="${esc(g.fans)}" oninput="G[${i}].fans=this.value" placeholder="2,965"></div>
+        <div><label>อินเทอแอคชันสะสม <small>互动量</small></label><input inputmode="numeric" value="${esc(g.eng)}" oninput="G[${i}].eng=this.value" placeholder="28,163"></div>
+      </div></div>`}).join('');
+}
+function addGroup(){if(G.length>=6)return;G.push({name:'',score:'',chg:0,views:'',fans:'',eng:'',img:'',image:''});drawGroups()}
+function rmGroup(i){G.splice(i,1);drawGroups()}
+function resize(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const W=1400,s=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+async function pick(i,file){if(!file||!/^image\//.test(file.type))return;try{G[i].image=await resize(file);drawGroups()}catch(e){msg('อ่านรูปไม่ได้','no')}}
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(x=>x.type&&x.type.startsWith('image/'));if(!it)return;e.preventDefault();let i=G.findIndex(g=>!g.image&&!g.img);if(i<0)i=G.length-1;pick(i,it.getAsFile())});
+function setMode(m){$('mF').classList.toggle('on',m==='f');$('mJ').classList.toggle('on',m==='j');$('jBox').hidden=m!=='j';$('fBox').hidden=m==='j'}
+const N=v=>{const x=Number(String(v==null?'':v).replace(/[^\d.\-]/g,''));return isFinite(x)?x:0};
+const normDay=d=>{if(!d||typeof d!=='object')throw new Error('รูปแบบไม่ถูกต้อง');const gs=d.groups||d.g||[];if(!Array.isArray(gs)||!gs.length)throw new Error('ไม่มี groups');
+  return{date:String(d.date||'').trim(),range:String(d.range||''),groups:gs.map(g=>({name:String(g.name||g.n||'').trim(),score:N(g.score??g.s),views:N(g.views??g.v),fans:N(g.fans??g.f),eng:N(g.eng??g.e)}))}};
+async function useJson(){
+  let j;try{j=JSON.parse($('jIn').value.trim().replace(/^```(json)?|```$/g,''))}catch(e){return msg('JSON ไม่ถูกต้อง: '+e.message,'no')}
+  try{
+    if(Array.isArray(j)){const ds=j.map(normDay);if(ds.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d.date)))throw new Error('ทุกวันต้องมี date แบบ 2026-12-16');
+      msg('กำลังบันทึก '+ds.length+' วัน…');for(const d of ds){const r=await call({action:'board_save',date:d.date,range:d.range,groups:d.groups.map(g=>({...g,img:(DAYS.find(x=>x.date===d.date)||{groups:[]}).groups.find(x=>x.name===g.name)?.img||''}))});DAYS=r.days||[]}
+      showDays();resetForm();return msg('บันทึก '+ds.length+' วันแล้ว','ok')}
+    const d=normDay(j);const old=G.slice();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(d.date))$('fDate').value=d.date;if(d.range)$('fRange').value=d.range;
+    G=d.groups.sort((a,b)=>b.score-a.score).map(g=>{const o=old.find(x=>x.name===g.name)||{};return{...g,img:o.img||'',image:o.image||''}});
+    drawGroups();setMode('f');msg('เติมแล้ว · เช็กตัวเลข ใส่รูป แล้วกดบันทึก','ok');
+  }catch(e){msg(e.message,'no')}
+}
+function msg(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'')}
+async function save(){
+  const date=$('fDate').value;if(!date)return msg('ใส่วันที่ก่อน','no');
+  for(let i=0;i<G.length;i++){const g=G[i];if(!String(g.name).trim())return msg('ใส่ชื่อวงที่ '+(i+1),'no');if(String(g.score).trim()==='')return msg('ใส่คะแนนรวมของ '+g.name,'no')}
+  if(!EDIT&&DAYS.some(d=>d.date===date)&&$('saveB').dataset.sure!=='1'){$('saveB').dataset.sure='1';$('saveB').textContent='วันนี้มีแล้ว · กดอีกครั้งเพื่อเขียนทับ';return}
+  $('saveB').disabled=true;$('saveB').textContent='กำลังบันทึก…';msg('');
+  try{
+    const d=await call({action:'board_save',date,range:$('fRange').value,groups:G.map(g=>({name:g.name,score:g.score,views:g.views,fans:g.fans,eng:g.eng,img:g.img||'',image:g.image||''}))});
+    DAYS=d.days||[];showDays();resetForm();msg('บันทึกวันที่ '+date+' แล้ว · หน้าเว็บอัปเดตภายในไม่กี่นาที','ok');
+  }catch(e){msg('บันทึกไม่สำเร็จ: '+e.message,'no')}
+  $('saveB').disabled=false;$('saveB').textContent='บันทึก';delete $('saveB').dataset.sure;
+}
+function showDays(){
+  $('nDays').textContent=DAYS.length?DAYS.length+' วัน':'';
+  $('days').innerHTML=DAYS.length?DAYS.map(d=>{const gs=d.groups.slice().sort((a,b)=>a.rank-b.rank);
+    return `<div class="day"><div class="d"><b>${esc(d.date)}</b>${d.range?` · <small style="display:inline">${esc(d.range)}</small>`:''}<small>${gs.map(g=>`<span class="${isUs(g.name)?'us':''}">${g.rank}. ${esc(g.name)} ${g.score}</span>`).join(' · ')}</small></div><button onclick="edit('${esc(d.date)}')">แก้</button><button class="del" onclick="del(this,'${esc(d.date)}')">ลบ</button></div>`}).join(''):'<div class="empty">ยังไม่มีข้อมูล</div>';
+}
+async function del(b,date){
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='ยืนยันลบ';setTimeout(()=>{b.classList.remove('sure');b.textContent='ลบ'},3000);return}
+  b.textContent='…';
+  try{const d=await call({action:'board_del',date});DAYS=d.days||[];showDays();if(EDIT===date)resetForm()}catch(e){alertMsg(e)}
+}
+function alertMsg(e){msg('ลบไม่สำเร็จ: '+e.message,'no')}
+resetForm();load();
+</script>
+</body>
+</html>

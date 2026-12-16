@@ -1,54 +1,54 @@
 {
   "schema_version": 1,
-  "batch_id": "20261216-0933",
-  "created_at": "2026-12-16T09:33:37+07:00",
-  "exported_at": "2026-12-16T12:08:55+07:00",
-  "ready": "1/8",
-  "total_clips": 410,
-  "total_views": 106898418,
+  "batch_id": "20261216-1832",
+  "created_at": "2026-12-16T18:32:00+07:00",
+  "exported_at": "2026-12-16T21:02:07+07:00",
+  "ready": "8/8",
+  "total_clips": 415,
+  "total_views": 124538646,
   "accounts": [
     {
       "account_id": "group",
       "name": "NexT1DE组合",
       "label": "วง",
       "file": "group.json",
-      "sha256": "36ae67539c36ffceca6973d4f11869f9d53e9d8f6c4e2db1c98c42d2add063a3",
-      "posts": 93,
-      "posts_expected": 94,
-      "views_ok": 91,
+      "sha256": "d9ec6c0541ff858f8ecf37d7777df57a48a7e43e4ccb1411bfd214cb84f0e23b",
+      "posts": 95,
+      "posts_expected": 95,
+      "views_ok": 93,
       "manual": 0,
-      "level": "error"
+      "level": "info"
     },
     {
       "account_id": "dorn",
       "name": "NexT1DE-DORN",
       "label": "Dorn 🐉",
       "file": "dorn.json",
-      "sha256": "8379dd7b2a0e92506ef0f85a363d32ceefa300cc0f4a19cab256cebeefed2fe7",
+      "sha256": "da7ebc6f2a4652b52bf839b655c081a1f8a87e6a63e1cd55f9d5abbd9132d92f",
       "posts": 45,
-      "posts_expected": 51,
+      "posts_expected": 45,
       "views_ok": 45,
       "manual": 0,
-      "level": "error"
+      "level": "info"
     },
     {
       "account_id": "thio",
       "name": "NexT1DE-THI-O",
       "label": "Thio 🌻",
       "file": "thio.json",
-      "sha256": "e198b091372d2918043d89a2799ad6c05385c3798ef59889160155f9eea7ecf3",
+      "sha256": "a3ea923693da5d6f6459be766205bdcc78e58af02155ee66f48dc5f94435e622",
       "posts": 47,
-      "posts_expected": 54,
-      "views_ok": 47,
+      "posts_expected": 47,
+      "views_ok": 46,
       "manual": 0,
-      "level": "error"
+      "level": "info"
     },
     {
       "account_id": "tao",
       "name": "NexT1DE-胡烨韬",
       "label": "Tao 🐰",
       "file": "tao.json",
-      "sha256": "441320da27eeed640cdb12117eae8f469b0847e83e943f9c75293bb767454417",
+      "sha256": "8a13301ef04906d411cf4cca2c54ffb314122c6463fe3134e5db41118376212d",
       "posts": 39,
       "posts_expected": 39,
       "views_ok": 39,
@@ -60,48 +60,48 @@
       "name": "NexT1DE-申义晟",
       "label": "Shen 🐶",
       "file": "shen.json",
-      "sha256": "081f4136999f8dab6cc43849e09dddf438d5c39a486c4ceccff8dbe749ceff17",
-      "posts": 28,
+      "sha256": "ff268a8d9f01e32af24f74b7d566c336540c3beef0a1cfd5b9087ba00dfc8d65",
+      "posts": 29,
       "posts_expected": 29,
-      "views_ok": 27,
+      "views_ok": 28,
       "manual": 0,
-      "level": "error"
+      "level": "info"
     },
     {
       "account_id": "omar",
       "name": "NexT1DE-唐奥玛",
       "label": "Omar 🦖",
       "file": "omar.json",
-      "sha256": "a3bdb01306e66c661eb80a07197f737f68702db66e4beb4834ab70dd5ecc3c56",
+      "sha256": "3fc68d72a0b60e696ffe0720de1101f33438e9915c13ed03ccf5425f1566f4c3",
       "posts": 61,
-      "posts_expected": 66,
+      "posts_expected": 61,
       "views_ok": 61,
       "manual": 0,
-      "level": "error"
+      "level": "info"
     },
     {
       "account_id": "xiong",
       "name": "NexT1DE-林锦雄",
       "label": "Xiong 🐻",
       "file": "xiong.json",
-      "sha256": "449803954f9a04184c214c4a2712f855d5154fddae895a935a424e5a1cea476c",
-      "posts": 46,
+      "sha256": "b76c49fdeea6158b66929e2900d76a2d544b2c677a946e8b4a38f72c2613b91b",
+      "posts": 47,
       "posts_expected": 47,
-      "views_ok": 46,
+      "views_ok": 47,
       "manual": 0,
-      "level": "error"
+      "level": "ok"
     },
     {
       "account_id": "zihao",
       "name": "NexT1DE-姚梓豪",
       "label": "Zihao 🦄",
       "file": "zihao.json",
-      "sha256": "b10edb9b77e76bb5a75dfcd4b36108d40117a44689a50704c5a8ea2124475e9b",
-      "posts": 51,
-      "posts_expected": 54,
-      "views_ok": 51,
+      "sha256": "d3ad283e552aa620fa2b5285af94a9d8bb66da2206701556cf0cf51402c2c89c",
+      "posts": 52,
+      "posts_expected": 52,
+      "views_ok": 52,
       "manual": 0,
-      "level": "error"
+      "level": "info"
     }
   ]
 }
