@@ -1050,6 +1050,12 @@ html,body{forced-color-adjust:none}
 .g40 .rows>.row.go:first-child,.g40 .rows>.avgchip+.row.go{margin-top:0}
 .avgchip{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 2px 4px;font-size:10.5px;font-weight:600;color:#8A98B0}
 .avgchip b{color:#2459C8;font-weight:800}
+.avgchip span{display:inline-flex;align-items:center;gap:5px}.avgchip span+span{margin-left:8px}
+.redk{display:inline-block;width:12px;height:5px;border-radius:3px;background:#EF4444}
+.estn{background:#F4F8FF;border:1px solid #E1EAFB;border-radius:12px;padding:8px 11px;margin-bottom:10px}
+.estn .ea{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#2459C8}
+.estn .ea svg{width:14px;height:14px;flex:none}
+.estn small{display:block;font-size:11px;color:#8A98B0;margin-top:2px;line-height:1.4}
 .g40 .rail{width:6px;border-radius:4px}.g40{gap:8px}
 .hc.smp{height:72px}
 .hlbl{position:absolute;inset:0;pointer-events:none}
@@ -1158,6 +1164,9 @@ body.v-don #vDon .dn-hero{padding:4px 16px 14px!important}
 .dn-sum .big{grid-row:1/3;padding:10px 12px!important}
 .dn-sum .big b{font-size:30px!important;letter-spacing:-.5px}
 .dn-sum .lf b{color:#15803D!important}
+.dn-sum{grid-template-columns:1fr!important}
+.dn-sum>div:not(.big){display:none!important}
+.dn-sum .big{grid-row:auto!important;text-align:center!important;align-items:center}
 .dn-until{all:unset;cursor:pointer;position:relative;z-index:1;display:block;margin-top:8px;font-size:11px;color:rgba(255,255,255,.92);text-align:center}
 .dn-until b{color:#fff;font-weight:800}
 .dn-opt{font-size:11px;font-weight:600;color:var(--mut)}
@@ -1472,7 +1481,7 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
  zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
  zn:'ยอดดูรวมเท่ากัน แต่ดูครบ 7 คน <b>คะแนนสูงกว่าเกือบ 2 เท่า</b>',
- now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'ค่าเฉลี่ย',lowest:'ยอดน้อยสุด',belowAvg:'ต่ำกว่าเฉลี่ย',gapTo:'ขาด {n}',pushHint:'<i></i>แถบสีแดง = ต่ำกว่าค่าเฉลี่ย · ช่วยดันให้ค่าเฉลี่ยสูงขึ้น',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
+ now40:'ยอดรับชม',act40:'ไปดูคลิป · ทุกแอค',likeSum:'ไลค์รวม',noViews:'เส้นประ = ค่าเฉลี่ยเมมเบอร์',estAt:'ข้อมูลเก็บล่าสุด {d}',estNote:'เป็นค่าคร่าว ๆ โดยประมาณ ไม่ใช่ยอดทางการ',avgMem:'ค่าเฉลี่ยเมมเบอร์',redHelp:'สีแดง = ควรเร่งช่วยดู',views:'ยอดรับชม',clips:'{n} คลิป',avgNow:'ค่าเฉลี่ย',lowest:'ยอดน้อยสุด',belowAvg:'ต่ำกว่าเฉลี่ย',gapTo:'ขาด {n}',pushHint:'<i></i>แถบสีแดง = ต่ำกว่าค่าเฉลี่ย · ช่วยดันให้ค่าเฉลี่ยสูงขึ้น',avgLine:'เส้นค่าเฉลี่ยเมมเบอร์',
  hint40:'แตะเพื่อเปิดโปรไฟล์ แล้วดูคลิปให้ครบทุกคน',helpFirst:'ช่วยก่อน',
  lead25:'ติดตาม<b>ให้ครบทุกคน</b>',before:'ก่อนกิจกรรม',nowW:'ตอนนี้',added:'ส่วนที่เพิ่ม',gnote:'ส่วนที่<b>เพิ่มขึ้น</b><br>คือคะแนน',
  eight:'',now25:'ผู้ติดตาม',act25:'ไปติดตาม',act25b:'ยอดผู้ติดตาม · กดติดตามทุกแอค',fol:'ผู้ติดตาม',hint25:'แตะเพื่อเปิดโปรไฟล์ แล้วกดติดตามในแอป',
@@ -1484,7 +1493,7 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  nowZ:'ตอนนี้',calZ:'ปฏิทินการแข่ง',roadZ:'เส้นทางสู่ชัยชนะ',rd1:'รอบ 1',rd2:'รอบ 2',rd3:'รอบ 3',annL:'ประกาศผล',msL:'เปิด/เริ่ม/จบ',
  live:'กำลังแข่ง',round:'รอบที่ {n}',days:'วัน',beforeClose:'ก่อนปิดรอบ',rStart:'เริ่มรอบ',rEnd:'ปิดรอบ',here:'อยู่ตรงนี้',ended:'จบแล้ว',ann:'ประกาศผล {d}',
  open:'เปิดหน้ากิจกรรม',start:'เริ่มเก็บคะแนน',finish:'สิ้นสุดกิจกรรมทั้งหมด',
- navMain:'ข้อมูลคะแนน',navDon:'สนับสนุน',dnTag:'ในนาม NexT1DEProjectTH',dnTitle:'ร่วมสนับสนุน NexT1DE',dnTitleH:'ร่วม<em>สนับสนุน</em> <em>NexT1DE</em>',dnDesc:'ทุกยอดใช้ซัพพอร์ต NexT1DE เพื่อให้วงและเมมเบอร์ทุกคนถูกค้นพบมากขึ้น',dnIn:'ยอดเข้า',dnOut:'ใช้สนับสนุนแล้ว',dnLeft:'คงเหลือ',dnUsedP:'ใช้ไปแล้ว',dnZ1:'บัญชีธนาคารและแจ้งโอน',dnBank:'ธนาคารกสิกรไทย',dnCopy:'คัดลอก',dnCopied:'คัดลอกแล้ว',dnInName:'บัญชีรับยอดสนับสนุน ในนาม NexT1DEProjectTH',dnZ2:'แจ้งโอน',dnOpenBtn:'แจ้งโอนสนับสนุน',dnAsk:'ติดตามข่าวหรือสอบถาม',dnContact:'ติดต่อ',dnUntil:'เปิดรับถึง {d} วันจบการแข่งขัน',dnClosed:'ปิดรับแล้ว · การแข่งขันจบเมื่อ {d}',dnClosedBtn:'ปิดรับสนับสนุนแล้ว',dnName:'ชื่อของคุณ',dnOpt:'(ไม่จำเป็นต้องระบุ)',dnAnon:'ไม่แสดงชื่อ (ขึ้นเป็น "ไม่ระบุชื่อ")',dnAmt:'ยอดเงิน (บาท)',dnSlip:'แนบสลิป',dnSlipPick:'แตะเพื่อเลือกรูปสลิป',dnSlipHint:'รูปจากแอปธนาคาร',dnSend:'แจ้งโอน',dnSending:'กำลังส่ง…',dnPriv:'ไม่ใส่ชื่อจะขึ้นเป็น "ไม่ระบุชื่อ" · สลิปเห็นเฉพาะแอดมิน',dnErrName:'ใส่ชื่อก่อน',dnErrAmt:'ใส่ยอดเงิน',dnErrSlip:'แนบรูปสลิปก่อน',dnErrSend:'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง',dnThanks:'ขอบคุณที่ร่วมสนับสนุน NexT1DE 💙 ยอดจะเข้ายอดสะสมหลังตรวจสอบ',dnZ3:'ผู้ร่วมสนับสนุน',dnNew:'ล่าสุด',dnTop:'ยอดสะสม',dnAnonN:'ไม่ระบุชื่อ',dnTimes:'{n} ครั้ง',dnPeople:'{n} รายการ',dnZ4:'ใช้สนับสนุนไปแล้ว',dnNoSpend:'ยังไม่มีรายการใช้',dnNoList:'ยังไม่มีผู้สนับสนุน มาเป็นคนแรกกัน',dnLoading:'กำลังโหลด…',dnWait:'รอตรวจ',dnChecking:'กำลังตรวจสอบ',dnNoReport:'ไม่ได้แจ้งโอน',dnRetryT:'ส่งแจ้งโอนไม่สำเร็จ แตะเพื่อส่งใหม่',dnChecked:'ตรวจแล้ว',dnPendL:'+{a} กำลังตรวจสอบ',dnThanks2:'',dnBaht:'฿',navCopy:'คัดลอกโค้ด',navTL:'ตารางการแข่ง',navData:'ข้อมูล',navNews:'ประกาศ',navFriend:'เพิ่มเพื่อน',noNews:'ยังไม่มีประกาศผล',newsZ:'ประกาศผลรายวัน',bdHead:'อันดับรวม · อัปเดต {d}',bdLead:'NexT1DE นำอันดับ 2 อยู่ <b>{d}</b> คะแนน',bdGap:'NexT1DE ตามอันดับ {r} อยู่ <b>{d}</b> คะแนน',bdV:'ยอดวิวสะสม',bdF:'ผู้ติดตามเพิ่มสะสม',bdE:'อินเทอแอคชันสะสม',bdImgs:'ปัดดูภาพประกาศทั้ง 3 วง · แตะเพื่อขยาย',bdUpd:'อัปเดตทุกวัน 13:00 น.',ofT:'ผลทางการล่าสุด',ofRank:'NexT1DE อันดับ {r} จาก {n}',ofAsOf:'ประกาศ {d}',ofNote:'ตัวเลขเขียว = เพิ่มจากวันก่อน',newsLatest:'ล่าสุด',tapZoom2:'แตะเพื่อดูภาพใหญ่ · ปัดดูประกาศก่อนหน้า',foot:'ทุกการกดช่วย NexT1DE ได้จริง ✦',
+ navMain:'ข้อมูลคะแนน',navDon:'สนับสนุน',dnTag:'ในนาม NexT1DEProjectTH',dnTitle:'ร่วมสนับสนุน NexT1DE',dnTitleH:'ร่วม<em>สนับสนุน</em> <em>NexT1DE</em>',dnDesc:'ทุกยอดใช้ซัพพอร์ต NexT1DE เพื่อให้วงและเมมเบอร์ทุกคนถูกค้นพบมากขึ้น',dnIn:'ยอดสนับสนุนสะสม',dnOut:'ใช้สนับสนุนแล้ว',dnLeft:'คงเหลือ',dnUsedP:'ใช้ไปแล้ว',dnZ1:'บัญชีธนาคารและแจ้งโอน',dnBank:'ธนาคารกสิกรไทย',dnCopy:'คัดลอก',dnCopied:'คัดลอกแล้ว',dnInName:'บัญชีรับยอดสนับสนุน ในนาม NexT1DEProjectTH',dnZ2:'แจ้งโอน',dnOpenBtn:'แจ้งโอนสนับสนุน',dnAsk:'ติดตามข่าวหรือสอบถาม',dnContact:'ติดต่อ',dnUntil:'เปิดรับถึง {d} วันจบการแข่งขัน',dnClosed:'ปิดรับแล้ว · การแข่งขันจบเมื่อ {d}',dnClosedBtn:'ปิดรับสนับสนุนแล้ว',dnName:'ชื่อของคุณ',dnOpt:'(ไม่จำเป็นต้องระบุ)',dnAnon:'ไม่แสดงชื่อ (ขึ้นเป็น "ไม่ระบุชื่อ")',dnAmt:'ยอดเงิน (บาท)',dnSlip:'แนบสลิป',dnSlipPick:'แตะเพื่อเลือกรูปสลิป',dnSlipHint:'รูปจากแอปธนาคาร',dnSend:'แจ้งโอน',dnSending:'กำลังส่ง…',dnPriv:'ไม่ใส่ชื่อจะขึ้นเป็น "ไม่ระบุชื่อ" · สลิปเห็นเฉพาะแอดมิน',dnErrName:'ใส่ชื่อก่อน',dnErrAmt:'ใส่ยอดเงิน',dnErrSlip:'แนบรูปสลิปก่อน',dnErrSend:'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง',dnThanks:'ขอบคุณที่ร่วมสนับสนุน NexT1DE 💙 ยอดจะเข้ายอดสะสมหลังตรวจสอบ',dnZ3:'ผู้ร่วมสนับสนุน',dnNew:'ล่าสุด',dnTop:'ยอดสะสม',dnAnonN:'ไม่ระบุชื่อ',dnTimes:'{n} ครั้ง',dnPeople:'{n} รายการ',dnZ4:'ใช้สนับสนุนไปแล้ว',dnNoSpend:'ยังไม่มีรายการใช้',dnNoList:'ยังไม่มีผู้สนับสนุน มาเป็นคนแรกกัน',dnLoading:'กำลังโหลด…',dnWait:'รอตรวจ',dnChecking:'กำลังตรวจสอบ',dnNoReport:'ไม่ได้แจ้งโอน',dnRetryT:'ส่งแจ้งโอนไม่สำเร็จ แตะเพื่อส่งใหม่',dnChecked:'ตรวจแล้ว',dnPendL:'+{a} กำลังตรวจสอบ',dnThanks2:'',dnBaht:'฿',navCopy:'คัดลอกโค้ด',navTL:'ตารางการแข่ง',navData:'ข้อมูล',navNews:'ประกาศ',navFriend:'เพิ่มเพื่อน',noNews:'ยังไม่มีประกาศผล',newsZ:'ประกาศผลรายวัน',bdHead:'อันดับรวม · อัปเดต {d}',bdLead:'NexT1DE นำอันดับ 2 อยู่ <b>{d}</b> คะแนน',bdGap:'NexT1DE ตามอันดับ {r} อยู่ <b>{d}</b> คะแนน',bdV:'ยอดวิวสะสม',bdF:'ผู้ติดตามเพิ่มสะสม',bdE:'อินเทอแอคชันสะสม',bdImgs:'ปัดดูภาพประกาศทั้ง 3 วง · แตะเพื่อขยาย',bdUpd:'อัปเดตทุกวัน 13:00 น.',ofT:'ผลทางการล่าสุด',ofRank:'NexT1DE อันดับ {r} จาก {n}',ofAsOf:'ประกาศ {d}',ofNote:'ตัวเลขเขียว = เพิ่มจากวันก่อน',newsLatest:'ล่าสุด',tapZoom2:'แตะเพื่อดูภาพใหญ่ · ปัดดูประกาศก่อนหน้า',foot:'ทุกการกดช่วย NexT1DE ได้จริง ✦',
  wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
  m:['เช็กชื่อวันนี้','ชวนเพื่อนมาช่วยสนับสนุน','ชวนผู้ใช้ใหม่','โพสต์วิดีโอ #ดันวงสู้ศึกใหญ่','คอมเมนต์ในไลฟ์','จองไลฟ์','แชร์วิดีโอ NexT1DE','คอมเมนต์วิดีโอ NexT1DE','กดถูกใจวิดีโอ NexT1DE','รับชมวิดีโอ NexT1DE'],
  msub:['1/วัน','','','5/วัน','รอ NexT1DE มาไลฟ์','ครั้งเดียว รอไลฟ์ใหม่','3/วัน','3/วัน','3/วัน','3/วัน']},
@@ -1493,7 +1502,7 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
  zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
  zn:'Same total views, but watching all 7 <b>scores almost 2×</b>',
- now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',views:'views',clips:'{n} clips',avgNow:'Average',lowest:'Lowest',belowAvg:'Below avg',gapTo:'{n} short',pushHint:'<i></i>Red bar = below average · help raise the average',avgLine:'Member average',
+ now40:'Views',act40:'Watch · every account',likeSum:'likes',noViews:'Dashed line = member average',estAt:'Last collected {d}',estNote:'Rough estimate only, not official numbers',avgMem:'Member average',redHelp:'Red = needs views first',views:'views',clips:'{n} clips',avgNow:'Average',lowest:'Lowest',belowAvg:'Below avg',gapTo:'{n} short',pushHint:'<i></i>Red bar = below average · help raise the average',avgLine:'Member average',
  hint40:'Tap to open a profile and watch everyone’s clips',helpFirst:'Help first',
  lead25:'Follow <b>everyone</b>',before:'Before',nowW:'Now',added:'Gained',gnote:'The <b>gain</b><br>is the score',
  eight:'',now25:'Followers',act25:'Follow',act25b:'Followers · follow every account',fol:'followers',hint25:'Tap to open a profile, then follow in the app',
@@ -1514,7 +1523,7 @@ zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+
  lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
  zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
  zn:'总播放相同，但7人都看 <b>得分高近2倍</b>',
- now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',views:'播放',clips:'{n} 个视频',avgNow:'平均值',lowest:'最低',belowAvg:'低于平均',gapTo:'差 {n}',pushHint:'<i></i>红色 = 低于平均 · 帮忙拉高平均值',avgLine:'成员平均线',
+ now40:'播放量',act40:'去看 · 每个账号',likeSum:'总赞',noViews:'虚线 = 成员平均',estAt:'最近采集 {d}',estNote:'仅为粗略估计，非官方数据',avgMem:'成员平均',redHelp:'红色 = 优先去看',views:'播放',clips:'{n} 个视频',avgNow:'平均值',lowest:'最低',belowAvg:'低于平均',gapTo:'差 {n}',pushHint:'<i></i>红色 = 低于平均 · 帮忙拉高平均值',avgLine:'成员平均线',
  hint40:'点击打开主页，每位成员的视频都要看',helpFirst:'先帮这位',
  lead25:'<b>关注每个账号</b>',before:'活动前',nowW:'现在',added:'新增',gnote:'<b>新增</b>部分<br>就是得分',
  eight:'',now25:'粉丝',act25:'去关注',act25b:'粉丝数 · 关注每个账号',fol:'粉丝',hint25:'点击打开主页，在快手里关注',
@@ -1629,7 +1638,12 @@ function renderMain(){
  $('a20').innerHTML=actions(tr('goEng'));
  if(!ANA){ /* ซ่อนสถิติเชิงวิเคราะห์ เหลือปุ่มไปแอค */
   const pr=(a,isG,lbl)=>`<a class="row go${isG?' grp':''}" ${href(a)}>${av(a)}<div class="nm"><b>${isG?'NexT1DE':nameOf(a)}</b></div><span class="gopill">${lbl} ›</span></a>`;
-  $('d40').innerHTML=actions(tr('goClip'));
+  /* กราฟแท่งไม่มีตัวเลข · เส้นประ = ค่าเฉลี่ยเมมเบอร์ · แดง = ต่ำกว่าค่าเฉลี่ย */
+  const IC40='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const rq=(a,isG)=>!a.has?wait(a):`<a class="row go nq${isG?' grp':''}${!isG&&vv(a)<avgV?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${isG?'NexT1DE':nameOf(a)}</b></div>${isG?'':`<div class="bar"><i style="width:${vv(a)/mx*100}%"></i><s style="left:${avgV/mx*100}%"></s></div>`}</div>${!isG&&vv(a)<avgV?`<span class="gopill red">${tr('addView')} ›</span>`:`<span class="gopill">${tr('goClip')} ›</span>`}</a>`;
+  const at=SYNC?new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  $('d40').innerHTML=`<div class="estn">${at?`<span class="ea">${IC40}${tr('estAt',{d:at})}</span>`:''}<small>${tr('estNote')}</small></div><div class="g40"><div class="rail g"></div><div class="rows">${rq(G,true)}</div></div>
+  <div class="g40"><div class="rail m"></div><div class="rows"><div class="avgchip"><span><i class="avgk"></i>${tr('avgMem')}</span><span><i class="redk"></i>${tr('redHelp')}</span></div>${M.map(a=>rq(a)).join('')}</div></div>`;
   $('d25').innerHTML=actions(tr('goFol'));
   const z20=$('d20').closest('.zone');if(z20)z20.hidden=true;
  }

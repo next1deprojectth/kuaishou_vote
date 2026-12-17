@@ -2102,11 +2102,29 @@ html,body{forced-color-adjust:none}
     }
     function queue() { return readJSON('ks_queue') || []; }
     function applyQueue() { // การคัดลอกที่ยังค้างส่ง ให้แสดงเป็น "คัดลอกแล้ว" ไว้ก่อน
+      applyFolPend();
       queue().forEach(q => {
         const k = key(q.who, q.target);
         if (!(k in DATA.copies) || DATA.copies[k] < q.t) { DATA.copies[k] = q.t; DATA.hits[norm(q.target)] = (DATA.hits[norm(q.target)] || 0) + 1; }
       });
     }
+    /* กดติดตามแล้วแต่เซิร์ฟเวอร์ยังไม่มี → จำไว้ในเครื่อง ไม่ให้ข้อมูลที่โหลดมาใหม่ทับจนคนนั้นเด้งกลับมา */
+    function folPend() { return readJSON('ks_fpend') || []; }
+    function applyFolPend() {
+      DATA.follows = DATA.follows || {};
+      const left = folPend().filter(q => {
+        const k = key(q.who, q.target);
+        if (k in DATA.follows) return false; // เซิร์ฟเวอร์มีแล้ว
+        if (Date.now() - q.t > 864e5) return false;
+        DATA.follows[k] = q.t; return true;
+      });
+      save('ks_fpend', JSON.stringify(left));
+    }
+    function sendFollow(q, tries) {
+      api('follow', { who: q.who, target: q.target }).then(j => { if (j && j.data) { setData(j.data); if (cur === 's-follow') renderFollow(); } })
+        .catch(() => { if (tries > 0) setTimeout(() => sendFollow(q, tries - 1), 2500); });
+    }
+    function flushFollows() { folPend().forEach(q => { if (Date.now() - q.t > 15000) sendFollow(q, 0); }); }
     let flushing = false;
     async function flushQueue() {
       if (flushing || !queue().length) return;
@@ -2124,7 +2142,7 @@ html,body{forced-color-adjust:none}
     function fetchData() {
       syncLabel('busy');
       return api('data').then(j => {
-        loadFailed = false; setData(j.data); render(); renderMembers(); if (cur === 's-follow') renderFollow(); syncLabel('ok'); flushQueue(); autoEnter(); return true;
+        loadFailed = false; setData(j.data); render(); renderMembers(); if (cur === 's-follow') renderFollow(); syncLabel('ok'); flushQueue(); flushFollows(); autoEnter(); return true;
       }).catch(() => { loadFailed = true; renderMembers(); syncLabel('fail'); return false; });
     }
 
@@ -2160,7 +2178,7 @@ html,body{forced-color-adjust:none}
       if (t === 'follow') {
         if (!ME) { const r = findUser(remembered()); if (r) { ME = r.name; render(); } }
         if (!ME) { setGate(true); NOTME = false; renderMembers(); show('s-name'); return; }
-        renderFollow(); show('s-follow'); return;
+        FORDER = null; renderFollow(); show('s-follow'); return;
       }
       show(t === 'guide' ? 's-guide' : lastMain);
     }
@@ -2536,6 +2554,7 @@ html,body{forced-color-adjust:none}
       if (!p || !u) return;
       pmClose(); saveProfile(u, p, true);
     }
+    let FORDER = null, FHTML = '';
     const isFollowed = f => !!ME && key(ME, f.name) in (DATA.follows || {});
     function renderFollow() {
       const me = ME && findUser(ME);
@@ -2545,15 +2564,19 @@ html,body{forced-color-adjust:none}
       else if (!me || !me.profile) $('fMe').innerHTML = `<div class="av">${initial(ME)}</div><div class="fm"><b>${esc(ME)}</b><small>${tr('fNoProf')}</small></div><button class="mebtn" onclick="openPm()">${tr('fAddProf')}</button>`;
       else $('fMe').innerHTML = `<div class="av">${initial(ME)}</div><div class="fm"><b>${esc(ME)}</b><small>${tr('fMyFans', { n: fansOf(ME) })}</small></div><button class="mebtn" onclick="openPm()">${tr('fEditProf')}</button>`;
       const list = DATA.users.filter(u => u.profile && (!ME || norm(u.name) !== norm(ME)));
-      const todo = list.filter(f => !isFollowed(f)).sort((a, b) => fansOf(a.name) - fansOf(b.name));
+      // ลำดับคงที่ระหว่างอยู่หน้านี้ (โหลดข้อมูลใหม่แล้วแถวไม่สลับที่ใต้นิ้ว · กันกดโดนคนอื่น)
+      if (!FORDER) FORDER = list.slice().sort((a, b) => fansOf(a.name) - fansOf(b.name)).map(f => norm(f.name));
+      const pos = f => { const i = FORDER.indexOf(norm(f.name)); return i < 0 ? 1e6 : i; };
+      const todo = list.filter(f => !isFollowed(f)).sort((a, b) => pos(a) - pos(b));
       const done = list.filter(isFollowed).sort((a, b) => (fol[key(ME, b.name)] || 0) - (fol[key(ME, a.name)] || 0));
       $('fHead').innerHTML = tr('fHead', { a: '<span class="n">' + todo.length + '</span>', b: done.length });
-      $('fList').innerHTML = list.length ? [...todo, ...done].map(f => {
+      const fhtml = list.length ? [...todo, ...done].map(f => {
         const ok = isFollowed(f);
         return `<div class="row${ok ? ' fol' : ''}"><div class="av">${ok ? '✓' : initial(f.name)}</div>
         <div class="rm"><div class="rn">${esc(f.name)}</div><div class="fsub">${ok ? tr('fDone') : tr('fFans', { n: fansOf(f.name) })}</div></div>
         <a class="fbtn" href="${esc(f.profile)}" target="_top" data-n="${esc(f.name)}" onclick="markFollow(this.dataset.n)">${ok ? tr('fOpen') : tr('fGo')}</a></div>`;
       }).join('') : `<div class="empty">${tr('fEmpty')}</div>`;
+      if (FHTML !== fhtml) { $('fList').innerHTML = fhtml; FHTML = fhtml; } // ไม่เปลี่ยน = ไม่วาดใหม่
     }
     let FQ = null;
     // กดลิงก์จริง (ไม่ใช่ window.open) → iPhone/Android เปิดแอป Kuaishou ได้ถ้ามีแอป · ไม่มีแอปจะเปิดหน้าเว็บ Kuaishou แทน
@@ -2581,11 +2604,11 @@ html,body{forced-color-adjust:none}
       const q = FQ; FQ = null; save('ks_fq', '');
       if (!yes || !q) return;
       if (!ME) { toast(tr('fNeedMe'), tr('fNeedMeS')); return; }
-      DATA.follows = DATA.follows || {};
-      DATA.follows[key(ME, q.name)] = Date.now(); save('ks_data', JSON.stringify(DATA));
+      const p = { who: ME, target: q.name, t: Date.now() };
+      save('ks_fpend', JSON.stringify(folPend().filter(x => key(x.who, x.target) !== key(p.who, p.target)).concat(p)));
+      applyFolPend(); save('ks_data', JSON.stringify(DATA));
       renderFollow(); toast(tr('fSaved', { n: q.name }), ' ');
-      const send = t => api('follow', { who: ME, target: q.name }).catch(() => { if (t > 0) setTimeout(() => send(t - 1), 2500); });
-      send(2);
+      sendFollow(p, 2);
     }
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(askFollow, 300); });
     window.addEventListener('focus', () => setTimeout(askFollow, 300));

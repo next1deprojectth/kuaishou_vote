@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-17T11:15:58",
+  "batch_id": "20261217-1114",
+  "account_id": "thio",
+  "label": "Thio 🌻",
+  "account": {
+    "account": "NexT1DE-THI-O",
+    "followers": 11200,
+    "followers_raw": "11.2k",
+    "following": 2,
+    "total_likes": 127900,
+    "posts": 55,
+    "scraped_at": "2026-12-17T11:15:37"
+  },
+  "scrape": {
+    "started_at": "2026-12-17T11:15:37",
+    "finished_at": "2026-12-17T11:15:58",
+    "range": {
+      "from": 1,
+      "to": 55,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 1,
+    "found": 1,
+    "end_reached": true
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-12-16 20:14",
+      "title": "靠近我一点点 #Thio #小团大战 #冬日星愿季",
+      "link": "https://v.kuaishou.com/n9wWkT9T",
+      "author": "NexT1DE-THI-O",
+      "stats": {
+        "views": 13000,
+        "views_raw": "1.3Ten thousand",
+        "views_status": "ok",
+        "likes": 137,
+        "comments": 76,
+        "collects": 76,
+        "shares": 5400
+      },
+      "caption": "靠近我一点点 #Thio #小团大战 #冬日星愿季",
+      "share_text": "https://v.kuaishou.com/n9wWkT9T 靠近我一点点 \"Thio \"小团大战 \"冬日星愿季 This work has been played 1.3Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-17T11:15:47"
+    }
+  ]
+}

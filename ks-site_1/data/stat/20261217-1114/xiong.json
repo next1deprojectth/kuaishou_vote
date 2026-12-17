@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-17T11:17:41",
+  "batch_id": "20261217-1114",
+  "account_id": "xiong",
+  "label": "Xiong 🐻",
+  "account": {
+    "account": "NexT1DE-林锦雄",
+    "followers": 12000,
+    "followers_raw": "12.0k",
+    "following": 9,
+    "total_likes": 172400,
+    "posts": 47,
+    "scraped_at": "2026-12-17T11:17:23"
+  },
+  "scrape": {
+    "started_at": "2026-12-17T11:17:23",
+    "finished_at": "2026-12-17T11:17:41",
+    "range": {
+      "from": 1,
+      "to": 47,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 1,
+    "found": 1,
+    "end_reached": true
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-07-13 16:42",
+      "title": "#印度咳嗽手势舞 #林锦雄 #明星陪你过暑期 #NexT1DE星动陪伴企划",
+      "link": "https://v.kuaishou.com/KQFaSng3",
+      "author": "NexT1DE-林锦雄",
+      "stats": {
+        "views": 235000,
+        "views_raw": "23.5Ten thousand",
+        "views_status": "ok",
+        "likes": 30400,
+        "comments": 203,
+        "collects": 541,
+        "shares": 1400
+      },
+      "caption": "🧸 #印度咳嗽手势舞 #林锦雄 #明星陪你过暑期 #NexT1DE星动陪伴企划",
+      "share_text": "https://v.kuaishou.com/KQFaSng3 \"印度咳嗽手势舞 \"林锦雄 \"明星陪你过暑期 \"NexT1DE星动陪伴企划 This work has been played 23.5Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-17T11:17:32"
+    }
+  ]
+}

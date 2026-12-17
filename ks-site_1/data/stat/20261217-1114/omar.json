@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-17T11:17:16",
+  "batch_id": "20261217-1114",
+  "account_id": "omar",
+  "label": "Omar 🦖",
+  "account": {
+    "account": "NexT1DE-唐奥玛",
+    "followers": 14200,
+    "followers_raw": "14.2k",
+    "following": 2,
+    "total_likes": 227300,
+    "posts": 67,
+    "scraped_at": "2026-12-17T11:16:58"
+  },
+  "scrape": {
+    "started_at": "2026-12-17T11:16:58",
+    "finished_at": "2026-12-17T11:17:16",
+    "range": {
+      "from": 1,
+      "to": 67,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 1,
+    "found": 1,
+    "end_reached": true
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-12-16 19:21",
+      "title": "地铁版）#小团大战 #冬日星愿季 #redred #唐奥玛",
+      "link": "https://v.kuaishou.com/KF5q751A",
+      "author": "NexT1DE-唐奥玛",
+      "stats": {
+        "views": 18000,
+        "views_raw": "1.8Ten thousand",
+        "views_status": "ok",
+        "likes": 391,
+        "comments": 136,
+        "collects": 168,
+        "shares": 2400
+      },
+      "caption": "🙅（地铁版） #小团大战 #冬日星愿季 #redred #唐奥玛",
+      "share_text": "https://v.kuaishou.com/KF5q751A 地铁版）\"小团大战 \"冬日星愿季 \"redred \"唐奥玛 This work has been played 1.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-17T11:17:08"
+    }
+  ]
+}

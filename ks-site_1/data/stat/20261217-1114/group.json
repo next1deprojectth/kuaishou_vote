@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-17T11:15:04",
+  "batch_id": "20261217-1114",
+  "account_id": "group",
+  "label": "วง",
+  "account": {
+    "account": "NexT1DE组合",
+    "followers": 16300,
+    "followers_raw": "16.3k",
+    "following": 9,
+    "total_likes": 222600,
+    "posts": 95,
+    "scraped_at": "2026-12-17T11:14:47"
+  },
+  "scrape": {
+    "started_at": "2026-12-17T11:14:47",
+    "finished_at": "2026-12-17T11:15:04",
+    "range": {
+      "from": 1,
+      "to": 95,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 1,
+    "found": 1,
+    "end_reached": true
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-12-16 17:07",
+      "title": "欧巴什么？#NexT1DE #小团大战 #冬日星愿季",
+      "link": "https://v.kuaishou.com/nv0T2Xb5",
+      "author": "NexT1DE组合",
+      "stats": {
+        "views": 68000,
+        "views_raw": "6.8Ten thousand",
+        "views_status": "ok",
+        "likes": 1800,
+        "comments": 345,
+        "collects": 163,
+        "shares": 20300
+      },
+      "caption": "欧巴什么？ #NexT1DE #小团大战 #冬日星愿季",
+      "share_text": "https://v.kuaishou.com/nv0T2Xb5 欧巴什么？\"NexT1DE \"小团大战 \"冬日星愿季 This work has been played 6.8Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-17T11:14:55"
+    }
+  ]
+}

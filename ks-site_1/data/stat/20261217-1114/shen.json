@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-17T11:16:50",
+  "batch_id": "20261217-1114",
+  "account_id": "shen",
+  "label": "Shen 🐶",
+  "account": {
+    "account": "NexT1DE-申义晟",
+    "followers": 10900,
+    "followers_raw": "10.9k",
+    "following": 8,
+    "total_likes": 96700,
+    "posts": 29,
+    "scraped_at": "2026-12-17T11:16:31"
+  },
+  "scrape": {
+    "started_at": "2026-12-17T11:16:31",
+    "finished_at": "2026-12-17T11:16:50",
+    "range": {
+      "from": 1,
+      "to": 29,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 1,
+    "found": 1,
+    "end_reached": true
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-12-15 12:10",
+      "title": "这次 我仍在寻找一个值得全力以赴的理由。#小团大战",
+      "link": "https://v.kuaishou.com/J328g7rZ",
+      "author": "NexT1DE-申…﻿",
+      "stats": {
+        "views": 9919,
+        "views_raw": "9919",
+        "views_status": "ok",
+        "likes": 1400,
+        "comments": 57,
+        "collects": 73,
+        "shares": 3500
+      },
+      "caption": "这次 我仍在寻找一个值得全力以赴的理由。#小团大战",
+      "share_text": "https://v.kuaishou.com/J328g7rZ 这次 我仍在寻找一个值得全力以赴的理由。\"小团大战 This work has been played 9919 times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-17T11:16:40"
+    }
+  ]
+}

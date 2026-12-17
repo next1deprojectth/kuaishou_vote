@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-17T11:18:06",
+  "batch_id": "20261217-1114",
+  "account_id": "zihao",
+  "label": "Zihao 🦄",
+  "account": {
+    "account": "NexT1DE-姚梓豪",
+    "followers": 12400,
+    "followers_raw": "12.4k",
+    "following": 20,
+    "total_likes": 130300,
+    "posts": 54,
+    "scraped_at": "2026-12-17T11:17:49"
+  },
+  "scrape": {
+    "started_at": "2026-12-17T11:17:49",
+    "finished_at": "2026-12-17T11:18:06",
+    "range": {
+      "from": 1,
+      "to": 54,
+      "since": null,
+      "until": null
+    },
+    "with_views": true,
+    "device": "android-app",
+    "status": "done",
+    "saved": 1,
+    "found": 1,
+    "end_reached": true
+  },
+  "posts": [
+    {
+      "no": 1,
+      "posted_at": "2026-12-15 18:42",
+      "title": "多喝温水噢！#姚梓豪驾到 #小团大战 #冬日星愿季",
+      "link": "https://v.kuaishou.com/JYiHm1Yy",
+      "author": "NexT1DE-姚梓豪",
+      "stats": {
+        "views": 10000,
+        "views_raw": "1Ten thousand",
+        "views_status": "ok",
+        "likes": 909,
+        "comments": 71,
+        "collects": 57,
+        "shares": 1800
+      },
+      "caption": "多喝温水噢！ #姚梓豪驾到 #小团大战 #冬日星愿季",
+      "share_text": "https://v.kuaishou.com/JYiHm1Yy 多喝温水噢！\"姚梓豪驾到 \"小团大战 \"冬日星愿季 This work has been played 1Ten thousand times in Kwai and click this link and open 【Kwai】to view!",
+      "share_match": 1,
+      "views_error": null,
+      "scraped_at": "2026-12-17T11:17:58"
+    }
+  ]
+}
