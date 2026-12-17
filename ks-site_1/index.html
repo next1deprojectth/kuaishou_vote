@@ -1815,6 +1815,7 @@ addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY,n=document.querySelect
  if(Math.abs(dy)<6&&!end)return;
  n.classList.toggle('hide',dy>0&&y>60&&!end);lastY=y;},{passive:true});
 const DATAV=['main','news','tl'];function inCopy(){return CURV==='copy'||CURV==='friend'}let DSUB='main';
+window.addEventListener('pageshow',e=>{if(e.persisted&&inCopy())setTimeout(()=>{try{document.getElementById('oldSite').contentWindow.askFollow()}catch(_){}},300)});
 function withOld(fn){const f=$('oldSite');let n=0;const t=setInterval(()=>{n++;try{if(f.contentWindow&&typeof f.contentWindow.setMode==='function'&&f.contentDocument.readyState!=='loading'){clearInterval(t);fn(f.contentWindow);setTimeout(sizeOld,60)}}catch(e){}if(n>80)clearInterval(t)},100)}
 function go(v){if(v==='data')v=DSUB;if(DATAV.includes(v))DSUB=v;CURV=v;const pane=v==='friend'?'copy':v;
  if(window.cpBar)cpBar.classList.remove('show');$('vMain').hidden=v!=='main';$('vNews').hidden=v!=='news';$('vTL').hidden=v!=='tl';$('vCopy').hidden=pane!=='copy';$('vDon').hidden=v!=='don';
