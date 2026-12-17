@@ -2084,6 +2084,7 @@ html,body{forced-color-adjust:none}
        ks_data    = ข้อมูลล่าสุด, ks_data_at = เวลาที่ดึงมา
        ks_queue   = การคัดลอกที่ยังส่งไม่สำเร็จ (เน็ตหลุด) → ส่งใหม่อัตโนมัติ */
     function setData(d) {
+      if (!d || !Array.isArray(d.users)) return; // กันข้อมูลไม่ครบมาทับจนรายชื่อหายหมด
       DATA = Object.assign({}, EMPTY, d);
       applyQueue();
       save('ks_data', JSON.stringify(DATA));
@@ -2121,7 +2122,8 @@ html,body{forced-color-adjust:none}
       save('ks_fpend', JSON.stringify(left));
     }
     function sendFollow(q, tries) {
-      api('follow', { who: q.who, target: q.target }).then(j => { if (j && j.data) { setData(j.data); if (cur === 's-follow') renderFollow(); } })
+      api('follow', { who: q.who, target: q.target }) // เซิร์ฟเวอร์ตอบแค่ {ok:true} ไม่ได้ส่งข้อมูลทั้งหมดกลับมา → ไม่ทับ DATA
+        .then(() => { if (cur === 's-follow') renderFollow(); })
         .catch(() => { if (tries > 0) setTimeout(() => sendFollow(q, tries - 1), 2500); });
     }
     function flushFollows() { folPend().forEach(q => { if (Date.now() - q.t > 15000) sendFollow(q, 0); }); }
