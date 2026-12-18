@@ -177,6 +177,51 @@ header h1 span{color:#FFE680}
 .h-pl{display:flex;justify-content:space-between;font-size:10.5px;opacity:.9;margin-top:3px}
 .cals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cm{text-align:center;font-size:12.5px;font-weight:800;margin-bottom:3px}
+/* ตารางรายการแบบละเอียด */
+.pgc{padding:14px 10px 12px!important;background:#FFFBEC!important;border:3px solid #FFE27A!important;border-radius:24px!important;box-shadow:0 6px 18px rgba(240,190,40,.18),inset 0 0 0 2px #fff!important}
+.pgnx{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:9px 12px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#1E2F6B,#2C4596);box-shadow:0 6px 16px rgba(30,47,107,.32);position:relative;overflow:hidden}
+.pgnx:before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:pgSh 3.4s ease-in-out infinite}
+.pgnx.st{background:linear-gradient(120deg,#1E2F6B,#2C4596);color:#fff}
+.pgnx .cd{flex:none;padding:3px 10px;border-radius:999px;background:#FFD23F;color:#1E2F6B;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(255,210,63,.4)}
+.pgnx .tx{flex:1;min-width:0;font-size:13px;font-weight:800;line-height:1.3}.pgnx .tx small{display:block;font-size:10.5px;font-weight:700;color:#FFD23F}
+.pgnx .ar{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFD23F;color:#1E2F6B;font-size:16px;font-weight:800}
+@keyframes pgSh{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+.pgm{display:flex;align-items:center;gap:8px;margin:2px 2px 10px}
+.pgm .mt{display:flex;align-items:center;flex:1;min-width:0}
+.pgm .mn{font-size:22px;color:#1E3A8A;padding:2px 16px 2px 10px;background:linear-gradient(100deg,#FFE066,#FFD23F);border-radius:6px 22px 22px 6px;transform:rotate(-2deg);box-shadow:2px 3px 0 #FFF1A8}
+.pgm .yr{margin-left:-6px;padding:3px 12px;border-radius:999px;background:#3B82F6;color:#fff;font-size:14px;font-weight:800;transform:rotate(-2deg);box-shadow:0 3px 8px rgba(59,130,246,.3)}
+.pgm button{all:unset;cursor:pointer;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3B82F6;border:2px solid #FFE27A}
+.pgm button:active{transform:scale(.9)}.pgm button[disabled]{opacity:.3;pointer-events:none}.pgm button svg{width:15px;height:15px}
+.pgvp{overflow:hidden;touch-action:pan-y}
+.pgwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#FFF1BF;border-radius:12px;margin-bottom:6px}
+.pgwk span{text-align:center;font-size:11px;font-weight:800;color:#1E3A8A;padding:6px 0}
+.pgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border:1.5px solid #F4E4AE;border-radius:14px;margin-bottom:6px;overflow:hidden}
+.pgc2{position:relative;min-height:54px;padding:4px 1px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border-left:1px dashed #F4E8C2}
+.pgc2:first-child{border-left:0}
+.pgc2 b{font-size:12.5px;font-weight:800;color:#1E3A8A;line-height:20px;min-width:20px;border-radius:999px}
+.pgc2.c-o b{color:#C9D1DF}
+.pgc2 .tx{font-size:9.5px;font-weight:700;line-height:1.3;color:#2B3F66;padding:0 1px;width:100%}
+.pgc2 .tx>span{display:block}
+.pgc2 .tx small span{display:block}
+.pgc2 .tx small{display:block;font-size:8.5px;font-weight:600;color:#6B7D9C;margin-top:1px}
+.pgc2 .ep{display:inline-block;padding:0 6px;border-radius:999px;background:#5B9DF7;color:#fff;font-size:9px;font-weight:800;line-height:15px;margin-bottom:1px}
+.pgc2 .tm{display:inline-block;margin-top:2px;padding:0 6px;border-radius:999px;background:#FF6B35;color:#fff;font-size:9px;font-weight:800;line-height:15px}
+.pgc2.c-st{background:radial-gradient(circle at 50% 45%,#FFE993 0,#FFF3C4 70%,#FFF8DD 100%)}
+.pgc2.c-st .tx{color:#3E2C00;font-weight:800}.pgc2.c-st .tx small{color:#7A5A12;font-weight:700}
+.pgc2.c-st:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-120%);animation:pgSh 3s ease-in-out infinite;pointer-events:none}
+.pgc2.c-big{background:#FFF1E6}.pgc2.c-spc{background:radial-gradient(circle at 50% 45%,#FFD3E0 0,#FFE9F0 75%)}
+.pgc2.c-spc .tx{color:#8A1F4A}
+.pgc2.c-past>*{opacity:.45}
+.pgc2.c-today{background:#EAF3FF;box-shadow:inset 0 0 0 2px #3B82F6}
+.pgc2.c-today b{background:#3B82F6;color:#fff;padding:0 5px;animation:pgPu2 1.8s ease-out infinite}
+@keyframes pgPu2{0%{box-shadow:0 0 0 0 rgba(59,130,246,.5)}100%{box-shadow:0 0 0 7px rgba(59,130,246,0)}}
+.pgc2.fl{animation:pgFlash 1.2s ease}
+@keyframes pgFlash{0%,100%{background-color:inherit}30%{background-color:#CFE3FF}}
+.pgvp.in-l{animation:pgSlL .32s cubic-bezier(.2,.8,.2,1)}.pgvp.in-r{animation:pgSlR .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgSlL{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgSlR{from{transform:translateX(-30%);opacity:0}to{transform:none;opacity:1}}
+.pghint{text-align:center;font-size:10.5px;font-weight:700;color:#B59A4E;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.pgnx:before,.pgc2.c-st:before,.pgc2.c-today b,.pgvp.in-l,.pgvp.in-r{animation:none!important}}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px}
 .cg span{position:relative;height:21px;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#5B6B85}
 .cg .wd{font-size:9px;color:#A3B0C4;font-weight:700;height:15px}
@@ -1411,10 +1456,8 @@ body.v-don #vDon .dn-hero{padding:4px 16px 14px!important}
   <!-- ========== ตารางการแข่ง ========== -->
   <div id="vTL" class="view" hidden>
     <div class="nowbar" id="heroZ"><div class="hero" id="hero"></div></div>
-    <div class="zone"><div class="zl"><i class="zn">1</i><span data-i="calZ"></span></div>
-      <div class="card"><div class="cals" id="cals"></div>
-        <div class="leg"><span><i class="b r1"></i><span data-i="rd1"></span></span><span><i class="b r2"></i><span data-i="rd2"></span></span><span><i class="b r3"></i><span data-i="rd3"></span></span><span><i class="dot5 k-an"></i><span data-i="annL"></span></span><span><i class="dot5 k-ms"></i><span data-i="msL"></span></span></div>
-      </div>
+    <div class="zone"><div class="zl"><i class="zn">1</i><span data-i="pgZ"></span></div>
+      <div class="card pgc"><div class="pgm" id="pgM"></div><div class="pgvp" id="pgV"><div class="pgg" id="pgG"></div></div><div class="pghint" data-i="pgSwipe"></div></div>
     </div>
     <div class="zone"><div class="zl"><i class="zn">2</i><span data-i="roadZ"></span></div><div class="card roadc"><div class="road" id="road"></div></div></div>
   </div>
@@ -1490,10 +1533,10 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  lead15:'ภารกิจประจำวันในหน้า H5',stOk:'ทำได้',stWait:'ต้องรอ',stNo:'ยังทำไม่ได้',
  act15:'ข้อ 2 ใช้หน้าคัดลอกโค้ด',act15h:'ภารกิจ <b>ข้อ 2 "ชวนเพื่อนมาช่วยสนับสนุน"</b> ทำได้ที่หน้าคัดลอกโค้ด',act15b:'ไปหน้าคัดลอกโค้ด ›',
  goClip:'ดูคลิป',hist:'ประวัติ',addView:'เพิ่มวิว',grSince:'ตัวเลข = ยอดวิวที่เพิ่มขึ้นตั้งแต่รอบแรก ({d}) · เส้นประ = ค่าเฉลี่ยเมมเบอร์',railG:'วง',railM:'สมาชิก',redNote:'(สีแดงคือควรช่วยดันให้ค่าเฉลี่ยสูงขึ้น)',hR1:'รอบที่ 1',hR8:'รอบที่ 8',hFew:'ข้อมูลยังน้อยเกินไปที่จะเทียบ (มี {n} รอบ)',hFewS:'ต้องมีอย่างน้อย {m} รอบถึงจะเห็นแนวโน้ม · ตอนนี้ดูตัวเลขจริงได้ในแท็บ “ตาราง”',hSampleTag:'ภาพตัวอย่าง · แสดงข้อมูลจริงเมื่อมีเทียบมากกว่า 3 รอบ',hNow:'ข้อมูลจริง',hLater:'รอบถัดๆ ไป (ตัวอย่าง)',hSampleCap:'เมื่อมีข้อมูลหลายรอบ จะเห็นกราฟของแต่ละแอคแบบนี้',hOne:'มีข้อมูล 1 รอบ',hAvg:'ค่าเฉลี่ย',hTotal:'ยอดสะสม',hColT:'เพิ่มขึ้นระหว่าง {a} → {b} · แดง = ต่ำกว่าค่าเฉลี่ย',hColT1:'ยอดสะสม ณ {a} · แดง = ต่ำกว่าค่าเฉลี่ย',goLCS:'ไปไลค์ คอมเมนต์ แชร์',hReal:'ข้อมูลจริง ({n} รอบ)',hSim:'จำลอง · ไม่ใช่ข้อมูลจริง',hWarn:'ตอนนี้มีข้อมูลจริง {n} รอบ ส่วนที่เป็นลายทางกับเส้นประคือภาพจำลองว่าถ้าช่วยกันต่อเนื่อง ยอดควรขึ้นแบบนี้ จะถูกแทนด้วยข้อมูลจริงเมื่อมีครบ {m} รอบ',hFuture:'อนาคต (จำลอง)',hChart:'กราฟ',hTable:'ตาราง',hRounds:'ข้อมูลจริง {n} รอบ',avgPerClip:'ตัวเลข = ผลรวม / จำนวนคลิป',most:'มากสุด',least:'น้อยสุด',amongMem:'= เทียบในแอคสมาชิก · แตะแถวเพื่อดูรายคลิป',histT:'ประวัติการอัปเดต',mViews:'ยอดวิว',mFol:'ผู้ติดตาม',mEng:'Engagement',mLike:'ไลค์',mCmt:'คอมเมนต์',mShare:'แชร์',collecting:'กำลังเก็บข้อมูล',viewsCov:'{n}/{t} คลิป',engDef:'Engagement = ไลค์ + คอมเมนต์ + แชร์',perClip:'เฉลี่ย/คลิป',seeClips:'ดูรายคลิป ({n})',hideClips:'ซ่อนรายคลิป',newTag:'ใหม่',firstRound:'รอบแรก · ลูกศร ▲▼ จะขึ้นตั้งแต่รอบอัปเดตถัดไป',vsPrev:'▲▼ เทียบกับรอบก่อน',avgOf:'เฉลี่ยจาก {n} คนที่มีข้อมูล · x/y คลิป = คลิปที่อ่านยอดวิวได้',acct:'แอค',now:'ล่าสุด',chg:'เปลี่ยน',watch:'ดู',moreClips:'แสดงเพิ่ม',noView:'ไม่มียอดวิว',syncLbl:'ยอดจาก Kuaishou · อัปเดตล่าสุด',parts:'แบ่งเป็น 4 ส่วน',updAt:'ยอดจาก Kuaishou · อัปเดตเมื่อ {t}',goFol:'ติดตาม',goEng:'ไปกด',mainAcc:'แอคหลักของวง',sync:'ยอดจาก Kuaishou · sync ล่าสุด {t}',
- nowZ:'ตอนนี้',calZ:'ปฏิทินการแข่ง',roadZ:'เส้นทางสู่ชัยชนะ',rd1:'รอบ 1',rd2:'รอบ 2',rd3:'รอบ 3',annL:'ประกาศผล',msL:'เปิด/เริ่ม/จบ',
+ nowZ:'ตอนนี้',calZ:'ปฏิทินการแข่ง',pgZ:'ตารางรายการ',pgL1:'เวที',pgL2:'เปิดตัว/ประกาศ',pgL3:'กิจกรรมพิเศษ',pgL4:'คอนเทนต์',pgToday:'วันนี้',pgNext:'รายการถัดไป',pgTmr:'พรุ่งนี้',pgIn:'อีก {n} วัน',pgAgo:'ผ่านมา {n} วัน',pgDay:'วัน',pgSwipe:'ปัดซ้าย–ขวาเพื่อเปลี่ยนเดือน',pgWk:'สัปดาห์ {a}–{b}',roadZ:'เส้นทางสู่ชัยชนะ',rd1:'รอบ 1',rd2:'รอบ 2',rd3:'รอบ 3',annL:'ประกาศผล',msL:'เปิด/เริ่ม/จบ',
  live:'กำลังแข่ง',round:'รอบที่ {n}',days:'วัน',beforeClose:'ก่อนปิดรอบ',rStart:'เริ่มรอบ',rEnd:'ปิดรอบ',here:'อยู่ตรงนี้',ended:'จบแล้ว',ann:'ประกาศผล {d}',
  open:'เปิดหน้ากิจกรรม',start:'เริ่มเก็บคะแนน',finish:'สิ้นสุดกิจกรรมทั้งหมด',
- navMain:'ข้อมูลคะแนน',navDon:'สนับสนุน',dnTag:'ในนาม NexT1DEProjectTH',dnTitle:'ร่วมสนับสนุน NexT1DE',dnTitleH:'ร่วม<em>สนับสนุน</em> <em>NexT1DE</em>',dnDesc:'ทุกยอดใช้ซัพพอร์ต NexT1DE เพื่อให้วงและเมมเบอร์ทุกคนถูกค้นพบมากขึ้น',dnIn:'ยอดสนับสนุนสะสม',dnOut:'ใช้สนับสนุนแล้ว',dnLeft:'คงเหลือ',dnUsedP:'ใช้ไปแล้ว',dnZ1:'บัญชีธนาคารและแจ้งโอน',dnBank:'ธนาคารกสิกรไทย',dnCopy:'คัดลอก',dnCopied:'คัดลอกแล้ว',dnInName:'บัญชีรับยอดสนับสนุน ในนาม NexT1DEProjectTH',dnZ2:'แจ้งโอน',dnOpenBtn:'แจ้งโอนสนับสนุน',dnAsk:'ติดตามข่าวหรือสอบถาม',dnContact:'ติดต่อ',dnUntil:'เปิดรับถึง {d} วันจบการแข่งขัน',dnClosed:'ปิดรับแล้ว · การแข่งขันจบเมื่อ {d}',dnClosedBtn:'ปิดรับสนับสนุนแล้ว',dnName:'ชื่อของคุณ',dnOpt:'(ไม่จำเป็นต้องระบุ)',dnAnon:'ไม่แสดงชื่อ (ขึ้นเป็น "ไม่ระบุชื่อ")',dnAmt:'ยอดเงิน (บาท)',dnSlip:'แนบสลิป',dnSlipPick:'แตะเพื่อเลือกรูปสลิป',dnSlipHint:'รูปจากแอปธนาคาร',dnSend:'แจ้งโอน',dnSending:'กำลังส่ง…',dnPriv:'ไม่ใส่ชื่อจะขึ้นเป็น "ไม่ระบุชื่อ" · สลิปเห็นเฉพาะแอดมิน',dnErrName:'ใส่ชื่อก่อน',dnErrAmt:'ใส่ยอดเงิน',dnErrSlip:'แนบรูปสลิปก่อน',dnErrSend:'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง',dnThanks:'ขอบคุณที่ร่วมสนับสนุน NexT1DE 💙 ยอดจะเข้ายอดสะสมหลังตรวจสอบ',dnZ3:'ผู้ร่วมสนับสนุน',dnNew:'ล่าสุด',dnTop:'ยอดสะสม',dnAnonN:'ไม่ระบุชื่อ',dnTimes:'{n} ครั้ง',dnPeople:'{n} รายการ',dnZ4:'ใช้สนับสนุนไปแล้ว',dnNoSpend:'ยังไม่มีรายการใช้',dnNoList:'ยังไม่มีผู้สนับสนุน มาเป็นคนแรกกัน',dnLoading:'กำลังโหลด…',dnWait:'รอตรวจ',dnChecking:'กำลังตรวจสอบ',dnNoReport:'ไม่ได้แจ้งโอน',dnRetryT:'ส่งแจ้งโอนไม่สำเร็จ แตะเพื่อส่งใหม่',dnChecked:'ตรวจแล้ว',dnPendL:'+{a} กำลังตรวจสอบ',dnThanks2:'',dnBaht:'฿',navCopy:'คัดลอกโค้ด',navTL:'ตารางการแข่ง',navData:'ข้อมูล',navNews:'ประกาศ',navFriend:'เพิ่มเพื่อน',noNews:'ยังไม่มีประกาศผล',newsZ:'ประกาศผลรายวัน',bdHead:'อันดับรวม · อัปเดต {d}',bdLead:'NexT1DE นำอันดับ 2 อยู่ <b>{d}</b> คะแนน',bdGap:'NexT1DE ตามอันดับ {r} อยู่ <b>{d}</b> คะแนน',bdV:'ยอดวิวสะสม',bdF:'ผู้ติดตามเพิ่มสะสม',bdE:'อินเทอแอคชันสะสม',bdImgs:'ปัดดูภาพประกาศทั้ง 3 วง · แตะเพื่อขยาย',bdUpd:'อัปเดตทุกวัน 13:00 น.',ofT:'ผลทางการล่าสุด',ofRank:'NexT1DE อันดับ {r} จาก {n}',ofAsOf:'ประกาศ {d}',ofNote:'ตัวเลขเขียว = เพิ่มจากวันก่อน',newsLatest:'ล่าสุด',tapZoom2:'แตะเพื่อดูภาพใหญ่ · ปัดดูประกาศก่อนหน้า',foot:'ทุกการกดช่วย NexT1DE ได้จริง ✦',
+ navMain:'ข้อมูลคะแนน',navDon:'สนับสนุน',dnTag:'ในนาม NexT1DEProjectTH',dnTitle:'ร่วมสนับสนุน NexT1DE',dnTitleH:'ร่วม<em>สนับสนุน</em> <em>NexT1DE</em>',dnDesc:'ทุกยอดใช้ซัพพอร์ต NexT1DE เพื่อให้วงและเมมเบอร์ทุกคนถูกค้นพบมากขึ้น',dnIn:'ยอดสนับสนุนสะสม',dnOut:'ใช้สนับสนุนแล้ว',dnLeft:'คงเหลือ',dnUsedP:'ใช้ไปแล้ว',dnZ1:'บัญชีธนาคารและแจ้งโอน',dnBank:'ธนาคารกสิกรไทย',dnCopy:'คัดลอก',dnCopied:'คัดลอกแล้ว',dnInName:'บัญชีรับยอดสนับสนุน ในนาม NexT1DEProjectTH',dnZ2:'แจ้งโอน',dnOpenBtn:'แจ้งโอนสนับสนุน',dnAsk:'ติดตามข่าวหรือสอบถาม',dnContact:'ติดต่อ',dnUntil:'เปิดรับถึง {d} วันจบการแข่งขัน',dnClosed:'ปิดรับแล้ว · การแข่งขันจบเมื่อ {d}',dnClosedBtn:'ปิดรับสนับสนุนแล้ว',dnName:'ชื่อของคุณ',dnOpt:'(ไม่จำเป็นต้องระบุ)',dnAnon:'ไม่แสดงชื่อ (ขึ้นเป็น "ไม่ระบุชื่อ")',dnAmt:'ยอดเงิน (บาท)',dnSlip:'แนบสลิป',dnSlipPick:'แตะเพื่อเลือกรูปสลิป',dnSlipHint:'รูปจากแอปธนาคาร',dnSend:'แจ้งโอน',dnSending:'กำลังส่ง…',dnPriv:'ไม่ใส่ชื่อจะขึ้นเป็น "ไม่ระบุชื่อ" · สลิปเห็นเฉพาะแอดมิน',dnErrName:'ใส่ชื่อก่อน',dnErrAmt:'ใส่ยอดเงิน',dnErrSlip:'แนบรูปสลิปก่อน',dnErrSend:'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง',dnThanks:'ขอบคุณที่ร่วมสนับสนุน NexT1DE 💙 ยอดจะเข้ายอดสะสมหลังตรวจสอบ',dnZ3:'ผู้ร่วมสนับสนุน',dnNew:'ล่าสุด',dnTop:'ยอดสะสม',dnAnonN:'ไม่ระบุชื่อ',dnTimes:'{n} ครั้ง',dnPeople:'{n} รายการ',dnZ4:'ใช้สนับสนุนไปแล้ว',dnNoSpend:'ยังไม่มีรายการใช้',dnNoList:'ยังไม่มีผู้สนับสนุน มาเป็นคนแรกกัน',dnLoading:'กำลังโหลด…',dnWait:'รอตรวจ',dnChecking:'กำลังตรวจสอบ',dnNoReport:'ไม่ได้แจ้งโอน',dnRetryT:'ส่งแจ้งโอนไม่สำเร็จ แตะเพื่อส่งใหม่',dnChecked:'ตรวจแล้ว',dnPendL:'+{a} กำลังตรวจสอบ',dnThanks2:'',dnBaht:'฿',navCopy:'คัดลอกโค้ด',navTL:'ตารางการแข่ง',navData:'ข้อมูล',navNews:'ประกาศผลรายวัน',navFriend:'เพิ่มเพื่อน',noNews:'ยังไม่มีประกาศผล',newsZ:'ประกาศผลรายวัน',bdHead:'อันดับรวม · อัปเดต {d}',bdLead:'NexT1DE นำอันดับ 2 อยู่ <b>{d}</b> คะแนน',bdGap:'NexT1DE ตามอันดับ {r} อยู่ <b>{d}</b> คะแนน',bdV:'ยอดวิวสะสม',bdF:'ผู้ติดตามเพิ่มสะสม',bdE:'อินเทอแอคชันสะสม',bdImgs:'ปัดดูภาพประกาศทั้ง 3 วง · แตะเพื่อขยาย',bdUpd:'อัปเดตทุกวัน 13:00 น.',ofT:'ผลทางการล่าสุด',ofRank:'NexT1DE อันดับ {r} จาก {n}',ofAsOf:'ประกาศ {d}',ofNote:'ตัวเลขเขียว = เพิ่มจากวันก่อน',newsLatest:'ล่าสุด',tapZoom2:'แตะเพื่อดูภาพใหญ่ · ปัดดูประกาศก่อนหน้า',foot:'ทุกการกดช่วย NexT1DE ได้จริง ✦',
  wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
  m:['เช็กชื่อวันนี้','ชวนเพื่อนมาช่วยสนับสนุน','ชวนผู้ใช้ใหม่','โพสต์วิดีโอ #ดันวงสู้ศึกใหญ่','คอมเมนต์ในไลฟ์','จองไลฟ์','แชร์วิดีโอ NexT1DE','คอมเมนต์วิดีโอ NexT1DE','กดถูกใจวิดีโอ NexT1DE','รับชมวิดีโอ NexT1DE'],
  msub:['1/วัน','','','5/วัน','รอ NexT1DE มาไลฟ์','ครั้งเดียว รอไลฟ์ใหม่','3/วัน','3/วัน','3/วัน','3/วัน']},
@@ -1511,10 +1554,10 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  lead15:'Daily H5 missions',stOk:'Available',stWait:'Wait',stNo:'Not yet',
  act15:'Mission 2 uses Copy code',act15h:'<b>Mission 2 “Invite friends to support”</b> is done on the Copy code page',act15b:'Go to Copy code ›',
  goClip:'Watch',hist:'History',addView:'Add views',grSince:'Numbers = views gained since the first update ({d}) · dashed line = member average',railG:'Group',railM:'Members',redNote:'(red = help push up the average)',hR1:'Update 1',hR8:'Update 8',hFew:'Not enough data to compare yet ({n} update)',hFewS:'Trends appear after at least {m} updates · see real numbers in “Table”',hSampleTag:'Sample · real chart appears after 3+ updates',hNow:'Real data',hLater:'Next updates (sample)',hSampleCap:'With more updates, each account gets a chart like this',hOne:'1 update only',hAvg:'Average',hTotal:'Total',hColT:'Growth {a} → {b} · red = below average',hColT1:'Latest {a} · red = below average',goLCS:'Like · comment · share',hReal:'Real data ({n} updates)',hSim:'Simulated · not real',hWarn:'{n} real update(s) so far. The striped area and dashed line show what growth could look like if we keep supporting; it will be replaced by real data up to {m} updates.',hFuture:'Future (simulated)',hChart:'Chart',hTable:'Table',hRounds:'{n} real updates',avgPerClip:'numbers = total / clips',most:'Most',least:'Least',amongMem:'= among members · tap a row to see clips',histT:'Update history',mViews:'Views',mFol:'Followers',mEng:'Engagement',mLike:'Likes',mCmt:'Comments',mShare:'Shares',collecting:'Collecting data',viewsCov:'{n}/{t} clips',engDef:'Engagement = likes + comments + shares',perClip:'avg/clip',seeClips:'See clips ({n})',hideClips:'Hide clips',newTag:'New',firstRound:'First round · ▲▼ appear from the next update',vsPrev:'▲▼ vs previous update',avgOf:'avg of {n} with data · x/y clips = clips with view counts',acct:'Account',now:'Latest',chg:'Change',watch:'Watch',moreClips:'Show more',noView:'no views',syncLbl:'Kuaishou stats · last updated',parts:'split into 4 parts',updAt:'From Kuaishou · updated {t}',goFol:'Follow',goEng:'Engage',mainAcc:'Main group account',sync:'From Kuaishou · last sync {t}',
- nowZ:'Now',calZ:'Calendar',roadZ:'Road to victory',rd1:'Round 1',rd2:'Round 2',rd3:'Round 3',annL:'Results',msL:'Open/Start/End',
+ nowZ:'Now',calZ:'Calendar',pgZ:'Show schedule',pgL1:'Stage',pgL2:'Launch/news',pgL3:'Special event',pgL4:'Content',pgToday:'Today',pgNext:'Up next',pgTmr:'Tomorrow',pgIn:'in {n} days',pgAgo:'{n} days ago',pgDay:'days',pgSwipe:'Swipe to change month',pgWk:'Week {a}–{b}',roadZ:'Road to victory',rd1:'Round 1',rd2:'Round 2',rd3:'Round 3',annL:'Results',msL:'Open/Start/End',
  live:'Live now',round:'Round {n}',days:'days',beforeClose:'until round ends',rStart:'Start',rEnd:'End',here:'You are here',ended:'Ended',ann:'Results {d}',
  open:'Event page opens',start:'Scoring starts',finish:'Event ends',
- navMain:'Score info',navDon:'Support',dnTag:'On behalf of NexT1DEProjectTH',dnTitle:'Support NexT1DE',dnTitleH:'<em>Support</em> <em>NexT1DE</em>',dnDesc:'Every baht goes to supporting NexT1DE, so the group and every member get discovered by more people.',dnIn:'Total support',dnOut:'Used for support',dnLeft:'Balance',dnUsedP:'Used',dnZ1:'Bank account & report',dnBank:'Kasikorn Bank (KBank)',dnCopy:'Copy',dnCopied:'Copied',dnInName:'Support account on behalf of NexT1DEProjectTH',dnZ2:'Report your transfer',dnOpenBtn:'Report your support transfer',dnAsk:'Follow updates or ask us',dnContact:'Contact',dnUntil:'Open until {d}, the last day of the contest',dnClosed:'Closed · the contest ended on {d}',dnClosedBtn:'Support is closed',dnName:'Your name',dnOpt:'(optional)',dnAnon:'Hide my name (show as "Anonymous")',dnAmt:'Amount (THB)',dnSlip:'Attach slip',dnSlipPick:'Tap to choose slip image',dnSlipHint:'Screenshot from your bank app',dnSend:'Submit',dnSending:'Sending…',dnPriv:'No name = shown as "Anonymous" · slips are seen by admins only',dnErrName:'Enter your name',dnErrAmt:'Enter the amount',dnErrSlip:'Attach a slip image',dnErrSend:'Could not send, please try again',dnThanks:'Thank you for supporting NexT1DE 💙 It will be added after we check it',dnZ3:'Supporters',dnNew:'Latest',dnTop:'Total',dnAnonN:'Anonymous',dnTimes:'{n}×',dnPeople:'{n} entries',dnZ4:'Used for support',dnNoSpend:'Nothing used yet',dnNoList:'No supporters yet, be the first!',dnLoading:'Loading…',dnWait:'pending',dnChecking:'Checking',dnNoReport:'Not reported',dnRetryT:'Could not send your report · tap to retry',dnChecked:'Verified',dnPendL:'+{a} being checked',dnThanks2:'',dnBaht:'฿',navCopy:'Copy code',navTL:'Schedule',navData:'Info',navNews:'Results',navFriend:'Add friends',noNews:'No results yet',newsZ:'Daily results',bdHead:'Overall ranking · updated {d}',bdLead:'NexT1DE leads #2 by <b>{d}</b> pts',bdGap:'NexT1DE is <b>{d}</b> pts behind #{r}',bdV:'Total views',bdF:'Followers gained',bdE:'Total engagement',bdImgs:'Swipe for all 3 boards · tap to enlarge',bdUpd:'Updated daily 13:00 (TH)',ofT:'Latest official results',ofRank:'NexT1DE #{r} of {n}',ofAsOf:'announced {d}',ofNote:'Green = gain since the day before',newsLatest:'Latest',tapZoom2:'Tap to enlarge · swipe for older',foot:'Every tap really helps NexT1DE ✦',
+ navMain:'Score info',navDon:'Support',dnTag:'On behalf of NexT1DEProjectTH',dnTitle:'Support NexT1DE',dnTitleH:'<em>Support</em> <em>NexT1DE</em>',dnDesc:'Every baht goes to supporting NexT1DE, so the group and every member get discovered by more people.',dnIn:'Total support',dnOut:'Used for support',dnLeft:'Balance',dnUsedP:'Used',dnZ1:'Bank account & report',dnBank:'Kasikorn Bank (KBank)',dnCopy:'Copy',dnCopied:'Copied',dnInName:'Support account on behalf of NexT1DEProjectTH',dnZ2:'Report your transfer',dnOpenBtn:'Report your support transfer',dnAsk:'Follow updates or ask us',dnContact:'Contact',dnUntil:'Open until {d}, the last day of the contest',dnClosed:'Closed · the contest ended on {d}',dnClosedBtn:'Support is closed',dnName:'Your name',dnOpt:'(optional)',dnAnon:'Hide my name (show as "Anonymous")',dnAmt:'Amount (THB)',dnSlip:'Attach slip',dnSlipPick:'Tap to choose slip image',dnSlipHint:'Screenshot from your bank app',dnSend:'Submit',dnSending:'Sending…',dnPriv:'No name = shown as "Anonymous" · slips are seen by admins only',dnErrName:'Enter your name',dnErrAmt:'Enter the amount',dnErrSlip:'Attach a slip image',dnErrSend:'Could not send, please try again',dnThanks:'Thank you for supporting NexT1DE 💙 It will be added after we check it',dnZ3:'Supporters',dnNew:'Latest',dnTop:'Total',dnAnonN:'Anonymous',dnTimes:'{n}×',dnPeople:'{n} entries',dnZ4:'Used for support',dnNoSpend:'Nothing used yet',dnNoList:'No supporters yet, be the first!',dnLoading:'Loading…',dnWait:'pending',dnChecking:'Checking',dnNoReport:'Not reported',dnRetryT:'Could not send your report · tap to retry',dnChecked:'Verified',dnPendL:'+{a} being checked',dnThanks2:'',dnBaht:'฿',navCopy:'Copy code',navTL:'Schedule',navData:'Info',navNews:'Daily results',navFriend:'Add friends',noNews:'No results yet',newsZ:'Daily results',bdHead:'Overall ranking · updated {d}',bdLead:'NexT1DE leads #2 by <b>{d}</b> pts',bdGap:'NexT1DE is <b>{d}</b> pts behind #{r}',bdV:'Total views',bdF:'Followers gained',bdE:'Total engagement',bdImgs:'Swipe for all 3 boards · tap to enlarge',bdUpd:'Updated daily 13:00 (TH)',ofT:'Latest official results',ofRank:'NexT1DE #{r} of {n}',ofAsOf:'announced {d}',ofNote:'Green = gain since the day before',newsLatest:'Latest',tapZoom2:'Tap to enlarge · swipe for older',foot:'Every tap really helps NexT1DE ✦',
  wd:['S','M','T','W','T','F','S'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  m:['Daily check-in','Invite friends to support','Invite new users','Post a video #ดันวงสู้ศึกใหญ่','Comment in live','Reserve a live','Share a NexT1DE video','Comment on a NexT1DE video','Like a NexT1DE video','Watch a NexT1DE video'],
  msub:['1/day','','','5/day','Wait for NexT1DE live','Once · wait for new live','3/day','3/day','3/day','3/day']},
@@ -1532,10 +1575,10 @@ zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+
  lead15:'H5 每日任务',stOk:'可完成',stWait:'需等待',stNo:'暂不可',
  act15:'第2项用复制口令页面',act15h:'<b>第2项“邀请好友助力”</b>在复制口令页面完成',act15b:'去复制口令页面 ›',
  goClip:'看视频',hist:'历史',addView:'去加播放',grSince:'数字 = 自首轮（{d}）以来新增播放 · 虚线 = 成员平均',railG:'组合',railM:'成员',redNote:'（红色 = 需要帮忙拉高平均值）',hR1:'第 1 轮',hR8:'第 8 轮',hFew:'数据太少，暂无法比较（{n} 轮）',hFewS:'至少 {m} 轮才能看到趋势 · 真实数字请看“表格”',hSampleTag:'示意图 · 满 3 轮后显示真实数据',hNow:'真实数据',hLater:'之后几轮（示意）',hSampleCap:'数据多几轮后，每个账号都会有这样的曲线',hOne:'仅 1 轮',hAvg:'平均',hTotal:'累计',hColT:'{a} → {b} 增长 · 红色 = 低于平均',hColT1:'最新 {a} · 红色 = 低于平均',goLCS:'去点赞评论转发',hReal:'真实数据（{n} 轮）',hSim:'模拟 · 非真实数据',hWarn:'目前真实数据 {n} 轮。斜纹区与虚线是持续支持后的模拟趋势，满 {m} 轮后会被真实数据替代。',hFuture:'未来（模拟）',hChart:'图表',hTable:'表格',hRounds:'真实数据 {n} 轮',avgPerClip:'数字 = 总数 / 视频数',most:'最多',least:'最少',amongMem:'= 成员之间比较 · 点击查看视频',histT:'更新历史',mViews:'播放量',mFol:'粉丝',mEng:'互动量',mLike:'点赞',mCmt:'评论',mShare:'转发',collecting:'数据收集中',viewsCov:'{n}/{t} 条',engDef:'互动量 = 点赞 + 评论 + 转发',perClip:'每条平均',seeClips:'查看视频 ({n})',hideClips:'收起',newTag:'新',firstRound:'第一轮 · 下次更新起显示 ▲▼',vsPrev:'▲▼ 与上一轮相比',avgOf:'{n} 人平均 · x/y = 有播放量的视频数',acct:'账号',now:'最新',chg:'变化',watch:'看',moreClips:'加载更多',noView:'无播放量',syncLbl:'快手数据 · 最后更新',parts:'分为 4 部分',updAt:'快手数据 · 更新于 {t}',goFol:'关注',goEng:'去互动',mainAcc:'团体主账号',sync:'快手数据 · 最近同步 {t}',
- nowZ:'当前',calZ:'赛程日历',roadZ:'胜利之路',rd1:'第1轮',rd2:'第2轮',rd3:'第3轮',annL:'公布结果',msL:'开放/开始/结束',
+ nowZ:'当前',calZ:'赛程日历',pgZ:'节目日程',pgL1:'舞台',pgL2:'发布/公告',pgL3:'特别活动',pgL4:'内容',pgToday:'今天',pgNext:'下一项',pgTmr:'明天',pgIn:'还有 {n} 天',pgAgo:'{n} 天前',pgDay:'天',pgSwipe:'左右滑动切换月份',pgWk:'{a}–{b}',roadZ:'胜利之路',rd1:'第1轮',rd2:'第2轮',rd3:'第3轮',annL:'公布结果',msL:'开放/开始/结束',
  live:'进行中',round:'第{n}轮',days:'天',beforeClose:'本轮结束',rStart:'开始',rEnd:'结束',here:'当前位置',ended:'已结束',ann:'{d} 公布',
  open:'活动页开放',start:'开始计分',finish:'活动全部结束',
- navMain:'分数信息',navDon:'应援',dnTag:'以 NexT1DEProjectTH 名义',dnTitle:'一起应援 NexT1DE',dnTitleH:'一起<em>应援</em> <em>NexT1DE</em>',dnDesc:'所有应援都用于支持 NexT1DE，让团体和每位成员被更多人发现。',dnIn:'应援总额',dnOut:'已用于应援',dnLeft:'余额',dnUsedP:'已使用',dnZ1:'银行账户与转账提交',dnBank:'泰国开泰银行 (KBank)',dnCopy:'复制',dnCopied:'已复制',dnInName:'以 NexT1DEProjectTH 名义的应援账户',dnZ2:'提交转账',dnOpenBtn:'提交应援转账',dnAsk:'关注动态或咨询',dnContact:'联系我们',dnUntil:'开放至 {d}（比赛结束日）',dnClosed:'已截止 · 比赛已于 {d} 结束',dnClosedBtn:'应援已截止',dnName:'你的名字',dnOpt:'（可不填）',dnAnon:'不显示名字（显示为“匿名”）',dnAmt:'金额（泰铢）',dnSlip:'上传转账凭证',dnSlipPick:'点击选择凭证图片',dnSlipHint:'银行 App 截图',dnSend:'提交',dnSending:'提交中…',dnPriv:'不填名字将显示为“匿名” · 凭证仅管理员可见',dnErrName:'请填写名字',dnErrAmt:'请填写金额',dnErrSlip:'请上传凭证',dnErrSend:'提交失败，请重试',dnThanks:'感谢支持 NexT1DE 💙 审核后计入累计',dnZ3:'应援名单',dnNew:'最新',dnTop:'累计',dnAnonN:'匿名',dnTimes:'{n} 次',dnPeople:'{n} 笔',dnZ4:'应援使用',dnNoSpend:'暂无使用记录',dnNoList:'还没有人应援，来做第一个吧',dnLoading:'加载中…',dnWait:'待确认',dnChecking:'审核中',dnNoReport:'未提交',dnRetryT:'提交失败，点此重试',dnChecked:'已确认',dnPendL:'+{a} 审核中',dnThanks2:'',dnBaht:'฿',navCopy:'复制口令',navTL:'赛程',navData:'数据',navNews:'战报',navFriend:'加好友',noNews:'暂无战报',newsZ:'每日战报',bdHead:'综合榜 · {d} 更新',bdLead:'NexT1DE 领先第2名 <b>{d}</b> 分',bdGap:'NexT1DE 距第{r}名 <b>{d}</b> 分',bdV:'累计播放量',bdF:'累计涨粉量',bdE:'累计互动量',bdImgs:'左右滑动查看 3 张战报 · 点击放大',bdUpd:'每日 14:00（北京时间）更新',ofT:'最新官方数据',ofRank:'NexT1DE 第{r}名 / 共{n}',ofAsOf:'{d} 公布',ofNote:'绿色 = 较前一日增加',newsLatest:'最新',tapZoom2:'点击放大 · 滑动看往期',foot:'每一次点击都在帮 NexT1DE ✦',
+ navMain:'分数信息',navDon:'应援',dnTag:'以 NexT1DEProjectTH 名义',dnTitle:'一起应援 NexT1DE',dnTitleH:'一起<em>应援</em> <em>NexT1DE</em>',dnDesc:'所有应援都用于支持 NexT1DE，让团体和每位成员被更多人发现。',dnIn:'应援总额',dnOut:'已用于应援',dnLeft:'余额',dnUsedP:'已使用',dnZ1:'银行账户与转账提交',dnBank:'泰国开泰银行 (KBank)',dnCopy:'复制',dnCopied:'已复制',dnInName:'以 NexT1DEProjectTH 名义的应援账户',dnZ2:'提交转账',dnOpenBtn:'提交应援转账',dnAsk:'关注动态或咨询',dnContact:'联系我们',dnUntil:'开放至 {d}（比赛结束日）',dnClosed:'已截止 · 比赛已于 {d} 结束',dnClosedBtn:'应援已截止',dnName:'你的名字',dnOpt:'（可不填）',dnAnon:'不显示名字（显示为“匿名”）',dnAmt:'金额（泰铢）',dnSlip:'上传转账凭证',dnSlipPick:'点击选择凭证图片',dnSlipHint:'银行 App 截图',dnSend:'提交',dnSending:'提交中…',dnPriv:'不填名字将显示为“匿名” · 凭证仅管理员可见',dnErrName:'请填写名字',dnErrAmt:'请填写金额',dnErrSlip:'请上传凭证',dnErrSend:'提交失败，请重试',dnThanks:'感谢支持 NexT1DE 💙 审核后计入累计',dnZ3:'应援名单',dnNew:'最新',dnTop:'累计',dnAnonN:'匿名',dnTimes:'{n} 次',dnPeople:'{n} 笔',dnZ4:'应援使用',dnNoSpend:'暂无使用记录',dnNoList:'还没有人应援，来做第一个吧',dnLoading:'加载中…',dnWait:'待确认',dnChecking:'审核中',dnNoReport:'未提交',dnRetryT:'提交失败，点此重试',dnChecked:'已确认',dnPendL:'+{a} 审核中',dnThanks2:'',dnBaht:'฿',navCopy:'复制口令',navTL:'赛程',navData:'数据',navNews:'每日战报',navFriend:'加好友',noNews:'暂无战报',newsZ:'每日战报',bdHead:'综合榜 · {d} 更新',bdLead:'NexT1DE 领先第2名 <b>{d}</b> 分',bdGap:'NexT1DE 距第{r}名 <b>{d}</b> 分',bdV:'累计播放量',bdF:'累计涨粉量',bdE:'累计互动量',bdImgs:'左右滑动查看 3 张战报 · 点击放大',bdUpd:'每日 14:00（北京时间）更新',ofT:'最新官方数据',ofRank:'NexT1DE 第{r}名 / 共{n}',ofAsOf:'{d} 公布',ofNote:'绿色 = 较前一日增加',newsLatest:'最新',tapZoom2:'点击放大 · 滑动看往期',foot:'每一次点击都在帮 NexT1DE ✦',
  wd:['日','一','二','三','四','五','六'],mon:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
  m:['每日签到','邀请好友助力','邀请新用户','发布视频 #ดันวงสู้ศึกใหญ่','直播间评论','预约直播','分享 NexT1DE 视频','评论 NexT1DE 视频','点赞 NexT1DE 视频','观看 NexT1DE 视频'],
  msub:['1次/天','','','5次/天','等 NexT1DE 开播','仅1次·等新直播','3次/天','3次/天','3次/天','3次/天']}};
@@ -1751,7 +1794,7 @@ function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
  document.title=tr('title').replace(/<[^>]+>/g,'');
  $('helpImg').src='images/help-'+LANG+'.jpg';$('helpImg').alt=tr('helpAlt');
- renderMain();$('sclT').textContent=tr('ofHundred',{n:CURT});if(!$('vTL').hidden){renderTL();renderCal();}
+ renderMain();$('sclT').textContent=tr('ofHundred',{n:CURT});if(!$('vTL').hidden){renderTL();renderPG();}
  $('pageT').textContent=DATAV.includes(CURV)?'':tr({copy:'navCopy',friend:'navFriend',don:'navDon'}[CURV]||'navCopy');}
 function zoomImg(src){$('zoomI').src=src;$('zoomv').hidden=false}
 function setLang(l){LANG=l;try{localStorage.setItem('ks_lang',l)}catch(e){}applyLang();try{renderNews()}catch(e){}try{dnRender()}catch(e){}
@@ -1823,7 +1866,7 @@ function go(v){if(v==='data')v=DSUB;if(DATAV.includes(v))DSUB=v;CURV=v;const pan
  $('dtabs').hidden=!DATAV.includes(v);$('dtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(DATAV.includes(v)?'data':v)));
  $('pageT').textContent=DATAV.includes(v)?'':tr({copy:'navCopy',friend:'navFriend',don:'navDon'}[v]);
- scrollTo({top:0,behavior:'smooth'});if(v==='tl'){renderTL();renderCal();}if(v==='news')renderNews();if(v==='don'){dnUntilTxt();dnLoad();if(dq().length)dnFlush();}
+ scrollTo({top:0,behavior:'smooth'});if(v==='tl'){renderTL();renderPG();}if(v==='news')renderNews();if(v==='don'){dnUntilTxt();dnLoad();if(dq().length)dnFlush();}
  if(pane==='copy'){loadOld();setTimeout(sizeOld,50);withOld(w=>w.setMode(v==='friend'?'follow':'codes'))}if(v!=='main'&&window.resetMini)resetMini();
  try{localStorage.setItem('ks_view',v)}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search.replace(/^\?$/,'')+(v==='copy'?'':'#'+({main:'scores',news:'news',tl:'schedule',don:'support',friend:'friends'}[v])))}catch(e){}}
@@ -1961,6 +2004,94 @@ function drawPath(){const r=$('road');if(!r)return;const sv=r.querySelector('.pa
  const p1=sv.querySelector('.p1'),L=p1.getTotalLength();p1.style.strokeDasharray=L;p1.style.strokeDashoffset=L;requestAnimationFrame(()=>{p1.style.transition='stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)';p1.style.strokeDashoffset=0});}
 const RANGES=[{c:'r1',s:'2026-12-14',e:'2026-12-27'},{c:'r2',s:'2026-12-28',e:'2027-01-10'},{c:'r3',s:'2027-01-11',e:'2027-01-17'}];
 const ANN=['2026-12-28','2027-01-11','2027-01-24'],MSD=['2026-12-11','2026-12-14','2027-01-31'];
+/* ตารางรายการ 小团大战 (จากปฏิทินที่แฟนทำ) · k = ชนิด → ไอคอน/สี */
+const PGT={
+ ep:{th:'EP{n} คอนเทนต์พิเศษข้ามวง',en:'EP{n} · Cross-group special',zh:'EP{n} 跨团特别企划'},
+ bts:{th:'EP{n} บันทึกเบื้องหลัง',en:'EP{n} · Behind the scenes',zh:'EP{n} 幕后记录'},
+ tb:{th:'Teaser เบื้องหลัง',en:'Behind-the-scenes teaser',zh:'幕后预告'},
+ ts:{th:'Teaser ไฮไลต์เวทีรอบที่ {n}',en:'Stage {n} highlight teaser',zh:'第{n}轮舞台高光预告'},
+ re:{th:'Stage Reaction',en:'Stage Reaction',zh:'舞台 Reaction'},
+ li:{th:'ไลฟ์อธิบายรายละเอียดเวที',en:'Live: stage details',zh:'直播：舞台详情'},
+ th:{th:'เปิดเผยธีมเวทีรอบที่ {n}',en:'Stage {n} theme reveal',zh:'公布第{n}轮舞台主题',s:{th:'+ ไลฟ์อธิบายรายละเอียด',en:'+ live explainer',zh:'+ 直播说明'}},
+ st:{th:'เวทีรอบที่ {n} {z}',en:'Stage {n} {z}',zh:'第{n}轮舞台 {z}'}};
+const PGS={1:{z:'「经典，请出列！」',th:'เพลงคลาสสิก จงออกมา!',en:'Classics, step forward!',zh:'经典歌曲 Cover'},
+ 2:{z:'「同曲，请亮招！」',th:'เพลงเดียวกัน จงแสดงฝีมือ!',en:'Same song, show your moves!',zh:'三团同一首歌'},
+ 3:{z:'「新歌，请亮相！」',th:'เพลงใหม่ จงเผยโฉม!',en:'New song, make your debut!',zh:'各团新歌首秀'}};
+const PG=[
+ ['2026-12-11','big',{th:'ประกาศเปิดตัวอย่างเป็นทางการ',en:'Official announcement',zh:'官宣'},{th:'+ Teaser + จดหมายจากสมาชิก',en:'+ teaser + letters from members',zh:'+ 预告 + 成员来信'}],
+ ['2026-12-12','ann',{th:'อธิบายกติกาการแข่งขัน',en:'Competition rules',zh:'赛制说明'},{th:'+ เปิดเผยธีมเวที + คอนเทนต์อุ่นเครื่อง',en:'+ stage themes + warm-up content',zh:'+ 公布舞台主题 + 预热内容'}],
+ ['2026-12-14','clip',{th:'คลิปแนะนำ 3 วง',en:'Intro clips of the 3 groups',zh:'三团介绍视频'},{th:'คู่มือเข้าวง',en:'Starter guide',zh:'入坑指南'}],
+ ['2026-12-17','big',{th:'งานแถลงข่าวเปิดตัวโปรเจกต์',en:'Project press launch',zh:'项目发布会'},{th:'ไลฟ์รวม 3 วง',en:'Joint live, 3 groups',zh:'三团联合直播'},'19:00'],
+ ['2026-12-18','ts',1],['2026-12-19','st',1],['2026-12-20','li'],
+ ['2026-12-22','ep',1],['2026-12-24','re'],['2026-12-25','tb'],['2026-12-26','bts',1],['2026-12-27','th',2],
+ ['2026-12-28','spc',{th:'กิจกรรมพิเศษส่งท้ายปี',en:'Year-end special event',zh:'年末特别活动'},{th:'เปิดตัว',en:'Launch',zh:'开启'}],
+ ['2026-12-29','ep',2],['2026-12-31','ep',3],
+ ['2027-01-01','ts',2],['2027-01-02','st',2],['2027-01-03','li'],
+ ['2027-01-05','ep',4],['2027-01-07','re'],['2027-01-08','tb'],['2027-01-09','bts',2],['2027-01-10','th',3],
+ ['2027-01-12','ep',5],['2027-01-14','ep',6],['2027-01-15','ts',3],['2027-01-16','st',3],['2027-01-17','li'],
+ ['2027-01-19','ep',7],['2027-01-21','re'],['2027-01-22','tb'],['2027-01-23','bts',3],
+ ['2027-01-24','spc',{th:'กิจกรรมออฟไลน์',en:'Offline event',zh:'线下活动'},{th:'รอติดตามรายละเอียด',en:'Details to come',zh:'详情待公布'}]];
+const PGI={st:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
+ ts:'<path d="M8 5v14l11-7z" fill="currentColor"/>',tb:'<path d="M8 5v14l11-7z" fill="currentColor"/>',clip:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+ li:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ ep:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="currentColor"/>',
+ bts:'<rect x="3" y="6" width="18" height="13" rx="2" fill="currentColor"/><path d="M3 6l4-3h3l-4 3m4 0l4-3h3l-4 3" stroke="currentColor" stroke-width="2" fill="none"/>',
+ re:'<path d="M4 5h16v11H9l-5 4z" fill="currentColor"/>',
+ th:'<path d="M12 3l1.8 5.2H19l-4.2 3.1 1.6 5.2L12 13.4l-4.4 3.1 1.6-5.2L5 8.2h5.2z" fill="currentColor"/>',
+ ann:'<path d="M4 10v4h3l6 4V6L7 10zM16 9a4 4 0 010 6" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linejoin="round"/>',
+ big:'<path d="M4 10v4h3l6 4V6L7 10zM16 9a4 4 0 010 6" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linejoin="round"/>',
+ spc:'<path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-3-5 0m5 0c2-4 6-3 5 0" stroke="currentColor" stroke-width="1.6" fill="none"/>'};
+const PGSH={ep:{th:'EP{n}',en:'EP{n}',zh:'EP{n}'},bts:{th:'บันทึก EP{n}',en:'BTS EP{n}',zh:'幕后{n}'},tb:{th:'เบื้องหลัง',en:'BTS',zh:'幕后'},
+ ts:{th:'Teaser',en:'Teaser',zh:'预告'},re:{th:'รีแอค',en:'React',zh:'反应'},li:{th:'ไลฟ์',en:'Live',zh:'直播'},th:{th:'ธีม {n}',en:'Theme',zh:'主题{n}'},
+ st:{th:'เวทีรอบ {n}',en:'Stage {n}',zh:'第{n}轮'},big:{th:'เปิดตัว',en:'Launch',zh:'发布'},ann:{th:'กติกา',en:'Rules',zh:'赛制'},clip:{th:'แนะนำ',en:'Intro',zh:'介绍'},spc:{th:'กิจกรรม',en:'Event',zh:'活动'}};
+let PGM=null,PGSEL=null;const PGMN={th:{12:'ธันวาคม',1:'มกราคม'},en:{12:'December',1:'January'},zh:{12:'12月',1:'1月'}};const fdm=d=>LANG==='zh'?`${d.getMonth()+1}月${d.getDate()}日`:LANG==='en'?`${tr('mon')[d.getMonth()]} ${d.getDate()}`:`${d.getDate()} ${tr('mon')[d.getMonth()]}`;
+const pgD=k=>Math.round((new Date(k+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5);
+const pgWhen=k=>{const n=pgD(k);return n===0?tr('pgToday'):n===1?tr('pgTmr'):n>0?tr('pgIn',{n}):tr('pgAgo',{n:-n})};
+const pgF=(t,o)=>(t[LANG]||t.th).replace(/\{(\w)\}/g,(_,k)=>o[k]??'');
+function pgText(e){const k=e[1];let t,sub='',tm='';
+ if(PGT[k]){const nn=e[2]||'';t=pgF(PGT[k],{n:nn,z:k==='st'?PGS[nn].z:''});if(k==='st')sub=PGS[nn][LANG]||PGS[nn].th;else if(PGT[k].s)sub=pgF(PGT[k].s,{})}
+ else{t=pgF(e[2],{});sub=e[3]?pgF(e[3],{}):'';tm=e[4]||''}
+ return{t,sub,tm,sh:(PGSH[k][LANG]||PGSH[k].th).replace('{n}',typeof e[2]==='number'?e[2]:'')}}
+const PGC={ts:{th:'Teaser|ไฮไลต์|รอบ {n}',en:'Teaser|stage {n}',zh:'第{n}轮|预告'},li:{th:'ไลฟ์|อธิบาย|เวที',en:'Live|talk',zh:'直播|详解'},
+ re:{th:'Stage|Reaction',en:'Stage|Reaction',zh:'舞台|Reaction'},tb:{th:'Teaser|เบื้องหลัง',en:'BTS|teaser',zh:'幕后|预告'},
+ ep:{th:'พิเศษ|ข้ามวง',en:'Cross-|group',zh:'跨团|企划'},bts:{th:'เบื้องหลัง',en:'Behind|scenes',zh:'幕后|记录'},
+ th:{th:'เปิดธีม|รอบ {n}',en:'Theme {n}|reveal',zh:'第{n}轮|主题',s:{th:'+ ไลฟ์',en:'+ live',zh:'+ 直播'}},
+ st:{th:'เวที|รอบที่ {n}',en:'Stage {n}',zh:'第{n}轮|舞台'}};
+const PGCS={'2026-12-11':[{th:'ประกาศ|เปิดตัว',en:'Official|launch',zh:'官宣'},{th:'+ Teaser',en:'+ teaser',zh:'+ 预告'}],
+ '2026-12-12':[{th:'อธิบาย|กติกา',en:'Rules',zh:'赛制|说明'},{th:'+ เปิดธีม',en:'+ themes',zh:'+ 主题'}],
+ '2026-12-14':[{th:'คลิป|แนะนำ|3 วง',en:'Group|intros',zh:'三团|介绍'}],
+ '2026-12-17':[{th:'แถลงข่าว|เปิดตัว',en:'Press|launch',zh:'发布会'},{th:'ไลฟ์ 3 วง',en:'3-group|live',zh:'三团|直播'}],
+ '2026-12-28':[{th:'กิจกรรม|ส่งท้ายปี',en:'Year-end|event',zh:'年末|活动'}],
+ '2027-01-24':[{th:'กิจกรรม|ออฟไลน์',en:'Offline|event',zh:'线下|活动'},{th:'รอรายละเอียด',en:'TBA',zh:'待公布'}]};
+const pgLn=t=>t.split('|').map(x=>`<span>${x}</span>`).join('');
+const PGZ={1:'经典，|请出列！',2:'同曲，|请亮招！',3:'新歌，|请亮相！'};
+function pgCell(e){const k=e[1],L=LANG,n=e[2];
+ if(PGCS[e[0]]){const c=PGCS[e[0]];return `<span class="tx">${pgLn(pgF(c[0],{}))}${c[1]?`<small>${pgLn(pgF(c[1],{}))}</small>`:''}</span>${e[4]?`<span class="tm">${e[4]}</span>`:''}`}
+ if(k==='ep'||k==='bts')return `<span class="ep">EP${n}</span><span class="tx">${pgLn(pgF(PGC[k],{}))}</span>`;
+ if(k==='st')return `<span class="tx">${pgLn(pgF(PGC.st,{n}))}<small>${pgLn(PGZ[n])}</small></span>`;
+ if(PGC[k])return `<span class="tx">${pgLn(pgF(PGC[k],{n}))}${PGC[k].s?`<small>${pgLn(pgF(PGC[k].s,{}))}</small>`:''}</span>`;
+ return `<span class="tx">${pgF(e[2],{})}${e[3]?`<small>${pgF(e[3],{})}</small>`:''}</span>${e[4]?`<span class="tm">${e[4]} ${L==='th'?'น.':''}</span>`:''}`}
+function renderPG(dir){const today=ymd(new Date()),L=LANG,WD=tr('wd'),MS=['2026-12','2027-01'];
+ if(!PGM)PGM=today>='2027-01-01'?'2027-01':'2026-12';
+ const ev=PG.filter(e=>e[0].startsWith(PGM)),byD={};ev.forEach(e=>byD[e[0]]=e);
+ const[y,m]=PGM.split('-').map(Number),mi=MS.indexOf(PGM);
+ const chev=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+ $('pgM').innerHTML=`<div class="mt"><b class="disp mn">${PGMN[L][m]}</b><span class="disp yr">${y}</span></div><button ${mi?'':'disabled'} onclick="pgMonth(-1)" aria-label="prev">${chev('M15 6l-6 6 6 6')}</button><button ${mi<MS.length-1?'':'disabled'} onclick="pgMonth(1)" aria-label="next">${chev('M9 6l6 6-6 6')}</button>`;
+ /* เฉพาะสัปดาห์ที่มีรายการ (ตามโปสเตอร์) · เริ่มวันจันทร์ */
+ const first=new Date(y,m-1,1),last=new Date(y,m,0);let wk=new Date(first);wk.setDate(1-((first.getDay()+6)%7));
+ let g=`<div class="pgwk">${[1,2,3,4,5,6,0].map(i=>`<span>${WD[i]}</span>`).join('')}</div>`;
+ while(wk<=last){const days=[...Array(7)].map((_,i)=>{const d=new Date(wk);d.setDate(wk.getDate()+i);return d});
+  if(days.some(d=>byD[ymd(d)])){g+='<div class="pgr">'+days.map(d=>{const k=ymd(d),e=byD[k],cl=['pgc2'];
+    if(d.getMonth()!==m-1)cl.push('c-o');if(k<today)cl.push('c-past');if(k===today)cl.push('c-today');
+    if(e)cl.push(e[1]==='st'?'c-st':e[1]==='big'||e[1]==='ann'?'c-big':e[1]==='spc'?'c-spc':'c-ev');
+    return `<div class="${cl.join(' ')}" data-k="${k}"${k===today?` data-t="${tr('pgToday')}"`:''}><b>${d.getDate()}</b>${e&&d.getMonth()===m-1?pgCell(e):''}</div>`}).join('')+'</div>'}
+  wk.setDate(wk.getDate()+7)}
+ $('pgG').innerHTML=g;const V=$('pgV');V.className='pgvp';if(dir){void V.offsetWidth;V.classList.add(dir>0?'in-l':'in-r')}}
+function pgFlash(k){const c=document.querySelector(`#pgG [data-k="${k}"]`);if(!c)return;c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl');c.scrollIntoView({behavior:'smooth',block:'center'})}
+function pgMonth(d){const MS=['2026-12','2027-01'],i=MS.indexOf(PGM)+d;if(i<0||i>=MS.length)return;PGM=MS[i];renderPG(d);}
+function pgJump(k){if(!k)return;if(!k.startsWith(PGM)){const d=k>PGM?1:-1;PGM=k.slice(0,7);renderPG(d)}setTimeout(()=>pgFlash(k),k.startsWith(PGM)?0:350);}
+(()=>{let x0=null,y0=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#pgV'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)pgMonth(dx<0?1:-1)},{passive:true});})();
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function renderCal(){const today=ymd(new Date()),MN=tr('mon');
  $('cals').innerHTML=[[2026,11],[2027,0]].map(([y,m])=>{const n=new Date(y,m+1,0).getDate();let c='';
