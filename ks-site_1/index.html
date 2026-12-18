@@ -1919,7 +1919,7 @@ async function dnLoad(force){
  try{const c=JSON.parse(localStorage.getItem('ks_dn')||'null');if(c&&!DN){DN=c;dnRender()}}catch(e){}
  try{const r=await fetch(DAPI+'?action=donate&t='+Date.now());const j=await r.json();if(j.ok){DN=j.data;try{localStorage.setItem('ks_dn',JSON.stringify(DN))}catch(e){}dnRender()}}
  catch(e){if(!DN){$('dnList').innerHTML=`<div class="dn-empty">${tr('dnErrSend')}</div>`}}}
-const DN_END=new Date('2027-01-31T23:59:59+07:00').getTime();
+const DN_END=new Date('2027-01-17T23:59:59+07:00').getTime();
 function dnUntilTxt(){const tt=$('dnTitleEl');if(tt)tt.innerHTML=tr('dnTitleH');const d=new Date(DN_END).toLocaleDateString(LOC[LANG],{day:'numeric',month:'short',year:'numeric'});
  const closed=Date.now()>DN_END;$('dnUntil').innerHTML=tr(closed?'dnClosed':'dnUntil',{d:'<b>'+d+'</b>'});
  const b=document.querySelector('.dn-open');if(b){b.classList.toggle('closed',closed);b.firstElementChild.textContent=tr(closed?'dnClosedBtn':'dnOpenBtn')}}
