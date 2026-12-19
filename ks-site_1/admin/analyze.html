@@ -55,6 +55,7 @@ tr.us td{color:var(--pd);font-weight:800}
 .res .row em{font-style:normal;font-weight:900;width:54px;text-align:right;font-variant-numeric:tabular-nums}
 .verdict{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:800}
 .verdict.ok{background:#E3F6EA;color:var(--ok)}.verdict.no{background:#FDECEC;color:var(--no)}
+.ot.sb td small{display:block;font-size:10px;color:var(--mut);font-weight:600}.ot.sb tr.sum td{font-weight:900;color:var(--ink);border-top:1.5px solid #E6EDF7}.ot.sb td:first-child{text-align:left!important;white-space:normal}
 .note{font-size:11.5px;color:var(--mut);line-height:1.6;margin-top:10px}
 .clip{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4FA}
 .clip:last-child{border-bottom:0}
@@ -206,7 +207,7 @@ tr.us td{color:var(--pd);font-weight:800}
 <div class="wrap" id="app"><div class="empty">กำลังโหลด…</div></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbzsOddlU_u4fV9Ur3cKNzkRVZK89GkaCqOfT4KLd1nmeqI_qMYPI9hZPFBXOHk2T5D-ww/exec';
+const API='https://script.google.com/macros/s/AKfycbzEuu0z0SDa3cBg6sxsgPw1qpnI-f3dj3EAgjf-B9-v59H9jcEfp-mOJv8aPpNdZjlOjw/exec';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>Math.round(n||0).toLocaleString('en-US');
@@ -215,11 +216,15 @@ const sg=v=>(v>=0?'+':'')+k(v);
 const isUs=n=>/next1de/i.test(n||'');
 const short=n=>{if(isUs(n))return'NexT1DE';const m=String(n||'').match(/[A-Za-z][A-Za-z0-9]+/);return m?m[0]:n}; // 奔赴少年CIIU → CIIU · ADD男团 → ADD
 const W={views:40,fans:25,eng:20};
+/* กติกาคิดคะแนน: นับเฉพาะยอดที่เพิ่มในรอบ · แต่ละหมวดแยก วง 60% + เมม 40% (ฟอล = ฟอลสุทธิ) · H5 15 ไม่มีข้อมูล */
+const ROUNDS=[{n:1,from:'2026-12-14T00:00:00+08:00',to:'2026-12-28T00:00:00+08:00',th:'14 ธ.ค. 00:00 จีน (13 ธ.ค. 23:00 ไทย) – 27 ธ.ค.'}];
+const WS={views:{g:24,m:16},fans:{g:15,m:10},eng:{g:12,m:8}};
+const SKEY=n=>isUs(n)?'next1de':/ADD/i.test(n)?'add':/CIIU/i.test(n)?'ciiu':null;
 const MN={views:'ยอดวิวสะสม',fans:'ผู้ติดตามเพิ่ม',eng:'อินเทอแอคชัน'};
 const ACCN={group:'วง',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
 const ds=x=>new Date(x+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-let HR={d:null,m:'views',k:'gain'},SER=null,CS={g:'next1de',d:'',m:'v',a:'all'},CSD={};
+let HR={d:null,m:'views',k:'gain',p:'g'},SER=null,CS={g:'next1de',d:'',m:'v',a:''},CSD={};
 let DAYS=[],ST=null,COL={},SIM={v:0,f:0,e:0,d:1,a:0,o:1},CT='rise',PMET='views',OV='now',CA='all',PF=null,PT=null,TM='views';
 const TMN={views:'วิว',followers:'ผู้ติดตาม',likes:'ไลค์',comments:'คอมเมนต์',shares:'แชร์'};
 const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
@@ -229,8 +234,8 @@ const M2=v=>(v/1e6).toFixed(2)+'M';
 /* ยอดที่เก็บเอง: ดึงจาก API ของเอกสาร stat (StatsApi.gs) · ต้องตรงกับ STAT_API ใน index.html */
 const STAT_API='https://script.google.com/macros/s/AKfycbzut2D-5CaAtkQZQZtnppAUyzk_0_AA4Q9hSqu4-XmLHoEDJhwjuLh4F_PWBGS_2GPY/exec';
 async function load(){
-  fetch(STAT_API+'?action=series&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok){SER=j.groups;if($('hrB'))hourly()}}).catch(()=>{});
-  const [b,s]=await Promise.all([
+  const [,b,s]=await Promise.all([
+    fetch(STAT_API+'?action=series&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok)SER=j.groups}).catch(()=>{}),
     fetch(API+'?action=board&t='+Date.now()).then(r=>r.json()).then(j=>j.ok?j.data.days:[]).catch(()=>[]),
     fetch(STAT_API+'?action=v2&group=next1de&t='+Date.now()).then(r=>r.json()).then(j=>j&&j.ok!==false&&j.v===2?j:null).catch(()=>null)]);
   DAYS=(b||[]).slice().sort((a,c)=>a.date.localeCompare(c.date)); ST=s;
@@ -241,9 +246,23 @@ async function load(){
   render();
 }
 
-/* ---------- โมเดลคะแนน (สมมติฐาน): หมวด = น้ำหนัก × ค่า ÷ ค่าสูงสุดของวันนั้น · ส่วนที่เหลือ (H5 + โบนัส) คงที่ ---------- */
-function parts(gs){const mx={};['views','fans','eng'].forEach(m=>mx[m]=Math.max(1,...gs.map(g=>g[m]||0)));
-  return gs.map(g=>{const p={};let t=0;['views','fans','eng'].forEach(m=>{p[m]=W[m]*(g[m]||0)/mx[m];t+=p[m]});return{...g,p,model:t,rest:(g.score||0)-t}})}
+/* ---------- โมเดลคะแนนตามกติกา ----------
+   ยอดทางการ (สะสมตั้งแต่เริ่มรอบ) ถูกแบ่งเป็น ส่วนวง / ส่วนเมม ตามสัดส่วนจากระบบเก็บ stat
+   แต่ละส่วน = น้ำหนัก × ค่าของวง ÷ ค่าสูงสุดใน 3 วง (วงเทียบวง · เมมเทียบเมม) · ส่วนที่เหลือ = H5 + อื่น ๆ (ทางการ − ที่คำนวณ) */
+function shares(date){const out={};if(!SER)return out;const cut=date?Date.parse(date+'T00:00:00+08:00'):Date.now();
+  Object.entries(SER).forEach(([g,rs])=>{if(!rs||!rs.length)return;const A=rs.slice().sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts));
+    const near=A.reduce((m,x)=>!m||Math.abs(Date.parse(x.ts)-cut)<Math.abs(Date.parse(m.ts)-cut)?x:m,null);
+    const pt=Math.abs(Date.parse(near.ts)-cut)<12*36e5?near:A[A.length-1];
+    const sh=(o)=>{const gg=+o.group||0,mm=+o.members_total||0;return gg+mm>0?gg/(gg+mm):null};
+    const f0=A[0].followers,f1=A[A.length-1].followers,dg=(+f1.group||0)-(+f0.group||0),dm=(+f1.members_total||0)-(+f0.members_total||0);
+    out[g]={views:sh(pt.views),eng:sh(pt.engagement),fans:null,at:pt.ts}});   // ฟอล: ยอดบนโปรไฟล์ไม่ตรงกับฟอลทางการ → ไม่แบ่งวง/เมม ใช้ยอดทางการรวม
+  return out}
+let SHR={};
+function parts(gs,date){const SH=date!==undefined?shares(date):SHR;
+  const split=gs.map(g=>{const sh=SH[SKEY(g.name)]||{},o={};['views','fans','eng'].forEach(m=>{const t=g[m]||0,r=sh[m];o[m]=r==null?{g:t,m:t,est:1}:{g:t*r,m:t*(1-r)}});return o});
+  const mx={};['views','fans','eng'].forEach(m=>{mx[m]={g:Math.max(1,...split.map(o=>o[m].g)),m:Math.max(1,...split.map(o=>o[m].m))}});
+  return gs.map((g,i)=>{const p={},pg={},pm={};let t=0;['views','fans','eng'].forEach(m=>{pg[m]=WS[m].g*split[i][m].g/mx[m].g;pm[m]=WS[m].m*split[i][m].m/mx[m].m;p[m]=pg[m]+pm[m];t+=p[m]});
+    return{...g,p,pg,pm,sp:split[i],model:t,rest:(g.score||0)-t}})}
 function gains(){ // ยอดเพิ่มต่อวันของแต่ละวง: last = วันล่าสุด, prev = วันก่อนหน้า (วันแรกนับจาก 0)
   const out={},n=DAYS.length;if(!n)return out;
   DAYS[n-1].groups.forEach(g=>{const at=i=>i<0?{views:0,fans:0,eng:0}:(DAYS[i].groups.find(x=>x.name===g.name)||null);out[g.name]={};
@@ -287,7 +306,7 @@ const hrKey=ts=>{const d=new Date(ts),t=new Date(d.getTime()+7*36e5).toISOString
 const hrCol=n=>COL[n]||(isUs(n)?'var(--s1)':n.includes('ADD')?'var(--s2)':'var(--s3)');
 function hourly(){const B=$('hrB');if(!B)return;
  if(!SER){B.innerHTML='<div class="empty">กำลังโหลดข้อมูลรายชั่วโมง…</div>';return}
- const f=HR.m;const val=r=>r[f]?+r[f].total||0:0;
+ const f=HR.m;const val=r=>!r[f]?0:HR.p==='g'?(+r[f].group||0):Math.round((+r[f].members_total||0)/7);
  // แต่ละวง: เรียงตามเวลา → ยอดเพิ่ม = ต่างจากรอบก่อนหน้า (รวมรอบสุดท้ายของวันก่อน)
  const by={},days=new Set();
  HRG.forEach(([g,n])=>{const rs=(SER[g]||[]).slice().sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts));by[n]={};
@@ -317,13 +336,14 @@ function hourly(){const B=$('hrB');if(!B)return;
  html+=`<div class="tw"><table class="hrt"><thead><tr><th>เวลา</th>${names.map(n=>`<th class="${isUs(n)?'us':''}">${esc(short(n))}</th>`).join('')}</tr></thead><tbody>${rows}${foot}</tbody></table></div>`;
  B.innerHTML=html;
  if(full.length>=2)lineChart('hrL',names.map(n=>({name:n,c:hrCol(n),pts:full.map(h=>({x:h+':00',y:cell(n,h)}))})),fmt,190,HR.k==='gain');
- $('hrM').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.m=b.dataset.m;$('hrM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
- $('hrK').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.k=b.dataset.k;$('hrK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});}
+ $('hrM').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.m=b.dataset.m;if($('hrWarn'))$('hrWarn').hidden=HR.m!=='followers';$('hrM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
+ $('hrK').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.k=b.dataset.k;$('hrK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
+ $('hrP').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.p=b.dataset.p;$('hrP').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});}
 
 /* ---------- รายคลิป รายชั่วโมง ---------- */
 const NT_NAME={group:'NexT1DE (วง)',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
 async function clipHours(){const B=$('csB');if(!B)return;const key=CS.g+'|'+CS.d;
- $('csG').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.g=b.dataset.g;CS.d='';CS.a='all';$('csG').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
+ $('csG').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.g=b.dataset.g;CS.d='';CS.a='';$('csG').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
  $('csM').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.m=b.dataset.m;$('csM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
  let d=CSD[key];
  if(!d){B.innerHTML='<div class="empty">กำลังโหลด…</div>';
@@ -336,13 +356,13 @@ async function clipHours(){const B=$('csB');if(!B)return;const key=CS.g+'|'+CS.d
  $('csD').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.d=b.dataset.d;clipHours()});
  const accName=a=>CS.g==='next1de'&&NT_NAME[a]?NT_NAME[a]:(d.accounts[a]&&d.accounts[a].is_group?'วง':(d.accounts[a]?d.accounts[a].label:a));
  const accs=[...new Set(d.clips.map(c=>c.acc))].sort((a,b)=>(d.accounts[b]&&d.accounts[b].is_group?1:0)-(d.accounts[a]&&d.accounts[a].is_group?1:0)||ORD.indexOf(a)-ORD.indexOf(b)||String(a).localeCompare(b));
- if(CS.a!=='all'&&!accs.includes(CS.a))CS.a='all';
- $('csA').innerHTML=[['all','ทุกแอค'],...accs.map(a=>[a,accName(a)])].map(([a,t])=>`<button data-a="${esc(a)}" class="${CS.a===a?'on':''}">${esc(t)}</button>`).join('');
+ if(!accs.includes(CS.a))CS.a=accs[0]||'';   // เริ่มที่แอควง (เรียงวงไว้ก่อน)
+ $('csA').innerHTML=accs.map(a=>[a,accName(a)]).map(([a,t])=>`<button data-a="${esc(a)}" class="${CS.a===a?'on':''}">${esc(t)}</button>`).join('');
  $('csA').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.a=b.dataset.a;clipHours()});
  const R=d.rounds||[],m=CS.m;if(!R.length){B.innerHTML='<div class="empty">วันนี้ยังไม่มีข้อมูล</div>';return}
  const hh=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
  // ยอดเพิ่มต่อรอบ = ค่ารอบนี้ − รอบก่อนหน้า (รอบแรกของวันเทียบกับรอบสุดท้ายของวันก่อน · คลิปที่เพิ่งโพสต์วันนี้เริ่มจาก 0)
- const rows=d.clips.filter(c=>CS.a==='all'||c.acc===CS.a).map(c=>{let prev=c.base?c.base[m]:(String(c.posted_at).slice(0,10)>=d.day?0:null),tot=0,any=false;
+ const rows=d.clips.filter(c=>c.acc===CS.a).map(c=>{let prev=c.base?c.base[m]:(String(c.posted_at).slice(0,10)>=d.day?0:null),tot=0,any=false;
   const cv=[];const g=R.map(r=>{const p=c.pts[r.id];if(!p||p[m]==null){cv.push(null);return null}const v=+p[m];cv.push(v);const x=prev==null?null:v-prev;prev=v;if(x!=null){tot+=x;any=true}return x});
   const last=R.map(r=>c.pts[r.id]).filter(Boolean).pop();return{c,g,cv,tot:any?tot:null,now:last?last[m]:null}}).sort((a,b)=>(b.tot||0)-(a.tot||0));
  const mx=Math.max(1,...rows.flatMap(r=>r.g.filter(x=>x!=null&&x>0)));
@@ -359,7 +379,7 @@ function legend(gs){return `<div class="lg">${gs.map(g=>`<span><i style="backgro
 
 function render(){
   const app=$('app');if(!DAYS.length){app.innerHTML='<div class="empty">ยังไม่มีผลประจำวัน · เพิ่มที่ admin/board.html ก่อน</div>';return}
-  const last=DAYS[DAYS.length-1],gs=parts(last.groups).sort((a,b)=>b.score-a.score);
+  const last=DAYS[DAYS.length-1];SHR=shares(last.date);const gs=parts(last.groups).sort((a,b)=>b.score-a.score);
   const us=gs.find(g=>isUs(g.name)),ri=gs.indexOf(us),ahead=ri>0?gs[ri-1]:null,cmp=ahead||gs[1];
   // ---- 1 ภาพรวม: ประกาศล่าสุด / คาดการณ์พรุ่งนี้ (สลับได้)
   const nd=new Date(Date.parse(last.date+'T12:00:00+07:00')+864e5).toISOString().slice(0,10);
@@ -370,7 +390,9 @@ function render(){
   <p class="sub">จากระบบเก็บ stat อัตโนมัติ (นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.) · เลือกวัน แล้วดูว่าแต่ละชั่วโมงใครโตเท่าไร</p>
   <div class="card" id="hrC"><div class="hrd" id="hrD"></div>
    <div class="tabs" id="hrM">${[['views','วิว'],['followers','ผู้ติดตาม'],['engagement','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${HR.m===m?'on':''}">${t}</button>`).join('')}</div>
+   <div class="seg" id="hrP"><button data-p="g" class="${HR.p==='g'?'on':''}">แอควง <small>60%</small></button><button data-p="m" class="${HR.p==='m'?'on':''}">เมม เฉลี่ยต่อคน <small>40%</small></button></div>
    <div class="seg" id="hrK"><button data-k="gain" class="${HR.k==='gain'?'on':''}">ยอดเพิ่มต่อชั่วโมง</button><button data-k="cum" class="${HR.k==='cum'?'on':''}">ยอดสะสม</button></div>
+   <p class="sub" style="margin:6px 2px 0">คะแนนคิดแยก แอควง กับ เมม (ไม่เอามาบวกกัน) · เมม = ยอดรวม 7 คน ÷ 7 </p><p class="sub warnf" id="hrWarn" style="margin:4px 2px 0;color:#B45309" ${HR.m==='followers'?'':'hidden'}>ผู้ติดตามตรงนี้คือยอดที่โชว์บนหน้าโปรไฟล์ ไม่ตรงกับ "ผู้ติดตามเพิ่ม" ของทางการ ใช้ดูทิศทางเท่านั้น</p>
    <div id="hrB"></div></div>`;
   // ---- 3 รายคลิป รายชั่วโมง (API stat · clip_series)
   h+=`<h2><i>3</i>รายคลิป · รายชั่วโมง</h2>
@@ -422,7 +444,7 @@ function ownForecast(m,days){const last=DAYS[DAYS.length-1],us=last&&last.groups
   const base=(a.v-rate*(a.at-cut))-(us[m]||0),next=cut+864e5*days;
   return{val:(z.v+rate*(next-z.at))-base,now:z.v-base,rate:rate*864e5,at:z.at,next}}
 function ourProj(days){const G=gains(),us=DAYS[DAYS.length-1].groups.find(g=>isUs(g.name)),o={};
-  ['views','fans'].forEach(m=>{const f=ownForecast(m,days);o[m]=f?{v:f.val,src:'own',f}:null});
+  ['views'].forEach(m=>{const f=ownForecast(m,days);o[m]=f?{v:f.val,src:'own',f}:null});   // ฟอลไม่ใช้ยอดเก็บเอง (ไม่ตรงทางการ) → ใช้แนวโน้มจากผลประกาศ
   return o}
 
 /* ---------- จำลอง ---------- */
@@ -441,7 +463,23 @@ function overview(gs){const el=$('ovB'),fc=OV==='fc';
   el.innerHTML=`<table class="ot"><colgroup><col class="c0">${L.map(()=>'<col>').join('')}</colgroup><tr><th></th>${L.map((g,i)=>`<th class="${isUs(g.name)?'u':''}"><span class="rk m${i+1}">${i+1}</span>${esc(short(g.name))}</th>`).join('')}</tr>
   ${MR.map(([m,t,f])=>{const mx=Math.max(...L.map(g=>g[m]||0));return `<tr><td>${t}</td>${L.map(g=>`<td class="${isUs(g.name)?'u':''}${(g[m]||0)===mx?' mx':''}">${f(g[m]||0)}${dl(g[m]||0,m==='proj'?cur(g.name).score:(cur(g.name)[m]||0),m)}</td>`).join('')}</tr>`}).join('')}</table>
   <div class="dh">NexT1DE เทียบคู่แข่ง</div><div class="dg3">${MR.slice(1).map(([m,t,f])=>`<div><b>${t}</b>${L.filter(g=>!isUs(g.name)).map(g=>{const d=(us[m]||0)-(g[m]||0);return `<p class="${d>=0?'p':'n'}"><span>${d>=0?'นำ':'ตามหลัง'} ${esc(short(g.name))}</span><em>${nf(Math.abs(d))}</em></p>`}).join('')}</div>`).join('')}</div>
-  ${fc?'<p class="note">ตัวเล็ก = เปลี่ยนจากประกาศล่าสุด · วิว/ผู้ติดตามของเราคาดจากยอดที่เก็บเอง ที่เหลือโตเท่าเมื่อวาน</p>':''}`}
+  ${scoreBreak(L,fc)}
+  ${fc?'<p class="note">ตัวเล็ก = เปลี่ยนจากประกาศล่าสุด · วิวของเราคาดจากยอดที่เก็บเอง ที่เหลือ (รวมฟอล) โตเท่าเมื่อวานตามผลประกาศ</p>':''}`}
+function scoreBreak(L,fc){
+  const C=[['views','วิว'],['fans','ฟอลสุทธิ'],['eng','Engagement']];
+  const cell=(v,mx)=>`${v.toFixed(1)}`;
+  const rows=C.flatMap(([m,t])=>[['g',`${t} · วง`,WS[m].g],['m',`${t} · เมม`,WS[m].m]].map(([pt,lb,w])=>{const vs=L.map(g=>(pt==='g'?g.pg:g.pm)[m]);const mx=Math.max(...vs);
+    return `<tr><td>${lb}<small>/${w}</small></td>${L.map((g,i)=>`<td class="${isUs(g.name)?'u':''}${vs[i]===mx?' mx':''}">${vs[i].toFixed(1)}</td>`).join('')}</tr>`}));
+  const est=L.some(g=>Object.values(g.sp||{}).some(x=>x.est));
+  return `<div class="dh">คะแนนตามกติกา (คำนวณ)</div>
+  <table class="ot sb"><colgroup><col class="c0">${L.map(()=>'<col>').join('')}</colgroup>
+  <tr><th></th>${L.map(g=>`<th class="${isUs(g.name)?'u':''}">${esc(short(g.name))}</th>`).join('')}</tr>
+  ${rows.join('')}
+  <tr class="sum"><td>รวม 3 หมวด<small>/85</small></td>${L.map(g=>`<td class="${isUs(g.name)?'u':''}">${g.model.toFixed(1)}</td>`).join('')}</tr>
+  ${fc?'':`<tr><td>H5 + อื่น ๆ<small>ทางการ − คำนวณ</small></td>${L.map(g=>`<td class="${isUs(g.name)?'u':''}">${g.rest.toFixed(1)}</td>`).join('')}</tr>`}
+  </table>
+  <p class="note">รอบ ${ROUNDS[0].n}: ${ROUNDS[0].th} · นับเฉพาะยอดที่เพิ่มในรอบ · แต่ละหมวด วง 60% + เมม 40% · เทียบกับวงที่ทำได้มากสุด (วงเทียบวง เมมเทียบเมม)<br>
+  ยอดทางการไม่แยกวง/เมม จึงแบ่งตามสัดส่วนจากระบบเก็บ stat${SHR&&Object.keys(SHR).length?` (ข้อมูล ณ ${dt(Object.values(SHR)[0].at)})`:''}${est?' · บางวงไม่มีข้อมูลแยก ใช้ยอดรวมแทน':''} · ฟอลยังแบ่งวง/เมมไม่ได้ (ยอดบนโปรไฟล์ไม่ตรงกับฟอลทางการ) จึงคิดจากยอดรวมทางการ · H5 (15) ไม่มีข้อมูล</p>`}
 function simInit(gs){
   const G=gains(),one=DAYS.length<2;
   const opts=()=>{const base=project(gs,{v:0,f:0,e:0}),r0=base.findIndex(g=>isUs(g.name)),tg=(base[r0-1]||base[1]||base[0]).name;
