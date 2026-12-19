@@ -168,7 +168,7 @@ details.dtab summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(-
 .tile.wa b{color:var(--wa)}
 .ppl{margin-top:8px}
 .ppl table{width:100%;border-collapse:collapse;font-size:12.5px}
-.ppl th{font-size:11px;color:var(--mut);text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+.ppl{overflow-x:auto}.ppl th{white-space:nowrap;font-size:11px;color:var(--mut);text-align:right;padding:6px;border-bottom:1px solid var(--line)}
 .ppl td{padding:7px 6px;border-bottom:1px solid #F0F4FA;text-align:right;font-variant-numeric:tabular-nums}
 .ppl th:first-child,.ppl td:first-child{text-align:left}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -330,6 +330,74 @@ i.avs{font-size:11px}
 .na5{margin-top:5px;font-size:11.5px;color:var(--mut)}.na5 a{color:var(--pd);font-weight:800;text-decoration:none}
 .cp5{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--ok)}
 .c5 .gal{width:110px;height:146px}
+/* การ์ดแบบเรียบ */
+.c5{border-left-width:4px;padding:12px 12px 10px 14px}
+.c5 .hd5,.c5.s-pending .hd5,.c5.s-approved .hd5,.c5.s-paid .hd5{margin:0 0 10px;padding:0;background:none;border-radius:0}
+.c5 .av5{width:34px;height:34px;border-width:2px;box-shadow:none}
+.c5 .by5{flex-direction:row!important;align-items:baseline!important;gap:6px!important}
+.c5 .by5 b{font-size:15px}.c5 .by5 small{font-size:12px}
+.c5 .gal{width:88px;height:116px}
+.c5 .amt5 b{font-size:22px}
+.c5 .dt5{font-size:14px;margin-top:2px}
+.c5 .tg5{font-size:11.5px;margin-top:3px}
+.c5 .rs5{margin-top:6px;font-size:12px;gap:2px 10px}
+.c5 .rs5 em{font-style:normal;color:var(--ok);font-weight:800;flex-basis:100%;font-size:11.5px}
+.c5 .nt5{margin-top:6px;background:none;padding:0;color:var(--mut);font-size:11.5px}
+.c5 .nt5::before{content:'📝 '}
+.c5 .pd5{font-size:11.5px;margin-top:5px}
+.c5 .ib{border-top:0;padding-top:0;margin-top:10px;justify-content:flex-end}
+.c5 .ib button{padding:6px 12px;font-size:12px}
+.c5 .ib .del{order:-1;margin-left:0;margin-right:auto;padding-left:0}
+/* การ์ด v6: รูปใหญ่ซ้าย · ข้อมูลทั้งหมดขวา */
+.c6{border-left:4px solid #CBD5E1;padding:12px}
+.c6.s-pending{border-left-color:#F59E0B;background:linear-gradient(135deg,#FFF8EA,#FFFDF8 60%)}
+.c6.s-approved{border-left-color:#3B82F6;background:linear-gradient(135deg,#EAF2FE,#F8FBFF 60%)}
+.c6.s-paid{border-left-color:#16A34A;background:linear-gradient(135deg,#E8F8EE,#F8FDF9 60%)}
+.c6.s-rejected{background:#F6F7F9;opacity:.85}
+.c6 .it3{gap:12px;align-items:stretch}
+.c6 .gal{width:120px;height:160px;align-self:flex-start;border-radius:14px}
+.c6 .gs{height:100%}
+.c6 .inf{display:flex;flex-direction:column}
+.hd6{display:flex;align-items:center;gap:6px;min-width:0}
+.hd6 b{font-size:14.5px;font-weight:900}.hd6 small{font-size:11.5px;color:var(--mut);font-weight:700}
+.hd6 .st{margin-left:auto;flex:none;font-size:10.5px;padding:2px 8px}
+.av6{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover}i.av6{font-size:12px}
+.c6 .amt5{margin-top:6px}.c6 .amt5 b{font-size:22px}
+.c6.s-approved .amt5 b{color:var(--pd)}.c6.s-paid .amt5 b{color:var(--ok)}.c6.s-rejected .amt5 b{color:#94A3B8;text-decoration:line-through}
+.c6 .dt5{font-size:14px;margin-top:2px}
+.c6 .tg5{font-size:11.5px;margin-top:2px}
+.kp6{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.kp6>div{flex:0 0 auto;min-width:84px;box-sizing:border-box}.kp6>.who{flex:0 0 auto;max-width:100%}@media (max-width:480px){.kp6>div{min-width:62px;padding:5px 8px}.kp6 .who b{letter-spacing:0;font-size:14px}}.kp6 .who b{letter-spacing:1px;font-size:15px}
+.kp6>div{border:0;border-radius:10px;padding:5px 10px;min-width:0;background:rgba(255,255,255,.8)}
+.kp6 small{display:block;font-size:10px;color:var(--mut);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp6 b{display:block;font-size:16px;font-weight:700;line-height:1.3;color:#334155;font-variant-numeric:tabular-nums;letter-spacing:.2px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.kp6 .goal small{display:flex;align-items:center;gap:4px;color:var(--kt,var(--pd))}
+.kp6 .goal small em{font-style:normal;font-size:9px;font-weight:900;color:#fff;background:var(--kt,var(--pd));border-radius:6px;padding:0 5px;line-height:1.5}
+.c6.s-pending{--kg:linear-gradient(135deg,#F59E0B,#FBBF24)}.c6.s-approved{--kg:linear-gradient(135deg,#3B82F6,#60A5FA)}.c6.s-paid{--kg:linear-gradient(135deg,#16A34A,#34D399)}.c6.s-rejected{--kg:#94A3B8}
+.tyb{display:inline-block;vertical-align:2px;margin-right:6px;font-size:10.5px;font-weight:900;padding:1px 8px;border-radius:999px;background:#fff;color:#2459C8;box-shadow:inset 0 0 0 1.5px #BFDBFE;line-height:1.6}
+.tyb.grey{background:#64748B;color:#fff;box-shadow:none}.tyb.other{background:#EDE9FE;color:#6D28D9;box-shadow:none}
+.c6.s-pending{--kc:#FCD58A;--kt:#B45309}.c6.s-approved{--kc:#93C5FD;--kt:#2459C8}.c6.s-paid{--kc:#86E0A6;--kt:#15803D}.c6.s-rejected{--kc:#CBD5E1;--kt:#64748B}
+.c6.s-pending .kp6>div{background:#FFF1D6}.c6.s-approved .kp6>div{background:#DCEAFE}.c6.s-paid .kp6>div{background:#D9F3E3}.c6.s-rejected .kp6>div{background:#EEF1F5}
+.kp6 .na b{color:#CBD5E1}
+.c6 .cp5,.c6 .pd5{font-size:11.5px;margin-top:4px}
+.c6 .nt5{margin-top:4px;font-size:11.5px;color:var(--mut);background:none;padding:0}.c6 .nt5::before{content:'📝 '}
+.c6 .ex5{font-size:11px;margin-top:3px}
+.c6 .ib{margin-top:10px;padding-top:0;border:0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.c6 .ib button{padding:5px 10px;font-size:12px}
+.c6 .ib .del{margin-left:auto;background:none;color:#B8C4D6;padding:5px 2px}
+.rjc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.rjc button{border:1.5px solid #FECACA;background:#FFF5F5;color:#B91C1C;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.rjc button.on{background:#DC2626;border-color:#DC2626;color:#fff}
+#rejWhy{width:100%;box-sizing:border-box;border:1.5px solid #E2E8F0;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+#rejWhy:focus{outline:0;border-color:#F87171}
+.pm .btn.rj{background:#DC2626}.pm .btn.rj:disabled{opacity:.45}
+.rj5{margin-top:5px;font-size:12px;color:#B91C1C;background:#FEF2F2;border-radius:8px;padding:4px 8px}.rj5 b{font-weight:900}
+.c6.s-rejected{opacity:1}.c6.s-rejected .gal,.c6.s-rejected .kp6{opacity:.7}
+.top6{display:flex;gap:10px;align-items:flex-start}.tl6{flex:1;min-width:0}
+.tr6{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px}
+.tr6 .st{font-size:10.5px;padding:2px 8px}
+.c6 .tr6 .amt5{margin:0;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.c6 .tr6 .amt5 b{font-size:24px}.c6 .tr6 .amt5 span{margin:2px 0 0;font-size:11.5px}
+.c6 .tl6 .dt5{margin-top:8px}
 </style>
 </head>
 <body>
@@ -413,17 +481,26 @@ i.avs{font-size:11px}
   <div class="pmh"><b>โอนเงินคืน</b><button class="shx" onclick="closePay()" aria-label="ปิด">✕</button></div>
   <p class="pmt" id="payT"></p>
   <div class="cpb"><div><small>ยอดโอน (บาท)</small><b id="payAmt">0</b></div><button onclick="cp('payAmt',this)">คัดลอก</button></div>
-  <div class="cpb"><div><small>ข้อความใส่ remark / บันทึกช่วยจำ ตอนโอน</small><b class="sm" id="payRm"></b></div><button onclick="cp('payRm',this)">คัดลอก</button></div>
+  <div class="cpb"><div><small>remark ตอนโอน (รายละเอียดการเบิก)</small><b class="sm" id="payRm"></b></div><button onclick="cp('payRm',this)">คัดลอก</button></div>
   <div class="pmq">สลิปโอนเงิน <small>ต้องแนบอย่างน้อย 1 รูป</small></div>
   <div class="ups" id="ups_pay"></div>
   <button class="btn" id="paySave" onclick="savePay()" disabled>บันทึก · โอนเงินสำเร็จ</button>
   <div class="msg" id="payMsg"></div>
  </div></div>
+<div class="pm" id="rej" hidden><div class="pmb" onclick="closeRej()"></div><div class="pmp" role="dialog" aria-modal="true">
+  <div class="pmh"><b>ไม่เบิกเงิน</b><button class="shx" onclick="closeRej()" aria-label="ปิด">✕</button></div>
+  <p class="pmt" id="rejT"></p>
+  <div class="pmq">เหตุผลที่ไม่เบิกจ่าย <small>จำเป็น</small></div>
+  <div class="rjc" id="rjc"></div>
+  <textarea id="rejWhy" oninput="rejChk()" rows="3" maxlength="300" placeholder="เช่น ไม่มีหลักฐานการซื้อ / รายการซ้ำ / ออกเงินเองไม่ขอเบิก"></textarea>
+  <button class="btn rj" id="rejSave" onclick="saveRej()" disabled>ยืนยัน · ไม่เบิกเงิน</button>
+  <div class="msg" id="rejMsg"></div>
+ </div></div>
 <div class="lb" id="lb" hidden onclick="this.hidden=true"><img id="lbImg" alt=""><div id="lbT"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbxm82g9xjPuBF6dg0ue8t36ARFVNWMBAZAvwseSlC2l8enSpbEh-gBhYpvzgsGuGAgLYw/exec';
+const API='https://script.google.com/macros/s/AKfycbz28NWtbsAryb0XcbOfShYh29KPCrreuLCgIvoUftJcdWbNv3vtH6yhVdnE6mWCOurgaw/exec';
 const ACCS=[['group','NexT1DE (วง)'],['dorn','Dorn'],['thio','Thio'],['tao','Tao'],['shen','Shen'],['omar','Omar'],['xiong','Xiong'],['zihao','Zihao']];
 const GOALS={views:'วิว',fans:'ติดตาม',eng:'ไลค์+คอมเมนต์',home:'เข้าโปรไฟล์',live:'Live',share:'Share'};
 const GOALX={...GOALS,other:'อื่น ๆ'};   // other = ข้อมูลเก่า (แสดงได้ แต่ไม่มีให้เลือกแล้ว)
@@ -498,7 +575,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 /* รูปจาก Drive (ไม่แชร์) → ขอผ่าน API · thumb ก่อน แตะดูรูปเต็ม */
 const IMC={};
-const LSK='ks_bimg_';
+const LSK='ks_bimg2_';   // v2 = ภาพคมขึ้น (ย่อจากรูปเต็มในเครื่อง ไม่ใช้ภาพย่อของ Drive)
+try{Object.keys(localStorage).filter(k=>k.startsWith('ks_bimg_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+const shrink=(u,W)=>new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,W/Math.max(im.width,im.height));if(s>=1)return res(u);const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res(u);im.src=u});
 function lsGet(id){try{return localStorage.getItem(LSK+id)}catch(e){return null}}
 function lsPut(id,u){try{localStorage.setItem(LSK+id,u)}catch(e){try{Object.keys(localStorage).filter(k=>k.startsWith(LSK)).slice(0,20).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LSK+id,u)}catch(_){}}}
 function img(id,full){const k=(full?'f':'t')+id;if(!IMC[k])IMC[k]=fetch(API+'?action=boost_img&id='+encodeURIComponent(id)+(full?'':'&t=1')).then(r=>r.json()).then(j=>{if(!j.ok||!j.data)throw 0;return 'data:'+j.data.mime+';base64,'+j.data.b64}).catch(e=>{delete IMC[k];throw e});return IMC[k]}
@@ -508,11 +587,12 @@ const putImg=(b,u)=>{if(!b.querySelector('img'))b.insertAdjacentHTML('afterbegin
 const failImg=b=>{b.classList.remove('ld');if(!b.querySelector('img'))b.insertAdjacentHTML('afterbegin','<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#94A3B8">โหลดไม่ได้</span>')};
 function pumpTh(){
  THQ=THQ.filter(b=>{if(!b.isConnected)return false;const c=IMC['t'+b.dataset.id+'u']||lsGet(b.dataset.id);if(c){IMC['t'+b.dataset.id+'u']=c;putImg(b,c);return false}return true});
- while(THN<2&&THQ.length){const batch=THQ.splice(0,6),ids=[...new Set(batch.map(b=>b.dataset.id))];THN++;
-  fetch(API+'?action=boost_img&t=1&ids='+encodeURIComponent(ids.join(','))).then(r=>r.json()).then(j=>{
-   if(j&&j.ok&&j.data==null)return Promise.all(batch.map(b=>img(b.dataset.id).then(u=>{IMC['t'+b.dataset.id+'u']=u;lsPut(b.dataset.id,u);putImg(b,u)}).catch(()=>failImg(b))));   // Apps Script ตัวเก่ายังไม่รองรับ ids → ขอทีละรูป
+ while(THN<2&&THQ.length){const batch=THQ.splice(0,3),ids=[...new Set(batch.map(b=>b.dataset.id))];THN++;
+  fetch(API+'?action=boost_img&ids='+encodeURIComponent(ids.join(','))).then(r=>r.json()).then(j=>{
+   if(j&&j.ok&&j.data==null)return Promise.all(batch.map(b=>img(b.dataset.id,1).then(u=>shrink(u,560)).then(u=>{IMC['t'+b.dataset.id+'u']=u;lsPut(b.dataset.id,u);putImg(b,u)}).catch(()=>failImg(b))));   // Apps Script ตัวเก่ายังไม่รองรับ ids → ขอทีละรูป
    const d=(j&&j.ok&&j.data)||{};
-   batch.forEach(b=>{const o=d[b.dataset.id];if(o&&o.b64){const u='data:'+o.mime+';base64,'+o.b64;IMC['t'+b.dataset.id+'u']=u;lsPut(b.dataset.id,u);document.querySelectorAll(`.gi[data-id="${CSS.escape(b.dataset.id)}"]`).forEach(x=>putImg(x,u))}else failImg(b)})})
+   return Promise.all(batch.map(b=>{const o=d[b.dataset.id];if(!(o&&o.b64)){failImg(b);return}const full='data:'+o.mime+';base64,'+o.b64;IMC['f'+b.dataset.id]=Promise.resolve(full);
+    return shrink(full,560).then(u=>{IMC['t'+b.dataset.id+'u']=u;lsPut(b.dataset.id,u);document.querySelectorAll(`.gi[data-id="${CSS.escape(b.dataset.id)}"]`).forEach(x=>putImg(x,u))})}))})
   .catch(()=>batch.forEach(failImg)).finally(()=>{THN--;pumpTh()})}}
 const THO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){THO.unobserve(e.target);THQ.push(e.target);pumpTh()}}),{rootMargin:'200px'}):null;
 function openLb(b){$('lbT').textContent=b.title+' · กำลังโหลด…';const t=b.querySelector('img');$('lbImg').src=t?t.src:'';$('lb').hidden=false;img(b.dataset.id,1).then(u=>{$('lbImg').src=u;$('lbT').textContent=b.title}).catch(()=>{$('lbT').textContent=b.title+' · โหลดรูปเต็มไม่ได้'})}
@@ -535,7 +615,8 @@ function openPay(id){const x=ITEMS.find(i=>i.id===id);if(!x)return;PAY=x;PUP.n=[
  const amt=(Math.round(x.thb*100)/100).toFixed(2),d=pday(x),TY=x.type==='grey'?'ดันเทา':x.type==='other'?'อื่นๆ':'ดันขาว';
  $('payT').innerHTML=`โอนคืนให้ <b>${esc(x.by||'-')}</b> · ${esc(x.clip||'ไม่ได้ใส่รายละเอียด')}<br>${x.cur==='CNY'?`¥${nf(x.amount)} × ${nf(x.rate,3)} = `:''}<b>${baht(x.thb)}</b>`;
  $('payAmt').textContent=amt;$('payAmt').dataset.v=amt;
- const rm=`NT1 คืนค่า${TY} ${+d.slice(8)}/${+d.slice(5,7)} ${x.by||''} #${x.id}`.replace(/\s+/g,' ').trim();$('payRm').textContent=rm;$('payRm').dataset.v=rm;
+ const rm=(x.clip||'').trim()||`NT1 คืนค่า${TY} ${+d.slice(8)}/${+d.slice(5,7)} ${x.by||''}`.replace(/\s+/g,' ').trim();   // remark = รายละเอียดการเบิก
+ $('payRm').textContent=rm;$('payRm').dataset.v=rm;
  $('payMsg').textContent='';$('paySave').textContent='บันทึก · โอนเงินสำเร็จ';payUps();$('pay').hidden=false;document.body.classList.add('lock')}
 function closePay(){$('pay').hidden=true;PAY=null;if($('sheet').hidden)document.body.classList.remove('lock')}
 async function savePay(){if(!PAY||!PUP.n.length)return;const m=$('payMsg');m.className='msg';$('paySave').disabled=true;$('paySave').textContent=`กำลังอัปโหลดสลิป ${PUP.n.length} รูป…`;
@@ -553,7 +634,18 @@ async function save(){const m=$('msg');m.className='msg';
  try{const d=await post({action:'boost_save',item,images:UP.buy.n,resImages:UP.res.n});try{localStorage.setItem('ks_boost_by',item.by)}catch(e){}
   ITEMS=d.items||[];cacheItems();const was=EDIT;closeForm();resetForm();FST='all';render();toast(was?'แก้ไขแล้ว ✓':'บันทึกเบิกเงินแล้ว ✓'+(nImg?` · ${nImg} รูป`:''));const n=document.querySelector('#list .it');if(n&&!was){n.scrollIntoView({behavior:'smooth',block:'center'});n.style.boxShadow='0 0 0 3px #93C5FD'}}
  catch(e){m.className='msg no';m.textContent=String(e.message||e);$('bSave').textContent=EDIT?'บันทึกการแก้ไข':'บันทึกเบิกเงิน'}finally{$('bSave').disabled=false}}
-async function setSt(id,st){if(st==='paid'){openPay(id);return}try{const d=await post({action:'boost_status',id,status:st});ITEMS=d.items||[];cacheItems();render()}catch(e){alertBox(e)}}
+const RJQ=['ไม่มีหลักฐานการซื้อ','รายการซ้ำ','ออกเงินเอง ไม่ขอเบิก','ไม่ได้ดันให้ NexT1DE'];let REJ=null;
+function openRej(id){const x=ITEMS.find(i=>i.id===id);if(!x)return;REJ=x;
+ $('rejT').innerHTML=`<b>${esc(x.by||'-')}</b> · ${esc(x.clip||'ไม่ได้ใส่รายละเอียด')} · <b>${baht(x.thb)}</b>`;
+ $('rjc').innerHTML=RJQ.map(t=>`<button type="button" onclick="pickRej(this)">${t}</button>`).join('');
+ $('rejWhy').value=x.rejReason||'';$('rejMsg').textContent='';rejChk();$('rej').hidden=false;document.body.classList.add('lock');setTimeout(()=>$('rejWhy').focus(),250)}
+function pickRej(b){$('rejWhy').value=b.textContent;rejChk()}
+function rejChk(){const v=$('rejWhy').value.trim();$('rejSave').disabled=!v;document.querySelectorAll('#rjc button').forEach(b=>b.classList.toggle('on',b.textContent===v))}
+function closeRej(){$('rej').hidden=true;REJ=null;if($('sheet').hidden)document.body.classList.remove('lock')}
+async function saveRej(){const why=$('rejWhy').value.trim();if(!REJ||!why)return;const m=$('rejMsg');m.className='msg';$('rejSave').disabled=true;$('rejSave').textContent='กำลังบันทึก…';
+ try{const d=await post({action:'boost_status',id:REJ.id,status:'rejected',reason:why,by:window.ADMIN_NAME||''});ITEMS=d.items||[];cacheItems();closeRej();render();toast('บันทึกแล้ว · ไม่เบิกเงิน')}
+ catch(e){m.className='msg no';m.textContent=String(e.message||e)}finally{$('rejSave').textContent='ยืนยัน · ไม่เบิกเงิน';rejChk()}}
+async function setSt(id,st){if(st==='paid'){openPay(id);return}if(st==='rejected'){openRej(id);return}try{const d=await post({action:'boost_status',id,status:st});ITEMS=d.items||[];cacheItems();render()}catch(e){alertBox(e)}}
 let DELQ=null;
 async function del(id,btn){if(DELQ!==id){DELQ=id;btn.classList.add('sure');btn.textContent='กดอีกครั้งเพื่อลบ';setTimeout(()=>{if(DELQ===id){DELQ=null;btn.classList.remove('sure');btn.textContent='ลบ'}},3000);return}
  DELQ=null;try{const d=await post({action:'boost_del',id});ITEMS=d.items||[];cacheItems();render()}catch(e){alertBox(e)}}
@@ -574,9 +666,9 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
  const left=DON==null?null:DON-tot;
  $('don').innerHTML=DON==null?'':`<div class="dnb"><i style="width:${Math.min(100,DON>0?tot/DON*100:100)}%"></i></div><div class="dnt"><span>ยอดสนับสนุน ${baht(DON)}</span><b>${left<0?'เกินยอด':'คงเหลือ'} ${baht(Math.abs(left))}</b></div>`;
  // รายคน: ยอดเบิก / ค้างจ่าย
- const by={};ok.forEach(x=>{const p=by[x.by]=by[x.by]||{t:0,p:0,n:0};p.t+=x.thb;p.n++;if(x.status!=='paid')p.p+=x.thb});
+ const by={};ITEMS.forEach(x=>{const p=by[x.by]=by[x.by]||{t:0,p:0,d:0,r:0,n:0};if(x.status==='rejected'){p.r+=x.thb;return}p.t+=x.thb;p.n++;if(x.status==='paid')p.d+=x.thb;else p.p+=x.thb});
  const pp=Object.entries(by).sort((a,b)=>b[1].p-a[1].p||b[1].t-a[1].t);
- $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกทั้งหมด</th><th>ยังไม่ได้รับคืน</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0">${av(n,'avs')}${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td></tr>`).join('')}</tbody></table>`;
+ $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกรวม</th><th>จ่ายแล้ว</th><th>ยังไม่จ่าย</th><th>ไม่เบิก</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0">${av(n,'avs')}${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.d?'var(--ok)':'var(--mut)'};font-weight:800">${baht(p.d)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td><td style="color:#94A3B8">${p.r?baht(p.r):'–'}</td></tr>`).join('')}</tbody></table>`;
  renderDay(ok);
  // ตัวกรอง
  const sts=[['all','ทั้งหมด'],...Object.entries(STN)];
@@ -592,25 +684,28 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
   const R=[['View',x.views],['Like',x.like],['Follow',x.fans],['Share',x.share],['Comment',x.comment],['Profile',x.profile],['คนดู Live',x.liveView]].filter(r=>r[1]!=null);
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
   const pics=x.proof.map(id=>['buy',id]).concat((x.resProof||[]).map(id=>['res',id]),(x.payProof||[]).map(id=>['pay',id]));
-  const kfmt=v=>v>=1e4?(v/1e4).toFixed(1).replace(/\.0$/,'')+'w':nf(v,0);
-  const tags=[TY,aList(x.acc).length?accName(x.acc):'',gList(x.goal).length?'เพื่อ '+gText(x.goal):''].filter(Boolean).map(esc).join(' · ');
-  return `<div class="it it2 c5 s-${x.status}">
-   <div class="hd5">${av(x.by,'av5')}<div class="by5"><b>${esc(x.by||'ไม่ระบุ')}</b><small>ผู้เบิก · จ่ายวันที่ ${thd(pday(x))}</small></div><span class="st ${x.status}">${STN[x.status]||x.status}</span></div>
-   <div class="it3">
+  const kfmt=v=>v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':v>=1e5?Math.round(v/1e3)+'K':nf(v,0);
+  const al=aList(x.acc);const who=al.length?`<div class="who${al.length>3?' wide':''}" title="${esc(accName(x.acc))}"><small>ดันใคร</small><b>${al.map(a=>a==='group'?'🌊':(EMO[a]||'')).join('')}</b></div>`:'';
+  // stat: เป้าที่ดันขึ้นก่อน (มีกรอบเน้น) แล้วตามด้วยผลอื่นที่มี · สูงสุด 3 กล่อง
+  const MET={views:['วิว',x.views],fans:['ฟอล',x.fans],eng:['ไลค์',x.like],home:['โปรไฟล์',x.profile],live:['คนดู Live',x.liveView],share:['แชร์',x.share]};
+  const gk=gList(x.goal).filter(k=>MET[k]);const boxes=gk.map(k=>({l:MET[k][0],v:MET[k][1],g:1}));
+  [['views','วิว',x.views],['fans','ฟอล',x.fans],['eng','ไลค์',x.like],['cm','เม้น',x.comment],['share','แชร์',x.share],['home','โปรไฟล์',x.profile],['live','คนดู Live',x.liveView]].forEach(([k,l,v])=>{if(v!=null&&!gk.includes(k)&&boxes.length<3)boxes.push({l,v,g:0})});
+  return `<div class="it it2 c6 s-${x.status}"><div class="it3">
    <div class="gal">${pics.length?`<div class="gs">${pics.map(([k2,id],i)=>`<button class="gi ld" data-id="${esc(id)}" title="${BDN[k2]} ${i+1}/${pics.length}"><span class="bd ${k2}">${BDN[k2]}</span></button>`).join('')}</div>${pics.length>1?`<div class="gn"><span>1</span>/${pics.length}</div>`:''}`:'<div class="nopic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8C4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>ไม่มีรูป</div>'}</div>
    <div class="inf">
-    <div class="amt5"><b>${baht(x.thb)}</b>${x.cur==='CNY'?`<span>¥${nf(x.amount)} × ${nf(x.rate,3)}</span>`:''}</div>
-    <div class="dt5">${x.clip?esc(x.clip):'<i>ไม่ได้ใส่รายละเอียด</i>'}</div>
-    <div class="tg5"><span class="tdot ${x.type}"></span>${tags}</div>
-    ${(()=>{const gl=gList(x.goal);const main=gl.includes('live')?[['คนดู Live',x.liveView],['ไลค์',x.like],['ฟอล',x.fans]]:gl.includes('home')?[['เข้าโปรไฟล์',x.profile],['ไลค์',x.like],['ฟอล',x.fans]]:[['วิว',x.views],['ไลค์',x.like],['ฟอล',x.fans]];
-      const used=main.map(m=>m[0]),rest=R.filter(([k])=>!used.includes({View:'วิว',Like:'ไลค์',Follow:'ฟอล','คนดู Live':'คนดู Live',Profile:'เข้าโปรไฟล์'}[k]));
-      return `<div class="kp">${main.map(([k,v])=>`<div class="${v==null?'na':''}"><small>${k}</small><b>${v==null?'–':kfmt(v)}</b></div>`).join('')}</div>${rest.length?`<div class="rs5">${rest.map(([k,v])=>`<span>${k} <b>${kfmt(v)}</b></span>`).join('')}</div>`:''}${!R.length&&x.status!=='rejected'?`<div class="na5">ยังไม่ได้ใส่ผลลัพธ์ · <a href="#" onclick="edit('${x.id}');return false">ใส่ผล ›</a></div>`:''}${c?`<div class="cp5">${c}</div>`:''}`})()}
+    <div class="top6"><div class="tl6">
+     <div class="hd6">${av(x.by,'av6')}<b>${esc(x.by||'ไม่ระบุ')}</b><small>${thd(pday(x))}</small></div>
+     <div class="dt5"><span class="tyb ${x.type}">${TY}</span>${x.clip?esc(x.clip):'<i>ไม่ได้ใส่รายละเอียด</i>'}</div>
+    </div><div class="tr6"><span class="st ${x.status}">${STN[x.status]||x.status}</span>
+     <div class="amt5"><b>${baht(x.thb)}</b>${x.cur==='CNY'?`<span>¥${nf(x.amount)} × ${nf(x.rate,3)}</span>`:''}</div></div></div>
+    ${boxes.length||who?`<div class="kp6">${who}${boxes.slice(0,3).map(o=>`<div class="${o.g?'goal':''}${o.v==null?' na':''}"><small>${o.l}${o.g?'<em>เป้า</em>':''}</small><b>${o.v==null?'–':kfmt(o.v)}</b></div>`).join('')}</div>`:''}
+    ${x.status==='paid'&&x.payAt?`<div class="pd5">✓ จ่ายแล้ว ${thd(new Date(x.payAt+7*36e5).toISOString().slice(0,10))}${x.payBy?` · โดย ${esc(x.payBy)}`:''}</div>`:''}
+    ${x.status==='rejected'?`<div class="rj5"><b>ไม่เบิก:</b> ${x.rejReason?esc(x.rejReason):'<i>ไม่ได้ระบุเหตุผล</i>'}${x.rejBy?` · โดย ${esc(x.rejBy)}`:''}</div>`:''}
     ${x.note?`<div class="nt5">${esc(x.note)}</div>`:''}
-    ${x.status==='paid'&&x.payAt?`<div class="pd5">✓ โอนคืนแล้ว ${thd(new Date(x.payAt+7*36e5).toISOString().slice(0,10))}${x.payBy?` · โดย ${esc(x.payBy)}`:''}</div>`:''}
     ${x.link||x.seller||x.order||x.credit?`<div class="ex5">${[x.credit&&`แถม ¥${nf(x.credit)}`,x.seller&&`ร้าน ${esc(x.seller)}`,x.order&&`ออเดอร์ ${esc(x.order)}`,x.link&&`<a href="${esc(x.link)}" target="_blank" rel="noopener">เปิดคลิป ›</a>`].filter(Boolean).join(' · ')}</div>`:''}
-   </div></div>
    <div class="ib">${(NEXT[x.status]||[]).map(([s,t])=>`<button class="${x.status==='pending'&&s==='approved'?'gok':x.status==='pending'&&s==='rejected'?'gno':s==='paid'?'go':''}" onclick="setSt('${x.id}','${s}')">${t}</button>`).join('')}
-   <button onclick="edit('${x.id}')">แก้ไข</button><button class="del" onclick="del('${x.id}',this)">ลบ</button></div></div>`}).join(''):`<div class="empty">ยังไม่มีรายการ</div>`;bindTh()}
+   <button onclick="edit('${x.id}')">แก้ไข</button><button class="del" onclick="del('${x.id}',this)">ลบ</button></div>
+   </div></div></div>`}).join(''):`<div class="empty">ยังไม่มีรายการ</div>`;bindTh()}
 /* วันที่นับยอดใช้จ่าย = วันที่จ่าย (Paid date) · ไม่มีค่อยใช้วันที่ดัน */
 const pday=x=>x.paidDate||x.date;
 const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
