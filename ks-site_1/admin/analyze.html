@@ -204,10 +204,12 @@ const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
 const rdl=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
 const M2=v=>(v/1e6).toFixed(2)+'M';
 
+/* ยอดที่เก็บเอง: ดึงจาก API ของเอกสาร stat (StatsApi.gs) · ต้องตรงกับ STAT_API ใน index.html */
+const STAT_API='https://script.google.com/macros/s/AKfycbzag3ONbQ5b-k_J-saUipSnbIMubOG-iQlZ9dlFeYJbWvJIaqxOms6bqYRlyEWZUPcM/exec';
 async function load(){
   const [b,s]=await Promise.all([
     fetch(API+'?action=board&t='+Date.now()).then(r=>r.json()).then(j=>j.ok?j.data.days:[]).catch(()=>[]),
-    fetch('../data/stats.json?t='+Date.now()).then(r=>r.json()).catch(()=>null)]);
+    fetch(STAT_API+'?action=v2&group=next1de&t='+Date.now()).then(r=>r.json()).then(j=>j&&j.ok!==false&&j.v===2?j:null).catch(()=>null)]);
   DAYS=(b||[]).slice().sort((a,c)=>a.date.localeCompare(c.date)); ST=s;
   // สีตามวง (คงที่): NexT1DE = ฟ้า, คู่แข่งตามลำดับชื่อ
   const names=[...new Set(DAYS.flatMap(d=>d.groups.map(g=>g.name)))];
