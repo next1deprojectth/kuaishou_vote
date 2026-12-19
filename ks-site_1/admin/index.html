@@ -29,7 +29,34 @@ body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink)
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;background:var(--p);color:#fff;font-weight:800;font-size:15px;text-align:center}
 .err{min-height:20px;margin-top:8px;font-size:12.5px;font-weight:700;color:#DC2626}
 /* hub */
-.hi{margin:22px 2px 18px}
+.hi{margin:22px 2px 18px;display:flex;align-items:center;gap:14px}
+.chb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:100%;margin:-4px 0 16px;padding:18px 18px 14px;border-radius:28px;overflow:hidden;text-align:center;
+ background:linear-gradient(135deg,#E0F2FE 0%,#DBEAFE 40%,#EDE9FE 75%,#FCE7F3 100%);border:2px solid #fff;box-shadow:0 10px 28px rgba(59,130,246,.18),inset 0 0 0 1px rgba(147,197,253,.35);-webkit-tap-highlight-color:transparent}
+.chb::before{content:'';position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 100%,rgba(96,165,250,.28),transparent 70%);pointer-events:none}
+.chb::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:shine 3.6s ease-in-out 1.2s infinite;pointer-events:none}
+.chb .mem{position:relative;z-index:1;display:flex;justify-content:center;gap:4px;font-size:22px;margin-bottom:6px}
+.chb .mem i{font-style:normal;display:inline-block;animation:hop 2.8s ease-in-out infinite}
+.chb .cl{position:relative;z-index:1;display:block;text-wrap:balance;font-size:23px;line-height:1.45}
+.chb .emj{font-size:22px}
+.chb b{position:relative;z-index:1;display:inline;font-size:23px;font-weight:900;line-height:1.45;
+ background:linear-gradient(90deg,#2459C8,#3B82F6 40%,#8B5CF6 80%,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chb small{position:relative;z-index:1;display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:#3B82F6;background:rgba(255,255,255,.75);padding:3px 10px;border-radius:999px}
+.chb .bub{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(147,197,253,.55));border:1px solid rgba(255,255,255,.9);animation:up 5s ease-in var(--d) infinite;opacity:0}
+.chb .hrt{position:absolute;font-size:16px;animation:flt 3.4s ease-in-out infinite}
+.chb .h1{left:7%;top:16%}.chb .h2{right:8%;top:12%;animation-delay:1s}.chb .h3{right:12%;bottom:18%;font-size:14px;animation-delay:1.8s}
+.chb.in{animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+.chb.in b{animation:rise .8s .2s cubic-bezier(.2,.9,.3,1) both}
+.chb.in .mem i{animation:hopin .6s cubic-bezier(.2,1.6,.4,1) both,hop 2.8s ease-in-out 1s infinite}
+.hi img{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:scale(.8) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.96);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-7px) rotate(-6deg)}90%{transform:translateY(0) rotate(4deg)}}
+@keyframes hopin{0%{opacity:0;transform:translateY(16px) scale(.4)}100%{opacity:1;transform:none}}
+@keyframes up{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-190px) scale(1.1)}}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.chb,.chb *,.chb::after,.hi img{animation:none!important}.chb .bub{display:none}}
+.hi img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(36,89,200,.25)}
 .hi small{display:block;font-size:13px;color:var(--mut);font-weight:700}
 .hi h1{margin:2px 0 0;font-size:26px;font-weight:900;line-height:1.3}
 .hi h1 em{font-style:normal;color:var(--p)}
@@ -60,7 +87,13 @@ body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink)
   </form>
 
   <div id="hub" hidden>
-    <div class="hi"><small>แผงแอดมิน NT1 ใน KS</small><h1>สวัสดีแอดบ้าน <em id="who"></em></h1></div>
+    <div class="hi"><img id="avHub" alt="" hidden><div><small>แผงแอดมิน NT1 ใน KS</small><h1>สวัสดีแอดบ้าน <em id="who"></em></h1></div></div>
+    <button class="chb" id="chb" type="button" onclick="cheer(true)" aria-label="คำปลุกใจ แตะเพื่อสุ่มใหม่">
+      <span class="bub" style="left:8%;--d:0s;--s:14px"></span><span class="bub" style="left:22%;--d:1.4s;--s:9px"></span><span class="bub" style="left:78%;--d:.7s;--s:12px"></span><span class="bub" style="left:90%;--d:2.1s;--s:8px"></span><span class="bub" style="left:55%;--d:2.8s;--s:10px"></span>
+      <span class="hrt h1">💙</span><span class="hrt h2">✨</span><span class="hrt h3">🫧</span>
+      <span class="mem" id="mem"></span>
+      <span class="cl"><b id="cheer"></b><span class="emj" id="cheerE"></span></span>
+      <small>แตะเพื่อสุ่มคำใหม่ ✦</small></button>
     <div class="grid">
       <a class="m" href="boost.html"><div class="ic" style="background:#EAF2FE"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><b>เบิกเงิน</b><span>ดันขาว · ดันเทา · อื่น ๆ</span></a>
       <a class="m" href="donate.html"><div class="ic" style="background:#E7F8EF"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><b>ตรวจเงินเข้า</b><span>ตรวจสลิปยอดสนับสนุน</span></a>
@@ -73,13 +106,18 @@ body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink)
 </div>
 <script>
 const NAMES=['bee','fah','pop','ting'];
+const CHEER=['วันนี้ก็สู้ไปด้วยกันนะ เพื่อน้อง ๆ NexT1DE 💙','เหนื่อยก็พัก แต่อย่าหยุด เพื่อคลื่นของเรา 🌊','NexT1DE มีเรา เรามีกันและกัน','ทีละวิว ทีละฟอล เดี๋ยวก็ถึงฝั่ง','ขอบคุณที่มาช่วยกันอีกวัน แอดบ้านคือที่สุด ✨','แข่งยังไม่จบ เรายังไม่ยอม!','วันนี้ดันอีกนิด พรุ่งนี้น้องยิ้มกว้างขึ้นอีกหน่อย','สู้ต่อเพื่อรอยยิ้มของ 7 คนนั้น 🐉🌻🐰🐶🦖🐻🦄','คลื่นไม่เคยหยุด แฟนคลับ NexT1DE ก็เช่นกัน','ตัวเลขวันนี้ เป็นหลักฐานความรักของพวกเรา','ช้าไม่เป็นไร ขอแค่ไปด้วยกันจนสุดทาง','เรามาไกลมากแล้ว อีกนิดเดียว สู้ ๆ!','ทุกบาทที่แฟน ๆ ฝากมา เราดูแลให้คุ้มที่สุด','เพื่อน้องคลื่น เราไม่ถอย 🌊',
+ 'เราคือคลื่นที่พาน้อง ๆ ไปข้างหน้า 🌊','รักน้องแค่ไหน ดูได้จากความตั้งใจของเราวันนี้ 💙','ทุกยอดเล็ก ๆ ที่ช่วยกัน มีความหมายกับน้องเสมอ','ขอให้วันนี้ NexT1DE ได้รับความรักเต็ม ๆ อีกวัน','ช่วยกันคนละนิด NexT1DE ไปได้อีกไกล','เพื่อ NexT1DE เราพร้อมสู้ทุกวัน'];
 const $=id=>document.getElementById(id);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'';return /^(boost|donate|analyze|board)\.html$/.test(n)?n:''})();
 function get(){try{return (localStorage.getItem('ks_admin')||'').trim().toLowerCase()}catch(e){return ''}}
+let CI=-1;
+function cheer(again){let i;do{i=Math.floor(Math.random()*CHEER.length)}while(CHEER.length>1&&i===CI);CI=i;
+ const el=$('chb');$('mem').innerHTML=['🐉','🌻','🐰','🐶','🦖','🐻','🦄'].map((e,j)=>`<i style="animation-delay:${.15+j*.07}s,${1+j*.12}s">${e}</i>`).join('');const t=CHEER[i].replace(/ ๆ/g,'\u00a0ๆ'),em=(t.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*/gu)||[]).join('');$('cheer').textContent=t.replace(/\s*\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*/gu,'').trim();$('cheerE').textContent=em?' '+em:'';el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}
 function show(){const u=get();
  if(NAMES.includes(u)){if(next){location.replace(next);return}
-  $('login').hidden=true;$('hub').hidden=false;$('who').textContent=$('who2').textContent=cap(u)}
+  $('login').hidden=true;$('hub').hidden=false;$('who').textContent=$('who2').textContent=cap(u);$('avHub').src='../images/admins/'+u+'.jpg';$('avHub').hidden=false;cheer()}
  else{$('hub').hidden=true;$('login').hidden=false;setTimeout(()=>$('key').focus(),50)}}
 function go(e){e.preventDefault();const k=$('key').value.trim().toLowerCase();
  if(!NAMES.includes(k)){$('err').textContent='key ไม่ถูกต้อง';$('key').classList.remove('bad');void $('key').offsetWidth;$('key').classList.add('bad');return false}

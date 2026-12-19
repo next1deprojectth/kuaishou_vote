@@ -101,11 +101,13 @@ details#more summary small{font-weight:600;color:var(--mut);font-size:11.5px;mar
 .dnt{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;font-weight:700;opacity:.95}
 .hero .dnt span,.hero .dnt b{display:inline;font-size:12.5px;line-height:1.4;opacity:1}
 .hero .dnt b{font-weight:900}
-.sts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(30,60,120,.07);overflow:hidden}
+.sts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(30,60,120,.07);overflow:hidden}
 .sts>div{padding:9px 12px}
 .sts>div+div{border-left:1px solid var(--line)}
 .sts small{display:block;font-size:11.5px;color:var(--mut);font-weight:700;white-space:nowrap}
 .sts b{display:block;font-size:16px;font-weight:900;margin-top:1px}
+.sts .s4 b{color:#94A3B8}
+@media (max-width:440px){.sts>div{padding:8px 9px}.sts small{font-size:10.5px}.sts b{font-size:14px}}
 .sts .s1 b{color:var(--ink)}.sts .s2 b{color:var(--wa)}.sts .s3 b{color:var(--ok)}
 .tile b{font-size:18px!important}
 .sh{position:fixed;inset:0;z-index:50}
@@ -192,6 +194,8 @@ details.dtab summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(-
 .ib{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ib button,.ib a{all:unset;cursor:pointer;font-size:12px;font-weight:800;padding:6px 11px;border-radius:9px;background:#EEF3FB;color:var(--pd)}
 .ib .rp{background:#E7F8EF;color:#15803D}
+.ib .gok{background:var(--ok);color:#fff}
+.ib .gno{background:var(--no);color:#fff}
 .ib .go{background:var(--p);color:#fff}
 .ib .del{background:#FDECEC;color:var(--no);margin-left:auto}
 .ib .del.sure{background:var(--no);color:#fff}
@@ -237,7 +241,22 @@ details.dtab summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(-
 .gi img{width:100%;height:100%;object-fit:cover;display:block}
 .gi.ld::after{content:'';position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2px solid #BFD3F2;border-top-color:var(--p);border-radius:50%;animation:sp .8s linear infinite}
 .gi .bd{position:absolute;left:6px;top:6px;z-index:2;font-size:10.5px;font-weight:900;color:#fff;padding:2px 8px;border-radius:999px;background:rgba(36,89,200,.88);box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.gi .bd.res{background:rgba(21,128,61,.9)}
+.gi .bd.res{background:rgba(21,128,61,.9)}.gi .bd.pay{background:rgba(124,58,237,.9)}
+.okc{color:var(--ok)!important}
+.pm{position:fixed;inset:0;z-index:55;display:flex;align-items:flex-end;justify-content:center}
+.pm .pmb{position:absolute;inset:0;background:rgba(15,30,60,.45)}
+.pm .pmp{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom));animation:su .25s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:600px){.pm{align-items:center}.pm .pmp{border-radius:22px}}
+.pmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.pmh b{font-size:17px;font-weight:900}
+.pmt{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.5}.pmt b{color:var(--ink)}
+.cpb{display:flex;align-items:center;gap:10px;background:var(--ps);border-radius:14px;padding:10px 12px;margin-top:8px}
+.cpb>div{flex:1;min-width:0}.cpb small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.cpb b{display:block;font-size:22px;font-weight:900;color:var(--pd);word-break:break-all}.cpb b.sm{font-size:14.5px;color:var(--ink)}
+.cpb button{all:unset;cursor:pointer;flex:none;background:var(--p);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:10px}
+.cpb button.ok{background:var(--ok)}
+.pmq{font-size:13.5px;font-weight:900;margin:16px 0 8px}.pmq small{font-weight:600;color:var(--mut);font-size:11.5px}
+.pm .ups{display:flex;gap:8px;flex-wrap:wrap}
+.pm .btn{width:100%;margin-top:16px}
 .gn{position:absolute;right:6px;bottom:6px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(15,30,60,.6);padding:1px 7px;border-radius:999px;pointer-events:none}
 .nopic{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:800;color:#94A3B8;border:1.5px dashed #D6E2F3;border-radius:14px;box-sizing:border-box}
 .inf{flex:1;min-width:0}
@@ -257,6 +276,60 @@ details.dtab summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(-
 .meta a{color:var(--pd);font-weight:800}
 .it2 .ib{margin-top:10px}
 @media (min-width:560px){.gal{width:150px;height:200px}}
+.who2{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--ps);font-size:15px;font-weight:900;color:var(--pd)}
+.who2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.who2 small{font-size:10.5px;font-weight:700;color:var(--mut);margin-left:2px}
+.c5{padding:12px 12px 10px}
+.hd5{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.by5{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:900;color:var(--ink)}
+.by5 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.dd5{font-size:12.5px;color:var(--mut);font-weight:700}
+.hd5 .st{margin-left:auto;font-size:11px;padding:3px 9px}
+.c5 .gal{width:96px;height:128px;border-radius:12px}
+.c5 .gi .bd{font-size:9.5px;padding:1px 6px;left:4px;top:4px}
+.c5 .gn{font-size:9.5px;padding:0 6px;right:4px;bottom:4px}
+.c5 .nopic{font-size:10.5px}
+.amt5{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.amt5 b{font-size:24px;font-weight:900;line-height:1.1;letter-spacing:-.3px}
+.amt5 span{font-size:11.5px;color:var(--mut);font-weight:700}
+.dt5{font-size:14.5px;font-weight:800;line-height:1.4;margin-top:4px;word-break:break-word}
+.dt5 i{font-style:normal;color:#B8C4D6}
+.tg5{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-top:5px;line-height:1.4}
+.tdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--p)}.tdot.grey{background:#94A3B8}.tdot.other{background:#A78BFA}
+.rs5{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px;color:var(--mut)}
+.rs5 b{color:var(--ink);font-weight:900}
+.nt5{margin-top:6px;font-size:12px;color:#475569;background:#F6F8FC;border-radius:8px;padding:5px 8px;line-height:1.45}
+.pd5{margin-top:6px;font-size:12px;font-weight:800;color:var(--ok)}
+.ex5{margin-top:5px;font-size:11.5px;color:var(--mut)}.ex5 a{color:var(--pd);font-weight:800}
+.c5 .ib{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.c5 .ib button{padding:6px 12px;font-size:12.5px}
+.c5 .ib .del{background:none;color:#B8C4D6}
+.av5{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(30,60,120,.18);background:var(--p)}
+i.avi{font-style:normal;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:var(--p);font-weight:900}
+i.av5{font-size:17px}
+.avs{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none}
+i.avs{font-size:11px}
+.by5{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:0!important;min-width:0;line-height:1.25}
+.by5 b{font-size:16px;font-weight:900;color:var(--ink)}
+.by5 small{font-size:11.5px;color:var(--mut);font-weight:700}
+.c5{border-left:5px solid #CBD5E1;padding-left:12px}
+.c5 .hd5{margin:-12px -12px 10px -12px;padding:10px 12px;border-radius:0 16px 0 0;background:linear-gradient(90deg,#F4F7FC,#fff)}
+.c5.s-pending{border-left-color:#F59E0B}.c5.s-pending .hd5{background:linear-gradient(90deg,#FFF7E6,#fff)}
+.c5.s-approved{border-left-color:#3B82F6}.c5.s-approved .hd5{background:linear-gradient(90deg,#EAF2FE,#fff)}
+.c5.s-paid{border-left-color:#16A34A}.c5.s-paid .hd5{background:linear-gradient(90deg,#E9F9EF,#fff)}
+.c5.s-rejected{border-left-color:#CBD5E1;opacity:.82}
+.c5.s-pending .amt5 b{color:#1B2740}.c5.s-approved .amt5 b{color:var(--pd)}.c5.s-paid .amt5 b{color:var(--ok)}.c5.s-rejected .amt5 b{color:#94A3B8;text-decoration:line-through}
+.fm #byC button.pb{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px}
+.byl{display:inline-flex;align-items:center;gap:6px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.kp>div{background:#F4F7FC;border-radius:10px;padding:6px 8px;min-width:0}
+.kp small{display:block;font-size:10.5px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp b{display:block;font-size:16px;font-weight:900;color:var(--ink);line-height:1.2}
+.kp .na b{color:#C8D2E0}
+.c5.s-paid .kp>div{background:#EEFBF2}.c5.s-approved .kp>div{background:#EEF4FE}.c5.s-pending .kp>div{background:#FFF9EC}
+.na5{margin-top:5px;font-size:11.5px;color:var(--mut)}.na5 a{color:var(--pd);font-weight:800;text-decoration:none}
+.cp5{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--ok)}
+.c5 .gal{width:110px;height:146px}
 </style>
 </head>
 <body>
@@ -336,19 +409,29 @@ details.dtab summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(-
   </div>
   </div>
 </div>
+<div class="pm" id="pay" hidden><div class="pmb" onclick="closePay()"></div><div class="pmp" role="dialog" aria-modal="true">
+  <div class="pmh"><b>โอนเงินคืน</b><button class="shx" onclick="closePay()" aria-label="ปิด">✕</button></div>
+  <p class="pmt" id="payT"></p>
+  <div class="cpb"><div><small>ยอดโอน (บาท)</small><b id="payAmt">0</b></div><button onclick="cp('payAmt',this)">คัดลอก</button></div>
+  <div class="cpb"><div><small>ข้อความใส่ remark / บันทึกช่วยจำ ตอนโอน</small><b class="sm" id="payRm"></b></div><button onclick="cp('payRm',this)">คัดลอก</button></div>
+  <div class="pmq">สลิปโอนเงิน <small>ต้องแนบอย่างน้อย 1 รูป</small></div>
+  <div class="ups" id="ups_pay"></div>
+  <button class="btn" id="paySave" onclick="savePay()" disabled>บันทึก · โอนเงินสำเร็จ</button>
+  <div class="msg" id="payMsg"></div>
+ </div></div>
 <div class="lb" id="lb" hidden onclick="this.hidden=true"><img id="lbImg" alt=""><div id="lbT"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbxGpEzAKIE4rAtlEevvW0JQnOO4e64JwmasZVruu3HwE83uvfgwhC6IctfoYpuoRU-Myw/exec';
+const API='https://script.google.com/macros/s/AKfycbxm82g9xjPuBF6dg0ue8t36ARFVNWMBAZAvwseSlC2l8enSpbEh-gBhYpvzgsGuGAgLYw/exec';
 const ACCS=[['group','NexT1DE (วง)'],['dorn','Dorn'],['thio','Thio'],['tao','Tao'],['shen','Shen'],['omar','Omar'],['xiong','Xiong'],['zihao','Zihao']];
 const GOALS={views:'วิว',fans:'ติดตาม',eng:'ไลค์+คอมเมนต์',home:'เข้าโปรไฟล์',live:'Live',share:'Share'};
 const GOALX={...GOALS,other:'อื่น ๆ'};   // other = ข้อมูลเก่า (แสดงได้ แต่ไม่มีให้เลือกแล้ว)
 const GOALZ={views:'播放量',fans:'粉丝量',eng:'点赞评论',home:'主页浏览',live:'直播',share:'分享'};
 const gList=g=>String(g||'').split(',').filter(k=>GOALX[k]);
 const gText=g=>gList(g).map(k=>GOALX[k]).join(' + ');
-const STN={pending:'รออนุมัติ',approved:'รอเบิก',paid:'เบิกแล้ว',rejected:'ไม่อนุมัติ'};
-const NEXT={pending:[['approved','อนุมัติ'],['rejected','ไม่อนุมัติ']],approved:[['paid','เบิกแล้ว'],['pending','กลับไปรออนุมัติ']],paid:[['approved','ยกเลิกเบิก']],rejected:[['pending','กลับไปรอ']]};
+const STN={pending:'รอตรวจ',approved:'ตรวจผ่าน · รอโอน',paid:'จ่ายสำเร็จ',rejected:'ไม่เบิกเงิน'};   // ตรวจ → จ่าย → จ่ายสำเร็จ
+const NEXT={pending:[['approved','ตรวจผ่าน'],['rejected','ไม่เบิกเงิน']],approved:[['paid','โอนเงิน'],['pending','กลับไปรอตรวจ']],paid:[['approved','ยกเลิกจ่าย']],rejected:[['pending','กลับไปรอตรวจ']]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=(n,d)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});
@@ -376,7 +459,7 @@ const typeUI=()=>{segSet('fType',TYPE);$('fClip').placeholder=PH[TYPE]||PH.white
 $('fType').querySelectorAll('button').forEach(b=>b.onclick=()=>{TYPE=b.dataset.v;typeUI()});
 const BYS=['Bee','Fah','Pop','Ting'];
 function syncBy(){const v=$('fBy').value.trim(),names=BYS.slice();if(v&&!names.some(n=>n.toLowerCase()===v.toLowerCase()))names.push(v);
- $('byC').innerHTML=names.map(n=>`<button type="button" data-v="${esc(n)}" class="${n.toLowerCase()===v.toLowerCase()?'on':''}">${esc(n)}</button>`).join('');
+ $('byC').innerHTML=names.map(n=>`<button type="button" data-v="${esc(n)}" class="pb ${n.toLowerCase()===v.toLowerCase()?'on':''}">${av(n,'avs')}${esc(n)}</button>`).join('');
  $('byC').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('fBy').value=b.dataset.v;syncBy()})}
 $('fCur').querySelectorAll('button').forEach(b=>b.onclick=()=>{CUR=b.dataset.v;curUI();$('fAmt').focus()});
 function curUI(){segSet('fCur',CUR);$('rateBox').style.visibility=CUR==='CNY'?'visible':'hidden';$('fAmt').placeholder=CUR==='CNY'?'¥ 0':'฿ 0';calc()}
@@ -411,7 +494,7 @@ function edit(id){const x=ITEMS.find(i=>i.id===id);if(!x)return;EDIT=x.id;UP.buy
 
 function openForm(id){if(!id)resetForm();$('sheet').hidden=false;document.body.classList.add('lock');$('msg').textContent='';$('sheet').querySelector('.shp').scrollTop=0}
 function closeForm(){$('sheet').hidden=true;document.body.classList.remove('lock')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)$('lb').hidden=true;else if(!$('sheet').hidden)closeForm()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)$('lb').hidden=true;else if(!$('pay').hidden)closePay();else if(!$('sheet').hidden)closeForm()}});
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 /* รูปจาก Drive (ไม่แชร์) → ขอผ่าน API · thumb ก่อน แตะดูรูปเต็ม */
 const IMC={};
@@ -438,6 +521,26 @@ function bindTh(){document.querySelectorAll('.gal:not([data-b])').forEach(g=>{g.
  g.querySelectorAll('.gi').forEach(b=>b.onclick=()=>openLb(b));
  const gs=g.querySelector('.gs'),n=g.querySelector('.gn span');if(gs&&n)gs.addEventListener('scroll',()=>{n.textContent=Math.round(gs.scrollLeft/gs.clientWidth)+1},{passive:true});
  if(GIO)GIO.observe(g);else{g.querySelectorAll('.gi.ld').forEach(b=>THQ.push(b));pumpTh()}})}
+const BDN={buy:'รูปซื้อ',res:'ผลลัพธ์',pay:'สลิปจ่าย'};
+/* รูปแอดบ้าน */
+const AVN=['bee','fah','pop','ting'];
+const av=(n,cls)=>{const k=String(n||'').trim().toLowerCase();return AVN.includes(k)?`<img class="${cls||'av'}" src="../images/admins/${k}.jpg" alt="${esc(n)}" loading="lazy">`:`<i class="${cls||'av'} avi">${esc((n||'?').charAt(0).toUpperCase())}</i>`};
+/* จ่ายเงินคืน: คัดลอกยอด + remark → แนบสลิป → จ่ายสำเร็จ */
+let PAY=null;const PUP={n:[]};
+function cp(id,btn){const t=$(id).dataset.v||$(id).textContent;const done=()=>{const o=btn.textContent;btn.textContent='คัดลอกแล้ว ✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1500)};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()})}
+function payUps(){const n=PUP.n.length;$('ups_pay').innerHTML=PUP.n.map((u,i)=>`<div class="up"><img src="${u}" alt=""><button class="x" onclick="PUP.n.splice(${i},1);payUps()" aria-label="ลบ">✕</button></div>`).join('')+(n<6?`<label class="up">+ สลิป<input type="file" accept="image/*" multiple onchange="addPay(this)"></label>`:'');$('paySave').disabled=!n}
+async function addPay(inp){for(const f of [...inp.files].slice(0,6-PUP.n.length)){try{PUP.n.push(await resize(f))}catch(e){}}payUps()}
+function openPay(id){const x=ITEMS.find(i=>i.id===id);if(!x)return;PAY=x;PUP.n=[];
+ const amt=(Math.round(x.thb*100)/100).toFixed(2),d=pday(x),TY=x.type==='grey'?'ดันเทา':x.type==='other'?'อื่นๆ':'ดันขาว';
+ $('payT').innerHTML=`โอนคืนให้ <b>${esc(x.by||'-')}</b> · ${esc(x.clip||'ไม่ได้ใส่รายละเอียด')}<br>${x.cur==='CNY'?`¥${nf(x.amount)} × ${nf(x.rate,3)} = `:''}<b>${baht(x.thb)}</b>`;
+ $('payAmt').textContent=amt;$('payAmt').dataset.v=amt;
+ const rm=`NT1 คืนค่า${TY} ${+d.slice(8)}/${+d.slice(5,7)} ${x.by||''} #${x.id}`.replace(/\s+/g,' ').trim();$('payRm').textContent=rm;$('payRm').dataset.v=rm;
+ $('payMsg').textContent='';$('paySave').textContent='บันทึก · โอนเงินสำเร็จ';payUps();$('pay').hidden=false;document.body.classList.add('lock')}
+function closePay(){$('pay').hidden=true;PAY=null;if($('sheet').hidden)document.body.classList.remove('lock')}
+async function savePay(){if(!PAY||!PUP.n.length)return;const m=$('payMsg');m.className='msg';$('paySave').disabled=true;$('paySave').textContent=`กำลังอัปโหลดสลิป ${PUP.n.length} รูป…`;
+ try{const d=await post({action:'boost_status',id:PAY.id,status:'paid',images:PUP.n,by:window.ADMIN_NAME||''});ITEMS=d.items||[];cacheItems();closePay();render();toast('บันทึกแล้ว · โอนเงินสำเร็จ ✓')}
+ catch(e){m.className='msg no';m.textContent=String(e.message||e);$('paySave').disabled=false;$('paySave').textContent='บันทึก · โอนเงินสำเร็จ'}}
 async function post(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error==='unknown action'?NOAPI:(j.error||'บันทึกไม่ได้'));return j.data}
 async function save(){const m=$('msg');m.className='msg';
  const item={id:EDIT,date:$('fPaid').value||$('fDate').value,by:$('fBy').value.trim(),type:TYPE,acc:getAcc(),goal:getGoals(),clip:$('fClip').value.trim(),link:$('fLink').value.trim(),
@@ -450,7 +553,7 @@ async function save(){const m=$('msg');m.className='msg';
  try{const d=await post({action:'boost_save',item,images:UP.buy.n,resImages:UP.res.n});try{localStorage.setItem('ks_boost_by',item.by)}catch(e){}
   ITEMS=d.items||[];cacheItems();const was=EDIT;closeForm();resetForm();FST='all';render();toast(was?'แก้ไขแล้ว ✓':'บันทึกเบิกเงินแล้ว ✓'+(nImg?` · ${nImg} รูป`:''));const n=document.querySelector('#list .it');if(n&&!was){n.scrollIntoView({behavior:'smooth',block:'center'});n.style.boxShadow='0 0 0 3px #93C5FD'}}
  catch(e){m.className='msg no';m.textContent=String(e.message||e);$('bSave').textContent=EDIT?'บันทึกการแก้ไข':'บันทึกเบิกเงิน'}finally{$('bSave').disabled=false}}
-async function setSt(id,st){try{const d=await post({action:'boost_status',id,status:st});ITEMS=d.items||[];cacheItems();render()}catch(e){alertBox(e)}}
+async function setSt(id,st){if(st==='paid'){openPay(id);return}try{const d=await post({action:'boost_status',id,status:st});ITEMS=d.items||[];cacheItems();render()}catch(e){alertBox(e)}}
 let DELQ=null;
 async function del(id,btn){if(DELQ!==id){DELQ=id;btn.classList.add('sure');btn.textContent='กดอีกครั้งเพื่อลบ';setTimeout(()=>{if(DELQ===id){DELQ=null;btn.classList.remove('sure');btn.textContent='ลบ'}},3000);return}
  DELQ=null;try{const d=await post({action:'boost_del',id});ITEMS=d.items||[];cacheItems();render()}catch(e){alertBox(e)}}
@@ -465,15 +568,15 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
  const wh=sum(ok.filter(x=>x.type==='white')),gr=sum(ok.filter(x=>x.type==='grey'));
  const fansW=ok.filter(x=>x.fans>0);const cpf=fansW.length?sum(fansW)/sum(fansW,x=>x.fans):null;
  $('hTot').textContent=baht(tot);$('hSub').textContent=ok.length?`${ok.length} รายการ · ดันขาว ${baht(wh)} · ดันเทา ${baht(gr)}${tot-wh-gr>0.5?` · อื่น ๆ ${baht(tot-wh-gr)}`:''}`:'ยังไม่มีรายการเบิก';
- const st=k=>ok.filter(x=>x.status===k),pn=st('pending'),wait=st('approved'),done=st('paid');
+ const st=k=>ok.filter(x=>x.status===k),pn=st('pending'),wait=st('approved'),done=st('paid'),rej=ITEMS.filter(x=>x.status==='rejected');
  const cell=(cls,t,a)=>`<div class="${cls}"><small>${t} · ${a.length}</small><b>${baht(sum(a))}</b></div>`;
- $('tiles').innerHTML=cell('s1','รออนุมัติ',pn)+cell('s2','รอเบิก',wait)+cell('s3','เบิกแล้ว',done);
+ $('tiles').innerHTML=cell('s1','รอตรวจ',pn)+cell('s2','รอโอน',wait)+cell('s3','จ่ายสำเร็จ',done)+cell('s4','ไม่เบิกเงิน',rej);
  const left=DON==null?null:DON-tot;
  $('don').innerHTML=DON==null?'':`<div class="dnb"><i style="width:${Math.min(100,DON>0?tot/DON*100:100)}%"></i></div><div class="dnt"><span>ยอดสนับสนุน ${baht(DON)}</span><b>${left<0?'เกินยอด':'คงเหลือ'} ${baht(Math.abs(left))}</b></div>`;
  // รายคน: ยอดเบิก / ค้างจ่าย
  const by={};ok.forEach(x=>{const p=by[x.by]=by[x.by]||{t:0,p:0,n:0};p.t+=x.thb;p.n++;if(x.status!=='paid')p.p+=x.thb});
  const pp=Object.entries(by).sort((a,b)=>b[1].p-a[1].p||b[1].t-a[1].t);
- $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกทั้งหมด</th><th>ยังไม่เบิก</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0"><i>${esc(n.charAt(0).toUpperCase())}</i>${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td></tr>`).join('')}</tbody></table>`;
+ $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกทั้งหมด</th><th>ยังไม่ได้รับคืน</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0">${av(n,'avs')}${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td></tr>`).join('')}</tbody></table>`;
  renderDay(ok);
  // ตัวกรอง
  const sts=[['all','ทั้งหมด'],...Object.entries(STN)];
@@ -488,21 +591,25 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
   const TY=x.type==='grey'?'ดันเทา':x.type==='other'?'อื่น ๆ':'ดันขาว';
   const R=[['View',x.views],['Like',x.like],['Follow',x.fans],['Share',x.share],['Comment',x.comment],['Profile',x.profile],['คนดู Live',x.liveView]].filter(r=>r[1]!=null);
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
-  const pics=x.proof.map(id=>['buy',id]).concat((x.resProof||[]).map(id=>['res',id]));
-  return `<div class="it it2"><div class="it3">
-   <div class="gal">${pics.length?`<div class="gs">${pics.map(([k2,id],i)=>`<button class="gi ld" data-id="${esc(id)}" title="${k2==='buy'?'รูปซื้อ':'ผลลัพธ์'} ${i+1}/${pics.length}"><span class="bd ${k2}">${k2==='buy'?'รูปซื้อ':'ผลลัพธ์'}</span></button>`).join('')}</div>${pics.length>1?`<div class="gn"><span>1</span>/${pics.length}</div>`:''}`:'<div class="nopic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8C4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>ไม่มีรูป</div>'}</div>
+  const pics=x.proof.map(id=>['buy',id]).concat((x.resProof||[]).map(id=>['res',id]),(x.payProof||[]).map(id=>['pay',id]));
+  const kfmt=v=>v>=1e4?(v/1e4).toFixed(1).replace(/\.0$/,'')+'w':nf(v,0);
+  const tags=[TY,aList(x.acc).length?accName(x.acc):'',gList(x.goal).length?'เพื่อ '+gText(x.goal):''].filter(Boolean).map(esc).join(' · ');
+  return `<div class="it it2 c5 s-${x.status}">
+   <div class="hd5">${av(x.by,'av5')}<div class="by5"><b>${esc(x.by||'ไม่ระบุ')}</b><small>ผู้เบิก · จ่ายวันที่ ${thd(pday(x))}</small></div><span class="st ${x.status}">${STN[x.status]||x.status}</span></div>
+   <div class="it3">
+   <div class="gal">${pics.length?`<div class="gs">${pics.map(([k2,id],i)=>`<button class="gi ld" data-id="${esc(id)}" title="${BDN[k2]} ${i+1}/${pics.length}"><span class="bd ${k2}">${BDN[k2]}</span></button>`).join('')}</div>${pics.length>1?`<div class="gn"><span>1</span>/${pics.length}</div>`:''}`:'<div class="nopic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8C4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>ไม่มีรูป</div>'}</div>
    <div class="inf">
-    <div class="top"><div class="amt2"><b>${baht(x.thb)}</b><span>${x.cur==='CNY'?`¥${nf(x.amount)} × ${nf(x.rate,3)}`:'จ่ายเป็นบาท'}</span></div><span class="st ${x.status}">${STN[x.status]||x.status}</span></div>
-    <div class="dt2">${x.clip?esc(x.clip):'<i>ไม่ได้ใส่รายละเอียด</i>'}</div>
-    <dl class="meta">
-     ${row('จ่าย',`<b>${esc(x.by||'-')}</b> · ${thd(pday(x))}`)}
-     ${row('ดัน',`<span class="tag ${x.type}">${TY}</span>${aList(x.acc).length?esc(accName(x.acc)):''}${gList(x.goal).length?` <span class="gl">เพื่อ ${esc(gText(x.goal))}</span>`:''}`)}
-     ${row('ผล',R.length||x.credit||c?`${R.map(([k,v])=>`${k} <b>${nf(v,0)}</b>`).join(' · ')}${x.credit?`${R.length?' · ':''}แถม ¥${nf(x.credit)}`:''}${c?`<span class="cpf">${c}</span>`:''}`:'')}
-     ${row('โน้ต',x.note?esc(x.note):'')}
-     ${row('อื่น ๆ',[x.seller&&`ร้าน ${esc(x.seller)}`,x.order&&`ออเดอร์ ${esc(x.order)}`,x.link&&`<a href="${esc(x.link)}" target="_blank" rel="noopener">เปิดคลิป ›</a>`].filter(Boolean).join(' · '))}
-    </dl>
+    <div class="amt5"><b>${baht(x.thb)}</b>${x.cur==='CNY'?`<span>¥${nf(x.amount)} × ${nf(x.rate,3)}</span>`:''}</div>
+    <div class="dt5">${x.clip?esc(x.clip):'<i>ไม่ได้ใส่รายละเอียด</i>'}</div>
+    <div class="tg5"><span class="tdot ${x.type}"></span>${tags}</div>
+    ${(()=>{const gl=gList(x.goal);const main=gl.includes('live')?[['คนดู Live',x.liveView],['ไลค์',x.like],['ฟอล',x.fans]]:gl.includes('home')?[['เข้าโปรไฟล์',x.profile],['ไลค์',x.like],['ฟอล',x.fans]]:[['วิว',x.views],['ไลค์',x.like],['ฟอล',x.fans]];
+      const used=main.map(m=>m[0]),rest=R.filter(([k])=>!used.includes({View:'วิว',Like:'ไลค์',Follow:'ฟอล','คนดู Live':'คนดู Live',Profile:'เข้าโปรไฟล์'}[k]));
+      return `<div class="kp">${main.map(([k,v])=>`<div class="${v==null?'na':''}"><small>${k}</small><b>${v==null?'–':kfmt(v)}</b></div>`).join('')}</div>${rest.length?`<div class="rs5">${rest.map(([k,v])=>`<span>${k} <b>${kfmt(v)}</b></span>`).join('')}</div>`:''}${!R.length&&x.status!=='rejected'?`<div class="na5">ยังไม่ได้ใส่ผลลัพธ์ · <a href="#" onclick="edit('${x.id}');return false">ใส่ผล ›</a></div>`:''}${c?`<div class="cp5">${c}</div>`:''}`})()}
+    ${x.note?`<div class="nt5">${esc(x.note)}</div>`:''}
+    ${x.status==='paid'&&x.payAt?`<div class="pd5">✓ โอนคืนแล้ว ${thd(new Date(x.payAt+7*36e5).toISOString().slice(0,10))}${x.payBy?` · โดย ${esc(x.payBy)}`:''}</div>`:''}
+    ${x.link||x.seller||x.order||x.credit?`<div class="ex5">${[x.credit&&`แถม ¥${nf(x.credit)}`,x.seller&&`ร้าน ${esc(x.seller)}`,x.order&&`ออเดอร์ ${esc(x.order)}`,x.link&&`<a href="${esc(x.link)}" target="_blank" rel="noopener">เปิดคลิป ›</a>`].filter(Boolean).join(' · ')}</div>`:''}
    </div></div>
-   <div class="ib">${(NEXT[x.status]||[]).map(([s,t])=>`<button class="${s==='paid'||s==='approved'&&x.status==='pending'?'go':''}" onclick="setSt('${x.id}','${s}')">${t}</button>`).join('')}
+   <div class="ib">${(NEXT[x.status]||[]).map(([s,t])=>`<button class="${x.status==='pending'&&s==='approved'?'gok':x.status==='pending'&&s==='rejected'?'gno':s==='paid'?'go':''}" onclick="setSt('${x.id}','${s}')">${t}</button>`).join('')}
    <button onclick="edit('${x.id}')">แก้ไข</button><button class="del" onclick="del('${x.id}',this)">ลบ</button></div></div>`}).join(''):`<div class="empty">ยังไม่มีรายการ</div>`;bindTh()}
 /* วันที่นับยอดใช้จ่าย = วันที่จ่าย (Paid date) · ไม่มีค่อยใช้วันที่ดัน */
 const pday=x=>x.paidDate||x.date;
