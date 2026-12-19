@@ -85,6 +85,14 @@ tr.us td{color:var(--pd);font-weight:800}
 .pft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;color:#4A5D80;padding-top:8px}.pft b{color:#1D4ED8}
 .pcta{display:inline-block;margin-top:14px;background:linear-gradient(180deg,#FFF3A8,#FFD23F);color:#0E2A6B;font-weight:900;font-size:14px;padding:8px 18px;border-radius:999px;box-shadow:0 4px 0 #E2A800}
 .tw{overflow-x:auto;margin:0 -4px}
+.hrd{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}.hrd::-webkit-scrollbar{display:none}
+.hrd button{all:unset;cursor:pointer;flex:none;padding:6px 12px;border-radius:999px;background:#F1F5FB;font-size:12px;font-weight:800;color:var(--mut)}
+.hrd button.on{background:var(--p);color:#fff}
+#hrC .seg{margin:0 0 10px}
+.hrt td.us,.hrt th.us{background:#F2F7FF;color:var(--pd)}
+.hrt td.top{font-weight:900;color:var(--ok)}
+.hrt tr.tot td{font-weight:900;border-top:2px solid var(--line)}.hrt tr.tot small{display:block;font-size:10px;font-weight:700;color:var(--mut)}
+.hrsum{margin:10px 2px 6px;font-size:12.5px;line-height:1.5}.hrsum b{color:var(--pd)}
 .ht{min-width:100%;width:max-content;font-size:12px}.ht th{white-space:nowrap;line-height:1.35;text-align:right}.ht td{white-space:nowrap;vertical-align:top}
 .ht td b{display:block;font-weight:800}.ht td small{display:block;font-size:10.5px;color:#9AA6B8}.ht td small.pos{color:var(--ok)}.ht td small.neg{color:var(--no)}
 .ht th:first-child,.ht td:first-child{position:sticky;left:0;background:#fff;z-index:1;font-weight:800}
@@ -198,6 +206,7 @@ const MN={views:'ยอดวิวสะสม',fans:'ผู้ติดตา�
 const ACCN={group:'วง',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
 const ds=x=>new Date(x+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let HR={d:null,m:'views',k:'gain'},SER=null;
 let DAYS=[],ST=null,COL={},SIM={v:0,f:0,e:0,d:1,a:0,o:1},CT='rise',PMET='views',OV='now',CA='all',PF=null,PT=null,TM='views';
 const TMN={views:'วิว',followers:'ผู้ติดตาม',likes:'ไลค์',comments:'คอมเมนต์',shares:'แชร์'};
 const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
@@ -207,6 +216,7 @@ const M2=v=>(v/1e6).toFixed(2)+'M';
 /* ยอดที่เก็บเอง: ดึงจาก API ของเอกสาร stat (StatsApi.gs) · ต้องตรงกับ STAT_API ใน index.html */
 const STAT_API='https://script.google.com/macros/s/AKfycbzag3ONbQ5b-k_J-saUipSnbIMubOG-iQlZ9dlFeYJbWvJIaqxOms6bqYRlyEWZUPcM/exec';
 async function load(){
+  fetch(STAT_API+'?action=series&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok){SER=j.groups;if($('hrB'))hourly()}}).catch(()=>{});
   const [b,s]=await Promise.all([
     fetch(API+'?action=board&t='+Date.now()).then(r=>r.json()).then(j=>j.ok?j.data.days:[]).catch(()=>[]),
     fetch(STAT_API+'?action=v2&group=next1de&t='+Date.now()).then(r=>r.json()).then(j=>j&&j.ok!==false&&j.v===2?j:null).catch(()=>null)]);
@@ -258,6 +268,45 @@ function lineChart(id,series,fmt,h,zero){const el=$(id);if(!el)return;const Wd=e
     tip.style.left=Math.min(Math.max(X(i),70),Wd-70)+'px';tip.style.top=P.t+'px';tip.style.opacity=1};
   sv.addEventListener('mousemove',mv);sv.addEventListener('touchstart',mv,{passive:true});sv.addEventListener('mouseleave',()=>{tip.style.opacity=0;xh.setAttribute('opacity',0)})}
 
+/* ---------- รายชั่วโมง: 3 วงในวันเดียวกัน ---------- */
+const HRG=[['next1de','NexT1DE'],['add','ADD男团'],['ciiu','奔赴少年CIIU']];
+const hrKey=ts=>{const d=new Date(ts),t=new Date(d.getTime()+7*36e5).toISOString();return{day:t.slice(0,10),hr:t.slice(11,13)}};
+const hrCol=n=>COL[n]||(isUs(n)?'var(--s1)':n.includes('ADD')?'var(--s2)':'var(--s3)');
+function hourly(){const B=$('hrB');if(!B)return;
+ if(!SER){B.innerHTML='<div class="empty">กำลังโหลดข้อมูลรายชั่วโมง…</div>';return}
+ const f=HR.m;const val=r=>r[f]?+r[f].total||0:0;
+ // แต่ละวง: เรียงตามเวลา → ยอดเพิ่ม = ต่างจากรอบก่อนหน้า (รวมรอบสุดท้ายของวันก่อน)
+ const by={},days=new Set();
+ HRG.forEach(([g,n])=>{const rs=(SER[g]||[]).slice().sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts));by[n]={};
+  rs.forEach((r,i)=>{const kk=hrKey(r.ts);days.add(kk.day);const prev=rs[i-1];by[n][kk.day+' '+kk.hr]={cum:val(r),gain:prev?val(r)-val(prev):null,ts:r.ts}})});
+ const dl=[...days].sort();if(!dl.length){B.innerHTML='<div class="empty">ยังไม่มีข้อมูลรายชั่วโมง</div>';$('hrD').innerHTML='';return}
+ if(!HR.d||!dl.includes(HR.d))HR.d=dl[dl.length-1];
+ $('hrD').innerHTML=dl.map(d=>`<button data-d="${d}" class="${HR.d===d?'on':''}">${ds(d)}</button>`).join('');
+ $('hrD').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.d=b.dataset.d;hourly()});
+ const names=HRG.map(x=>x[1]);
+ const hrs=[...new Set(names.flatMap(n=>Object.keys(by[n]).filter(x=>x.startsWith(HR.d)).map(x=>x.slice(11))))].sort();
+ const cell=(n,h)=>{const o=by[n][HR.d+' '+h];return o?o[HR.k]:null};
+ // กราฟ: ใช้เฉพาะชั่วโมงที่มีครบทั้ง 3 วง
+ const full=hrs.filter(h=>names.every(n=>cell(n,h)!=null));
+ const fmt=v=>HR.k==='gain'?(v>=0?'+':'')+k(v):k(v);
+ let html=`<div class="lg">${names.map(n=>`<span><i style="background:${hrCol(n)}"></i>${esc(short(n))}</span>`).join('')}</div>`;
+ html+=full.length>=2?'<div class="chart" id="hrL"></div>':`<p class="sub">ข้อมูลวันนี้ยังน้อยเกินไปสำหรับกราฟ (ต้องมีอย่างน้อย 2 ชั่วโมงที่เก็บครบทั้ง 3 วง)</p>`;
+ // ตาราง: แถวละชั่วโมง · ตัวหนา = มากสุดในชั่วโมงนั้น
+ const sum={};names.forEach(n=>sum[n]=0);
+ const rows=hrs.map(h=>{const vs=names.map(n=>cell(n,h)),mx=Math.max(...vs.filter(v=>v!=null));
+  if(HR.k==='gain')names.forEach((n,i)=>{if(vs[i]!=null)sum[n]+=vs[i]});
+  return `<tr><td>${h}:00</td>${vs.map((v,i)=>`<td class="${isUs(names[i])?'us':''}${v!=null&&v===mx&&HR.k==='gain'?' top':''}">${v==null?'–':HR.k==='gain'?(v>=0?'+':'−')+nf(Math.abs(v)):nf(v)}</td>`).join('')}</tr>`}).join('');
+ let foot='';
+ if(HR.k==='gain'){const srt=names.slice().sort((a,b)=>sum[b]-sum[a]);
+  foot=`<tr class="tot"><td>รวมวันนี้</td>${names.map(n=>`<td class="${isUs(n)?'us':''}">+${nf(sum[n])}<small>อันดับ ${srt.indexOf(n)+1}</small></td>`).join('')}</tr>`;
+  const us=names.find(isUs),best=srt[0];
+  html+=`<p class="hrsum">${best===us?`วันนี้ <b>NexT1DE โตมากที่สุด</b> นำ ${esc(short(srt[1]))} อยู่ +${nf(sum[us]-sum[srt[1]])}`:`วันนี้ ${esc(short(best))} โตมากที่สุด · NexT1DE ตามอยู่ −${nf(sum[best]-sum[us])}`} (${hrs.length} ชั่วโมงที่เก็บ)</p>`}
+ html+=`<div class="tw"><table class="hrt"><thead><tr><th>เวลา</th>${names.map(n=>`<th class="${isUs(n)?'us':''}">${esc(short(n))}</th>`).join('')}</tr></thead><tbody>${rows}${foot}</tbody></table></div>`;
+ B.innerHTML=html;
+ if(full.length>=2)lineChart('hrL',names.map(n=>({name:n,c:hrCol(n),pts:full.map(h=>({x:h+':00',y:cell(n,h)}))})),fmt,190,HR.k==='gain');
+ $('hrM').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.m=b.dataset.m;$('hrM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
+ $('hrK').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.k=b.dataset.k;$('hrK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});}
+
 function legend(gs){return `<div class="lg">${gs.map(g=>`<span><i style="background:${COL[g.name]}"></i>${esc(short(g.name))}</span>`).join('')}</div>`}
 
 function render(){
@@ -268,8 +317,15 @@ function render(){
   const nd=new Date(Date.parse(last.date+'T12:00:00+07:00')+864e5).toISOString().slice(0,10);
   let h=`<h2><i>1</i>ภาพรวม</h2>
   <div class="card ov"><div class="seg" id="ovM"><button data-m="now" class="${OV==='now'?'on':''}">ประกาศ ${ds(last.date)}</button><button data-m="fc" class="${OV==='fc'?'on':''}">คาด ${ds(nd)}</button></div><div id="ovB"></div></div>`;
-  // ---- 2 จำลอง
-  h+=`<h2><i>2</i>ต้องทำเพิ่มเท่าไรถึงแซง?</h2>
+  // ---- 2 รายชั่วโมง: เรา vs คู่แข่ง (จาก API stat · series)
+  h+=`<h2><i>2</i>รายชั่วโมง · เรา vs คู่แข่ง</h2>
+  <p class="sub">จากระบบเก็บ stat อัตโนมัติ (นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.) · เลือกวัน แล้วดูว่าแต่ละชั่วโมงใครโตเท่าไร</p>
+  <div class="card" id="hrC"><div class="hrd" id="hrD"></div>
+   <div class="tabs" id="hrM">${[['views','วิว'],['followers','ผู้ติดตาม'],['engagement','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${HR.m===m?'on':''}">${t}</button>`).join('')}</div>
+   <div class="seg" id="hrK"><button data-k="gain" class="${HR.k==='gain'?'on':''}">ยอดเพิ่มต่อชั่วโมง</button><button data-k="cum" class="${HR.k==='cum'?'on':''}">ยอดสะสม</button></div>
+   <div id="hrB"></div></div>`;
+  // ---- 3 จำลอง
+  h+=`<h2><i>3</i>ต้องทำเพิ่มเท่าไรถึงแซง?</h2>
   <div class="card sim3">
    <div class="seg" id="sD">${[[1,'ประกาศ '+ds(nd)],[2,'อีก 2 วัน']].map(([d,t])=>`<button data-d="${d}" class="${SIM.d===d?'on':''}">${t}</button>`).join('')}</div>
    <div class="asm2"><p>สมมติว่า…</p>
@@ -283,16 +339,16 @@ function render(){
     <div class="slr"><span>อินเทอแอคชัน</span><input type="range" id="re" min="0" max="500000" step="5000" value="${SIM.e}"><b id="le"></b></div></div>
   </div>`;
   // ---- 3 ยอดวิวโต (รวมแอคไหนกำลังขึ้น)
-  h+=`<h2><i>3</i>ยอดรายแอค</h2>
+  h+=`<h2><i>4</i>ยอดรายแอค</h2>
   <div class="card"><div class="tabs" id="pM2">${[['views','วิว'],['followers','ผู้ติดตาม'],['eng','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${PMET===m?'on':''}">${t}</button>`).join('')}</div><div id="poster"></div></div>`;
   // ---- 4 ตารางรายรอบ
-  h+=`<h2><i>4</i>ตารางรายรอบ</h2>
+  h+=`<h2><i>5</i>ตารางรายรอบ</h2>
   <div class="card"><div class="tabs" id="tM">${Object.entries(TMN).map(([m,t])=>`<button data-m="${m}" class="${TM===m?'on':''}">${t}</button>`).join('')}</div><div class="tw" id="tbl"></div></div>`;
   // ---- 5 คลิป
-  h+=`<h2><i>5</i>คลิปที่ควรดัน</h2>
+  h+=`<h2><i>6</i>คลิปที่ควรดัน</h2>
   <div class="card"><div class="tabs" id="cT"><button data-t="rise" class="${CT==='rise'?'on':''}">กำลังขึ้น</button><button data-t="love" class="${CT==='love'?'on':''}">คนชอบแต่วิวน้อย</button><button data-t="new" class="${CT==='new'?'on':''}">โพสต์ช่วงแข่ง</button></div><div class="af" id="cA">${['all',...ORD].map(a=>`<button data-a="${a}" class="${CA===a?'on':''}">${a==='all'?'ทั้งหมด':ACCN[a]}</button>`).join('')}</div><div id="clips"></div></div>`;
   app.innerHTML=h;
-  overview(gs);$('ovM').querySelectorAll('button').forEach(b=>b.onclick=()=>{OV=b.dataset.m;$('ovM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));overview(gs)});simInit(gs);posterInit();table();clips();
+  overview(gs);$('ovM').querySelectorAll('button').forEach(b=>b.onclick=()=>{OV=b.dataset.m;$('ovM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));overview(gs)});simInit(gs);posterInit();table();clips();hourly();
   $('tM').querySelectorAll('button').forEach(b=>b.onclick=()=>{TM=b.dataset.m;$('tM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));table()});
   $('cT').querySelectorAll('button').forEach(b=>b.onclick=()=>{CT=b.dataset.t;$('cT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clips()});
   $('cA').querySelectorAll('button').forEach(b=>b.onclick=()=>{CA=b.dataset.a;$('cA').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clips()});
