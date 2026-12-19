@@ -89,6 +89,18 @@ tr.us td{color:var(--pd);font-weight:800}
 .hrd button{all:unset;cursor:pointer;flex:none;padding:6px 12px;border-radius:999px;background:#F1F5FB;font-size:12px;font-weight:800;color:var(--mut)}
 .hrd button.on{background:var(--p);color:#fff}
 #hrC .seg{margin:0 0 10px}
+.cst table{min-width:100%}
+.cst th,.cst td{white-space:nowrap;font-size:11.5px;padding:6px 7px}
+.cst .cl{position:sticky;left:0;background:#fff;z-index:1;text-align:left;min-width:150px;max-width:180px;white-space:normal;box-shadow:1px 0 0 var(--line)}
+.cst thead .cl{background:#fff}
+.cst td.cl a{display:block;color:inherit;text-decoration:none}
+.cst td.cl b{display:block;font-size:11px;color:var(--pd)}
+.cst td.cl span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.35}
+.cst td.cl small{display:block;font-size:10px;color:var(--mut)}
+.cst td.cv b{display:block;font-weight:800;font-size:11.5px}.cst td.cv small{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+.cst td.tt{font-weight:900}.cst td.nw{color:var(--mut)}
+.cst tr.tot td{font-weight:900;border-top:2px solid var(--line);background:#F7F9FD}.cst tr.tot td.cl{background:#F7F9FD}
+#csA{margin-top:2px}#csA button{font-size:11.5px;padding:5px 10px}
 .hrt td.us,.hrt th.us{background:#F2F7FF;color:var(--pd)}
 .hrt td.top{font-weight:900;color:var(--ok)}
 .hrt tr.tot td{font-weight:900;border-top:2px solid var(--line)}.hrt tr.tot small{display:block;font-size:10px;font-weight:700;color:var(--mut)}
@@ -206,7 +218,7 @@ const MN={views:'ยอดวิวสะสม',fans:'ผู้ติดตา�
 const ACCN={group:'วง',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
 const ds=x=>new Date(x+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-let HR={d:null,m:'views',k:'gain'},SER=null;
+let HR={d:null,m:'views',k:'gain'},SER=null,CS={g:'next1de',d:'',m:'v',a:'all'},CSD={};
 let DAYS=[],ST=null,COL={},SIM={v:0,f:0,e:0,d:1,a:0,o:1},CT='rise',PMET='views',OV='now',CA='all',PF=null,PT=null,TM='views';
 const TMN={views:'วิว',followers:'ผู้ติดตาม',likes:'ไลค์',comments:'คอมเมนต์',shares:'แชร์'};
 const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
@@ -214,7 +226,7 @@ const rdl=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'nume
 const M2=v=>(v/1e6).toFixed(2)+'M';
 
 /* ยอดที่เก็บเอง: ดึงจาก API ของเอกสาร stat (StatsApi.gs) · ต้องตรงกับ STAT_API ใน index.html */
-const STAT_API='https://script.google.com/macros/s/AKfycbzag3ONbQ5b-k_J-saUipSnbIMubOG-iQlZ9dlFeYJbWvJIaqxOms6bqYRlyEWZUPcM/exec';
+const STAT_API='https://script.google.com/macros/s/AKfycbzut2D-5CaAtkQZQZtnppAUyzk_0_AA4Q9hSqu4-XmLHoEDJhwjuLh4F_PWBGS_2GPY/exec';
 async function load(){
   fetch(STAT_API+'?action=series&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok){SER=j.groups;if($('hrB'))hourly()}}).catch(()=>{});
   const [b,s]=await Promise.all([
@@ -307,6 +319,41 @@ function hourly(){const B=$('hrB');if(!B)return;
  $('hrM').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.m=b.dataset.m;$('hrM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
  $('hrK').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.k=b.dataset.k;$('hrK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});}
 
+/* ---------- รายคลิป รายชั่วโมง ---------- */
+const NT_NAME={group:'NexT1DE (วง)',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
+async function clipHours(){const B=$('csB');if(!B)return;const key=CS.g+'|'+CS.d;
+ $('csG').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.g=b.dataset.g;CS.d='';CS.a='all';$('csG').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
+ $('csM').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.m=b.dataset.m;$('csM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
+ let d=CSD[key];
+ if(!d){B.innerHTML='<div class="empty">กำลังโหลด…</div>';
+  const want=CS.g+'|'+CS.d;
+  try{d=await fetch(STAT_API+'?action=clip_series&group='+CS.g+(CS.d?'&day='+CS.d:'')+'&t='+Date.now()).then(r=>r.json())}catch(e){d=null}
+  if(want!==CS.g+'|'+CS.d)return; // ระหว่างรอ ผู้ใช้กดเปลี่ยนวง/วันไปแล้ว → ไม่วาดทับ
+  if(!d||d.ok===false){B.innerHTML='<div class="empty">โหลดข้อมูลรายคลิปไม่ได้ (API ต้องเป็นเวอร์ชันที่มี clip_series)</div>';return}
+  CSD[CS.g+'|'+d.day]=d;if(!CS.d)CSD[key]=d;CS.d=d.day}
+ $('csD').innerHTML=(d.days||[]).map(x=>`<button data-d="${x}" class="${x===d.day?'on':''}">${ds(x)}</button>`).join('');
+ $('csD').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.d=b.dataset.d;clipHours()});
+ const accName=a=>CS.g==='next1de'&&NT_NAME[a]?NT_NAME[a]:(d.accounts[a]&&d.accounts[a].is_group?'วง':(d.accounts[a]?d.accounts[a].label:a));
+ const accs=[...new Set(d.clips.map(c=>c.acc))].sort((a,b)=>(d.accounts[b]&&d.accounts[b].is_group?1:0)-(d.accounts[a]&&d.accounts[a].is_group?1:0)||ORD.indexOf(a)-ORD.indexOf(b)||String(a).localeCompare(b));
+ if(CS.a!=='all'&&!accs.includes(CS.a))CS.a='all';
+ $('csA').innerHTML=[['all','ทุกแอค'],...accs.map(a=>[a,accName(a)])].map(([a,t])=>`<button data-a="${esc(a)}" class="${CS.a===a?'on':''}">${esc(t)}</button>`).join('');
+ $('csA').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.a=b.dataset.a;clipHours()});
+ const R=d.rounds||[],m=CS.m;if(!R.length){B.innerHTML='<div class="empty">วันนี้ยังไม่มีข้อมูล</div>';return}
+ const hh=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+ // ยอดเพิ่มต่อรอบ = ค่ารอบนี้ − รอบก่อนหน้า (รอบแรกของวันเทียบกับรอบสุดท้ายของวันก่อน · คลิปที่เพิ่งโพสต์วันนี้เริ่มจาก 0)
+ const rows=d.clips.filter(c=>CS.a==='all'||c.acc===CS.a).map(c=>{let prev=c.base?c.base[m]:(String(c.posted_at).slice(0,10)>=d.day?0:null),tot=0,any=false;
+  const cv=[];const g=R.map(r=>{const p=c.pts[r.id];if(!p||p[m]==null){cv.push(null);return null}const v=+p[m];cv.push(v);const x=prev==null?null:v-prev;prev=v;if(x!=null){tot+=x;any=true}return x});
+  const last=R.map(r=>c.pts[r.id]).filter(Boolean).pop();return{c,g,cv,tot:any?tot:null,now:last?last[m]:null}}).sort((a,b)=>(b.tot||0)-(a.tot||0));
+ const mx=Math.max(1,...rows.flatMap(r=>r.g.filter(x=>x!=null&&x>0)));
+ const heat=x=>x==null||x<=0?'':`background:rgba(37,125,224,${(.08+.62*Math.min(1,x/mx)).toFixed(2)});${x/mx>.55?'color:#fff;':''}`;
+ const sg=x=>x==null?'–':x===0?'+0':(x>0?'+':'−')+nf(Math.abs(x));
+ const cellH=(v,x)=>v==null?'–':`<b>${nf(v)}</b><small>${sg(x)}</small>`;
+ const colCum=R.map((_,i)=>rows.reduce((s,r)=>s+(r.cv[i]||0),0)),colTot=R.map((_,i)=>rows.reduce((s,r)=>s+(r.g[i]||0),0)),dayTot=rows.reduce((s,r)=>s+(r.tot||0),0);
+ B.innerHTML=`<div class="tw cst"><table><thead><tr><th class="cl">คลิป</th>${R.map(r=>`<th>${hh(r.at)}</th>`).join('')}<th>รวมวันนี้</th><th>ล่าสุด</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td class="cl"><a ${r.c.url?`href="${esc(r.c.url)}" target="_blank" rel="noopener"`:''}><b>${esc(accName(r.c.acc))}</b><span>${esc(r.c.title.replace(/#\S+/g,'').trim()||r.c.title)}</span><small>โพสต์ ${esc(String(r.c.posted_at).slice(5,16).replace('-','/'))}</small></a></td>${r.g.map((x,i)=>`<td class="cv" style="${heat(x)}">${cellH(r.cv[i],x)}</td>`).join('')}<td class="tt">${sg(r.tot)}</td><td class="nw">${r.now==null?'–':nf(r.now)}</td></tr>`).join('')}
+ <tr class="tot"><td class="cl">รวม ${rows.length} คลิป</td>${colTot.map((x,i)=>`<td class="cv">${cellH(colCum[i],x)}</td>`).join('')}<td class="tt">${sg(dayTot)}</td><td></td></tr></tbody></table></div>
+ <p class="sub" style="margin-top:8px">ยอดวิวเกิน 1 หมื่นแอปปัดเป็นหลักพัน ส่วนต่าง +0 หรือ ±1,000 ในชั่วโมงเดียวอาจเป็นผลจากการปัดเศษ</p>`}
+
 function legend(gs){return `<div class="lg">${gs.map(g=>`<span><i style="background:${COL[g.name]}"></i>${esc(short(g.name))}</span>`).join('')}</div>`}
 
 function render(){
@@ -324,8 +371,15 @@ function render(){
    <div class="tabs" id="hrM">${[['views','วิว'],['followers','ผู้ติดตาม'],['engagement','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${HR.m===m?'on':''}">${t}</button>`).join('')}</div>
    <div class="seg" id="hrK"><button data-k="gain" class="${HR.k==='gain'?'on':''}">ยอดเพิ่มต่อชั่วโมง</button><button data-k="cum" class="${HR.k==='cum'?'on':''}">ยอดสะสม</button></div>
    <div id="hrB"></div></div>`;
-  // ---- 3 จำลอง
-  h+=`<h2><i>3</i>ต้องทำเพิ่มเท่าไรถึงแซง?</h2>
+  // ---- 3 รายคลิป รายชั่วโมง (API stat · clip_series)
+  h+=`<h2><i>3</i>รายคลิป · รายชั่วโมง</h2>
+  <p class="sub">ในช่อง: ตัวใหญ่ = ยอดสะสม ณ รอบนั้น · ตัวเล็ก = เพิ่มจากรอบก่อนหน้า · (นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.) · สีเข้ม = ชั่วโมงที่โตมาก · เรียงคลิปที่โตมากสุดของวันไว้บนสุด</p>
+  <div class="card" id="csC"><div class="seg" id="csG">${HRG.map(([g,n])=>`<button data-g="${g}" class="${CS.g===g?'on':''}">${esc(short(n))}</button>`).join('')}</div>
+   <div class="hrd" id="csD" style="margin-top:8px"></div>
+   <div class="tabs" id="csM">${[['v','วิว'],['l','ไลค์'],['c','คอมเมนต์'],['s','แชร์']].map(([m,t])=>`<button data-m="${m}" class="${CS.m===m?'on':''}">${t}</button>`).join('')}</div>
+   <div class="hrd" id="csA"></div><div id="csB"></div></div>`;
+  // ---- 4 จำลอง
+  h+=`<h2><i>4</i>ต้องทำเพิ่มเท่าไรถึงแซง?</h2>
   <div class="card sim3">
    <div class="seg" id="sD">${[[1,'ประกาศ '+ds(nd)],[2,'อีก 2 วัน']].map(([d,t])=>`<button data-d="${d}" class="${SIM.d===d?'on':''}">${t}</button>`).join('')}</div>
    <div class="asm2"><p>สมมติว่า…</p>
@@ -339,16 +393,16 @@ function render(){
     <div class="slr"><span>อินเทอแอคชัน</span><input type="range" id="re" min="0" max="500000" step="5000" value="${SIM.e}"><b id="le"></b></div></div>
   </div>`;
   // ---- 3 ยอดวิวโต (รวมแอคไหนกำลังขึ้น)
-  h+=`<h2><i>4</i>ยอดรายแอค</h2>
+  h+=`<h2><i>5</i>ยอดรายแอค</h2>
   <div class="card"><div class="tabs" id="pM2">${[['views','วิว'],['followers','ผู้ติดตาม'],['eng','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${PMET===m?'on':''}">${t}</button>`).join('')}</div><div id="poster"></div></div>`;
   // ---- 4 ตารางรายรอบ
-  h+=`<h2><i>5</i>ตารางรายรอบ</h2>
+  h+=`<h2><i>6</i>ตารางรายรอบ</h2>
   <div class="card"><div class="tabs" id="tM">${Object.entries(TMN).map(([m,t])=>`<button data-m="${m}" class="${TM===m?'on':''}">${t}</button>`).join('')}</div><div class="tw" id="tbl"></div></div>`;
   // ---- 5 คลิป
-  h+=`<h2><i>6</i>คลิปที่ควรดัน</h2>
+  h+=`<h2><i>7</i>คลิปที่ควรดัน</h2>
   <div class="card"><div class="tabs" id="cT"><button data-t="rise" class="${CT==='rise'?'on':''}">กำลังขึ้น</button><button data-t="love" class="${CT==='love'?'on':''}">คนชอบแต่วิวน้อย</button><button data-t="new" class="${CT==='new'?'on':''}">โพสต์ช่วงแข่ง</button></div><div class="af" id="cA">${['all',...ORD].map(a=>`<button data-a="${a}" class="${CA===a?'on':''}">${a==='all'?'ทั้งหมด':ACCN[a]}</button>`).join('')}</div><div id="clips"></div></div>`;
   app.innerHTML=h;
-  overview(gs);$('ovM').querySelectorAll('button').forEach(b=>b.onclick=()=>{OV=b.dataset.m;$('ovM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));overview(gs)});simInit(gs);posterInit();table();clips();hourly();
+  overview(gs);$('ovM').querySelectorAll('button').forEach(b=>b.onclick=()=>{OV=b.dataset.m;$('ovM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));overview(gs)});simInit(gs);posterInit();table();clips();hourly();clipHours();
   $('tM').querySelectorAll('button').forEach(b=>b.onclick=()=>{TM=b.dataset.m;$('tM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));table()});
   $('cT').querySelectorAll('button').forEach(b=>b.onclick=()=>{CT=b.dataset.t;$('cT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clips()});
   $('cA').querySelectorAll('button').forEach(b=>b.onclick=()=>{CA=b.dataset.a;$('cA').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clips()});
