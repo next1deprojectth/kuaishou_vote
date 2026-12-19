@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>แอดมิน · NT1 ใน KS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--p:#3B82F6;--pd:#2459C8;--ps:#EAF2FE;--ink:#1B2740;--mut:#6B7A90}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(120% 60% at 50% 0%,#DCEAFF 0%,#F4F7FC 60%) fixed}
+.wrap{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px}
+.brand{text-align:center;font-size:12px;font-weight:800;color:var(--p);letter-spacing:.4px}
+/* login */
+.login{margin-top:12vh;background:#fff;border-radius:24px;padding:26px 20px 22px;box-shadow:0 10px 30px rgba(36,89,200,.12);text-align:center}
+.lk{width:60px;height:60px;border-radius:20px;margin:0 auto 12px;background:linear-gradient(135deg,#60A5FA,#3B82F6);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(59,130,246,.35)}
+.login h1{font-size:20px;margin:0 0 4px;font-weight:900}
+.login p{margin:0 0 16px;font-size:13px;color:var(--mut)}
+.login input{font:inherit;font-size:17px;width:100%;text-align:center;border:2px solid #D6E2F3;border-radius:14px;padding:12px;background:#F8FBFF;outline:none;color:var(--ink)}
+.login input:focus{border-color:var(--p);background:#fff}
+.login input.bad{border-color:#F87171;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;background:var(--p);color:#fff;font-weight:800;font-size:15px;text-align:center}
+.err{min-height:20px;margin-top:8px;font-size:12.5px;font-weight:700;color:#DC2626}
+/* hub */
+.hi{margin:22px 2px 18px}
+.hi small{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.hi h1{margin:2px 0 0;font-size:26px;font-weight:900;line-height:1.3}
+.hi h1 em{font-style:normal;color:var(--p)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:16px 14px 14px;box-shadow:0 4px 18px rgba(36,89,200,.09);transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.m:active{transform:scale(.97)}
+@media (hover:hover){.m:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(36,89,200,.14)}}
+.ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.ic svg{width:24px;height:24px}
+.m b{display:block;font-size:16px;font-weight:900}
+.m span{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px;line-height:1.45}
+.out{all:unset;box-sizing:border-box;display:block;margin:22px auto 0;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--mut);text-align:center;width:100%}
+.out u{text-decoration:none;border-bottom:1px dashed #B8C4D6}
+.home{display:block;text-align:center;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--p);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">NexT1DEProjectTH · ADMIN</div>
+
+  <form class="login" id="login" hidden onsubmit="return go(event)">
+    <div class="lk"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>เข้าใช้งานแอดมิน</h1>
+    <p>กรอก key ของแอดบ้านเพื่อเข้าใช้งาน</p>
+    <input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="key">
+    <button class="btn" type="submit">เข้าใช้งาน</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div id="hub" hidden>
+    <div class="hi"><small>แผงแอดมิน NT1 ใน KS</small><h1>สวัสดีแอดบ้าน <em id="who"></em></h1></div>
+    <div class="grid">
+      <a class="m" href="boost.html"><div class="ic" style="background:#EAF2FE"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><b>เบิกเงิน</b><span>เบิกค่าดันคลิป ดันขาว / ดันเทา</span></a>
+      <a class="m" href="donate.html"><div class="ic" style="background:#E7F8EF"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><b>ตรวจเงินเข้า</b><span>ตรวจสลิปยอดสนับสนุน</span></a>
+      <a class="m" href="analyze.html"><div class="ic" style="background:#F1ECFE"><svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></div><b>ดู Stat</b><span>วิเคราะห์ เรา vs คู่แข่ง</span></a>
+      <a class="m" href="board.html"><div class="ic" style="background:#FEF4E2"><svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg></div><b>ผลรางวัล</b><span>ใส่ผลประกาศรายวัน</span></a>
+    </div>
+    <button class="out" onclick="logout()">ไม่ใช่แอดบ้าน <span id="who2"></span>? <u>ออกจากระบบ</u></button>
+    <a class="home" href="../">‹ กลับหน้าเว็บ</a>
+  </div>
+</div>
+<script>
+const NAMES=['bee','fah','pop','ting'];
+const $=id=>document.getElementById(id);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'';return /^(boost|donate|analyze|board)\.html$/.test(n)?n:''})();
+function get(){try{return (localStorage.getItem('ks_admin')||'').trim().toLowerCase()}catch(e){return ''}}
+function show(){const u=get();
+ if(NAMES.includes(u)){if(next){location.replace(next);return}
+  $('login').hidden=true;$('hub').hidden=false;$('who').textContent=$('who2').textContent=cap(u)}
+ else{$('hub').hidden=true;$('login').hidden=false;setTimeout(()=>$('key').focus(),50)}}
+function go(e){e.preventDefault();const k=$('key').value.trim().toLowerCase();
+ if(!NAMES.includes(k)){$('err').textContent='key ไม่ถูกต้อง';$('key').classList.remove('bad');void $('key').offsetWidth;$('key').classList.add('bad');return false}
+ try{localStorage.setItem('ks_admin',k)}catch(_){}
+ $('err').textContent='';$('key').value='';show();return false}
+function logout(){try{localStorage.removeItem('ks_admin')}catch(e){}history.replaceState(null,'','./');show()}
+show();
+</script>
+</body>
+</html>
