@@ -92,7 +92,21 @@ details#more summary small{font-weight:600;color:var(--mut);font-size:11.5px;mar
 .add span,.fab span{display:inline-flex;width:22px;height:22px;border-radius:8px;background:var(--p);color:#fff;align-items:center;justify-content:center;font-size:15px}
 .fab{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;background:var(--p);color:#fff;box-shadow:0 8px 22px rgba(36,89,200,.4)}
 .fab span{background:#fff;color:var(--p)}
-.tiles{margin-top:10px;grid-template-columns:repeat(3,1fr)!important}
+.hero{display:block!important}
+.hrow{display:flex;align-items:center;gap:12px}.hrow>div{flex:1;min-width:0}
+.hdon:empty{display:none}
+.hdon{margin-top:12px}
+.dnb{height:6px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.dnb i{display:block;height:100%;background:#fff;border-radius:99px}
+.dnt{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;font-weight:700;opacity:.95}
+.hero .dnt span,.hero .dnt b{display:inline;font-size:12.5px;line-height:1.4;opacity:1}
+.hero .dnt b{font-weight:900}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(30,60,120,.07);overflow:hidden}
+.sts>div{padding:9px 12px}
+.sts>div+div{border-left:1px solid var(--line)}
+.sts small{display:block;font-size:11.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+.sts b{display:block;font-size:16px;font-weight:900;margin-top:1px}
+.sts .s1 b{color:var(--ink)}.sts .s2 b{color:var(--wa)}.sts .s3 b{color:var(--ok)}
 .tile b{font-size:18px!important}
 .sh{position:fixed;inset:0;z-index:50}
 .shb{position:absolute;inset:0;background:rgba(15,30,60,.42);animation:fi .2s}
@@ -250,10 +264,11 @@ details.dtab summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(-
 <div class="wrap">
 
   <div class="hero" id="hero">
-    <div><small>ใช้ไปทั้งหมด</small><b id="hTot">฿0</b><span id="hSub">กำลังโหลด…</span></div>
-    <button class="add" onclick="openForm()"><span>＋</span>เบิกเงิน</button>
+    <div class="hrow"><div><small>ใช้ไปทั้งหมด</small><b id="hTot">฿0</b><span id="hSub">กำลังโหลด…</span></div>
+    <button class="add" onclick="openForm()"><span>＋</span>เบิกเงิน</button></div>
+    <div class="hdon" id="don"></div>
   </div>
-  <div class="tiles" id="tiles"></div>
+  <div class="sts" id="tiles"></div>
 
   <h2>ใช้จ่ายรายวัน <small>ตามวันที่จ่าย · ไม่รวมไม่อนุมัติ</small></h2>
   <div class="card day" id="day"><div class="empty">ยังไม่มีข้อมูล</div></div>
@@ -332,8 +347,8 @@ const GOALX={...GOALS,other:'อื่น ๆ'};   // other = ข้อมูล
 const GOALZ={views:'播放量',fans:'粉丝量',eng:'点赞评论',home:'主页浏览',live:'直播',share:'分享'};
 const gList=g=>String(g||'').split(',').filter(k=>GOALX[k]);
 const gText=g=>gList(g).map(k=>GOALX[k]).join(' + ');
-const STN={pending:'รออนุมัติ',approved:'อนุมัติ รอจ่าย',paid:'จ่ายแล้ว',rejected:'ไม่อนุมัติ'};
-const NEXT={pending:[['approved','อนุมัติ'],['rejected','ไม่อนุมัติ']],approved:[['paid','จ่ายแล้ว'],['pending','กลับไปรอ']],paid:[['approved','ยกเลิกจ่าย']],rejected:[['pending','กลับไปรอ']]};
+const STN={pending:'รออนุมัติ',approved:'รอเบิก',paid:'เบิกแล้ว',rejected:'ไม่อนุมัติ'};
+const NEXT={pending:[['approved','อนุมัติ'],['rejected','ไม่อนุมัติ']],approved:[['paid','เบิกแล้ว'],['pending','กลับไปรออนุมัติ']],paid:[['approved','ยกเลิกเบิก']],rejected:[['pending','กลับไปรอ']]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=(n,d)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});
@@ -450,13 +465,15 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
  const wh=sum(ok.filter(x=>x.type==='white')),gr=sum(ok.filter(x=>x.type==='grey'));
  const fansW=ok.filter(x=>x.fans>0);const cpf=fansW.length?sum(fansW)/sum(fansW,x=>x.fans):null;
  $('hTot').textContent=baht(tot);$('hSub').textContent=ok.length?`${ok.length} รายการ · ดันขาว ${baht(wh)} · ดันเทา ${baht(gr)}${tot-wh-gr>0.5?` · อื่น ๆ ${baht(tot-wh-gr)}`:''}`:'ยังไม่มีรายการเบิก';
- $('tiles').innerHTML=`<div class="tile wa"><small>ค้างจ่ายคืน</small><b>${baht(pend)}</b></div>
- <div class="tile"><small>จ่ายคืนแล้ว</small><b>${baht(paid)}</b></div>
- <div class="tile"><small>เฉลี่ย/ฟอล</small><b>${cpf==null?'–':baht(cpf)}</b></div>`;
+ const st=k=>ok.filter(x=>x.status===k),pn=st('pending'),wait=st('approved'),done=st('paid');
+ const cell=(cls,t,a)=>`<div class="${cls}"><small>${t} · ${a.length}</small><b>${baht(sum(a))}</b></div>`;
+ $('tiles').innerHTML=cell('s1','รออนุมัติ',pn)+cell('s2','รอเบิก',wait)+cell('s3','เบิกแล้ว',done);
+ const left=DON==null?null:DON-tot;
+ $('don').innerHTML=DON==null?'':`<div class="dnb"><i style="width:${Math.min(100,DON>0?tot/DON*100:100)}%"></i></div><div class="dnt"><span>ยอดสนับสนุน ${baht(DON)}</span><b>${left<0?'เกินยอด':'คงเหลือ'} ${baht(Math.abs(left))}</b></div>`;
  // รายคน: ยอดเบิก / ค้างจ่าย
  const by={};ok.forEach(x=>{const p=by[x.by]=by[x.by]||{t:0,p:0,n:0};p.t+=x.thb;p.n++;if(x.status!=='paid')p.p+=x.thb});
  const pp=Object.entries(by).sort((a,b)=>b[1].p-a[1].p||b[1].t-a[1].t);
- $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกทั้งหมด</th><th>ค้างจ่ายคืน</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0"><i>${esc(n.charAt(0).toUpperCase())}</i>${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td></tr>`).join('')}</tbody></table>`;
+ $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกทั้งหมด</th><th>ยังไม่เบิก</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0"><i>${esc(n.charAt(0).toUpperCase())}</i>${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td></tr>`).join('')}</tbody></table>`;
  renderDay(ok);
  // ตัวกรอง
  const sts=[['all','ทั้งหมด'],...Object.entries(STN)];
@@ -524,11 +541,13 @@ function renderDay(ok){const el=$('day');if(!ok.length){el.innerHTML='<div class
  <div class="brk"><div><h4>ใช้กับใคร</h4>${hb(accT,k=>k)}</div><div><h4>ดันเพื่ออะไร</h4>${hb(goalT,gName)}<div style="font-size:10.5px;color:var(--mut);margin-top:4px">เลือกหลายคน/หลายเป้า = แบ่งยอดเท่า ๆ กัน</div></div></div>`;
  el.querySelectorAll('.bx').forEach(r=>{const f=()=>{const k=r.dataset.k,d=D[k];$('dtip').textContent=`${+k.slice(8)}/${+k.slice(5,7)} · `+(d?`รวม ${baht(d.w+d.g+d.o)} (ขาว ${baht(d.w)} · เทา ${baht(d.g)}${d.o?` · อื่น ${baht(d.o)}`:''}) · ${d.n} รายการ`:'ไม่มีรายการ')};r.onmouseenter=f;r.onclick=f})}
 const NOAPI='API ยังไม่มีระบบเบิกเงิน · ต้องเพิ่มบรรทัด boost ใน รหัส.gs แล้ว Deploy เวอร์ชันใหม่';
+let DON=null;try{const c=JSON.parse(localStorage.getItem('ks_boost_don')||'null');if(c&&typeof c.v==='number')DON=c.v}catch(e){}
+function loadDon(){fetch(API+'?action=donate&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.data&&typeof j.data.in==='number'){DON=j.data.in;try{localStorage.setItem('ks_boost_don',JSON.stringify({v:DON}))}catch(e){}render()}}).catch(()=>{})}
 function cacheItems(){try{localStorage.setItem('ks_boost_items',JSON.stringify({at:Date.now(),items:ITEMS}))}catch(e){}}
 async function load(){let had=false;try{const c=JSON.parse(localStorage.getItem('ks_boost_items')||'null');if(c&&Array.isArray(c.items)){ITEMS=c.items;had=true;render();$('hSub').textContent+=' · กำลังอัปเดต…'}}catch(e){}
  try{const r=await fetch(API+'?action=boost&t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'โหลดไม่ได้');if(!j.data||!j.data.items)throw new Error(NOAPI);const same=had&&JSON.stringify(j.data.items)===JSON.stringify(ITEMS);ITEMS=j.data.items;cacheItems();if(same)$('hSub').textContent=$('hSub').textContent.replace(' · กำลังอัปเดต…','');else render()}
 catch(e){if(had){toast('อัปเดตไม่ได้ · แสดงข้อมูลล่าสุดที่เคยโหลด');$('hSub').textContent=$('hSub').textContent.replace(' · กำลังอัปเดต…','');return}render();$('list').innerHTML=`<div class="empty" style="color:#DC2626">โหลดรายการไม่ได้ · ${esc(e.message||e)}</div>`;$('hSub').textContent='โหลดข้อมูลไม่ได้'}}
-resetForm();render();load();
+resetForm();render();load();loadDon();
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{$('fab').hidden=e.isIntersecting}).observe($('hero'));
 </script>
 </body>
