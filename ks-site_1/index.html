@@ -1200,6 +1200,7 @@ html,body{forced-color-adjust:none}
 .dn-row .nm{flex:1;min-width:0}
 .dn-row .nm b{display:block;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dn-row .nm small{font-size:11px;color:var(--mut)}
+.dn-row .nm small.dnrm{display:block;color:#DC2626;font-weight:800}
 .dn-row .am{font-size:14px;font-weight:900;color:var(--pd);white-space:nowrap}
 .dn-row .am.o{color:#DC2626}
 .dn-empty{text-align:center;color:var(--mut);font-size:12px;padding:16px 0}
@@ -1940,7 +1941,7 @@ addEventListener('resize',()=>{if(CURV==='copy'||CURV==='friend')sizeOld();if(CU
 
 
 /* ---------- สนับสนุน (donate) ---------- */
-const DAPI='https://script.google.com/macros/s/AKfycbzEuu0z0SDa3cBg6sxsgPw1qpnI-f3dj3EAgjf-B9-v59H9jcEfp-mOJv8aPpNdZjlOjw/exec';
+const DAPI='https://script.google.com/macros/s/AKfycbxGpEzAKIE4rAtlEevvW0JQnOO4e64JwmasZVruu3HwE83uvfgwhC6IctfoYpuoRU-Myw/exec';
 /* ---------- ผลประจำวัน (board · 战报看板) จาก API · แอดมินอัปโหลดที่ admin/board.html ---------- */
 let BD=[],BDI=0;try{BD=JSON.parse(localStorage.getItem('ks_board')||'[]')}catch(e){}
 const bdUs=n=>/next1de/i.test(n||'');
@@ -2028,9 +2029,9 @@ function dnRender(){dnUntilTxt();if(!DN)return;const left=DN.in-DN.out,p=DN.in?M
  $('dnCnt').textContent=DN.list.length?tr('dnPeople',{n:DN.list.length}):'';
  document.querySelectorAll('.dn-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===DN_T));
  let rows;
- if(DN_T==='new')rows=DN.list.map(x=>({n:x.n,a:x.a,sub:dnWhen(x.at),st:x.v?'ok':'wait',m:x.m}));
- else{const g={};DN.list.filter(x=>x.v).forEach(x=>{const k=x.n?x.n.trim().toLowerCase():'\u0000';(g[k]=g[k]||{n:x.n,a:0,c:0}).a+=x.a;g[k].c++});rows=Object.values(g).sort((a,b)=>b.a-a.a).map(x=>({n:x.n,a:x.a,sub:tr('dnTimes',{n:x.c})}))}
- $('dnList').innerHTML=rows.length?rows.slice(0,DN_LIM).map((x,i)=>`<div class="dn-row"><div class="av${x.n?'':' k'}">${x.n?esc(x.n.trim().charAt(0).toUpperCase()):'?'}</div><div class="nm"><b>${esc(x.n||tr('dnAnonN'))}</b><small>${esc(x.sub)}</small></div><div class="amw"><div class="am">${baht(x.a)}</div><div class="dsts">${x.m?`<span class="dst m">${tr('dnNoReport')}</span>`:''}${x.st?`<span class="dst ${x.st}">${tr(x.st==='ok'?'dnChecked':'dnChecking')}</span>`:''}</div></div></div>`).join('')+(rows.length>DN_LIM?`<button class="dn-more" onclick="DN_LIM+=20;dnRender()">${tr('moreClips')}</button>`:''):`<div class="dn-empty">${tr('dnNoList')}</div>`;
+ if(DN_T==='new')rows=DN.list.map(x=>({n:x.n,a:x.a,sub:dnWhen(x.at),st:x.v?'ok':'wait',m:x.m,r:x.r}));
+ else{const g={};DN.list.filter(x=>x.v).forEach(x=>{const k=x.n?x.n.trim().toLowerCase():'\u0000';(g[k]=g[k]||{n:x.n,a:0,c:0,r:[]}).a+=x.a;g[k].c++;if(x.r&&!g[k].r.includes(x.r))g[k].r.push(x.r)});rows=Object.values(g).sort((a,b)=>b.a-a.a).map(x=>({n:x.n,a:x.a,sub:tr('dnTimes',{n:x.c}),r:x.r.join(' · ')}))}
+ $('dnList').innerHTML=rows.length?rows.slice(0,DN_LIM).map((x,i)=>`<div class="dn-row"><div class="av${x.n?'':' k'}">${x.n?esc(x.n.trim().charAt(0).toUpperCase()):'?'}</div><div class="nm"><b>${esc(x.n||tr('dnAnonN'))}</b><small>${esc(x.sub)}</small>${x.r?`<small class="dnrm">${esc(x.r)}</small>`:''}</div><div class="amw"><div class="am">${baht(x.a)}</div><div class="dsts">${x.m?`<span class="dst m">${tr('dnNoReport')}</span>`:''}${x.st?`<span class="dst ${x.st}">${tr(x.st==='ok'?'dnChecked':'dnChecking')}</span>`:''}</div></div></div>`).join('')+(rows.length>DN_LIM?`<button class="dn-more" onclick="DN_LIM+=20;dnRender()">${tr('moreClips')}</button>`:''):`<div class="dn-empty">${tr('dnNoList')}</div>`;
 }
 function dnOpen(){if(Date.now()>DN_END)return;dnPrefill();$('dnMdl').hidden=false;$('dnMsg').textContent='';document.body.style.overflow='hidden'}
 function dnClose(){$('dnMdl').hidden=true;document.body.style.overflow=''}

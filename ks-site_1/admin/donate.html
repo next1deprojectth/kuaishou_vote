@@ -45,7 +45,7 @@ input:focus{border-color:var(--p);background:#fff}
 .t-ok{background:#E7F6EC;color:var(--ok)}.t-wait{background:#FFF4DB;color:var(--wait)}.t-no{background:#FDECEC;color:var(--no)}
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .acts button{all:unset;cursor:pointer;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:10px;background:#EEF3FB;color:var(--pd)}
-.acts .a-ok{background:#E7F6EC;color:var(--ok)}.acts .a-no{background:#FDECEC;color:var(--no)}
+.acts .a-ok{background:#E7F6EC;color:var(--ok)}.acts .a-wr{background:#FFF4E5;color:#B45309}.acts .a-no{background:#FDECEC;color:var(--no)}
 .empty{text-align:center;color:var(--mut);font-size:13px;padding:30px 0}
 .sp{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 2px 10px rgba(30,60,120,.06)}
 .sp .d{flex:1;min-width:0}.sp b{display:block;font-size:14px}.sp small{font-size:12px;color:var(--mut)}
@@ -148,7 +148,7 @@ textarea:focus{border-color:#EF4444;background:#fff}
 <div class="zoom" id="zoom" hidden onclick="this.hidden=true"><img id="zoomI" alt=""></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbzEuu0z0SDa3cBg6sxsgPw1qpnI-f3dj3EAgjf-B9-v59H9jcEfp-mOJv8aPpNdZjlOjw/exec';
+const API='https://script.google.com/macros/s/AKfycbxGpEzAKIE4rAtlEevvW0JQnOO4e64JwmasZVruu3HwE83uvfgwhC6IctfoYpuoRU-Myw/exec';
 const OK='ยืนยันแล้ว',WAIT='รอตรวจ',NO='ไม่ผ่าน';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -180,9 +180,10 @@ function show(){
       <div class="nm">${esc(r.anon?'ไม่ระบุชื่อ':r.name)}</div>
       <small>${when(r.at)}</small>
       ${r.note&&!(r.manual&&/^แอดมินเพิ่มเอง/.test(r.note))?`<small>หมายเหตุ: ${esc(r.note)}</small>`:''}
+      ${r.remark?`<small style="display:block;color:#DC2626;font-weight:800">หมายเหตุ (หน้าเว็บ): ${esc(r.remark)}</small>`:''}
       ${r.manual?'<span class="mtag">แอดมินเพิ่มเอง · ไม่ได้แจ้งโอน</span>':''}
       <span class="tag ${r.status===OK?'t-ok':r.status===NO?'t-no':'t-wait'}">${r.status===OK?'ตรวจผ่าน':r.status===NO?'ไม่ผ่าน':'รอตรวจ'}</span>
-      <div class="acts">${r.status===WAIT?`<button class="a-ok" onclick="setS('${r.id}','${OK}')">ตรวจผ่าน</button><button class="a-no" onclick="setS('${r.id}','${NO}')">ไม่ผ่าน</button>`:`<button class="a-re" onclick="setS('${r.id}','${WAIT}')">↺ ตรวจใหม่</button>`}</div>
+      <div class="acts">${r.status===WAIT?`<button class="a-ok" onclick="setS('${r.id}','${OK}')">ตรวจผ่าน</button><button class="a-wr" onclick="setS('${r.id}','${OK}',undefined,'โอนผิดบัญชี')">อนุมัติ แต่ไม่ได้เข้าบัญชี 212-8-94502-7</button><button class="a-no" onclick="setS('${r.id}','${NO}')">ไม่ผ่าน</button>`:`<button class="a-re" onclick="setS('${r.id}','${WAIT}')">↺ ตรวจใหม่</button>`}</div>
     </div></div>`).join(''):'<div class="empty">ไม่มีรายการ</div>';
   observe();
   $('spList').innerHTML=D.spend.length?D.spend.map(s=>`<div class="sp"><div class="d"><b>${esc(s.note||'ใช้สนับสนุน')}</b><small>${new Date(s.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="a">−${baht(s.amount).slice(1)}</div><button onclick="delSpend('${s.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการใช้</div>';
@@ -205,13 +206,13 @@ function askReject(id){RJ_ID=id;const r=D.rows.find(x=>x.id===id);
  $('rjNote').value='';$('rjM').hidden=false}
 function rjGo(){const picked=[...document.querySelectorAll('#rjChips .on')].map(b=>b.textContent),t=$('rjNote').value.trim();
  $('rjM').hidden=true;setS(RJ_ID,NO,[...picked,t].filter(Boolean).join(' · '))}
-async function setS(id,st,note){
+async function setS(id,st,note,remark){
   if(st===NO&&note===undefined){askReject(id);return}
-  const r=D.rows.find(x=>x.id===id);if(!r)return;const was=r.status,wasNote=r.note;
-  r.status=st;if(note!=null)r.note=note;if(st!==NO&&was===NO)r.note='';
+  const r=D.rows.find(x=>x.id===id);if(!r)return;const was=r.status,wasNote=r.note,wasRm=r.remark;
+  if(remark!=null)r.remark=remark;r.status=st;if(note!=null)r.note=note;if(st!==NO&&was===NO)r.note='';
   if(was===OK&&st!==OK)D.in-=r.amount; if(was!==OK&&st===OK)D.in+=r.amount; show(); cacheD();
-  try{ await call({action:'donate_set',id,status:st,note:note==null?(st!==NO&&was===NO?'':null):note}); }
-  catch(e){ r.status=was;r.note=wasNote; if(was===OK&&st!==OK)D.in+=r.amount; if(was!==OK&&st===OK)D.in-=r.amount; show(); alert('บันทึกไม่สำเร็จ: '+e.message); }
+  try{ await call({action:'donate_set',id,status:st,note:note==null?(st!==NO&&was===NO?'':null):note,remark:remark==null?null:remark}); }
+  catch(e){ r.status=was;r.note=wasNote;r.remark=wasRm; if(was===OK&&st!==OK)D.in+=r.amount; if(was!==OK&&st===OK)D.in-=r.amount; show(); alert('บันทึกไม่สำเร็จ: '+e.message); }
 }
 
 /* เพิ่มยอดที่ไม่ได้แจ้งโอน */
