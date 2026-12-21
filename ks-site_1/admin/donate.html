@@ -95,17 +95,12 @@ textarea:focus{border-color:#EF4444;background:#fff}
 <div class="wrap">
   <div id="app">
     <div class="top">
-      <div class="sum"><div><span>ยอดเข้า (ตรวจผ่าน)</span><b id="sIn">–</b></div><div><span>ใช้สนับสนุนแล้ว</span><b id="sOut">–</b></div><div><span>คงเหลือ</span><b id="sLeft">–</b></div></div>
-      <div class="tabs"><button data-t="in" class="on" onclick="tab('in')">รับ <span id="nIn"></span></button><button data-t="out" onclick="tab('out')">ใช้ <span id="nOut"></span></button></div>
+      <div class="sum"><div><span>ยอดเข้า (ตรวจผ่าน)</span><b id="sIn">–</b></div><div><span>ใช้ (โอนแล้ว + รอเบิก)</span><b id="sOut">–</b></div><div><span>คงเหลือ</span><b id="sLeft">–</b></div></div>
     </div>
     <div id="pIn">
       <button class="btn big g2" onclick="openMan()">+ เพิ่มยอดที่ไม่ได้แจ้งโอน</button>
       <div class="fl" id="fl"></div>
       <div id="list"></div>
-    </div>
-    <div id="pOut" hidden>
-      <button class="btn big" onclick="openSpend()">+ แจ้งใช้ยอดสนับสนุน</button>
-      <div id="spList"></div>
     </div>
   </div>
 </div>
@@ -148,14 +143,18 @@ textarea:focus{border-color:#EF4444;background:#fff}
 <div class="zoom" id="zoom" hidden onclick="this.hidden=true"><img id="zoomI" alt=""></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbxm82g9xjPuBF6dg0ue8t36ARFVNWMBAZAvwseSlC2l8enSpbEh-gBhYpvzgsGuGAgLYw/exec';
+const API='https://script.google.com/macros/s/AKfycbz28NWtbsAryb0XcbOfShYh29KPCrreuLCgIvoUftJcdWbNv3vtH6yhVdnE6mWCOurgaw/exec';
 const OK='ยืนยันแล้ว',WAIT='รอตรวจ',NO='ไม่ผ่าน';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const baht=n=>'฿'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const when=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 let D=null,T='in',F='all';const SLIP={};
-const left=()=>Math.round((D.in-D.out)*100)/100;
+/* ยอดใช้จริง = ยอดเบิกเงินทุกรายการที่ รอตรวจ / ตรวจผ่าน / จ่ายสำเร็จ (ไม่นับ ไม่เบิกเงิน) */
+let USED=null;try{const c=JSON.parse(localStorage.getItem('ks_boost_items')||'null');if(Array.isArray(c))USED=sumUsed(c);else if(c&&Array.isArray(c.items))USED=sumUsed(c.items)}catch(e){}
+function sumUsed(items){return Math.round(items.filter(x=>x.status!=='rejected').reduce((t,x)=>t+(+x.thb||0),0)*100)/100}
+async function loadUsed(){try{const r=await fetch(API+'?action=boost');const j=await r.json();if(j.ok&&j.data&&j.data.items){USED=sumUsed(j.data.items);if(D)show()}}catch(e){}}
+const left=()=>Math.round((D.in-(USED||0))*100)/100;
 
 async function call(body){
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
@@ -168,8 +167,8 @@ async function load(){
 }
 function tab(t){T=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('pIn').hidden=t!=='in';$('pOut').hidden=t!=='out';scrollTo(0,0)}
 function show(){
-  $('sIn').textContent=baht(D.in); $('sOut').textContent=baht(D.out); $('sLeft').textContent=baht(left());
-  $('nIn').textContent='('+D.rows.length+')'; $('nOut').textContent='('+D.spend.length+')';
+  $('sIn').textContent=baht(D.in); $('sOut').textContent=USED==null?'…':baht(USED); $('sLeft').textContent=USED==null?'…':baht(left());
+  
   const n={all:D.rows.length}; D.rows.forEach(r=>n[r.status]=(n[r.status]||0)+1);
   $('fl').innerHTML=[['all','ทั้งหมด'],[WAIT,'รอตรวจ'],[OK,'ผ่านแล้ว'],[NO,'ไม่ผ่าน']].map(([k,l])=>`<button class="${F===k?'on':''}" onclick="F='${k}';show()">${l} ${n[k]||0}</button>`).join('');
   const rows=D.rows.filter(r=>F==='all'||r.status===F);
@@ -180,13 +179,13 @@ function show(){
       <div class="nm">${esc(r.anon?'ไม่ระบุชื่อ':r.name)}</div>
       <small>${when(r.at)}</small>
       ${r.note&&!(r.manual&&/^แอดมินเพิ่มเอง/.test(r.note))?`<small>หมายเหตุ: ${esc(r.note)}</small>`:''}
-      ${r.remark?`<small style="display:block;color:#DC2626;font-weight:800">หมายเหตุ (หน้าเว็บ): ${esc(r.remark)}</small>`:''}
+      ${r.remark?`<small style="display:block;color:#DC2626;font-weight:800">หมายเหตุ: ${esc(r.remark)}</small>`:''}
       ${r.manual?'<span class="mtag">แอดมินเพิ่มเอง · ไม่ได้แจ้งโอน</span>':''}
       <span class="tag ${r.status===OK?'t-ok':r.status===NO?'t-no':'t-wait'}">${r.status===OK?'ตรวจผ่าน':r.status===NO?'ไม่ผ่าน':'รอตรวจ'}</span>
       <div class="acts">${r.status===WAIT?`<button class="a-ok" onclick="setS('${r.id}','${OK}')">ตรวจผ่าน</button><button class="a-wr" onclick="setS('${r.id}','${OK}',undefined,'โอนผิดบัญชี')">อนุมัติ แต่ไม่ได้เข้าบัญชี 212-8-94502-7</button><button class="a-no" onclick="setS('${r.id}','${NO}')">ไม่ผ่าน</button>`:`<button class="a-re" onclick="setS('${r.id}','${WAIT}')">↺ ตรวจใหม่</button>`}</div>
     </div></div>`).join(''):'<div class="empty">ไม่มีรายการ</div>';
   observe();
-  $('spList').innerHTML=D.spend.length?D.spend.map(s=>`<div class="sp"><div class="d"><b>${esc(s.note||'ใช้สนับสนุน')}</b><small>${new Date(s.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="a">−${baht(s.amount).slice(1)}</div><button onclick="delSpend('${s.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการใช้</div>';
+  if($('spList'))$('spList').innerHTML=D.spend.length?D.spend.map(s=>`<div class="sp"><div class="d"><b>${esc(s.note||'ใช้สนับสนุน')}</b><small>${new Date(s.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="a">−${baht(s.amount).slice(1)}</div><button onclick="delSpend('${s.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการใช้</div>';
 }
 /* โหลดสลิปทีละรูปเมื่อเลื่อนมาถึง */
 let IO=null,Q=[],busy=false;
@@ -249,7 +248,7 @@ async function addSpend(){
 }
 async function delSpend(id){ if(!confirm('ลบรายการนี้?')) return; try{ await call({action:'donate_spend_del',id}); await load(); }catch(e){ alert(e.message); } }
 try{const c=JSON.parse(localStorage.getItem('dn_admin_cache')||'null');if(c){D=c;show()}}catch(e){}
-if(!D)$('list').innerHTML='<div class="empty">กำลังโหลด…</div>';load();
+if(!D)$('list').innerHTML='<div class="empty">กำลังโหลด…</div>';load();loadUsed();
 </script>
 </body>
 </html>
