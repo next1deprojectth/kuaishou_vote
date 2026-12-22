@@ -6,551 +6,381 @@
 <meta name="robots" content="noindex,nofollow">
 <script src="auth.js"></script>
 <meta name="color-scheme" content="only light">
-<title>วิเคราะห์ · NT1 ใน KS</title>
+<title>วิเคราะห์คะแนน · NT1 ใน KS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--p:#3B82F6;--pd:#2459C8;--ink:#1B2740;--mut:#6B7A90;--line:#E6EDF7;--ok:#15803D;--no:#DC2626;
- --s1:#257de0;--s2:#f47230;--s3:#00b894}
+:root{color-scheme:only light;--p:#2F6BEA;--pd:#1F4FD1;--ink:#1B2740;--mut:#6B7A90;--line:#E6EDF7;--ok:#16A34A;--no:#DC2626;
+ --nt:#2F6BEA;--add:#8E9AB0;--ciiu:#C3CBD8}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:#F4F7FC;color:var(--ink)}
-.bar{background:#3B82F6;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:9px 12px}
-.wrap{max-width:760px;margin:0 auto;padding:12px 12px 60px}
-h2{font-size:16px;margin:22px 4px 4px;display:flex;align-items:center;gap:8px}
-h2 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#1B2740;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
-.sub{font-size:12px;color:var(--mut);margin:0 4px 8px;line-height:1.55}
-.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(30,60,120,.07);margin-top:8px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tile{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 12px rgba(30,60,120,.07)}
-.tile small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
-.tile b{display:block;font-size:24px;font-weight:900;line-height:1.25;margin-top:2px}
-.tile span{font-size:11.5px;color:var(--mut)}
-.tile.hi{background:linear-gradient(135deg,#3B82F6,#2459C8);color:#fff}.tile.hi small,.tile.hi span{color:rgba(255,255,255,.85)}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 2px 6px}
-.lg span{display:flex;align-items:center;gap:5px}.lg i{width:14px;height:4px;border-radius:2px;display:inline-block}
-.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.sm .card{margin-top:0;padding:10px 10px 6px}
-.sm h3{font-size:12.5px;margin:0 0 2px}.sm h3 small{font-weight:600;color:var(--mut);font-size:11px}
-svg text{font-family:inherit}
-.chart{position:relative}
-.tip{position:absolute;pointer-events:none;background:#1B2740;color:#fff;border-radius:10px;padding:7px 9px;font-size:11.5px;line-height:1.5;white-space:nowrap;z-index:5;transform:translate(-50%,0);opacity:0;transition:opacity .1s}
+body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:linear-gradient(160deg,#EAF3FF,#F6FAFF 50%,#EEF3FD);color:var(--ink);min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 12px 70px}
+.hero{background:linear-gradient(135deg,#2F6BEA,#1F4FD1);color:#fff;border-radius:22px;padding:16px 18px}
+.hero h1{margin:0;font-size:21px;font-weight:900}.hero p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+h2{font-size:17px;font-weight:900;margin:26px 4px 2px;display:flex;align-items:center;gap:8px}
+h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--pd);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.sub{font-size:12.5px;color:var(--mut);margin:0 4px 8px;line-height:1.55}
+.card{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 3px 14px rgba(36,89,200,.07);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tile{background:#fff;border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 3px 14px rgba(36,89,200,.07)}
+.tile u{text-decoration:none;display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:#EEF1F6;color:#5B6B8C}
+.tile u.r1{background:#FFD866;color:#7A4E00}
+.tile small{display:block;font-size:13px;font-weight:800;color:#5B6B8C;margin-top:2px}
+.tile b{display:block;font-size:28px;font-weight:900;line-height:1.2;color:#5B6B8C;font-variant-numeric:tabular-nums}
+.tile em{display:block;font-style:normal;font-size:11px;color:#9AA6BD;line-height:1.5}
+.tile.me{background:linear-gradient(135deg,#2F6BEA,#1F4FD1)}.tile.me small,.tile.me em{color:#DCE7FF}.tile.me b{color:#fff}.tile.me u{background:#fff;color:var(--p)}
+.tile .dl{font-size:11.5px;font-weight:800}
+.seg{display:flex;gap:4px;background:#E6EDF8;border-radius:999px;padding:3px;margin:8px 0 4px}
+.seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:6px 0;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(30,60,120,.12)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:4px 2px 0}
+.lg span{display:flex;align-items:center;gap:5px}.lg i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.chart{position:relative}svg text{font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:#1B2740;color:#fff;border-radius:10px;padding:7px 9px;font-size:11.5px;line-height:1.55;white-space:nowrap;z-index:5;transform:translate(-50%,0);opacity:0;transition:opacity .12s}
 .tip b{display:block;font-size:11px;color:#C9D6EA}.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{font-size:11px;color:var(--mut);font-weight:700;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--mut);font-weight:700;text-align:right;padding:6px 5px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:7px 4px;border-bottom:1px solid #F0F4FA;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-td{padding:7px 6px;border-bottom:1px solid #F0F4FA;text-align:right;font-variant-numeric:tabular-nums}
 tr.us td{color:var(--pd);font-weight:800}
+td small{display:block;font-size:10.5px;color:#9AA6BD;font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .pos{color:var(--ok)}.neg{color:var(--no)}
-.sim{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-top:10px}
-.sl label span{color:var(--pd)}
-.sl input[type=range]{width:100%;accent-color:#3B82F6}
-.seg{display:flex;gap:4px;background:#E6EDF8;border-radius:999px;padding:3px;margin-top:4px}
-.seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:6px 0;border-radius:999px;font-size:12px;font-weight:800;color:var(--mut)}
-.seg button.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(30,60,120,.12)}
-.res .row{display:flex;align-items:center;gap:8px;margin-top:8px}
-.res .row b{width:96px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res .tr{flex:1;height:22px;background:#EEF3FB;border-radius:6px;position:relative;overflow:hidden}
-.res .tr i{position:absolute;inset:0 auto 0 0;border-radius:6px 4px 4px 6px}
-.res .row em{font-style:normal;font-weight:900;width:54px;text-align:right;font-variant-numeric:tabular-nums}
-.verdict{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:800}
-.verdict.ok{background:#E3F6EA;color:var(--ok)}.verdict.no{background:#FDECEC;color:var(--no)}
-.ot.sb td small{display:block;font-size:10px;color:var(--mut);font-weight:600}.ot.sb tr.sum td{font-weight:900;color:var(--ink);border-top:1.5px solid #E6EDF7}.ot.sb td:first-child{text-align:left!important;white-space:normal}
-.note{font-size:11.5px;color:var(--mut);line-height:1.6;margin-top:10px}
-.clip{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4FA}
-.clip:last-child{border-bottom:0}
-.clip .n{width:20px;font-weight:900;color:#A0AEC3;font-size:12px}
-.clip .t{flex:1;min-width:0}.clip .t b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clip .t small{font-size:11px;color:var(--mut)}
-.clip .v{text-align:right;font-size:12.5px;font-weight:800;white-space:nowrap}.clip .v small{display:block;font-size:10.5px;color:var(--mut);font-weight:600}
-.clip a{color:inherit;text-decoration:none}
-.tabs{display:flex;gap:4px;background:#E6EDF8;border-radius:999px;padding:3px;margin-bottom:6px}
+.rk{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:#EEF1F6;color:#5B6B8C;margin-right:6px}
+.rk.r1{background:#FFD866;color:#7A4E00}
+.sp{display:grid;grid-template-columns:118px 1fr 1fr 58px;gap:10px;align-items:center;padding:9px 0;border-top:1.5px solid #F2F5FA}
+.sp.hd{border:0;padding:2px 0;font-size:11px;color:var(--mut);font-weight:700}.sp.hd span:last-child{text-align:right}
+.sp .nm{font-size:14.5px;font-weight:800;color:#3A4660;display:flex;align-items:center}.sp.us .nm{color:var(--pd)}
+.sp .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px}
+.sp .top b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.sp .top i{font-style:normal;font-size:11.5px;font-weight:800;color:#5B6B8C;background:#EEF1F6;border-radius:7px;padding:0 6px}
+.sp.us .top i{color:var(--pd);background:#E7EFFF}.sp .k .top i{background:#FFE9A8!important;color:#8A5A00!important}
+.tr{height:9px;background:#EEF2F8;border-radius:5px;overflow:hidden}.tr s{display:block;height:100%;border-radius:5px;background:#A3AEC2}
+.sp.us .tr s{background:var(--p)}.sp.us .m .tr s{background:#7FA8F5}
+.sp .tot{font-size:18px;font-weight:900;text-align:right;color:#5B6B8C;font-variant-numeric:tabular-nums}.sp.us .tot{color:var(--pd)}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.ch b{font-size:16px;font-weight:900}.ch span{font-size:12px;color:var(--mut);font-weight:700}
+.nt{font-size:11.5px;color:#8A98B0;margin-bottom:4px}
+.note{font-size:12px;color:var(--mut);line-height:1.65;background:#fff;border-radius:16px;padding:12px 14px;margin-top:8px}
+.note b{color:var(--ink)}
+.ins{background:#FFF6DD;border-radius:16px;padding:11px 14px;margin-top:8px;font-size:13px;line-height:1.6}.ins b{color:#B45309}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.tabs{display:flex;gap:4px;background:#E6EDF8;border-radius:999px;padding:3px;margin:6px 0}
 .tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 0;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mut)}
-.tabs button.on{background:#fff;color:var(--pd)}
-.empty{text-align:center;color:var(--mut);font-size:13px;padding:24px 0}
-.pc{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.pc label{font-size:11.5px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;gap:3px;flex:1;min-width:120px}
-.pc select{font:inherit;font-size:13px;border:1.5px solid #D6E2F3;border-radius:10px;padding:7px 8px;background:#F8FBFF;color:var(--ink)}.pc .seg{flex:none;width:140px;margin:0}
-.poster{margin-top:10px;border-radius:22px;padding:22px 16px 18px;text-align:center;color:#0E2A6B;background:linear-gradient(160deg,#BBD6FB 0%,#9CC3F7 45%,#7FAEF2 100%);position:relative;overflow:hidden}
-.poster:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 41%,transparent 42%,transparent 70%,rgba(255,255,255,.25) 71%,transparent 72%);pointer-events:none}
-.pk{font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(20,60,140,.35)}
-.ph1{font-size:34px;font-weight:900;line-height:1.25;color:#fff;margin:4px 0 8px;-webkit-text-stroke:1.5px #2563EB;text-shadow:0 3px 0 #1D4ED8,0 6px 14px rgba(20,60,140,.3)}
-.pp1{display:inline-block;background:linear-gradient(180deg,#FFF3A8,#FFD23F);color:#0E2A6B;font-weight:900;font-size:16px;padding:6px 22px;border-radius:999px;box-shadow:0 4px 0 #E2A800,0 8px 18px rgba(20,60,140,.2)}
-.pp2{display:block;width:fit-content;margin:6px auto 14px;background:#1E3A8A;color:#fff;font-weight:800;font-size:12px;padding:4px 16px;border-radius:999px}
-.pcard{position:relative;background:rgba(255,255,255,.93);border:3px solid #FFE27A;border-radius:20px;padding:8px 12px 10px;text-align:left}
-.phd{display:grid;grid-template-columns:1.15fr 1.4fr .9fr;font-size:10.5px;font-weight:800;color:#4466A8;padding:6px 0;border-bottom:1.5px solid #D6E3F7}.phd span:last-child{text-align:right}
-.prw{display:grid;grid-template-columns:1.15fr 1.4fr .9fr;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #E6EEF9}
-.pn b{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:15px;font-weight:900;color:#0E2A6B}.pn small{display:block;font-size:10px;color:#4A5D80}
-.pn em{font-style:normal;font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:999px}.pn .tg{background:#1E3A8A;color:#fff}.pn .tl{background:#FFE08A;color:#7A4A00}
-.pb{height:12px;border-radius:999px;background:#E3ECF9;overflow:hidden}.pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2563EB,#60A5FA)}
-.prw.gp .pb i{background:linear-gradient(90deg,#1E3A8A,#2563EB)}.prw.lw .pb i{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
-.pv{text-align:right}.pv b{display:block;font-size:15px;font-weight:900;color:#0E2A6B}.pv small{font-size:10px;color:#4A5D80}.prw.lw .pv b{color:#B45309}
-.pft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;color:#4A5D80;padding-top:8px}.pft b{color:#1D4ED8}
-.pcta{display:inline-block;margin-top:14px;background:linear-gradient(180deg,#FFF3A8,#FFD23F);color:#0E2A6B;font-weight:900;font-size:14px;padding:8px 18px;border-radius:999px;box-shadow:0 4px 0 #E2A800}
+.tabs button.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(30,60,120,.12)}
 .tw{overflow-x:auto;margin:0 -4px}
 .hrd{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}.hrd::-webkit-scrollbar{display:none}
 .hrd button{all:unset;cursor:pointer;flex:none;padding:6px 12px;border-radius:999px;background:#F1F5FB;font-size:12px;font-weight:800;color:var(--mut)}
 .hrd button.on{background:var(--p);color:#fff}
-#hrC .seg{margin:0 0 10px}
-.cst table{min-width:100%}
-.cst th,.cst td{white-space:nowrap;font-size:11.5px;padding:6px 7px}
+.hrt td.us,.hrt th.us{background:#F2F7FF;color:var(--pd)}.hrt td.top{font-weight:900;color:var(--ok)}
+.hrt tr.tot td{font-weight:900;border-top:2px solid var(--line)}.hrt tr.tot small{display:block;font-size:10px;font-weight:700;color:var(--mut)}
+.hrsum{margin:10px 2px 6px;font-size:12.5px;line-height:1.5}.hrsum b{color:var(--pd)}
+.cst table{min-width:100%}.cst th,.cst td{white-space:nowrap;font-size:11.5px;padding:6px 7px}
 .cst .cl{position:sticky;left:0;background:#fff;z-index:1;text-align:left;min-width:150px;max-width:180px;white-space:normal;box-shadow:1px 0 0 var(--line)}
-.cst thead .cl{background:#fff}
-.cst td.cl a{display:block;color:inherit;text-decoration:none}
-.cst td.cl b{display:block;font-size:11px;color:var(--pd)}
+.cst td.cl a{display:block;color:inherit;text-decoration:none}.cst td.cl b{display:block;font-size:11px;color:var(--pd)}
 .cst td.cl span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.35}
 .cst td.cl small{display:block;font-size:10px;color:var(--mut)}
 .cst td.cv b{display:block;font-weight:800;font-size:11.5px}.cst td.cv small{display:block;font-size:10.5px;font-weight:700;opacity:.85}
-.cst td.tt{font-weight:900}.cst td.nw{color:var(--mut)}
-.cst tr.tot td{font-weight:900;border-top:2px solid var(--line);background:#F7F9FD}.cst tr.tot td.cl{background:#F7F9FD}
-#csA{margin-top:2px}#csA button{font-size:11.5px;padding:5px 10px}
-.hrt td.us,.hrt th.us{background:#F2F7FF;color:var(--pd)}
-.hrt td.top{font-weight:900;color:var(--ok)}
-.hrt tr.tot td{font-weight:900;border-top:2px solid var(--line)}.hrt tr.tot small{display:block;font-size:10px;font-weight:700;color:var(--mut)}
-.hrsum{margin:10px 2px 6px;font-size:12.5px;line-height:1.5}.hrsum b{color:var(--pd)}
-.ht{min-width:100%;width:max-content;font-size:12px}.ht th{white-space:nowrap;line-height:1.35;text-align:right}.ht td{white-space:nowrap;vertical-align:top}
-.ht td b{display:block;font-weight:800}.ht td small{display:block;font-size:10.5px;color:#9AA6B8}.ht td small.pos{color:var(--ok)}.ht td small.neg{color:var(--no)}
-.ht th:first-child,.ht td:first-child{position:sticky;left:0;background:#fff;z-index:1;font-weight:800}
-.ht tr.tt td{background:#F5F8FD;font-weight:800}.ht tr.tt td:first-child{background:#F5F8FD}
-.oh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}.oh b{font-size:14px}.oh small{font-size:11.5px;color:var(--mut)}
-.ot{font-size:12.5px;width:100%;table-layout:fixed}.ot col.c0{width:30%}.ot th,.ot td{text-align:center!important}.ot td:first-child{text-align:left!important}.ot th{font-size:11.5px;color:var(--ink);text-align:right;white-space:normal;line-height:1.35;padding:6px 4px;overflow-wrap:anywhere}
-.ot .rk.m1{background:#FFD95A;color:#6B4A00}.ot .rk.m2{background:#D9E1EC}.ot .rk.m3{background:#F2C3A4;color:#7A3E16}
-.ot .rk{display:inline-flex;width:16px;height:16px;border-radius:50%;background:#E2E8F0;color:#475569;font-size:10px;align-items:center;justify-content:center;margin-right:4px;font-weight:900}
-.ot td{white-space:nowrap;padding:8px 7px;color:#5B6B85}.ot td:first-child{font-weight:800;color:var(--ink);font-size:12px}
-.ot td.mx{font-weight:900;color:var(--ok)!important}.ot .u{background:#EAF2FE;color:var(--pd)}
-.ot .df{background:#FAFBFE;font-weight:900}.ot th.df{font-size:10.5px;color:var(--mut);line-height:1.3}
-.dh{font-size:12.5px;font-weight:800;margin:12px 2px 6px}
-.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.dg div{border-radius:12px;padding:8px 6px;text-align:center}.dg .n{background:#FDECEC}.dg .p{background:#E3F6EA}
-.dg b{display:block;font-size:15px;font-weight:900}.dg .n b{color:var(--no)}.dg .p b{color:var(--ok)}
-.dg span{display:block;font-size:13px;font-weight:800;color:var(--ink);margin:2px 0}.dg small{display:block;font-size:10.5px;color:var(--mut);font-weight:700}
-.rkb{margin-left:auto;font-size:12px;font-weight:800;background:linear-gradient(135deg,#3B82F6,#2459C8);color:#fff;padding:3px 11px;border-radius:999px}
-.sim2 .st{padding:10px 0;border-bottom:1px dashed #E1E8F3}.sim2 .st:first-child{padding-top:0}.sim2 .st>b{display:block;font-size:13px;margin-bottom:6px}
-.sim2 label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:8px}.sim2 label span{color:var(--pd);font-weight:900}
-.sim2 input[type=range]{width:100%;accent-color:#3B82F6}
-.gt{font-size:11.5px;margin-top:8px}.gt th{font-size:10.5px;padding:4px 5px}.gt td{padding:5px}.gt td small{color:#B45309;font-size:10px}.gt tr.us td{color:var(--pd);font-weight:800}
-.nd{margin-top:10px;background:#F5F8FD;border-radius:12px;padding:10px}.nd>b{display:block;font-size:12.5px;margin-bottom:6px}
-.nd>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nd span{background:#fff;border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--mut);font-weight:700}
-.nd span b{display:block;font-size:15px;color:var(--pd);font-weight:900}
-.pc2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-bottom:8px}.pc2 .seg{grid-column:1/-1;margin:0}.pc2 select{font:inherit;font-size:12.5px;border:1.5px solid #D6E2F3;border-radius:9px;padding:6px 6px;background:#F8FBFF;min-width:0;width:100%}.pc2>span{color:var(--mut)}
-.gsum{font-size:12px;color:var(--mut);margin:2px 0 6px}.gsum b{color:var(--pd)}
-.grw{display:grid;grid-template-columns:86px 1fr 108px;align-items:center;gap:8px;padding:5px 0}
-.grw>b{font-size:13px;white-space:nowrap}.grw.gp>b{color:var(--pd)}
-.gb{height:10px;background:#EEF3FB;border-radius:999px;position:relative}.gb i{display:block;height:100%;border-radius:999px;background:var(--s1)}.grw.gp .gb i{background:#1E3A8A}.grw.lw .gb i{background:#F59E0B}
-.gb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1B2740;opacity:.55;border-radius:1px}
-.grw em{font-style:normal;text-align:right;font-weight:900;font-size:13px;font-variant-numeric:tabular-nums}.grw em small{display:block;font-size:10px;color:var(--mut);font-weight:600}.grw.lw em{color:#B45309}
-.gcta{margin-top:8px;background:#FFF6D6;border-radius:12px;padding:8px 10px;font-size:12.5px;color:#7A4A00}.gcta small{color:#A07A33}
-.af{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:4px 0 4px;padding-bottom:2px}.af::-webkit-scrollbar{display:none}
-.af button{all:unset;cursor:pointer;flex:none;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--mut);background:#fff}.af button.on{background:var(--p);border-color:var(--p);color:#fff}
-.clip .ac{display:inline-block;font-weight:800;color:var(--pd);background:#EAF2FE;border-radius:999px;padding:0 7px;margin-right:4px}
-.clip .go{flex:none;font-size:11.5px;font-weight:800;color:#fff;background:var(--p);padding:6px 10px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.ot td small.fd{display:block;font-size:10px;font-weight:700}
-.sim3{padding:12px}
-.s3top{display:flex;gap:8px;align-items:flex-start}.s3top>.seg{flex:1;margin:0}
-.asm{flex:none}.asm summary{list-style:none;cursor:pointer;font-size:12px;font-weight:800;color:var(--pd);background:#EAF2FE;padding:7px 12px;border-radius:999px}.asm summary::-webkit-details-marker{display:none}
-.asm[open]{flex:1 0 100%;order:3}.s3top{flex-wrap:wrap}
-.asmb{background:#F5F8FD;border-radius:12px;padding:10px;margin-top:6px}.asmb>div>small{display:block;font-size:11px;font-weight:800;color:var(--mut);margin:6px 0 3px}.asmb .seg{margin:0}
-.nd3{margin-top:10px;background:linear-gradient(135deg,#3B82F6,#2459C8);color:#fff;border-radius:14px;padding:10px 12px}
-.nd3 p{margin:0 0 6px;font-size:12.5px}.nd3 p small{opacity:.8}.nd3.ok{background:#E3F6EA;color:var(--ok)}.nd3.ok p{margin:0}
-.nd3>div{display:flex;align-items:center;gap:4px}.nd3 span{flex:1;background:rgba(255,255,255,.16);border-radius:10px;padding:6px 4px;text-align:center}
-.nd3 span small{display:block;font-size:10.5px;opacity:.85}.nd3 span b{font-size:17px;font-weight:900}.nd3 i{font-style:normal;font-size:10px;opacity:.75}
-.s3sl{margin-top:10px}.s3sl>small{font-size:11.5px;font-weight:800;color:var(--mut)}
-.slr{display:grid;grid-template-columns:78px 1fr 62px;align-items:center;gap:8px;margin-top:2px}.slr span{font-size:12px;font-weight:700}.slr b{text-align:right;font-size:12.5px;color:var(--pd)}
-.slr input{width:100%;accent-color:#3B82F6;margin:4px 0}
-.res3{margin-top:10px}
-.s3sl{border-top:1px dashed #E1E8F3;padding-top:8px}
-.r3{display:grid;grid-template-columns:16px 92px 1fr 40px;align-items:center;gap:6px;margin-top:4px;font-size:12px}
-.r3>span{color:var(--mut);font-weight:800}.r3 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3.us b{color:var(--pd)}
-.r3 .tr{height:10px;background:#EEF3FB;border-radius:999px;position:relative;overflow:hidden}.r3 .tr i{position:absolute;inset:0 auto 0 0;border-radius:999px}
-.r3 em{font-style:normal;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
-.v3{margin-top:6px;font-size:12px;font-weight:800}.v3.ok{color:var(--ok)}.v3.no{color:var(--no)}
-.ov{padding:10px}.ov>.seg{margin:0 0 10px}
-.ovg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.ovc{background:#F6F9FD;border-radius:14px;padding:10px 8px;text-align:center;min-width:0}
-.ovc.us{background:linear-gradient(160deg,#3B82F6,#2459C8);color:#fff}
-.ovh{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}.ovh b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.md{width:18px;height:18px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;background:#E2E8F0;color:#475569}
-.md.m1{background:#FFD95A;color:#6B4A00}.md.m2{background:#D9E1EC;color:#45556C}.md.m3{background:#F2C3A4;color:#7A3E16}
-.ovs{font-size:24px;font-weight:900;margin:4px 0 6px;line-height:1.1;font-variant-numeric:tabular-nums}.ovs i,.ovm i{display:block;font-style:normal;font-size:10px;font-weight:800;opacity:.75}
-.ovm{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:12px;padding:3px 2px;border-top:1px solid rgba(120,140,170,.15)}
-.ovm small{font-size:10px;opacity:.7}.ovm span{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.ovm.mx span{font-weight:900}
-.ovc:not(.us) .ovm.mx span{color:#1B2740}.ovc:not(.us) .ovm span{color:#5B6B85}
-.ovd{display:flex;gap:5px;margin-top:8px;align-items:stretch}.ovd .lb{font-size:10.5px;font-weight:800;color:var(--mut);display:flex;align-items:center;width:52px;line-height:1.25}
-.ovd span:not(.lb){flex:1;border-radius:10px;padding:5px 2px;text-align:center;font-size:13px;font-weight:900}.ovd small{display:block;font-size:9.5px;font-weight:700;opacity:.8}
-.ovd .p{background:#E3F6EA;color:var(--ok)}.ovd .n{background:#FDECEC;color:var(--no)}
-.sim3>.seg{margin:0}
-.asm2{background:#F5F8FD;border-radius:14px;padding:10px;margin-top:10px}.asm2>p{margin:0 0 6px;font-size:12px;font-weight:800;color:var(--mut)}
-.aq{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;margin-top:6px}.aq>span{font-size:12.5px;font-weight:800}
-.ao{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.ao button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #DCE5F3;background:#fff;border-radius:11px;padding:7px 9px;line-height:1.3}
-.ao button b{display:block;font-size:12.5px}.ao button small{display:block;font-size:10.5px;color:var(--mut)}
-.ao button.on{border-color:#3B82F6;background:#EAF2FE;box-shadow:inset 0 0 0 1px #3B82F6}.ao button.on b{color:var(--pd)}
-.dg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.dg3>div{background:#F6F9FD;border-radius:12px;padding:8px}.dg3>div>b{display:block;font-size:12px;margin-bottom:4px}
-.dg3 p{margin:4px 0 0;padding:5px 7px;border-radius:8px;display:flex;flex-direction:column}
-.dg3 p span{font-size:10.5px;font-weight:800}.dg3 p em{font-style:normal;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
-.dg3 p.n{background:#FDECEC;color:var(--no)}.dg3 p.p{background:#E3F6EA;color:var(--ok)}
-.ghd{display:grid;grid-template-columns:52px 1fr 56px 92px;gap:8px;font-size:10px;color:var(--mut);font-weight:700;margin-bottom:2px}.ghd span:last-child{text-align:center}
-.grw2{display:grid;grid-template-columns:52px 1fr 56px 92px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #F0F4FA}
-.grw2>b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grw2.gp>b{color:var(--pd)}
-.grw2 .gb{height:10px}.grw2.gp .gb i{background:#1E3A8A}.grw2.lw .gb i{background:#F59E0B}
-.grw2 em{font-style:normal;text-align:right;font-weight:900;font-size:13px;font-variant-numeric:tabular-nums}.grw2.lw em{color:#B45309}
-.spw{display:flex;align-items:flex-end;gap:6px}
-.sp{display:flex;align-items:flex-end;gap:2px;height:22px}.sp span{width:6px;border-radius:2px 2px 0 0;background:#9DBDF0}.sp span:last-child{background:var(--s1)}
-.grw2.lw .sp span{background:#F8CF8A}.grw2.lw .sp span:last-child{background:#F59E0B}
-.spv{font-size:10.5px;font-weight:800;white-space:nowrap;color:#5B6B85}.spv i{font-style:normal;margin-left:2px}.spv .up{color:var(--ok)}.spv .dn{color:var(--no)}.spv .eq{color:#94A3B8}
-@media (min-width:700px){.wrap{max-width:640px}}
-@media (max-width:560px){.sm{grid-template-columns:1fr}.sim{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1}}
+.cst td.tt{font-weight:900}.cst td.nw{color:var(--mut)}.cst tr.tot td{font-weight:900;border-top:2px solid var(--line);background:#F7F9FD}.cst tr.tot td.cl{background:#F7F9FD}
+.sim .grp{margin-top:12px}.sim .grp>b{display:block;font-size:13px;font-weight:900;margin-bottom:2px}
+.slr{display:grid;grid-template-columns:104px 1fr 78px;gap:8px;align-items:center;margin:4px 0}
+.slr span{font-size:12px;font-weight:700;color:var(--mut)}.slr b{font-size:13px;font-weight:900;color:var(--pd);text-align:right;font-variant-numeric:tabular-nums}
+.slr input{width:100%;accent-color:#2F6BEA}
+.sres{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.sr{display:grid;grid-template-columns:22px 74px 1fr 52px;gap:8px;align-items:center;font-size:13px}
+.sr b{font-weight:800;color:#3A4660}.sr.us b,.sr.us em{color:var(--pd)}
+.sr .bb{display:flex;height:16px;background:#EEF2F8;border-radius:6px;overflow:hidden}.sr .bb s{display:block;height:100%}
+.sr em{font-style:normal;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;color:#5B6B8C}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:800}.verdict.ok{background:#E3F6EA;color:var(--ok)}.verdict.no{background:#FDECEC;color:var(--no)}
+.need{background:#F3F7FF;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:12.5px;line-height:1.7}.need b{color:var(--pd)}
+.mini{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.6}
+.rate{width:100%;font-size:11.5px;margin-top:8px}.rate td,.rate th{padding:4px 4px}
+@media (max-width:520px){.sp{grid-template-columns:92px 1fr 1fr 46px;gap:7px}.sp .nm{font-size:13px}.tile b{font-size:23px}}
 </style>
 </head>
 <body>
-<div class="bar">หน้าวิเคราะห์ NT1 ใน KS</div>
 <div class="wrap" id="app"><div class="empty">กำลังโหลด…</div></div>
-
 <script>
-const API='https://script.google.com/macros/s/AKfycbxm82g9xjPuBF6dg0ue8t36ARFVNWMBAZAvwseSlC2l8enSpbEh-gBhYpvzgsGuGAgLYw/exec';
+const API='https://script.google.com/macros/s/AKfycbz28NWtbsAryb0XcbOfShYh29KPCrreuLCgIvoUftJcdWbNv3vtH6yhVdnE6mWCOurgaw/exec';
+const STAT_API='https://script.google.com/macros/s/AKfycbzut2D-5CaAtkQZQZtnppAUyzk_0_AA4Q9hSqu4-XmLHoEDJhwjuLh4F_PWBGS_2GPY/exec';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=n=>Math.round(n||0).toLocaleString('en-US');
-const k=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e6?(a/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':a>=1e3?(a/1e3).toFixed(1).replace(/\.0$/,'')+'k':Math.round(a))};
-const sg=v=>(v>=0?'+':'')+k(v);
-const isUs=n=>/next1de/i.test(n||'');
-const short=n=>{if(isUs(n))return'NexT1DE';const m=String(n||'').match(/[A-Za-z][A-Za-z0-9]+/);return m?m[0]:n}; // 奔赴少年CIIU → CIIU · ADD男团 → ADD
-const W={views:40,fans:25,eng:20};
-/* กติกาคิดคะแนน: นับเฉพาะยอดที่เพิ่มในรอบ · แต่ละหมวดแยก วง 60% + เมม 40% (ฟอล = ฟอลสุทธิ) · H5 15 ไม่มีข้อมูล */
-const ROUNDS=[{n:1,from:'2026-12-14T00:00:00+08:00',to:'2026-12-28T00:00:00+08:00',th:'14 ธ.ค. 00:00 จีน (13 ธ.ค. 23:00 ไทย) – 27 ธ.ค.'}];
-const WS={views:{g:24,m:16},fans:{g:15,m:10},eng:{g:12,m:8}};
-const SKEY=n=>isUs(n)?'next1de':/ADD/i.test(n)?'add':/CIIU/i.test(n)?'ciiu':null;
-const MN={views:'ยอดวิวสะสม',fans:'ผู้ติดตามเพิ่ม',eng:'อินเทอแอคชัน'};
-const ACCN={group:'วง',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
-const ds=x=>new Date(x+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+const nf=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('en-US');
+const sg=n=>n==null||isNaN(n)?'–':(n>=0?'+':'−')+nf(Math.abs(n));
+const pct=v=>v==null||!isFinite(v)?'–':Math.round(v*100)+'%';
+const f2=v=>v==null||isNaN(v)?'–':v.toFixed(2);
+const ds=d=>new Date(d+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-let HR={d:null,m:'views',k:'gain',p:'g'},SER=null,CS={g:'next1de',d:'',m:'v',a:''},CSD={};
-let DAYS=[],ST=null,COL={},SIM={v:0,f:0,e:0,d:1,a:0,o:1},CT='rise',PMET='views',OV='now',CA='all',PF=null,PT=null,TM='views';
-const TMN={views:'วิว',followers:'ผู้ติดตาม',likes:'ไลค์',comments:'คอมเมนต์',shares:'แชร์'};
-const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
-const rdl=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
-const M2=v=>(v/1e6).toFixed(2)+'M';
 
-/* ยอดที่เก็บเอง: ดึงจาก API ของเอกสาร stat (StatsApi.gs) · ต้องตรงกับ STAT_API ใน index.html */
-const STAT_API='https://script.google.com/macros/s/AKfycbzut2D-5CaAtkQZQZtnppAUyzk_0_AA4Q9hSqu4-XmLHoEDJhwjuLh4F_PWBGS_2GPY/exec';
+/* ---------- กติกา ----------
+   แต่ละหมวดแบ่ง บัญชีวง 60% + เมมเบอร์ 40% · คะแนน = (ยอดเรา ÷ ยอดที่ 1) × คะแนนเต็ม
+   วิว/เอนเกจ ส่วนเมม = เฉลี่ยต่อคลิปของแต่ละคนก่อน แล้วเฉลี่ยทุกคน (คนที่ไม่มีคลิปไม่นับ)
+   ฟอล ส่วนเมม = ฟอลเพิ่มเฉลี่ยต่อคน · H5 (15) ไม่มีข้อมูล */
+const BANDS=[{k:'next1de',n:'NexT1DE',re:/next1de/i,c:'var(--nt)'},{k:'add',n:'ADD',re:/ADD/i,c:'var(--add)'},{k:'ciiu',n:'CIIU',re:/CIIU/i,c:'var(--ciiu)'}];
+const CAT=[{k:'views',n:'วิว',full:40,g:24,m:16,mu:'เฉลี่ย/คลิป'},{k:'fans',n:'ฟอล',full:25,g:15,m:10,mu:'เฉลี่ย/คน'},{k:'eng',n:'เอนเกจ',full:20,g:12,m:8,mu:'เฉลี่ย/คลิป'}];
+const US='next1de';
+const cutOf=date=>Date.parse(date+'T00:00:00+08:00'); // บอร์ดวันที่ D นับถึง 24:00 จีนของวันก่อน = 23:00 ไทย
+
+let DAYS=[],ST={},V={cat:'views',dv:'views'},HR={d:null,m:'views',k:'gain'},CS={g:'next1de',d:'',m:'v',a:'all'},CSD={},SIM={h:'next',c:1,o:1,gv:0,mv:0,gf:0,mf:0,ge:0,me:0};
+
 async function load(){
-  const [,b,s]=await Promise.all([
-    fetch(STAT_API+'?action=series&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok)SER=j.groups}).catch(()=>{}),
+  const [b,...s]=await Promise.all([
     fetch(API+'?action=board&t='+Date.now()).then(r=>r.json()).then(j=>j.ok?j.data.days:[]).catch(()=>[]),
-    fetch(STAT_API+'?action=v2&group=next1de&t='+Date.now()).then(r=>r.json()).then(j=>j&&j.ok!==false&&j.v===2?j:null).catch(()=>null)]);
-  DAYS=(b||[]).slice().sort((a,c)=>a.date.localeCompare(c.date)); ST=s;
-  // สีตามวง (คงที่): NexT1DE = ฟ้า, คู่แข่งตามลำดับชื่อ
-  const names=[...new Set(DAYS.flatMap(d=>d.groups.map(g=>g.name)))];
-  const others=names.filter(n=>!isUs(n)).sort();
-  names.forEach(n=>COL[n]=isUs(n)?'var(--s1)':(['var(--s2)','var(--s3)','#6a4ce2'][others.indexOf(n)]||'#999'));
+    ...BANDS.map(B=>fetch(STAT_API+'?action=v2&group='+B.k+'&t='+Date.now()).then(r=>r.json()).then(j=>j&&j.v===2?j:null).catch(()=>null))]);
+  DAYS=(b||[]).slice().sort((a,c)=>a.date.localeCompare(c.date)).map(d=>({date:d.date,g:Object.fromEntries(BANDS.map(B=>[B.k,(d.groups||[]).find(x=>B.re.test(x.name))||null]))}));
+  BANDS.forEach((B,i)=>ST[B.k]=prep(s[i]));
   render();
 }
 
-/* ---------- โมเดลคะแนนตามกติกา ----------
-   ยอดทางการ (สะสมตั้งแต่เริ่มรอบ) ถูกแบ่งเป็น ส่วนวง / ส่วนเมม ตามสัดส่วนจากระบบเก็บ stat
-   แต่ละส่วน = น้ำหนัก × ค่าของวง ÷ ค่าสูงสุดใน 3 วง (วงเทียบวง · เมมเทียบเมม) · ส่วนที่เหลือ = H5 + อื่น ๆ (ทางการ − ที่คำนวณ) */
-function shares(date){const out={};if(!SER)return out;const cut=date?Date.parse(date+'T00:00:00+08:00'):Date.now();
-  Object.entries(SER).forEach(([g,rs])=>{if(!rs||!rs.length)return;const A=rs.slice().sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts));
-    const near=A.reduce((m,x)=>!m||Math.abs(Date.parse(x.ts)-cut)<Math.abs(Date.parse(m.ts)-cut)?x:m,null);
-    const pt=Math.abs(Date.parse(near.ts)-cut)<12*36e5?near:A[A.length-1];
-    const sh=(o)=>{const gg=+o.group||0,mm=+o.members_total||0;return gg+mm>0?gg/(gg+mm):null};
-    const f0=A[0].followers,f1=A[A.length-1].followers,dg=(+f1.group||0)-(+f0.group||0),dm=(+f1.members_total||0)-(+f0.members_total||0);
-    out[g]={views:sh(pt.views),eng:sh(pt.engagement),fans:null,at:pt.ts}});   // ฟอล: ยอดบนโปรไฟล์ไม่ตรงกับฟอลทางการ → ไม่แบ่งวง/เมม ใช้ยอดทางการรวม
-  return out}
-let SHR={};
-function parts(gs,date){const SH=date!==undefined?shares(date):SHR;
-  const split=gs.map(g=>{const sh=SH[SKEY(g.name)]||{},o={};['views','fans','eng'].forEach(m=>{const t=g[m]||0,r=sh[m];o[m]=r==null?{g:t,m:t,est:1}:{g:t*r,m:t*(1-r)}});return o});
-  const mx={};['views','fans','eng'].forEach(m=>{mx[m]={g:Math.max(1,...split.map(o=>o[m].g)),m:Math.max(1,...split.map(o=>o[m].m))}});
-  return gs.map((g,i)=>{const p={},pg={},pm={};let t=0;['views','fans','eng'].forEach(m=>{pg[m]=WS[m].g*split[i][m].g/mx[m].g;pm[m]=WS[m].m*split[i][m].m/mx[m].m;p[m]=pg[m]+pm[m];t+=p[m]});
-    return{...g,p,pg,pm,sp:split[i],model:t,rest:(g.score||0)-t}})}
-function gains(){ // ยอดเพิ่มต่อวันของแต่ละวง: last = วันล่าสุด, prev = วันก่อนหน้า (วันแรกนับจาก 0)
-  const out={},n=DAYS.length;if(!n)return out;
-  DAYS[n-1].groups.forEach(g=>{const at=i=>i<0?{views:0,fans:0,eng:0}:(DAYS[i].groups.find(x=>x.name===g.name)||null);out[g.name]={};
-    ['views','fans','eng'].forEach(m=>{const a=at(n-1),b=at(n-2),c=at(n-3);out[g.name][m]={last:a&&b?(a[m]||0)-(b[m]||0):0,prev:b&&c?(b[m]||0)-(c[m]||0):null}})});
-  return out}
-/* ---------- ยอดที่เก็บเอง: รวม 8 แอคต่อรอบ ---------- */
-function totals(){if(!ST||!ST.accounts)return[];const by={};
-  Object.values(ST.accounts).forEach(a=>(a.hist||[]).forEach(h=>{by[h.round]=by[h.round]||{at:h.at,v:0,n:0};by[h.round].v+=h.views||0;by[h.round].n++}));
-  const n=Object.keys(ST.accounts).length;return Object.values(by).filter(r=>r.n===n).sort((a,b)=>a.at-b.at)}
-function liveEst(){ // ประมาณยอดวิวเรา "ตอนนี้" ในหน่วยเดียวกับทางการ
-  const T=totals(),last=DAYS[DAYS.length-1];if(T.length<2||!last)return null;const us=last.groups.find(g=>isUs(g.name));if(!us)return null;
-  const cut=Date.parse(last.date+'T00:00:00+08:00'); // ทางการตัดยอด 24:00 เวลาจีน
-  const rate=(T[T.length-1].v-T[0].v)/(T[T.length-1].at-T[0].at);
-  const r=T.reduce((m,x)=>!m||Math.abs(x.at-cut)<Math.abs(m.at-cut)?x:m,null);
-  const atCut=r.v-rate*(r.at-cut),base=atCut-us.views,now=T[T.length-1];
-  return{now:now.v-base,since:now.v-atCut,at:now.at,cut,rate:rate*36e5,base,near:r}}
+/* ---------- ยอดดิบจาก Stats API ---------- */
+function prep(d){if(!d||!d.accounts)return null;const acc={};
+  Object.entries(d.accounts).forEach(([id,a])=>{let good=null;
+    acc[id]=(a.hist||[]).map(x0=>{let x={...x0};if(good&&+good.clips&&(+x.clips||0)<+good.clips)x={...x,clips:good.clips,views:good.views,likes:good.likes,comments:good.comments,shares:good.shares};else if(+x.clips)good=x;
+      x.eng=(+x.likes||0)+(+x.comments||0)+(+x.shares||0);return x})});
+  return{acc,rounds:(d.rounds||[]).map(r=>+r.at).sort((a,b)=>a-b),sync:d.sync}}
+function snapAt(k,t){const S=ST[k];if(!S)return null;const out={};let ok=false;   // ค่าของทุกบัญชี ณ รอบล่าสุดที่ไม่เกิน t
+  Object.entries(S.acc).forEach(([id,h])=>{const x=h.filter(y=>y.at<=t).pop();if(x){out[id]=x;ok=true}});return ok?out:null}
+function nearRound(k,t,tol){const S=ST[k];if(!S||!S.rounds.length)return null;const r=S.rounds.reduce((b,x)=>Math.abs(x-t)<Math.abs(b-t)?x:b);return Math.abs(r-t)<=(tol||2*36e5)?r:null}
+function firstCommon(){return Math.max(...BANDS.map(B=>ST[B.k]&&ST[B.k].rounds[0]||Infinity).filter(isFinite))}
+/* ค่าตามกติกาของวงหนึ่ง ณ เวลา t: ยอดวง และค่าเฉลี่ยเมม */
+function rawParts(k,t,base){const s=snapAt(k,t);if(!s)return null;const b=base?snapAt(k,base):null;
+  const g=s.group||{},mem=Object.entries(s).filter(([id])=>id!=='group').map(([,x])=>x);
+  const per=f=>{const v=mem.filter(x=>+x.clips>0).map(x=>(+x[f]||0)/(+x.clips));return v.length?v.reduce((a,c)=>a+c,0)/v.length:0};
+  const fanM=b?mem.map(x=>{const id=Object.keys(s).find(i=>s[i]===x),y=b[id];return y?(+x.followers||0)-(+y.followers||0):0}):[];
+  return{views:{g:+g.views||0,m:per('views'),tot:(+g.views||0)+mem.reduce((a,x)=>a+(+x.views||0),0)},
+    eng:{g:+g.eng||0,m:per('eng'),tot:(+g.eng||0)+mem.reduce((a,x)=>a+(+x.eng||0),0)},
+    fans:{g:b&&b.group?(+g.followers||0)-(+b.group.followers||0):null,m:fanM.length?fanM.reduce((a,c)=>a+c,0)/fanM.length:null,tot:Object.values(s).reduce((a,x)=>a+(+x.followers||0),0)},
+    at:Math.max(...Object.values(s).map(x=>x.at))}}
+/* สัดส่วนที่บอร์ดนับจริง (สะสม) = ยอดบนบอร์ด ÷ ยอดดิบที่เราเก็บ ณ เวลาตัดยอด */
+function ratioAt(k,date){const day=DAYS.find(d=>d.date===date);if(!day||!day.g[k])return null;const r=nearRound(k,cutOf(date));if(!r)return null;
+  const p=rawParts(k,r);if(!p)return null;return{views:p.views.tot?day.g[k].views/p.views.tot:null,eng:p.eng.tot?day.g[k].eng/p.eng.tot:null,at:r}}
+function latestRatio(k){for(let i=DAYS.length-1;i>=0;i--){const r=ratioAt(k,DAYS[i].date);if(r&&r.views)return{...r,date:DAYS[i].date}}return null}
+/* คะแนนตามกติกา ณ เวลา t (หักยอดปลอมด้วยสัดส่วนล่าสุด) */
+function model(t){const base=firstCommon();const P={};
+  BANDS.forEach(B=>{const p=rawParts(B.k,t,base),R=latestRatio(B.k);if(!p)return;const rv=R?R.views:1,re=R?R.eng:1;
+    P[B.k]={views:{g:p.views.g*rv,m:p.views.m*rv},eng:{g:p.eng.g*re,m:p.eng.m*re},fans:{g:p.fans.g,m:p.fans.m},R}});
+  const S={};CAT.forEach(c=>{const mg=Math.max(...Object.values(P).map(p=>p[c.k].g||0)),mm=Math.max(...Object.values(P).map(p=>p[c.k].m||0));
+    Object.entries(P).forEach(([k,p])=>{S[k]=S[k]||{tot:0};const pg=mg?c.g*(p[c.k].g||0)/mg:0,pm=mm?c.m*(p[c.k].m||0)/mm:0;S[k][c.k]={g:p[c.k].g,m:p[c.k].m,pg,pm,pt:pg+pm};S[k].tot+=pg+pm})});
+  return{P,S,base}}
 
-/* ---------- กราฟเส้น (SVG + hover) ---------- */
-function lineChart(id,series,fmt,h,zero){const el=$(id);if(!el)return;const Wd=el.clientWidth||320,H=h||170,P={l:26,r:58,t:12,b:22};
-  const xs=series[0].pts.map(p=>p.x),n=xs.length,all=series.flatMap(s=>s.pts.map(p=>p.y));
-  let mn=zero===false?Math.min(...all):Math.min(0,...all),mx=Math.max(...all);if(mx===mn)mx=mn+1;const pad=(mx-mn)*.12;mx+=pad;if(zero===false)mn-=pad;
-  const X=i=>P.l+(n<2?(Wd-P.l-P.r)/2:i*(Wd-P.l-P.r)/(n-1)),Y=v=>H-P.b-(v-mn)/(mx-mn)*(H-P.t-P.b);
-  let g='';[0,.5,1].forEach(f=>{const v=mn+(mx-mn)*f;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF2F8"/>`});
-  xs.forEach((x,i)=>g+=`<text x="${X(i)}" y="${H-6}" font-size="10" fill="#8A97AD" text-anchor="middle">${esc(x)}</text>`);
-  const ends=series.map(s=>({s,y:Y(s.pts[n-1].y)})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
-  series.forEach(s=>{const d=s.pts.map((p,i)=>`${i?'L':'M'}${X(i)},${Y(p.y)}`).join('');
-    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${isUs(s.name)?2.6:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
-    s.pts.forEach((p,i)=>g+=`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4" fill="${s.c}" stroke="#fff" stroke-width="2"/>`)});
-  ends.forEach(e=>g+=`<text x="${Wd-P.r+8}" y="${e.y+4}" font-size="10.5" font-weight="800" fill="#1B2740">${esc(fmt(e.s.pts[n-1].y))}</text>`);
-  el.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}">${g}<line class="xh" y1="${P.t}" y2="${H-P.b}" stroke="#9AA8BC" stroke-dasharray="3 3" opacity="0"/></svg><div class="tip"></div>`;
-  const sv=el.querySelector('svg'),tip=el.querySelector('.tip'),xh=el.querySelector('.xh');
-  const mv=e=>{const r=sv.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let i=0,b=1e9;xs.forEach((_,j)=>{const d=Math.abs(X(j)-cx);if(d<b){b=d;i=j}});
-    xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',1);
-    tip.innerHTML=`<b>${esc(xs[i])}</b>`+series.slice().sort((a,c)=>c.pts[i].y-a.pts[i].y).map(s=>`<div><i style="background:${s.c}"></i>${esc(short(s.name))} ${esc(fmt(s.pts[i].y))}</div>`).join('');
-    tip.style.left=Math.min(Math.max(X(i),70),Wd-70)+'px';tip.style.top=P.t+'px';tip.style.opacity=1};
-  sv.addEventListener('mousemove',mv);sv.addEventListener('touchstart',mv,{passive:true});sv.addEventListener('mouseleave',()=>{tip.style.opacity=0;xh.setAttribute('opacity',0)})}
+/* ---------- กราฟเส้น ---------- */
+function lineChart(id,labels,series,fmt,h){const el=$(id);if(!el)return;const W=el.clientWidth||320,H=h||180,P={l:24,r:62,t:14,b:24};
+  const all=series.flatMap(s=>s.v.filter(v=>v!=null));if(!all.length){el.innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return}
+  let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.15||Math.abs(hi)*.1||1;lo-=pad;hi+=pad;
+  const X=i=>P.l+(labels.length<2?(W-P.l-P.r)/2:i*(W-P.l-P.r)/(labels.length-1)),Y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+  let g='';for(let i=0;i<=3;i++){const y=P.t+i*(H-P.t-P.b)/3;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="#EEF2F8"/>`}
+  labels.forEach((l,i)=>{if(labels.length<=8||i%Math.ceil(labels.length/8)===0||i===labels.length-1)g+=`<text x="${X(i)}" y="${H-6}" font-size="10.5" fill="#8A98B0" text-anchor="middle">${esc(l)}</text>`});
+  const ends=[];
+  series.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);if(!pts.length)return;
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.us?3:2}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${s.us?4:3}" fill="#fff" stroke="${s.c}" stroke-width="2"/>`);
+    const L=pts[pts.length-1],lv=s.v.filter(v=>v!=null).pop();ends.push({x:L[0]+8,y:L[1]+4,t:(s.lf||fmt)(lv),c:s.us?'#1F4FD1':'#5B6B8C'})});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  ends.forEach(e=>g+=`<text x="${e.x}" y="${e.y}" font-size="11" font-weight="800" fill="${e.c}">${esc(e.t)}</text>`);
+  el.innerHTML=`<div class="chart"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}<line class="cx" y1="${P.t}" y2="${H-P.b}" stroke="#1B2740" stroke-opacity=".25" stroke-dasharray="3 3" style="display:none"/></svg><div class="tip"></div></div>`;
+  const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),cx=el.querySelector('.cx');
+  const mv=e=>{const r=svg.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let i=0,bd=1e9;labels.forEach((_,j)=>{const d=Math.abs(X(j)-x);if(d<bd){bd=d;i=j}});
+    cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.style.display='';tip.style.opacity=1;tip.style.left=Math.min(Math.max(X(i),70),W-70)+'px';tip.style.top='0';
+    tip.innerHTML=`<b>${esc(labels[i])}</b>`+series.map(s=>`<div><i style="background:${s.c}"></i>${esc(s.n)} ${esc(fmt(s.v[i]))}</div>`).join('')};
+  const out=()=>{tip.style.opacity=0;cx.style.display='none'};
+  svg.addEventListener('mousemove',mv);svg.addEventListener('touchstart',mv,{passive:true});svg.addEventListener('touchmove',mv,{passive:true});svg.addEventListener('mouseleave',out);svg.addEventListener('touchend',()=>setTimeout(out,1500))}
 
-/* ---------- รายชั่วโมง: 3 วงในวันเดียวกัน ---------- */
-const HRG=[['next1de','NexT1DE'],['add','ADD男团'],['ciiu','奔赴少年CIIU']];
-const hrKey=ts=>{const d=new Date(ts),t=new Date(d.getTime()+7*36e5).toISOString();return{day:t.slice(0,10),hr:t.slice(11,13)}};
-const hrCol=n=>COL[n]||(isUs(n)?'var(--s1)':n.includes('ADD')?'var(--s2)':'var(--s3)');
-function hourly(){const B=$('hrB');if(!B)return;
- if(!SER){B.innerHTML='<div class="empty">กำลังโหลดข้อมูลรายชั่วโมง…</div>';return}
- const f=HR.m;const val=r=>!r[f]?0:HR.p==='g'?(+r[f].group||0):Math.round((+r[f].members_total||0)/7);
- // แต่ละวง: เรียงตามเวลา → ยอดเพิ่ม = ต่างจากรอบก่อนหน้า (รวมรอบสุดท้ายของวันก่อน)
- const by={},days=new Set();
- HRG.forEach(([g,n])=>{const rs=(SER[g]||[]).slice().sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts));by[n]={};
-  rs.forEach((r,i)=>{const kk=hrKey(r.ts);days.add(kk.day);const prev=rs[i-1];by[n][kk.day+' '+kk.hr]={cum:val(r),gain:prev?val(r)-val(prev):null,ts:r.ts}})});
- const dl=[...days].sort();if(!dl.length){B.innerHTML='<div class="empty">ยังไม่มีข้อมูลรายชั่วโมง</div>';$('hrD').innerHTML='';return}
- if(!HR.d||!dl.includes(HR.d))HR.d=dl[dl.length-1];
- $('hrD').innerHTML=dl.map(d=>`<button data-d="${d}" class="${HR.d===d?'on':''}">${ds(d)}</button>`).join('');
- $('hrD').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.d=b.dataset.d;hourly()});
- const names=HRG.map(x=>x[1]);
- const hrs=[...new Set(names.flatMap(n=>Object.keys(by[n]).filter(x=>x.startsWith(HR.d)).map(x=>x.slice(11))))].sort();
- const cell=(n,h)=>{const o=by[n][HR.d+' '+h];return o?o[HR.k]:null};
- // กราฟ: ใช้เฉพาะชั่วโมงที่มีครบทั้ง 3 วง
- const full=hrs.filter(h=>names.every(n=>cell(n,h)!=null));
- const fmt=v=>HR.k==='gain'?(v>=0?'+':'')+k(v):k(v);
- let html=`<div class="lg">${names.map(n=>`<span><i style="background:${hrCol(n)}"></i>${esc(short(n))}</span>`).join('')}</div>`;
- html+=full.length>=2?'<div class="chart" id="hrL"></div>':`<p class="sub">ข้อมูลวันนี้ยังน้อยเกินไปสำหรับกราฟ (ต้องมีอย่างน้อย 2 ชั่วโมงที่เก็บครบทั้ง 3 วง)</p>`;
- // ตาราง: แถวละชั่วโมง · ตัวหนา = มากสุดในชั่วโมงนั้น
- const sum={};names.forEach(n=>sum[n]=0);
- const rows=hrs.map(h=>{const vs=names.map(n=>cell(n,h)),mx=Math.max(...vs.filter(v=>v!=null));
-  if(HR.k==='gain')names.forEach((n,i)=>{if(vs[i]!=null)sum[n]+=vs[i]});
-  return `<tr><td>${h}:00</td>${vs.map((v,i)=>`<td class="${isUs(names[i])?'us':''}${v!=null&&v===mx&&HR.k==='gain'?' top':''}">${v==null?'–':HR.k==='gain'?(v>=0?'+':'−')+nf(Math.abs(v)):nf(v)}</td>`).join('')}</tr>`}).join('');
- let foot='';
- if(HR.k==='gain'){const srt=names.slice().sort((a,b)=>sum[b]-sum[a]);
-  foot=`<tr class="tot"><td>รวมวันนี้</td>${names.map(n=>`<td class="${isUs(n)?'us':''}">+${nf(sum[n])}<small>อันดับ ${srt.indexOf(n)+1}</small></td>`).join('')}</tr>`;
-  const us=names.find(isUs),best=srt[0];
-  html+=`<p class="hrsum">${best===us?`วันนี้ <b>NexT1DE โตมากที่สุด</b> นำ ${esc(short(srt[1]))} อยู่ +${nf(sum[us]-sum[srt[1]])}`:`วันนี้ ${esc(short(best))} โตมากที่สุด · NexT1DE ตามอยู่ −${nf(sum[best]-sum[us])}`} (${hrs.length} ชั่วโมงที่เก็บ)</p>`}
- html+=`<div class="tw"><table class="hrt"><thead><tr><th>เวลา</th>${names.map(n=>`<th class="${isUs(n)?'us':''}">${esc(short(n))}</th>`).join('')}</tr></thead><tbody>${rows}${foot}</tbody></table></div>`;
- B.innerHTML=html;
- if(full.length>=2)lineChart('hrL',names.map(n=>({name:n,c:hrCol(n),pts:full.map(h=>({x:h+':00',y:cell(n,h)}))})),fmt,190,HR.k==='gain');
- $('hrM').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.m=b.dataset.m;if($('hrWarn'))$('hrWarn').hidden=HR.m!=='followers';$('hrM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
- $('hrK').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.k=b.dataset.k;$('hrK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
- $('hrP').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.p=b.dataset.p;$('hrP').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});}
+/* ---------- หน้า ---------- */
+function render(){const app=$('app');
+  if(!DAYS.length&&!Object.values(ST).some(Boolean)){app.innerHTML='<div class="empty">โหลดข้อมูลไม่ได้</div>';return}
+  const last=DAYS[DAYS.length-1],sync=Math.max(...BANDS.map(B=>ST[B.k]&&ST[B.k].rounds.length?ST[B.k].rounds.slice(-1)[0]:0));
+  let h=`<div class="hero"><h1>วิเคราะห์คะแนน รอบ 1</h1><p>บอร์ดล่าสุด ${last?ds(last.date):'–'} · ยอดที่เก็บเองล่าสุด ${sync?dt(sync):'–'}</p></div>`;
 
-/* ---------- รายคลิป รายชั่วโมง ---------- */
+  /* 1 คาดการณ์ */
+  const now=Math.max(...BANDS.map(B=>ST[B.k]&&ST[B.k].rounds.length?ST[B.k].rounds.slice(-1)[0]:0));
+  const M=now?model(now):null;
+  h+=`<h2><i>1</i>คะแนนตอนนี้ ตามกติกา</h2><div class="sub">ยอดที่เก็บเอง ณ ${now?dt(now):'–'} · หักยอดปลอมตามสัดส่วนที่บอร์ดนับจริงล่าสุด · ยังไม่รวม H5 (15)</div>`;
+  if(M){const rk=BANDS.map(B=>B.k).filter(k=>M.S[k]).sort((a,b)=>M.S[b].tot-M.S[a].tot);
+    h+=`<div class="tiles">${rk.map((k,i)=>{const s=M.S[k];return `<div class="tile${k===US?' me':''}"><u class="r${i+1}">${i+1}</u><small>${BANDS.find(B=>B.k===k).n}</small><b>${f2(s.tot)}</b><em>วิว ${f2(s.views.pt)}/40<br>ฟอล ${f2(s.fans.pt)}/25 · เอนเกจ ${f2(s.eng.pt)}/20</em></div>`}).join('')}</div>`;
+    h+=`<div class="seg" id="catSeg">${CAT.map(c=>`<button data-c="${c.k}"${V.cat===c.k?' class="on"':''}>${c.n} ${c.full}</button>`).join('')}</div><div class="card" id="split"></div>`;
+    h+=insight(M)}
+
+  /* 2 คะแนนทางการรายวัน */
+  h+=`<h2><i>2</i>คะแนนทางการรายวัน</h2><div class="sub">综合分 บนบอร์ด (รวม H5 แล้ว) · แตะกราฟเพื่อดูตัวเลข</div><div class="card"><div id="scChart"></div>${legend()}</div>`;
+  h+=`<div class="card scroll">${scoreTable()}</div>`;
+
+  /* 3 ยอดเพิ่มรายวัน */
+  h+=`<h2><i>3</i>ยอดเพิ่มรายวัน (ทางการ)</h2><div class="sub">บอร์ดวันนี้ − บอร์ดเมื่อวาน = ยอดที่บอร์ดนับให้ในวันนั้น · % = ส่วนที่บอร์ดนับจริง เทียบยอดที่เราเก็บได้ในวันเดียวกัน · ค่าติดลบ = บอร์ดเริ่มหักยอดปลอมย้อนหลัง (ไม่แสดงในกราฟ)</div>
+   <div class="seg" id="dvSeg">${CAT.map(c=>`<button data-c="${c.k}"${V.dv===c.k?' class="on"':''}>${c.n}</button>`).join('')}</div><div class="card"><div id="dvChart"></div>${legend()}</div><div class="card scroll" id="dvTbl"></div>`;
+
+  /* 4 ฟอลรายวัน แยกวง/เมม */
+  h+=`<h2><i>4</i>ฟอลเพิ่มรายวัน แยกบัญชีวง / เมม</h2><div class="sub">จากยอดที่เก็บเอง ตัดวันตอน 23:00 ไทย (24:00 จีน) แบบเดียวกับบอร์ด · ปัดหลักร้อยตามที่ Kuaishou แสดง</div><div class="card scroll">${fansDaily()}</div>`;
+
+  /* 5 จำลอง */
+  h+=`<h2><i>5</i>ลองเพิ่มยอด · ต้องทำเท่าไรถึงแซง</h2><div class="sub">คิดจากยอดตอนนี้ + คาดว่าทุกวงโตต่อตามอัตรา 24 ชม.ล่าสุด จนถึงเวลาที่เลือก · ลากเพื่อเพิ่มยอดให้ NexT1DE (ยอดดิบ ระบบหักยอดปลอมให้ตาม % ล่าสุด)</div><div class="card sim" id="sim"></div>`;
+  /* 6 รายชั่วโมง */
+  h+=`<h2><i>6</i>รายชั่วโมง · เรา vs คู่แข่ง</h2><div class="sub">รวมทุกบัญชีของแต่ละวง จากยอดที่เก็บเอง · นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.</div>
+   <div class="card"><div class="hrd" id="hrD"></div>
+   <div class="tabs" id="hrM">${[['views','วิว'],['fans','ผู้ติดตาม'],['eng','เอนเกจ']].map(([m,t])=>`<button data-m="${m}"${HR.m===m?' class="on"':''}>${t}</button>`).join('')}</div>
+   <div class="seg" id="hrK"><button data-k="gain"${HR.k==='gain'?' class="on"':''}>ยอดเพิ่มต่อชั่วโมง</button><button data-k="cum"${HR.k==='cum'?' class="on"':''}>ยอดสะสม</button></div><div id="hrB"></div></div>`;
+  /* 7 รายคลิป */
+  h+=`<h2><i>7</i>รายคลิป · รายชั่วโมง</h2><div class="sub">ตัวใหญ่ = ยอดสะสม ณ รอบนั้น · ตัวเล็ก = เพิ่มจากรอบก่อน · สีเข้ม = ชั่วโมงที่โตมาก · เรียงคลิปที่โตมากสุดของวันไว้บนสุด</div>
+   <div class="card"><div class="seg" id="csG">${BANDS.map(B=>`<button data-g="${B.k}"${CS.g===B.k?' class="on"':''}>${B.n}</button>`).join('')}</div>
+   <div class="hrd" id="csD" style="margin-top:8px"></div>
+   <div class="tabs" id="csM">${[['v','วิว'],['l','ไลค์'],['c','คอมเมนต์'],['s','แชร์']].map(([m,t])=>`<button data-m="${m}"${CS.m===m?' class="on"':''}>${t}</button>`).join('')}</div>
+   <div class="hrd" id="csA"></div><div id="csB"></div></div>`;
+  h+=`<div class="note"><b>วิธีคิด</b><br>• คะแนนแต่ละหมวด = (ยอดเรา ÷ ยอดที่ 1) × คะแนนเต็ม แยก บัญชีวง (60%) กับ เมมเบอร์ (40%)<br>• วิว/เอนเกจ ส่วนเมม = เฉลี่ยต่อคลิปของแต่ละคนก่อน แล้วเฉลี่ยทุกคน · นับเฉพาะคลิปที่โพสต์ตั้งแต่ 14 ธ.ค.<br>• ฟอล ส่วนเมม = ฟอลเพิ่มเฉลี่ยต่อคน · นับตั้งแต่รอบแรกที่มีข้อมูลครบทั้ง 3 วง (${M?dt(M.base):'–'}) เพราะไม่มีข้อมูลรายบัญชีของวันที่ 14<br>• หักยอดปลอม: ใช้ % ที่บอร์ดนับจริงล่าสุดของแต่ละวง คูณทั้งส่วนวงและส่วนเมม · ฟอลแทบไม่ถูกหักจึงไม่หัก<br>• ไม่มีข้อมูล H5 (15 คะแนน) คะแนนในข้อ 1 จึงเต็ม 85</div>`;
+  app.innerHTML=h;
+  if(M)split(M);
+  lineChart('scChart',DAYS.map(d=>ds(d.date)),BANDS.map(B=>({n:B.n,c:B.c,us:B.k===US,v:DAYS.map(d=>d.g[B.k]?+d.g[B.k].score:null)})),v=>v==null?'–':(+v).toFixed(2),200);
+  daily();simInit();hourly();clipHours();
+  document.querySelectorAll('#catSeg button').forEach(b=>b.onclick=()=>{V.cat=b.dataset.c;document.querySelectorAll('#catSeg button').forEach(x=>x.classList.toggle('on',x===b));split(M)});
+  document.querySelectorAll('#dvSeg button').forEach(b=>b.onclick=()=>{V.dv=b.dataset.c;document.querySelectorAll('#dvSeg button').forEach(x=>x.classList.toggle('on',x===b));daily()});
+}
+const legend=()=>`<div class="lg">${BANDS.map(B=>`<span><i style="background:${B.c}"></i>${B.n}</span>`).join('')}</div>`;
+
+function split(M){const c=CAT.find(x=>x.k===V.cat),rows=Object.keys(M.S).sort((a,b)=>M.S[b][c.k].pt-M.S[a][c.k].pt);
+  const mg=Math.max(...rows.map(k=>M.S[k][c.k].g||0)),mm=Math.max(...rows.map(k=>M.S[k][c.k].m||0));
+  const note=c.k==='fans'?`ฟอลเพิ่มตั้งแต่ ${dt(M.base)} · ไม่ถูกหักยอด`:`หักยอดปลอม · นับจริง ${rows.map(k=>BANDS.find(B=>B.k===k).n+' '+pct(M.P[k].R&&M.P[k].R[c.k])).join(' · ')}`;
+  $('split').innerHTML=`<div class="ch"><b>${c.n}</b><span>เต็ม ${c.full} · วง ${c.g} + เมม ${c.m}</span></div><div class="nt">${note}</div>
+   <div class="sp hd"><span>อันดับ</span><span>บัญชีวง /${c.g}</span><span>เมม${c.mu} /${c.m}</span><span>รวม</span></div>`+
+   rows.map((k,i)=>{const s=M.S[k][c.k],B=BANDS.find(x=>x.k===k);
+    return `<div class="sp${k===US?' us':''}"><div class="nm"><span class="rk r${i+1}">${i+1}</span>${B.n}</div>
+     <div class="${Math.abs(s.pg-c.g)<.005?'k':''}"><div class="top"><b>${nf(s.g)}</b><i>${f2(s.pg)}</i></div><div class="tr"><s style="width:${mg?s.g/mg*100:0}%"></s></div></div>
+     <div class="m${Math.abs(s.pm-c.m)<.005?' k':''}"><div class="top"><b>${nf(s.m)}</b><i>${f2(s.pm)}</i></div><div class="tr"><s style="width:${mm?s.m/mm*100:0}%"></s></div></div>
+     <div class="tot">${f2(s.pt)}</div></div>`}).join('')}
+
+function insight(M){const us=M.S[US];if(!us)return'';const lost=CAT.flatMap(c=>[{n:c.n+' บัญชีวง',l:c.g-us[c.k].pg},{n:c.n+' เมม',l:c.m-us[c.k].pm}]).sort((a,b)=>b.l-a.l).slice(0,2).filter(x=>x.l>.5);
+  const rk=Object.keys(M.S).sort((a,b)=>M.S[b].tot-M.S[a].tot),pos=rk.indexOf(US);
+  const gap=pos>0?M.S[rk[pos-1]].tot-us.tot:null;
+  return `<div class="ins">${pos>0?`ตามหลัง <b>${BANDS.find(B=>B.k===rk[pos-1]).n} ${f2(gap)} คะแนน</b> · `:'<b>เรานำอยู่</b> · '}จุดที่เสียคะแนนมากสุด: ${lost.map(x=>`<b>${x.n}</b> (เสีย ${f2(x.l)})`).join(' และ ')}</div>`}
+
+function scoreTable(){if(!DAYS.length)return'<div class="empty">ยังไม่มีบอร์ด</div>';
+  const rows=DAYS.slice().reverse().map((d,ri,arr)=>{const p=arr[ri+1];const rk=BANDS.map(B=>B.k).filter(k=>d.g[k]).sort((a,b)=>d.g[b].score-d.g[a].score);
+    return `<tr><td>${ds(d.date)}</td>${BANDS.map(B=>{const x=d.g[B.k];if(!x)return'<td>–</td>';const y=p&&p.g[B.k],dd=y?x.score-y.score:null;
+      return `<td${B.k===US?' style="color:#1F4FD1;font-weight:800"':''}><span class="rk${rk.indexOf(B.k)===0?' r1':''}">${rk.indexOf(B.k)+1}</span>${f2(+x.score)}<small class="${dd>0?'pos':dd<0?'neg':''}">${dd==null?'':(dd>=0?'+':'')+dd.toFixed(2)}</small></td>`}).join('')}</tr>`}).join('');
+  return `<table><thead><tr><th>บอร์ด</th>${BANDS.map(B=>`<th>${B.n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`}
+
+function daily(){const c=CAT.find(x=>x.k===V.dv);
+  const inc=DAYS.map((d,i)=>{const p=DAYS[i-1];return Object.fromEntries(BANDS.map(B=>[B.k,d.g[B.k]&&(i===0?d.g[B.k][c.k]:p&&p.g[B.k]?d.g[B.k][c.k]-p.g[B.k][c.k]:null)]))});
+  const labels=DAYS.map(d=>{const x=new Date(cutOf(d.date)-1);return x.toLocaleDateString('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Shanghai'})});
+  const kk=v=>{const a=Math.abs(v);return (v<0?'−':'+')+(a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e4?Math.round(a/1e3)+'k':nf(a))};
+  lineChart('dvChart',labels,BANDS.map(B=>({n:B.n,c:B.c,us:B.k===US,v:inc.map(o=>o[B.k]!=null&&o[B.k]<0?null:o[B.k]),lf:kk})),v=>v==null?'–':sg(v),190);
+  // ตาราง: ทางการ / ดิบ / %
+  const rows=DAYS.map((d,i)=>({d,i})).reverse().map(({d,i})=>{const p=DAYS[i-1];
+    return `<tr><td>${labels[i]}</td>${BANDS.map(B=>{const o=inc[i][B.k];let raw=null;
+      if(c.k!=='fans'&&p){const a=nearRound(B.k,cutOf(p.date)),b=nearRound(B.k,cutOf(d.date));if(a&&b){const ra=rawParts(B.k,a),rb=rawParts(B.k,b);raw=rb[c.k].tot-ra[c.k].tot}}
+      if(c.k==='fans'&&p){const a=nearRound(B.k,cutOf(p.date)),b=nearRound(B.k,cutOf(d.date));if(a&&b){raw=rawParts(B.k,b).fans.tot-rawParts(B.k,a).fans.tot}}
+      return `<td${B.k===US?' style="color:#1F4FD1;font-weight:800"':''}>${sg(o)}<small>${o!=null&&o<0?'หักย้อนหลัง':raw!=null&&raw>0?'นับ '+pct(o/raw):'–'}</small></td>`}).join('')}</tr>`}).join('');
+  $('dvTbl').innerHTML=`<table><thead><tr><th>ยอดของวันที่</th>${BANDS.map(B=>`<th>${B.n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`}
+
+function fansDaily(){const t0=firstCommon();if(!isFinite(t0))return'<div class="empty">ยังไม่มีข้อมูล</div>';
+  const now=Math.max(...BANDS.map(B=>ST[B.k]?ST[B.k].rounds.slice(-1)[0]||0:0));
+  const cuts=[];let d=new Date(t0+7*36e5);d.setUTCHours(0,0,0,0);let c=d.getTime()-7*36e5+23*36e5;if(c<t0)c+=864e5;   // 23:00 ไทย
+  while(c<now){cuts.push(c);c+=864e5}
+  const pts=[t0,...cuts,now];const rows=[];
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const lab=new Date(b-1+7*36e5);const live=i===pts.length-1;
+    rows.push({lab:live?'วันนี้ถึง '+new Date(b).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):lab.getUTCDate()+' ธ.ค.',v:BANDS.map(B=>{const ra=nearRound(B.k,a,3*36e5)||ST[B.k]&&ST[B.k].rounds.find(x=>x>=a),rb=nearRound(B.k,b,3*36e5);if(!ra||!rb)return null;
+      const p=rawParts(B.k,rb,ra);return p?{g:p.fans.g,m:p.fans.m}:null})})}
+  const body=rows.reverse().map(r=>`<tr><td>${esc(r.lab)}</td>${r.v.map((x,i)=>`<td${BANDS[i].k===US?' style="color:#1F4FD1;font-weight:800"':''}>${x?sg(x.g):'–'}</td><td${BANDS[i].k===US?' style="color:#1F4FD1;font-weight:800"':''}>${x?sg(x.m):'–'}</td>`).join('')}</tr>`).join('');
+  return `<table><thead><tr><th rowspan="2">วัน</th>${BANDS.map(B=>`<th colspan="2" style="text-align:center">${B.n}</th>`).join('')}</tr><tr>${BANDS.map(()=>'<th>วง</th><th>เมม/คน</th>').join('')}</tr></thead><tbody>${body}</tbody></table>`}
+
+/* ---------- 5 จำลอง ---------- */
+const ROUND_END=Date.parse('2026-12-28T00:00:00+08:00');
+function partsNow(k,t,base){const p=rawParts(k,t,base),R=latestRatio(k);if(!p)return null;const rv=R?R.views:1,re=R?R.eng:1;
+  return{views:{g:p.views.g*rv,m:p.views.m*rv},eng:{g:p.eng.g*re,m:p.eng.m*re},fans:{g:p.fans.g,m:p.fans.m},rv,re,clips:memClips(k,t)}}
+function memClips(k,t){const s=snapAt(k,t);if(!s)return 1;return Object.entries(s).filter(([id])=>id!=='group').reduce((a,[,x])=>a+(+x.clips||0),0)||1}
+function scoreOf(P){const S={};CAT.forEach(c=>{const mg=Math.max(...Object.values(P).map(p=>p[c.k].g||0)),mm=Math.max(...Object.values(P).map(p=>p[c.k].m||0));
+  Object.entries(P).forEach(([k,p])=>{S[k]=S[k]||{tot:0};const pg=mg?c.g*(p[c.k].g||0)/mg:0,pm=mm?c.m*(p[c.k].m||0)/mm:0;S[k][c.k]={pg,pm,pt:pg+pm};S[k].tot+=pg+pm})});return S}
+function simBase(){const now=Math.max(...BANDS.map(B=>ST[B.k]&&ST[B.k].rounds.length?ST[B.k].rounds.slice(-1)[0]:0));if(!now)return null;const base=firstCommon();
+  const N={},RATE={};BANDS.forEach(B=>{const a=partsNow(B.k,now,base),t0=nearRound(B.k,now-24*36e5,4*36e5);if(!a)return;N[B.k]=a;
+    const b=t0?partsNow(B.k,t0,base):null,hh=t0?(now-t0)/36e5:24;RATE[B.k]={};CAT.forEach(c=>{RATE[B.k][c.k]={g:b?Math.max(0,(a[c.k].g-b[c.k].g)/hh):0,m:b?Math.max(0,(a[c.k].m-b[c.k].m)/hh):0}})});
+  return{now,N,RATE}}
+function nextCut(now){let t=Date.parse(new Date(now+7*36e5).toISOString().slice(0,10)+'T23:00:00+07:00');if(t<=now)t+=864e5;return t}
+function project(SB,add,hz){const P={};Object.entries(SB.N).forEach(([k,a])=>{const r=SB.RATE[k],mul=k===US?(SIM.o?1:0):SIM.c;P[k]={};
+   CAT.forEach(c=>{P[k][c.k]={g:a[c.k].g+r[c.k].g*hz*mul,m:a[c.k].m+r[c.k].m*hz*mul}});
+   if(k===US&&add){P[k].views.g+=add.gv*a.rv;P[k].views.m+=add.mv*a.rv/a.clips;P[k].eng.g+=add.ge*a.re;P[k].eng.m+=add.me*a.re/a.clips;P[k].fans.g+=add.gf;P[k].fans.m+=add.mf/7}});
+  return scoreOf(P)}
+const SL=[['gv','วิวบัญชีวง',2e6,10000,'views'],['mv','วิวคลิปเมม (รวม)',1e6,10000,'views'],['gf','ฟอลบัญชีวง',20000,100,'fans'],['mf','ฟอลเมม (รวม 7 คน)',20000,100,'fans'],['ge','เอนเกจบัญชีวง',1e6,5000,'eng'],['me','เอนเกจคลิปเมม (รวม)',1e6,5000,'eng']];
+function simInit(){const el=$('sim');if(!el)return;const SB=simBase();if(!SB||!SB.N[US]){el.innerHTML='<div class="empty">ข้อมูลยังไม่พอ</div>';return}
+  const cut=nextCut(SB.now);
+  el.innerHTML=`<div class="seg" id="sH">${[['next','บอร์ดพรุ่งนี้'],['d2','อีก 2 วัน'],['end','จบรอบ 27 ธ.ค.']].map(([v,t])=>`<button data-v="${v}"${SIM.h===v?' class="on"':''}>${t}</button>`).join('')}</div>
+   <div class="seg" id="sC"><button data-v="1"${SIM.c===1?' class="on"':''}>คู่แข่งโตเท่าเดิม</button><button data-v="1.3"${SIM.c===1.3?' class="on"':''}>คู่แข่งโตเร็วขึ้น 30%</button><button data-v="0"${SIM.c===0?' class="on"':''}>คู่แข่งหยุดโต</button></div>
+   <div class="seg" id="sO"><button data-v="1"${SIM.o?' class="on"':''}>เราโตตามปกติด้วย</button><button data-v="0"${!SIM.o?' class="on"':''}>นับเฉพาะที่ลากเพิ่ม</button></div>
+   <div id="sRate"></div>
+   ${['views','fans','eng'].map(cat=>`<div class="grp"><b>${CAT.find(c=>c.k===cat).n}</b>${SL.filter(x=>x[4]===cat).map(([id,t,mx,st])=>`<div class="slr"><span>${t}</span><input type="range" id="s_${id}" min="0" max="${mx}" step="${st}" value="${SIM[id]}"><b id="l_${id}"></b></div>`).join('')}</div>`).join('')}
+   <div id="sOut"></div><div class="mini">• วิว/เอนเกจที่ลาก = ยอดดิบ ระบบคูณ % ที่บอร์ดนับจริงล่าสุดให้ (เรา: วิว ${pct(SB.N[US].rv)} · เอนเกจ ${pct(SB.N[US].re)})<br>• ยอดคลิปเมม: กระจายตามจำนวนคลิป ค่าเฉลี่ยต่อคลิปเพิ่ม = ยอด ÷ ${SB.N[US].clips} คลิป · ฟอลเมม: ค่าเฉลี่ยต่อคน = ยอด ÷ 7<br>• ไม่รวม H5 (15 คะแนน)</div>`;
+  const hz=()=>{const t=SIM.h==='next'?cut:SIM.h==='d2'?cut+864e5:ROUND_END;return Math.max(0,(t-SB.now)/36e5)};
+  const run=()=>{SL.forEach(([id])=>{SIM[id]=+$('s_'+id).value;$('l_'+id).textContent='+'+(SIM[id]>=1e4?Math.round(SIM[id]/1e3)+'k':nf(SIM[id]))});
+    const H=hz(),S=project(SB,SIM,H),rk=Object.keys(S).sort((a,b)=>S[b].tot-S[a].tot),pos=rk.indexOf(US);
+    $('sRate').innerHTML=`<table class="rate"><thead><tr><th>โตต่อชั่วโมง (24 ชม.ล่าสุด หลังหัก)</th>${BANDS.map(B=>`<th>${B.n}</th>`).join('')}</tr></thead><tbody>${[['views','วิว วง/เมม'],['fans','ฟอล วง/เมม'],['eng','เอนเกจ วง/เมม']].map(([c,t])=>`<tr><td>${t}</td>${BANDS.map(B=>{const r=SB.RATE[B.k]&&SB.RATE[B.k][c];return `<td${B.k===US?' style="color:#1F4FD1;font-weight:800"':''}>${r?nf(r.g)+' / '+nf(r.m):'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table><div class="mini">คาดถึง ${dt(SB.now+H*36e5)} (อีก ${Math.round(H)} ชม.)</div>`;
+    const mx=85;
+    let o=`<div class="sres">${rk.map((k,i)=>{const x=S[k],B=BANDS.find(b=>b.k===k),cc=k===US?['#2F6BEA','#5B8DEF','#9DBBF5']:['#8E9AB0','#AEB8C9','#CFD6E2'];
+      return `<div class="sr${k===US?' us':''}"><span class="rk${i===0?' r1':''}">${i+1}</span><b>${B.n}</b><div class="bb">${CAT.map((c,j)=>`<s style="width:${x[c.k].pt/mx*100}%;background:${cc[j]}"></s>`).join('')}</div><em>${f2(x.tot)}</em></div>`}).join('')}</div>
+      <div class="lg"><span><i style="background:#2F6BEA"></i>วิว</span><span><i style="background:#5B8DEF"></i>ฟอล</span><span><i style="background:#9DBBF5"></i>เอนเกจ</span></div>`;
+    o+=`<div class="verdict ${pos===0?'ok':'no'}">${pos===0?`คาดว่า NexT1DE อันดับ 1 นำ ${f2(S[US].tot-S[rk[1]].tot)} คะแนน`:`คาดว่า NexT1DE อันดับ ${pos+1} · ขาด ${f2(S[rk[pos-1]].tot-S[US].tot)} คะแนน จะแซง ${BANDS.find(b=>b.k===rk[pos-1]).n}`}</div>`;
+    if(pos>0){const tg=rk[pos-1];const need=id=>{const mxv={gv:2e7,mv:2e7,gf:3e5,mf:3e5,ge:2e7,me:2e7}[id];const ok=x=>{const a={...SIM};a[id]=SIM[id]+x;const q=project(SB,a,H);return q[US].tot>q[tg].tot};if(!ok(mxv))return null;let lo=0,hi=mxv;for(let i=0;i<40;i++){const m=(lo+hi)/2;ok(m)?hi=m:lo=m}return hi};
+      const rows=SL.map(([id,t])=>{const v=need(id);return v==null?null:{t,v}}).filter(Boolean).sort((a,b)=>a.v-b.v);
+      o+=`<div class="need">แซง <b>${BANDS.find(b=>b.k===tg).n}</b> ต้องเพิ่มอีก <small>(อย่างใดอย่างหนึ่ง เพิ่มจากที่ลากไว้)</small><br>${rows.map(r=>`${r.t} <b>+${nf(Math.ceil(r.v/100)*100)}</b>`).join(' · ')||'เพิ่มอย่างเดียวไม่พอ ต้องทำหลายอย่างพร้อมกัน'}</div>`}
+    $('sOut').innerHTML=o};
+  SL.forEach(([id])=>$('s_'+id).addEventListener('input',run));
+  [['sH','h',v=>v],['sC','c',v=>+v],['sO','o',v=>+v]].forEach(([id,key,fn])=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{SIM[key]=fn(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()}));
+  run()}
+
+/* ---------- 6 รายชั่วโมง ---------- */
+function bandSeries(k){const S=ST[k];if(!S)return[];return S.rounds.map(t=>{const s=snapAt(k,t);if(!s)return null;let v=0,f=0,e=0;Object.values(s).forEach(x=>{v+=+x.views||0;f+=+x.followers||0;e+=+x.eng||0});return{t,views:v,fans:f,eng:e}}).filter(Boolean)}
+function hourly(){const B=$('hrB');if(!B)return;const by={},days=new Set();const hk=t=>{const x=new Date(t+7*36e5).toISOString();return{d:x.slice(0,10),h:x.slice(11,13)}};
+  BANDS.forEach(b=>{const rs=bandSeries(b.k);by[b.k]={};rs.forEach((r,i)=>{const q=hk(r.t);days.add(q.d);const p=rs[i-1];by[b.k][q.d+' '+q.h]={cum:r[HR.m],gain:p?r[HR.m]-p[HR.m]:null}})});
+  const dl=[...days].sort();if(!dl.length){B.innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return}
+  if(!HR.d||!dl.includes(HR.d))HR.d=dl[dl.length-1];
+  $('hrD').innerHTML=dl.map(d=>`<button data-d="${d}" class="${HR.d===d?'on':''}">${ds(d)}</button>`).join('');
+  $('hrD').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.d=b.dataset.d;hourly()});
+  const hrs=[...new Set(BANDS.flatMap(b=>Object.keys(by[b.k]).filter(x=>x.startsWith(HR.d)).map(x=>x.slice(11))))].sort();
+  const cell=(k,h)=>{const o=by[k][HR.d+' '+h];return o?o[HR.k]:null};
+  const full=hrs.filter(h=>BANDS.every(b=>cell(b.k,h)!=null));
+  const sum={};BANDS.forEach(b=>sum[b.k]=0);
+  const rows=hrs.map(h=>{const vs=BANDS.map(b=>cell(b.k,h)),mx=Math.max(...vs.filter(v=>v!=null));if(HR.k==='gain')BANDS.forEach((b,i)=>{if(vs[i]!=null)sum[b.k]+=vs[i]});
+    return `<tr><td>${h}:00</td>${vs.map((v,i)=>`<td class="${BANDS[i].k===US?'us':''}${v!=null&&v===mx&&HR.k==='gain'?' top':''}">${v==null?'–':HR.k==='gain'?sg(v):nf(v)}</td>`).join('')}</tr>`}).join('');
+  let html='';
+  if(HR.k==='gain'){const srt=BANDS.map(b=>b.k).sort((a,b)=>sum[b]-sum[a]);html+=`<p class="hrsum">${srt[0]===US?`วันนี้ <b>NexT1DE โตมากที่สุด</b> นำ ${BANDS.find(b=>b.k===srt[1]).n} ${sg(sum[US]-sum[srt[1]])}`:`วันนี้ ${BANDS.find(b=>b.k===srt[0]).n} โตมากที่สุด · NexT1DE ตามอยู่ ${sg(sum[US]-sum[srt[0]])}`} <span style="color:var(--mut)">(ยอดดิบ ยังไม่หัก)</span></p>`}
+  html+=full.length>=2?'<div id="hrL"></div>'+legend():'<p class="sub">ข้อมูลวันนี้ยังน้อยเกินไปสำหรับกราฟ</p>';
+  const foot=HR.k==='gain'?`<tr class="tot"><td>รวม</td>${BANDS.map(b=>`<td class="${b.k===US?'us':''}">${sg(sum[b.k])}</td>`).join('')}</tr>`:'';
+  html+=`<div class="tw"><table class="hrt"><thead><tr><th>เวลา</th>${BANDS.map(b=>`<th class="${b.k===US?'us':''}">${b.n}</th>`).join('')}</tr></thead><tbody>${rows}${foot}</tbody></table></div>`;
+  B.innerHTML=html;
+  if(full.length>=2)lineChart('hrL',full.map(h=>h+':00'),BANDS.map(b=>({n:b.n,c:b.c,us:b.k===US,v:full.map(h=>cell(b.k,h)),lf:v=>{const a=Math.abs(v);return (HR.k==='gain'?(v<0?'−':'+'):'')+(a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e4?Math.round(a/1e3)+'k':nf(a))}})),v=>v==null?'–':HR.k==='gain'?sg(v):nf(v),190);
+  $('hrM').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.m=b.dataset.m;$('hrM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()});
+  $('hrK').querySelectorAll('button').forEach(b=>b.onclick=()=>{HR.k=b.dataset.k;$('hrK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hourly()})}
+
+/* ---------- 7 รายคลิป รายชั่วโมง ---------- */
+const ORD=['group','dorn','thio','tao','shen','omar','xiong','zihao'];
 const NT_NAME={group:'NexT1DE (วง)',dorn:'Dorn',thio:'Thio',tao:'Tao',shen:'Shen',omar:'Omar',xiong:'Xiong',zihao:'Zihao'};
 async function clipHours(){const B=$('csB');if(!B)return;const key=CS.g+'|'+CS.d;
- $('csG').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.g=b.dataset.g;CS.d='';CS.a='';$('csG').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
+ $('csG').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.g=b.dataset.g;CS.d='';CS.a='all';$('csG').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
  $('csM').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.m=b.dataset.m;$('csM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clipHours()});
  let d=CSD[key];
- if(!d){B.innerHTML='<div class="empty">กำลังโหลด…</div>';
-  const want=CS.g+'|'+CS.d;
+ if(!d){B.innerHTML='<div class="empty">กำลังโหลด…</div>';const want=key;
   try{d=await fetch(STAT_API+'?action=clip_series&group='+CS.g+(CS.d?'&day='+CS.d:'')+'&t='+Date.now()).then(r=>r.json())}catch(e){d=null}
-  if(want!==CS.g+'|'+CS.d)return; // ระหว่างรอ ผู้ใช้กดเปลี่ยนวง/วันไปแล้ว → ไม่วาดทับ
-  if(!d||d.ok===false){B.innerHTML='<div class="empty">โหลดข้อมูลรายคลิปไม่ได้ (API ต้องเป็นเวอร์ชันที่มี clip_series)</div>';return}
+  if(want!==CS.g+'|'+CS.d)return;
+  if(!d||d.ok===false){B.innerHTML='<div class="empty">โหลดข้อมูลรายคลิปไม่ได้</div>';return}
   CSD[CS.g+'|'+d.day]=d;if(!CS.d)CSD[key]=d;CS.d=d.day}
  $('csD').innerHTML=(d.days||[]).map(x=>`<button data-d="${x}" class="${x===d.day?'on':''}">${ds(x)}</button>`).join('');
  $('csD').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.d=b.dataset.d;clipHours()});
  const accName=a=>CS.g==='next1de'&&NT_NAME[a]?NT_NAME[a]:(d.accounts[a]&&d.accounts[a].is_group?'วง':(d.accounts[a]?d.accounts[a].label:a));
  const accs=[...new Set(d.clips.map(c=>c.acc))].sort((a,b)=>(d.accounts[b]&&d.accounts[b].is_group?1:0)-(d.accounts[a]&&d.accounts[a].is_group?1:0)||ORD.indexOf(a)-ORD.indexOf(b)||String(a).localeCompare(b));
- if(!accs.includes(CS.a))CS.a=accs[0]||'';   // เริ่มที่แอควง (เรียงวงไว้ก่อน)
- $('csA').innerHTML=accs.map(a=>[a,accName(a)]).map(([a,t])=>`<button data-a="${esc(a)}" class="${CS.a===a?'on':''}">${esc(t)}</button>`).join('');
+ if(CS.a!=='all'&&!accs.includes(CS.a))CS.a='all';
+ $('csA').innerHTML=[['all','ทุกแอค'],...accs.map(a=>[a,accName(a)])].map(([a,t])=>`<button data-a="${esc(a)}" class="${CS.a===a?'on':''}">${esc(t)}</button>`).join('');
  $('csA').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.a=b.dataset.a;clipHours()});
  const R=d.rounds||[],m=CS.m;if(!R.length){B.innerHTML='<div class="empty">วันนี้ยังไม่มีข้อมูล</div>';return}
  const hh=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
- // ยอดเพิ่มต่อรอบ = ค่ารอบนี้ − รอบก่อนหน้า (รอบแรกของวันเทียบกับรอบสุดท้ายของวันก่อน · คลิปที่เพิ่งโพสต์วันนี้เริ่มจาก 0)
- const rows=d.clips.filter(c=>c.acc===CS.a).map(c=>{let prev=c.base?c.base[m]:(String(c.posted_at).slice(0,10)>=d.day?0:null),tot=0,any=false;
-  const cv=[];const g=R.map(r=>{const p=c.pts[r.id];if(!p||p[m]==null){cv.push(null);return null}const v=+p[m];cv.push(v);const x=prev==null?null:v-prev;prev=v;if(x!=null){tot+=x;any=true}return x});
+ const rows=d.clips.filter(c=>CS.a==='all'||c.acc===CS.a).map(c=>{let prev=c.base?c.base[m]:(String(c.posted_at).slice(0,10)>=d.day?0:null),tot=0,any=false;const cv=[];
+  const g=R.map(r=>{const p=c.pts[r.id];if(!p||p[m]==null){cv.push(null);return null}const v=+p[m];cv.push(v);const x=prev==null?null:v-prev;prev=v;if(x!=null){tot+=x;any=true}return x});
   const last=R.map(r=>c.pts[r.id]).filter(Boolean).pop();return{c,g,cv,tot:any?tot:null,now:last?last[m]:null}}).sort((a,b)=>(b.tot||0)-(a.tot||0));
  const mx=Math.max(1,...rows.flatMap(r=>r.g.filter(x=>x!=null&&x>0)));
- const heat=x=>x==null||x<=0?'':`background:rgba(37,125,224,${(.08+.62*Math.min(1,x/mx)).toFixed(2)});${x/mx>.55?'color:#fff;':''}`;
- const sg=x=>x==null?'–':x===0?'+0':(x>0?'+':'−')+nf(Math.abs(x));
- const cellH=(v,x)=>v==null?'–':`<b>${nf(v)}</b><small>${sg(x)}</small>`;
+ const heat=x=>x==null||x<=0?'':`background:rgba(47,107,234,${(.08+.62*Math.min(1,x/mx)).toFixed(2)});${x/mx>.55?'color:#fff;':''}`;
+ const sgx=x=>x==null?'–':x===0?'+0':(x>0?'+':'−')+nf(Math.abs(x));
+ const cellH=(v,x)=>v==null?'–':`<b>${nf(v)}</b><small>${sgx(x)}</small>`;
  const colCum=R.map((_,i)=>rows.reduce((s,r)=>s+(r.cv[i]||0),0)),colTot=R.map((_,i)=>rows.reduce((s,r)=>s+(r.g[i]||0),0)),dayTot=rows.reduce((s,r)=>s+(r.tot||0),0);
  B.innerHTML=`<div class="tw cst"><table><thead><tr><th class="cl">คลิป</th>${R.map(r=>`<th>${hh(r.at)}</th>`).join('')}<th>รวมวันนี้</th><th>ล่าสุด</th></tr></thead><tbody>
- ${rows.map(r=>`<tr><td class="cl"><a ${r.c.url?`href="${esc(r.c.url)}" target="_blank" rel="noopener"`:''}><b>${esc(accName(r.c.acc))}</b><span>${esc(r.c.title.replace(/#\S+/g,'').trim()||r.c.title)}</span><small>โพสต์ ${esc(String(r.c.posted_at).slice(5,16).replace('-','/'))}</small></a></td>${r.g.map((x,i)=>`<td class="cv" style="${heat(x)}">${cellH(r.cv[i],x)}</td>`).join('')}<td class="tt">${sg(r.tot)}</td><td class="nw">${r.now==null?'–':nf(r.now)}</td></tr>`).join('')}
- <tr class="tot"><td class="cl">รวม ${rows.length} คลิป</td>${colTot.map((x,i)=>`<td class="cv">${cellH(colCum[i],x)}</td>`).join('')}<td class="tt">${sg(dayTot)}</td><td></td></tr></tbody></table></div>
- <p class="sub" style="margin-top:8px">ยอดวิวเกิน 1 หมื่นแอปปัดเป็นหลักพัน ส่วนต่าง +0 หรือ ±1,000 ในชั่วโมงเดียวอาจเป็นผลจากการปัดเศษ</p>`}
-
-function legend(gs){return `<div class="lg">${gs.map(g=>`<span><i style="background:${COL[g.name]}"></i>${esc(short(g.name))}</span>`).join('')}</div>`}
-
-function render(){
-  const app=$('app');if(!DAYS.length){app.innerHTML='<div class="empty">ยังไม่มีผลประจำวัน · เพิ่มที่ admin/board.html ก่อน</div>';return}
-  const last=DAYS[DAYS.length-1];SHR=shares(last.date);const gs=parts(last.groups).sort((a,b)=>b.score-a.score);
-  const us=gs.find(g=>isUs(g.name)),ri=gs.indexOf(us),ahead=ri>0?gs[ri-1]:null,cmp=ahead||gs[1];
-  // ---- 1 ภาพรวม: ประกาศล่าสุด / คาดการณ์พรุ่งนี้ (สลับได้)
-  const nd=new Date(Date.parse(last.date+'T12:00:00+07:00')+864e5).toISOString().slice(0,10);
-  let h=`<h2><i>1</i>ภาพรวม</h2>
-  <div class="card ov"><div class="seg" id="ovM"><button data-m="now" class="${OV==='now'?'on':''}">ประกาศ ${ds(last.date)}</button><button data-m="fc" class="${OV==='fc'?'on':''}">คาด ${ds(nd)}</button></div><div id="ovB"></div></div>`;
-  // ---- 2 รายชั่วโมง: เรา vs คู่แข่ง (จาก API stat · series)
-  h+=`<h2><i>2</i>รายชั่วโมง · เรา vs คู่แข่ง</h2>
-  <p class="sub">จากระบบเก็บ stat อัตโนมัติ (นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.) · เลือกวัน แล้วดูว่าแต่ละชั่วโมงใครโตเท่าไร</p>
-  <div class="card" id="hrC"><div class="hrd" id="hrD"></div>
-   <div class="tabs" id="hrM">${[['views','วิว'],['followers','ผู้ติดตาม'],['engagement','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${HR.m===m?'on':''}">${t}</button>`).join('')}</div>
-   <div class="seg" id="hrP"><button data-p="g" class="${HR.p==='g'?'on':''}">แอควง <small>60%</small></button><button data-p="m" class="${HR.p==='m'?'on':''}">เมม เฉลี่ยต่อคน <small>40%</small></button></div>
-   <div class="seg" id="hrK"><button data-k="gain" class="${HR.k==='gain'?'on':''}">ยอดเพิ่มต่อชั่วโมง</button><button data-k="cum" class="${HR.k==='cum'?'on':''}">ยอดสะสม</button></div>
-   <p class="sub" style="margin:6px 2px 0">คะแนนคิดแยก แอควง กับ เมม (ไม่เอามาบวกกัน) · เมม = ยอดรวม 7 คน ÷ 7 </p><p class="sub warnf" id="hrWarn" style="margin:4px 2px 0;color:#B45309" ${HR.m==='followers'?'':'hidden'}>ผู้ติดตามตรงนี้คือยอดที่โชว์บนหน้าโปรไฟล์ ไม่ตรงกับ "ผู้ติดตามเพิ่ม" ของทางการ ใช้ดูทิศทางเท่านั้น</p>
-   <div id="hrB"></div></div>`;
-  // ---- 3 รายคลิป รายชั่วโมง (API stat · clip_series)
-  h+=`<h2><i>3</i>รายคลิป · รายชั่วโมง</h2>
-  <p class="sub">ในช่อง: ตัวใหญ่ = ยอดสะสม ณ รอบนั้น · ตัวเล็ก = เพิ่มจากรอบก่อนหน้า · (นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.) · สีเข้ม = ชั่วโมงที่โตมาก · เรียงคลิปที่โตมากสุดของวันไว้บนสุด</p>
-  <div class="card" id="csC"><div class="seg" id="csG">${HRG.map(([g,n])=>`<button data-g="${g}" class="${CS.g===g?'on':''}">${esc(short(n))}</button>`).join('')}</div>
-   <div class="hrd" id="csD" style="margin-top:8px"></div>
-   <div class="tabs" id="csM">${[['v','วิว'],['l','ไลค์'],['c','คอมเมนต์'],['s','แชร์']].map(([m,t])=>`<button data-m="${m}" class="${CS.m===m?'on':''}">${t}</button>`).join('')}</div>
-   <div class="hrd" id="csA"></div><div id="csB"></div></div>`;
-  // ---- 4 จำลอง
-  h+=`<h2><i>4</i>ต้องทำเพิ่มเท่าไรถึงแซง?</h2>
-  <div class="card sim3">
-   <div class="seg" id="sD">${[[1,'ประกาศ '+ds(nd)],[2,'อีก 2 วัน']].map(([d,t])=>`<button data-d="${d}" class="${SIM.d===d?'on':''}">${t}</button>`).join('')}</div>
-   <div class="asm2"><p>สมมติว่า…</p>
-    <div class="aq"><span>คู่แข่ง</span><div class="ao" id="sA"></div></div>
-    <div class="aq"><span>เรา</span><div class="ao" id="sO"></div></div></div>
-   <div id="need"></div>
-   <div class="res3" id="simR"></div>
-   <div class="s3sl"><small>ลองใส่ยอดที่ทำเพิ่มได้</small>
-    <div class="slr"><span>วิว</span><input type="range" id="rv" min="0" max="400000" step="5000" value="${SIM.v}"><b id="lv"></b></div>
-    <div class="slr"><span>ผู้ติดตาม</span><input type="range" id="rf" min="0" max="5000" step="50" value="${SIM.f}"><b id="lf"></b></div>
-    <div class="slr"><span>อินเทอแอคชัน</span><input type="range" id="re" min="0" max="500000" step="5000" value="${SIM.e}"><b id="le"></b></div></div>
-  </div>`;
-  // ---- 3 ยอดวิวโต (รวมแอคไหนกำลังขึ้น)
-  h+=`<h2><i>5</i>ยอดรายแอค</h2>
-  <div class="card"><div class="tabs" id="pM2">${[['views','วิว'],['followers','ผู้ติดตาม'],['eng','อินเทอแอคชัน']].map(([m,t])=>`<button data-m="${m}" class="${PMET===m?'on':''}">${t}</button>`).join('')}</div><div id="poster"></div></div>`;
-  // ---- 4 ตารางรายรอบ
-  h+=`<h2><i>6</i>ตารางรายรอบ</h2>
-  <div class="card"><div class="tabs" id="tM">${Object.entries(TMN).map(([m,t])=>`<button data-m="${m}" class="${TM===m?'on':''}">${t}</button>`).join('')}</div><div class="tw" id="tbl"></div></div>`;
-  // ---- 5 คลิป
-  h+=`<h2><i>7</i>คลิปที่ควรดัน</h2>
-  <div class="card"><div class="tabs" id="cT"><button data-t="rise" class="${CT==='rise'?'on':''}">กำลังขึ้น</button><button data-t="love" class="${CT==='love'?'on':''}">คนชอบแต่วิวน้อย</button><button data-t="new" class="${CT==='new'?'on':''}">โพสต์ช่วงแข่ง</button></div><div class="af" id="cA">${['all',...ORD].map(a=>`<button data-a="${a}" class="${CA===a?'on':''}">${a==='all'?'ทั้งหมด':ACCN[a]}</button>`).join('')}</div><div id="clips"></div></div>`;
-  app.innerHTML=h;
-  overview(gs);$('ovM').querySelectorAll('button').forEach(b=>b.onclick=()=>{OV=b.dataset.m;$('ovM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));overview(gs)});simInit(gs);posterInit();table();clips();hourly();clipHours();
-  $('tM').querySelectorAll('button').forEach(b=>b.onclick=()=>{TM=b.dataset.m;$('tM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));table()});
-  $('cT').querySelectorAll('button').forEach(b=>b.onclick=()=>{CT=b.dataset.t;$('cT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clips()});
-  $('cA').querySelectorAll('button').forEach(b=>b.onclick=()=>{CA=b.dataset.a;$('cA').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clips()});
-}
-
-/* ---------- คาดการณ์ของเราจากยอดที่เก็บเอง (แปลงเป็นหน่วยทางการ: นับตั้งแต่ 14 ธ.ค.) ----------
-   ยอดที่เก็บเองเป็นยอดสะสมตลอดกาล → หา "ยอดตั้งต้น" = ยอดเก็บเอง ณ เวลาตัดยอดทางการ − ตัวเลขทางการ
-   แล้ว คาดการณ์ = ยอดเก็บเอง ณ เวลาตัดยอดครั้งถัดไป (ต่อเส้นด้วยความเร็วที่เห็น) − ยอดตั้งต้น */
-function ownSeries(f){if(!ST||!ST.accounts)return[];const by={};const n=Object.keys(ST.accounts).length;
-  Object.values(ST.accounts).forEach(a=>(a.hist||[]).forEach(h=>{by[h.round]=by[h.round]||{at:h.at,v:0,n:0};by[h.round].v+=f(h);by[h.round].n++}));
-  return Object.values(by).filter(r=>r.n===n).sort((a,b)=>a.at-b.at)}
-function ownForecast(m,days){const last=DAYS[DAYS.length-1],us=last&&last.groups.find(g=>isUs(g.name));if(!us)return null;
-  const S=ownSeries(m==='views'?h=>h.views||0:h=>h.followers||0);const cut=Date.parse(last.date+'T00:00:00+08:00');
-  const after=S.filter(r=>r.at>=cut);if(after.length<2)return null;
-  const a=after[0],z=after[after.length-1],rate=(z.v-a.v)/(z.at-a.at);
-  const base=(a.v-rate*(a.at-cut))-(us[m]||0),next=cut+864e5*days;
-  return{val:(z.v+rate*(next-z.at))-base,now:z.v-base,rate:rate*864e5,at:z.at,next}}
-function ourProj(days){const G=gains(),us=DAYS[DAYS.length-1].groups.find(g=>isUs(g.name)),o={};
-  ['views'].forEach(m=>{const f=ownForecast(m,days);o[m]=f?{v:f.val,src:'own',f}:null});   // ฟอลไม่ใช้ยอดเก็บเอง (ไม่ตรงทางการ) → ใช้แนวโน้มจากผลประกาศ
-  return o}
-
-/* ---------- จำลอง ---------- */
-function project(gs,extra){const G=gains(),OP=SIM.o?ourProj(SIM.d):{};
-  const pj=gs.map(g=>{const o={...g};['views','fans','eng'].forEach(m=>{const x=(G[g.name]||{})[m]||{last:0,prev:null};let add=0;
-    for(let d=1;d<=SIM.d;d++){const acc=SIM.a&&x.prev!=null?Math.max(0,x.last-x.prev):0;add+=Math.max(0,x.last+acc*d)}o[m]=(g[m]||0)+add;
-    if(isUs(g.name)&&OP[m])o[m]=Math.max(g[m]||0,OP[m].v)});
-    if(isUs(g.name)){o.views+=extra.v;o.fans+=extra.f;o.eng+=extra.e}return o});
-  return parts(pj).map((g,i)=>({...g,proj:g.model+gs[i].rest})).sort((a,b)=>b.proj-a.proj)}
-function overview(gs){const el=$('ovB'),fc=OV==='fc';
-  let L=gs.map(g=>({...g,proj:g.score}));
-  if(fc){const sd=SIM.d,so=SIM.o,sa=SIM.a;SIM.d=1;SIM.o=1;SIM.a=0;L=project(gs,{v:0,f:0,e:0});SIM.d=sd;SIM.o=so;SIM.a=sa}
-  const cur=n=>gs.find(g=>g.name===n),us=L.find(g=>isUs(g.name)),ri=L.indexOf(us),cmp=ri>0?L[ri-1]:L[1];
-  const MR=[['proj','คะแนนรวม',v=>v.toFixed(fc?1:2)],['views','ยอดวิวสะสม',nf],['fans','ผู้ติดตามเพิ่ม',nf],['eng','อินเทอแอคชัน',nf]];
-  const dl=(v,c,m)=>{if(!fc)return'';const d=v-c;return `<small class="fd ${d>=0?'pos':'neg'}">${d>=0?'+':'−'}${m==='proj'?Math.abs(d).toFixed(1):k(Math.abs(d))}</small>`};
-  el.innerHTML=`<table class="ot"><colgroup><col class="c0">${L.map(()=>'<col>').join('')}</colgroup><tr><th></th>${L.map((g,i)=>`<th class="${isUs(g.name)?'u':''}"><span class="rk m${i+1}">${i+1}</span>${esc(short(g.name))}</th>`).join('')}</tr>
-  ${MR.map(([m,t,f])=>{const mx=Math.max(...L.map(g=>g[m]||0));return `<tr><td>${t}</td>${L.map(g=>`<td class="${isUs(g.name)?'u':''}${(g[m]||0)===mx?' mx':''}">${f(g[m]||0)}${dl(g[m]||0,m==='proj'?cur(g.name).score:(cur(g.name)[m]||0),m)}</td>`).join('')}</tr>`}).join('')}</table>
-  <div class="dh">NexT1DE เทียบคู่แข่ง</div><div class="dg3">${MR.slice(1).map(([m,t,f])=>`<div><b>${t}</b>${L.filter(g=>!isUs(g.name)).map(g=>{const d=(us[m]||0)-(g[m]||0);return `<p class="${d>=0?'p':'n'}"><span>${d>=0?'นำ':'ตามหลัง'} ${esc(short(g.name))}</span><em>${nf(Math.abs(d))}</em></p>`}).join('')}</div>`).join('')}</div>
-  ${scoreBreak(L,fc)}
-  ${fc?'<p class="note">ตัวเล็ก = เปลี่ยนจากประกาศล่าสุด · วิวของเราคาดจากยอดที่เก็บเอง ที่เหลือ (รวมฟอล) โตเท่าเมื่อวานตามผลประกาศ</p>':''}`}
-function scoreBreak(L,fc){
-  const C=[['views','วิว'],['fans','ฟอลสุทธิ'],['eng','Engagement']];
-  const cell=(v,mx)=>`${v.toFixed(1)}`;
-  const rows=C.flatMap(([m,t])=>[['g',`${t} · วง`,WS[m].g],['m',`${t} · เมม`,WS[m].m]].map(([pt,lb,w])=>{const vs=L.map(g=>(pt==='g'?g.pg:g.pm)[m]);const mx=Math.max(...vs);
-    return `<tr><td>${lb}<small>/${w}</small></td>${L.map((g,i)=>`<td class="${isUs(g.name)?'u':''}${vs[i]===mx?' mx':''}">${vs[i].toFixed(1)}</td>`).join('')}</tr>`}));
-  const est=L.some(g=>Object.values(g.sp||{}).some(x=>x.est));
-  return `<div class="dh">คะแนนตามกติกา (คำนวณ)</div>
-  <table class="ot sb"><colgroup><col class="c0">${L.map(()=>'<col>').join('')}</colgroup>
-  <tr><th></th>${L.map(g=>`<th class="${isUs(g.name)?'u':''}">${esc(short(g.name))}</th>`).join('')}</tr>
-  ${rows.join('')}
-  <tr class="sum"><td>รวม 3 หมวด<small>/85</small></td>${L.map(g=>`<td class="${isUs(g.name)?'u':''}">${g.model.toFixed(1)}</td>`).join('')}</tr>
-  ${fc?'':`<tr><td>H5 + อื่น ๆ<small>ทางการ − คำนวณ</small></td>${L.map(g=>`<td class="${isUs(g.name)?'u':''}">${g.rest.toFixed(1)}</td>`).join('')}</tr>`}
-  </table>
-  <p class="note">รอบ ${ROUNDS[0].n}: ${ROUNDS[0].th} · นับเฉพาะยอดที่เพิ่มในรอบ · แต่ละหมวด วง 60% + เมม 40% · เทียบกับวงที่ทำได้มากสุด (วงเทียบวง เมมเทียบเมม)<br>
-  ยอดทางการไม่แยกวง/เมม จึงแบ่งตามสัดส่วนจากระบบเก็บ stat${SHR&&Object.keys(SHR).length?` (ข้อมูล ณ ${dt(Object.values(SHR)[0].at)})`:''}${est?' · บางวงไม่มีข้อมูลแยก ใช้ยอดรวมแทน':''} · ฟอลยังแบ่งวง/เมมไม่ได้ (ยอดบนโปรไฟล์ไม่ตรงกับฟอลทางการ) จึงคิดจากยอดรวมทางการ · H5 (15) ไม่มีข้อมูล</p>`}
-function simInit(gs){
-  const G=gains(),one=DAYS.length<2;
-  const opts=()=>{const base=project(gs,{v:0,f:0,e:0}),r0=base.findIndex(g=>isUs(g.name)),tg=(base[r0-1]||base[1]||base[0]).name;
-    const gv=G[tg]&&G[tg].views,acc=gv&&gv.prev!=null?Math.max(0,gv.last-gv.prev):0,uv=G[gs.find(g=>isUs(g.name)).name].views,own=ownForecast('views',1);
-    const b=(id,key,val,t,sub)=>`<button class="${SIM[key]===val?'on':''}" data-k="${key}" data-v="${val}"><b>${t}</b><small>${sub}</small></button>`;
-    $('sA').innerHTML=b('sA','a',0,'โตเท่าเมื่อวาน',`${esc(short(tg))} +${k(gv?gv.last:0)} วิว/วัน`)+b('sA','a',1,'โตเร็วขึ้นเรื่อย ๆ',one||!acc?'ข้อมูลยังไม่พอ':`${esc(short(tg))} +${k(gv.last+acc)} วิว/วัน`);
-    $('sO').innerHTML=b('sO','o',1,'โตตามยอดวันนี้',own?`+${k(own.rate)} วิว/วัน`:'ยอดที่เก็บเองยังไม่พอ')+b('sO','o',0,'โตเท่าเมื่อวาน',`+${k(uv.last)} วิว/วัน`);
-    ['sA','sO'].forEach(id=>$(id).querySelectorAll('button').forEach(x=>x.onclick=()=>{SIM[x.dataset.k]=+x.dataset.v;run()}))};
-  const run=()=>{SIM.v=+$('rv').value;SIM.f=+$('rf').value;SIM.e=+$('re').value;
-    opts();$('lv').textContent='+'+k(SIM.v);$('lf').textContent='+'+nf(SIM.f);$('le').textContent='+'+k(SIM.e);
-    const pp=project(gs,{v:SIM.v,f:SIM.f,e:SIM.e}),mx=Math.max(...pp.map(g=>g.proj),1),r=pp.findIndex(g=>isUs(g.name))+1;
-    $('simR').innerHTML=pp.map((g,i)=>`<div class="r3${isUs(g.name)?' us':''}"><span>${i+1}</span><b>${esc(short(g.name))}</b><div class="tr"><i style="width:${Math.max(2,g.proj/mx*100)}%;background:${COL[g.name]}"></i></div><em>${g.proj.toFixed(1)}</em></div>`).join('')+
-      `<div class="v3 ${r===1?'ok':'no'}">${r===1?'ผลที่คาด: NexT1DE อันดับ 1':`ผลที่คาด: อันดับ ${r} · ขาด ${(pp[r-2].proj-pp[r-1].proj).toFixed(2)} คะแนน`}</div>`;
-    const base=project(gs,{v:0,f:0,e:0}),r0=base.findIndex(g=>isUs(g.name))+1;
-    if(r0>1){const target=base[r0-2].name,z={v:0,f:0,e:0};
-      const need=key=>{let lo=0,hi={v:5e6,f:2e5,e:5e6}[key];const ok=x=>{const e={...z};e[key]+=x;const q=project(gs,e);return q.findIndex(g=>isUs(g.name))<q.findIndex(g=>g.name===target)};
-        if(!ok(hi))return null;for(let i=0;i<40;i++){const m=(lo+hi)/2;ok(m)?hi=m:lo=m}return hi};
-      const nv=need('v'),nfn=need('f'),ne=need('e'),rd=(x,st)=>Math.ceil(x/st)*st;
-      $('need').innerHTML=`<div class="nd3"><p>แซง <b>${esc(short(target))}</b> ต้องทำเพิ่มจากที่โตปกติ <small>(ทางใดทางหนึ่ง)</small></p><div><span><small>วิว</small><b>${nv==null?'—':'+'+k(rd(nv,1000))}</b></span><i>หรือ</i><span><small>ผู้ติดตาม</small><b>${nfn==null?'—':'+'+nf(rd(nfn,10))}</b></span><i>หรือ</i><span><small>อินเทอแอคชัน</small><b>${ne==null?'—':'+'+k(rd(ne,1000))}</b></span></div></div>`}
-    else $('need').innerHTML=`<div class="nd3 ok"><p>ถ้าโตตามนี้ NexT1DE คาดว่าจะ<b>อันดับ 1</b></p></div>`};
-  ['rv','rf','re'].forEach(id=>$(id).addEventListener('input',run));
-  $('sD').querySelectorAll('button').forEach(b=>b.onclick=()=>{SIM.d=+b.dataset.d;$('sD').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
-
-  run()}
-
-/* ---------- ยอดวิวโต รายแอค (กะทัดรัด) ---------- */
-function posterInit(){const R=(ST&&ST.rounds)||[];if(R.length<2){$('poster').innerHTML='<div class="empty">ต้องมียอดที่เก็บเองอย่างน้อย 2 รอบ</div>';return}
-  PF=0;PT=R.length-1;$('pM2').querySelectorAll('button').forEach(b=>b.onclick=()=>{PMET=b.dataset.m;$('pM2').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));poster()});poster()}
-function poster(){const R=ST.rounds,ra=R[0],rb=R[R.length-1],hrs=(rb.at-ra.at)/36e5;
-  const V=h=>PMET==='eng'?(h.likes||0)+(h.comments||0)+(h.shares||0):(h[PMET]||0),U={views:'วิว',followers:'คน',eng:''}[PMET];
-  const rows=ORD.filter(id=>ST.accounts[id]).map(id=>{const hs=ST.accounts[id].hist||[],get=r=>hs.find(h=>h.round===r.id);const x=get(ra),y=get(rb);if(!x||!y)return null;
-    const rates=R.slice(1).map((r,i)=>{const a=get(R[i]),b=get(r);return a&&b?(V(b)-V(a))/((r.at-R[i].at)/36e5):null});
-    return{id,g:V(y)-V(x),rates}}).filter(Boolean).sort((p,q)=>q.g-p.g);
-  const mem=rows.filter(r=>r.id!=='group'),low=mem.slice().sort((p,q)=>p.g-q.g).slice(0,3).map(r=>r.id),mx=Math.max(...rows.map(r=>r.g),1);
-  const rmx=Math.max(1,...rows.flatMap(r=>r.rates.filter(v=>v!=null)));
-  const avg=mem.reduce((s,r)=>s+r.g,0)/(mem.length||1);
-  const iv=R.slice(1).map((r,i)=>`${new Date(R[i].at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}→${new Date(r.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}`);
-  const sg2=v=>(v>=0?'+':'−')+k(Math.abs(v));
-  const spark=r=>{const n=r.rates.length,last=r.rates[n-1],prev=r.rates[n-2];const tr=last==null||prev==null?'':last>prev*1.1?'<i class="up">▲</i>':last<prev*0.9?'<i class="dn">▼</i>':'<i class="eq">–</i>';
-    return `<div class="sp">${r.rates.map((v,i)=>`<span title="${iv[i]} · ${v==null?'—':nf(v)+'/ชม.'}" style="height:${v==null?2:Math.max(2,Math.max(0,v)/rmx*22)}px"></span>`).join('')}</div><small class="spv">${last==null?'—':(last!==0&&last<10&&last>-10?last.toFixed(1):k(last))+'/ชม.'}${tr}</small>`};
-  const act={views:'ดูคลิป',followers:'กดติดตาม',eng:'กดไลค์ คอมเมนต์ แชร์'}[PMET];
-  $('poster').innerHTML=`<div class="gsum">${rdl(ra.at)} → ${rdl(rb.at)} (${Math.round(hrs)} ชม.) · เฉลี่ยเมมเบอร์ <b>${sg2(avg)}</b> ${U}</div>
-   <div class="ghd"><span></span><span>เพิ่มทั้งช่วง</span><span></span><span>ต่อ ชม. แต่ละรอบ</span></div>`+
-   rows.map(r=>{const lw=low.includes(r.id);return `<div class="grw2${lw?' lw':''}${r.id==='group'?' gp':''}"><b>${r.id==='group'?'วง':ACCN[r.id]}</b><div class="gb"><i style="width:${Math.max(1.5,Math.max(0,r.g)/mx*100)}%"></i>${r.id!=='group'?`<s style="left:${Math.max(0,avg)/mx*100}%"></s>`:''}</div><em>${sg2(r.g)}</em><div class="spw">${spark(r)}</div></div>`}).join('')+
-   `<div class="gcta">ควรช่วย${act} <b>${low.map(id=>ACCN[id]).join(' · ')}</b>${PMET==='views'?'':` <small>· ${PMET==='followers'?'ผู้ติดตาม Kuaishou ปัดหลักร้อย':'ไลค์รายคลิปถูกปัดเลข'} ใช้ดูแนวโน้มคร่าว ๆ</small>`}</div>`}
-
-/* ---------- ตารางรายรอบ ---------- */
-function table(){const el=$('tbl'),R=(ST&&ST.rounds)||[];if(!R.length){el.innerHTML='<div class="empty">ไม่มียอดที่เก็บเอง</div>';return}
-  const val=(id,r)=>{const h=(ST.accounts[id].hist||[]).find(x=>x.round===r.id);return h?h[TM]:null};
-  const ids=ORD.filter(id=>ST.accounts[id]);
-  const cell=(v,pv)=>v==null?'<td>—</td>':`<td><b>${TM==='views'?M2(v):nf(v)}</b>${pv!=null?`<small class="${v-pv>0?'pos':v-pv<0?'neg':''}">${v-pv>0?'▲ ':v-pv<0?'▼ ':''}${v-pv===0?'±0':nf(Math.abs(v-pv))}</small>`:'<small>&nbsp;</small>'}</td>`;
-  const tot=R.map(r=>{const vs=ids.map(id=>val(id,r));return vs.some(v=>v==null)?null:vs.reduce((s,v)=>s+v,0)});
-  el.innerHTML=`<table class="ht"><tr><th>แอค</th>${R.map(r=>`<th>${new Date(r.at).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}<br>${new Date(r.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</th>`).join('')}<th>รวมทั้งช่วง</th></tr>
-  ${ids.map(id=>{const vs=R.map(r=>val(id,r)),f=vs.find(v=>v!=null),l=[...vs].reverse().find(v=>v!=null);
-    return `<tr class="${id==='group'?'us':''}"><td>${id==='group'?'NexT1DE':ACCN[id]}</td>${vs.map((v,i)=>cell(v,i?vs[i-1]:null)).join('')}<td><b class="${l-f>0?'pos':''}">${l-f>0?'+':''}${nf(l-f)}</b></td></tr>`}).join('')}
-  <tr class="tt"><td>รวม 8 แอค</td>${tot.map((v,i)=>cell(v,i?tot[i-1]:null)).join('')}<td><b class="pos">+${nf((tot[tot.length-1]||0)-(tot[0]||0))}</b></td></tr></table>`;
-  el.scrollLeft=el.scrollWidth}
-
-function clips(){const el=$('clips');let C=(ST&&ST.clips)||[];const T=(ST&&ST.rounds)||[];
-  if(CA!=='all')C=C.filter(c=>c.acc===CA);
-  if(!C.length){el.innerHTML='<div class="empty">ไม่มีข้อมูลคลิป</div>';return}
-  const hrs=T.length>1?(T[T.length-1].at-T[T.length-2].at)/36e5:1;
-  const row=(c,i,val,sub)=>`<div class="clip"><span class="n">${i+1}</span><div class="t"><b>${esc(c.title||'—')}</b><small><span class="ac">${ACCN[c.acc]||c.acc}</span> โพสต์ ${esc((c.at||'').slice(0,10))}</small></div><div class="v">${val}<small>${sub}</small></div>${c.url?`<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">ดูคลิป ›</a>`:''}</div>`;
-  let L=[];
-  if(CT==='rise')L=C.filter(c=>c.p).map(c=>({c,d:(c.v-c.p.v)})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,15).map((x,i)=>row(x.c,i,'+'+nf(x.d/hrs)+'/ชม.',`วิว ${k(x.c.v)}`));
-  if(CT==='love'){const vs=C.map(c=>c.v).sort((a,b)=>a-b),med=vs[Math.floor(vs.length/2)]||0;
-    L=C.filter(c=>c.v>0&&c.v<=med).map(c=>({c,r:((c.l||0)+(c.c||0)+(c.s||0))/c.v})).sort((a,b)=>b.r-a.r).slice(0,15).map((x,i)=>row(x.c,i,(x.r*100).toFixed(0)+'%',`อินเทอแอคชัน/วิว · วิว ${k(x.c.v)}`))}
-  if(CT==='new')L=C.filter(c=>(c.at||'')>='2026-12-14').sort((a,b)=>(b.at||'').localeCompare(a.at||'')).map((c,i)=>row(c,i,k(c.v),c.p?`${sg(c.v-c.p.v)} รอบล่าสุด`:'วิว'));
-  el.innerHTML=L.length?L.join(''):'<div class="empty">ไม่มีคลิปในหมวดนี้</div>'}
+ ${rows.map(r=>`<tr><td class="cl"><a ${r.c.url?`href="${esc(r.c.url)}" target="_blank" rel="noopener"`:''}><b>${esc(accName(r.c.acc))}</b><span>${esc(r.c.title.replace(/#\S+/g,'').trim()||r.c.title)}</span><small>โพสต์ ${esc(String(r.c.posted_at).slice(5,16).replace('-','/'))}</small></a></td>${r.g.map((x,i)=>`<td class="cv" style="${heat(x)}">${cellH(r.cv[i],x)}</td>`).join('')}<td class="tt">${sgx(r.tot)}</td><td class="nw">${r.now==null?'–':nf(r.now)}</td></tr>`).join('')}
+ <tr class="tot"><td class="cl">รวม ${rows.length} คลิป</td>${colTot.map((x,i)=>`<td class="cv">${cellH(colCum[i],x)}</td>`).join('')}<td class="tt">${sgx(dayTot)}</td><td></td></tr></tbody></table></div>
+ <p class="sub" style="margin-top:8px">ยอดเกิน 1 หมื่นแอปปัดเป็นหลักพัน ส่วนต่าง +0 หรือ ±1,000 ในชั่วโมงเดียวอาจเป็นผลจากการปัดเศษ</p>`}
 
 load();
+let __w=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-__w)<40)return;__w=innerWidth;clearTimeout(window.__rz);window.__rz=setTimeout(()=>{if(DAYS.length)render()},300)});
 </script>
 </body>
 </html>
