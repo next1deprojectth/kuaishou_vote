@@ -173,6 +173,9 @@ details.more>.sub{margin-top:8px}
 .pl::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-52%);font-size:10px;color:var(--pd);pointer-events:none}
 .mt+.pl select{background:var(--pd);color:#fff;box-shadow:none}.mt+.pl::after{color:#fff}
 #sOut{position:sticky;top:0;z-index:5;background:#fff;padding:8px 2px 4px;margin:0 -2px;box-shadow:0 6px 10px -8px rgba(30,60,120,.25)}
+.cn6{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF8E6;box-shadow:inset 0 0 0 1px #F6E3B0;font-size:12px;line-height:1.55}.cn6 b{display:block;font-size:12.5px;margin-bottom:2px}.cn6 small{display:block;margin-top:4px;color:#8A6D1E}
+.rdsel{display:flex;gap:8px;margin:12px 0 14px;overflow-x:auto}.rdsel button{flex:1;min-width:120px;border:1.5px solid #D6E2F5;background:#fff;border-radius:14px;padding:8px 10px;text-align:left;cursor:pointer;font:inherit}
+.rdsel button b{display:block;font-size:14px;color:#1B2D4F}.rdsel button small{color:#7A8AA6;font-size:11px}.rdsel button.on{background:#1F6FEB;border-color:#1F6FEB}.rdsel button.on b,.rdsel button.on small{color:#fff}
 </style>
 </head>
 <body>
@@ -197,6 +200,18 @@ const BANDS=[{k:'next1de',n:'NexT1DE',re:/next1de/i,c:'var(--nt)'},{k:'add',n:'A
 const CAT=[{k:'views',n:'วิว',full:40,g:24,m:16,mu:'เฉลี่ย/คลิป'},{k:'fans',n:'ฟอล',full:25,g:15,m:10,mu:'เฉลี่ย/คน'},{k:'eng',n:'เอนเกจ',full:20,g:12,m:8,mu:'เฉลี่ย/คลิป'}];
 const US='next1de';
 const cutOf=date=>Date.parse(date+'T00:00:00+08:00'); // บอร์ดวันที่ D นับถึง 24:00 จีนของวันก่อน = 23:00 ไทย
+/* รอบการแข่ง (เวลาจีน) · raw = เวลาที่ตัวเก็บยอดเริ่มนับเฉพาะคลิปของรอบนี้ (ก่อนหน้านั้นเป็นยอดสะสมรอบก่อน → ไม่ใช้) */
+const RD=[{no:1,s:'2026-12-14',e:'2026-12-27'},{no:2,s:'2026-12-28',e:'2027-01-10',raw:'2026-12-29T17:30:00+07:00'},{no:3,s:'2027-01-11',e:'2027-01-17'}];
+const rdT0=r=>Date.parse(r.s+'T00:00:00+08:00'),rdT1=r=>Date.parse(r.e+'T00:00:00+08:00')+864e5;
+const cnDay=t=>new Date(t+8*36e5).toISOString().slice(0,10);
+const rdOfDay=d=>RD.find(r=>d>=r.s&&d<=r.e)||(d<RD[0].s?RD[0]:RD[RD.length-1]);
+const bdRd=date=>rdOfDay(cnDay(Date.parse(date+'T12:00:00+08:00')-864e5));
+let SEL=rdOfDay(cnDay(Date.now()));
+const rdTxt=r=>{const f=d=>new Date(d+'T12:00:00+08:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});return f(r.s)+' – '+f(r.e)};
+/* ประวัติเฉพาะรอบ: แถวแรก = ยอดก่อนเริ่มรอบ (ฟอลจริง · คลิป/วิว/เอนเกจ = 0) */
+function rdHist(h,r){const t0=rdT0(r),t1=rdT1(r),from=r.raw?Date.parse(r.raw):t0,base=h.filter(x=>x.at<t0).pop();
+ const k=h.filter(x=>x.at>=from&&x.at<t1);return base?[{...base,clips:0,posts:0,views:0,likes:0,comments:0,shares:0,collects:0,base:1},...k]:k}
+let RAW={b:[],s:[]};
 
 let DAYS=[],ST={},V={cat:'views',dv:'views'},HR={d:null,m:'views',k:'gain'},CS={g:'next1de',d:'',m:'v',a:'group'},CSD={},SIM={h:'next',c:1,o:1,gv:0,mv:0,gf:0,mf:0,ge:0,me:0};
 
@@ -204,10 +219,15 @@ async function load(){
   const [b,...s]=await Promise.all([
     fetch(API+'?action=board&t='+Date.now()).then(r=>r.json()).then(j=>j.ok?j.data.days:[]).catch(()=>[]),
     ...BANDS.map(B=>fetch(STAT_API+'?action=v2&group='+B.k+'&t='+Date.now()).then(r=>r.json()).then(j=>j&&j.v===2?j:null).catch(()=>null))]);
-  DAYS=(b||[]).slice().sort((a,c)=>a.date.localeCompare(c.date)).map(d=>({date:d.date,g:Object.fromEntries(BANDS.map(B=>[B.k,(d.groups||[]).find(x=>B.re.test(x.name))||null]))}));
-  BANDS.forEach((B,i)=>ST[B.k]=prep(s[i]));
+  RAW={b:b||[],s};applyRound();
+}
+/* เลือกรอบ → ตัดบอร์ด + ยอดที่เก็บเองให้เหลือเฉพาะรอบนั้น แล้ววาดใหม่ทั้งหน้า */
+function applyRound(){
+  DAYS=RAW.b.filter(d=>bdRd(d.date).no===SEL.no).slice().sort((a,c)=>a.date.localeCompare(c.date)).map(d=>({date:d.date,g:Object.fromEntries(BANDS.map(B=>[B.k,(d.groups||[]).find(x=>B.re.test(x.name))||null]))}));
+  BANDS.forEach((B,i)=>ST[B.k]=prep(RAW.s[i]));ROUND_END=rdT1(SEL);CSD={};
   render();
 }
+function pickRound(n){SEL=RD.find(r=>r.no===n)||SEL;applyRound()}
 
 /* ---------- ยอดดิบจาก Stats API ---------- */
 /* ล้างรอบผิดปกติของแต่ละแอค:
@@ -221,9 +241,10 @@ function cleanHist(h,F){const n=h.length,ml=new Array(n).fill(-1);for(let i=n-2;
   if(c)good=x0;return x0})}
 function prep(d){if(!d||!d.accounts)return null;const acc={};
   Object.entries(d.accounts).forEach(([id,a])=>{let good=null;
-    acc[id]=cleanHist(a.hist||[],['clips','views','likes','comments','shares']).map(x0=>{let x={...x0};
+    acc[id]=cleanHist(rdHist(a.hist||[],SEL),['clips','views','likes','comments','shares']).map(x0=>{let x={...x0};
       x.eng=(+x.likes||0)+(+x.comments||0)+(+x.shares||0);return x})});
-  return{acc,rounds:(d.rounds||[]).map(r=>+r.at).sort((a,b)=>a-b),sync:d.sync}}
+  const t0=rdT0(SEL),t1=rdT1(SEL),from=SEL.raw?Date.parse(SEL.raw):t0;const bs=Object.values(acc).map(h=>h[0]&&h[0].base?h[0].at:null).filter(Boolean);
+  return{acc,rounds:[...new Set([...(bs.length?[Math.max(...bs)]:[]),...(d.rounds||[]).map(r=>+r.at).filter(t=>t>=from&&t<t1)])].sort((a,b)=>a-b),sync:d.sync}}
 function snapAt(k,t){const S=ST[k];if(!S)return null;const out={};let ok=false;   // ค่าของทุกบัญชี ณ รอบล่าสุดที่ไม่เกิน t
   Object.entries(S.acc).forEach(([id,h])=>{const x=h.filter(y=>y.at<=t).pop();if(x){out[id]=x;ok=true}});return ok?out:null}
 function nearRound(k,t,tol){const S=ST[k];if(!S||!S.rounds.length)return null;const r=S.rounds.reduce((b,x)=>Math.abs(x-t)<Math.abs(b-t)?x:b);return Math.abs(r-t)<=(tol||2*36e5)?r:null}
@@ -275,10 +296,12 @@ function lineChart(id,labels,series,fmt,h){const el=$(id);if(!el)return;const W=
 function render(){const app=$('app');
   if(!DAYS.length&&!Object.values(ST).some(Boolean)){app.innerHTML='<div class="empty">โหลดข้อมูลไม่ได้</div>';return}
   const last=DAYS[DAYS.length-1],sync=Math.max(...BANDS.map(B=>ST[B.k]&&ST[B.k].rounds.length?ST[B.k].rounds.slice(-1)[0]:0));
-  let h=`<div class="hero"><h1>วิเคราะห์คะแนน รอบ 1</h1><p>บอร์ดล่าสุด ${last?ds(last.date):'–'} · ยอดที่เก็บเองล่าสุด ${sync?dt(sync):'–'}</p></div>`;
+  const cur=rdOfDay(cnDay(Date.now()));
+  let h=`<div class="hero"><h1>วิเคราะห์คะแนน รอบ ${SEL.no}</h1><p>${rdTxt(SEL)} · บอร์ดล่าสุด ${last?ds(last.date):'–'} · ยอดที่เก็บเองล่าสุด ${sync?dt(sync):'–'}</p></div>
+  <div class="rdsel">${RD.filter(r=>r.no<=cur.no).map(r=>`<button class="${r.no===SEL.no?'on':''}" onclick="pickRound(${r.no})"><b>รอบ ${r.no}</b><small>${rdTxt(r)}${r.no===cur.no?' · ตอนนี้':''}</small></button>`).join('')}</div>`;
 
   /* 6 รายชั่วโมง NexT1DE */
-  h+=`<h2><i>1</i>รายชั่วโมง · แยกวง / รายคน</h2><div class="sub">ยอดดิบที่เก็บเอง (ยังไม่หักยอดปลอม) · นับเฉพาะคลิปตั้งแต่ 14 ธ.ค. · เวลาไทย</div>
+  h+=`<h2><i>1</i>รายชั่วโมง · แยกวง / รายคน</h2><div class="sub">ยอดดิบที่เก็บเอง (ยังไม่หักยอดปลอม) · นับเฉพาะรอบ ${SEL.no} (${rdTxt(SEL)}) · เวลาไทย</div>
    <div class="card hx"><div class="flt"><span id="h6M"></span><span id="h6G"></span><span id="h6D"></span><span id="h6W"></span><span id="h6P"></span><span id="h6K"></span></div>
    <div id="h6B"></div></div>`;
   /* 6.2 เทียบ 3 วง */
@@ -309,14 +332,14 @@ function render(){const app=$('app');
 
   h+=`</details>`;
   /* 8 สรุปรายแอค */
-  h+=`<h2><i>4</i>สรุปรายแอค · สะสมตั้งแต่ 14 ธ.ค.</h2><div class="sub">แบบเดียวกับหน้าบ้าน · วิว/เอนเกจ = เฉลี่ยต่อคลิป (นับเฉพาะคลิปตั้งแต่ 14 ธ.ค.) · เส้นประ = ค่าเฉลี่ยเมม · สีแดง = ต่ำกว่าค่าเฉลี่ย</div>
+  h+=`<h2><i>4</i>สรุปรายแอค · สะสมรอบ ${SEL.no}</h2><div class="sub">แบบเดียวกับหน้าบ้าน · วิว/เอนเกจ = เฉลี่ยต่อคลิป (นับเฉพาะรอบ ${SEL.no}) · เส้นประ = ค่าเฉลี่ยเมม · สีแดง = ต่ำกว่าค่าเฉลี่ย</div>
    <div class="card hx"><div class="flt"><span id="s8M"></span><span id="s8G"></span></div><div id="s8B"></div></div>`;
   /* 7 รายคลิป */
   h+=`<h2><i>5</i>รายคลิป · รายชั่วโมง</h2><div class="sub">ตัวใหญ่ = ยอดสะสม ณ รอบนั้น · ตัวเล็ก = เพิ่มจากรอบก่อน · สีเข้ม = ชั่วโมงที่โตมาก · เรียงคลิปที่โตมากสุดของวันไว้บนสุด</div>
    <div class="card hx"><div class="flt"><span id="csM"></span><span id="csG"></span><span id="csD"></span><span id="csA"></span></div><div id="csB"></div></div>`;
   /* 5 จำลอง */
   h+=`<h2><i>6</i>ลองเพิ่มยอด · ต้องทำเท่าไรถึงแซง</h2><div class="sub">คิดจากยอดตอนนี้ + คาดว่าทุกวงโตต่อตามอัตรา 24 ชม.ล่าสุด จนถึงเวลาที่เลือก · ลากเพื่อเพิ่มยอดให้ NexT1DE (ยอดดิบ ระบบหักยอดปลอมให้ตาม % ล่าสุด)</div><div class="card sim" id="sim"></div>`;
-  h+=`<div class="note"><b>วิธีคิด</b><br>• คะแนนแต่ละหมวด = (ยอดเรา ÷ ยอดที่ 1) × คะแนนเต็ม แยก บัญชีวง (60%) กับ เมมเบอร์ (40%)<br>• วิว/เอนเกจ ส่วนเมม = เฉลี่ยต่อคลิปของแต่ละคนก่อน แล้วเฉลี่ยทุกคน · นับเฉพาะคลิปที่โพสต์ตั้งแต่ 14 ธ.ค.<br>• ฟอล ส่วนเมม = ฟอลเพิ่มเฉลี่ยต่อคน · นับตั้งแต่รอบแรกที่มีข้อมูลครบทั้ง 3 วง (${M?dt(M.base):'–'}) เพราะไม่มีข้อมูลรายบัญชีของวันที่ 14<br>• หักยอดปลอม: ใช้ % ที่บอร์ดนับจริงล่าสุดของแต่ละวง คูณทั้งส่วนวงและส่วนเมม · ฟอลแทบไม่ถูกหักจึงไม่หัก<br>• ไม่มีข้อมูล H5 (15 คะแนน) คะแนนในข้อ 1 จึงเต็ม 85</div>`;
+  h+=`<div class="note"><b>วิธีคิด</b><br>• คะแนนแต่ละหมวด = (ยอดเรา ÷ ยอดที่ 1) × คะแนนเต็ม แยก บัญชีวง (60%) กับ เมมเบอร์ (40%)<br>• วิว/เอนเกจ ส่วนเมม = เฉลี่ยต่อคลิปของแต่ละคนก่อน แล้วเฉลี่ยทุกคน · นับเฉพาะยอดในรอบที่เลือก (แต่ละรอบเริ่มนับใหม่)<br>• ฟอล ส่วนเมม = ฟอลเพิ่มเฉลี่ยต่อคน · นับตั้งแต่รอบแรกที่มีข้อมูลครบทั้ง 3 วง (${M?dt(M.base):'–'}) เพราะไม่มีข้อมูลรายบัญชีของวันที่ 14<br>• หักยอดปลอม: ใช้ % ที่บอร์ดนับจริงล่าสุดของแต่ละวง คูณทั้งส่วนวงและส่วนเมม · ฟอลแทบไม่ถูกหักจึงไม่หัก<br>• ไม่มีข้อมูล H5 (15 คะแนน) คะแนนในข้อ 1 จึงเต็ม 85</div>`;
   app.innerHTML=h;
   if(M)split(M);
   lineChart('scChart',DAYS.map(d=>ds(d.date)),BANDS.map(B=>({n:B.n,c:B.c,us:B.k===US,v:DAYS.map(d=>d.g[B.k]?+d.g[B.k].score:null)})),v=>v==null?'–':(+v).toFixed(2),200);
@@ -379,13 +402,13 @@ function fansDaily(){const t0=firstCommon();if(!isFinite(t0))return'<div class="
   while(c<now){cuts.push(c);c+=864e5}
   const pts=[t0,...cuts,now];const rows=[];
   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const lab=new Date(b-1+7*36e5);const live=i===pts.length-1;
-    rows.push({lab:live?'วันนี้ถึง '+new Date(b).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):lab.getUTCDate()+' ธ.ค.',v:BANDS.map(B=>{const ra=nearRound(B.k,a,3*36e5)||ST[B.k]&&ST[B.k].rounds.find(x=>x>=a),rb=nearRound(B.k,b,3*36e5);if(!ra||!rb)return null;
+    rows.push({lab:live?'วันนี้ถึง '+new Date(b).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):lab.toLocaleDateString('th-TH',{day:'numeric',month:'short',timeZone:'UTC'}),v:BANDS.map(B=>{const ra=nearRound(B.k,a,3*36e5)||ST[B.k]&&ST[B.k].rounds.find(x=>x>=a),rb=nearRound(B.k,b,3*36e5);if(!ra||!rb)return null;
       const p=rawParts(B.k,rb,ra);return p?{g:p.fans.g,m:p.fans.m}:null})})}
   const body=rows.reverse().map(r=>`<tr><td>${esc(r.lab)}</td>${r.v.map((x,i)=>`<td${BANDS[i].k===US?' style="color:#1F4FD1;font-weight:800"':''}>${x?sg(x.g):'–'}</td><td${BANDS[i].k===US?' style="color:#1F4FD1;font-weight:800"':''}>${x?sg(x.m):'–'}</td>`).join('')}</tr>`).join('');
   return `<table><thead><tr><th rowspan="2">วัน</th>${BANDS.map(B=>`<th colspan="2" style="text-align:center">${B.n}</th>`).join('')}</tr><tr>${BANDS.map(()=>'<th>วง</th><th>เมม/คน</th>').join('')}</tr></thead><tbody>${body}</tbody></table>`}
 
 /* ---------- 5 จำลอง ---------- */
-const ROUND_END=Date.parse('2026-12-28T00:00:00+08:00');
+let ROUND_END=rdT1(SEL);
 function partsNow(k,t,base){const p=rawParts(k,t,base),R=latestRatio(k);if(!p)return null;const rv=R?R.views:1,re=R?R.eng:1;
   return{views:{g:p.views.g*rv,m:p.views.m*rv},eng:{g:p.eng.g*re,m:p.eng.m*re},fans:{g:p.fans.g,m:p.fans.m},rv,re,clips:memClips(k,t)}}
 function memClips(k,t){const s=snapAt(k,t);if(!s)return 1;return Object.entries(s).filter(([id])=>id!=='group').reduce((a,[,x])=>a+(+x.clips||0),0)||1}
@@ -457,6 +480,11 @@ function hourRows(k,d,fn){const S=ST[k];if(!S)return{rows:[],base:null};const d0
 function dayBtns(el,dl,st,cb){if(!st.d||!dl.includes(st.d))st.d=dl[dl.length-1];segBtns(el,dl.slice().reverse().map(d=>[d,ds(d)]),st.d,v=>{st.d=v;cb()})}
 function tabBtns(el,opts,cur,cb){if(!el)return;el.className='mt';el.hidden=false;el.innerHTML=opts.map(([v,t])=>`<button data-v="${esc(v)}" class="${cur===v?'on':''}">${t}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>cb(b.dataset.v))}
 function segBtns(el,opts,cur,cb){if(!el)return;el.className='pl';el.hidden=false;el.innerHTML=`<select>${opts.map(([v,t])=>`<option value="${esc(v)}"${cur===v?' selected':''}>${t}</option>`).join('')}</select>`;el.querySelector('select').onchange=e=>cb(e.target.value)}
+/* จำนวนคลิปที่เปลี่ยนระหว่างวัน → ค่าเฉลี่ยต่อคลิปกระโดดขึ้น/ลง (ไม่ใช่ดึงข้อมูลไม่ได้) */
+function clipNotes(k,d,w){const S=ST[k];if(!S)return[];const d0=dayStart(d),d1=d0+864e5;const rs=S.rounds.filter(t=>t<d1);const i0=rs.findIndex(t=>t>=d0);if(i0<0)return[];
+ const cnt=t=>{const s=snapAt(k,t);if(!s)return null;if(w==='m')return Object.entries(s).filter(([id])=>id!=='group').reduce((a,[,x])=>a+(+x.clips||0),0);return s[w]?+s[w].clips||0:null};
+ const out=[];let prev=i0>0?cnt(rs[i0-1]):cnt(rs[i0]);for(let i=i0;i<rs.length;i++){const c=cnt(rs[i]);if(c!=null&&prev!=null&&c!==prev)out.push({t:rs[i],from:prev,to:c});if(c!=null)prev=c}return out}
+function notesHtml(list){if(!list.length)return'';return`<div class="cn6"><b>ทำไมกราฟกระโดด / ติดลบ</b>${list.map(n=>`<div>${n.name}: คลิป ${n.from} → ${n.to} ตอน ${thHM(n.t)} น. ${n.to>n.from?'(มีคลิปใหม่ ยอดยังน้อย → ค่าเฉลี่ยต่อคลิปลดลง)':'(คลิปหายจากรายการ → ค่าเฉลี่ยต่อคลิปเปลี่ยน)'}</div>`).join('')}<small>ค่าเฉลี่ยต่อคลิปลดได้จริงเมื่อมีคลิปใหม่ ไม่ได้แปลว่าดึงข้อมูลไม่ได้ · คะแนนส่วนเมมก็ลดลงตามจริงแบบนี้</small></div>`}
 function hourly(){const B=$('h6B');if(!B)return;const G=H6.g;const dl=daysOf([G]);if(!dl.length){B.innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return}
  segBtns($('h6G'),BANDS.map(b=>[b.k,b.n]),G,v=>{H6.g=v;H6.p='all';hourly()});
  dayBtns($('h6D'),dl,H6,hourly);
@@ -482,7 +510,8 @@ function hourly(){const B=$('h6B');if(!B)return;const G=H6.g;const dl=daysOf([G]
  else{const rk=ser.map(s=>{const L=s.rows[s.rows.length-1];return{w:s.w,v:L?L.v:null,g:L&&s.base!=null?L.v-s.base:null}}).sort((a,b)=>(H6.k==='cum'?b.v-a.v:b.g-a.g));
   const mx=Math.max(1,...rk.map(r=>Math.abs(H6.k==='cum'?r.v:r.g)||0));
   html+=`<div class="rk6">${rk.map((r,i)=>{const v=H6.k==='cum'?r.v:r.g;return`<div><span>${i+1}</span><b>${mLabel(G,r.w)}</b><i><s style="width:${Math.abs(v||0)/mx*100}%"></s></i><em>${H6.k==='cum'?kf(v):(v>=0?'+':'')+kf(v)}</em></div>`}).join('')}</div>`}
- html+=`<div class="sub" style="margin:10px 2px 0">${esc(mName)} · ${esc(unit)} · ${H6.k==='cum'?'ยอดสะสม ณ เวลานั้น':'ยอดที่เพิ่มตั้งแต่เที่ยงคืน'}</div><div id="h6L"></div>`;
+ const nts=H6.m==='fans'?[]:H6.w==='m'?clipNotes(G,H6.d,'m').map(n=>({...n,name:'เมมรวม'})):who.flatMap(w=>clipNotes(G,H6.d,w==='g'?'group':w).map(n=>({...n,name:label(w)})));
+ html+=`<div class="sub" style="margin:10px 2px 0">${esc(mName)} · ${esc(unit)} · ${H6.k==='cum'?'ยอดสะสม ณ เวลานั้น':'ยอดที่เพิ่มตั้งแต่เที่ยงคืน'}</div><div id="h6L"></div>${notesHtml(nts)}`;
  const PAL=['#2F6BEA','#E0A100','#16A34A','#C2410C','#7C3AED','#0891B2','#DB2777'];
  if(ser.length>1)html+=`<div class="lg6">${ser.map((s,i)=>`<span><i style="background:${PAL[i]}"></i>${label(s.w)}</span>`).join('')}</div>`;
  if(ser.length===1){const s=ser[0];
@@ -503,7 +532,7 @@ function cmpHourly(){const B=$('h7B');if(!B)return;const dl=daysOf(BANDS.map(b=>
  const mx=Math.max(1,...rk.map(r=>Math.abs(r.v)||0));
  const mName=MET.find(x=>x[0]===H7.m)[1],unit=H7.w==='m'?(H7.m==='fans'?'ผู้ติดตามเฉลี่ยต่อคน':'เฉลี่ยต่อคลิปของแต่ละคน แล้วเฉลี่ยทุกคน'):H7.w==='g'?'บัญชีวง':'รวมทุกบัญชีของวง';
  let html=`<div class="rk7">${rk.map((r,i)=>`<div class="${r.s.b.k===US?'us':''}"><span>${i+1}</span><b>${r.s.b.n}</b><i><s style="width:${Math.abs(r.v||0)/mx*100}%"></s></i><em>${H7.k==='day'&&r.v>=0?'+':''}${kf(r.v)}</em>${H7.k==='cum'?`<small>${r.g==null?'':'วันนี้ '+(r.g>=0?'+':'')+kf(r.g)}</small>`:''}</div>`).join('')}</div>
-  <div class="sub" style="margin:10px 2px 0">${esc(mName)} · ${esc(unit)} · ${H7.k==='cum'?'ยอดสะสม ณ เวลานั้น':'ยอดที่เพิ่มตั้งแต่เที่ยงคืน'}</div><div id="h7L"></div>${legend()}
+  <div class="sub" style="margin:10px 2px 0">${esc(mName)} · ${esc(unit)} · ${H7.k==='cum'?'ยอดสะสม ณ เวลานั้น':'ยอดที่เพิ่มตั้งแต่เที่ยงคืน'}</div><div id="h7L"></div>${legend()}${H7.w==='m'&&H7.m!=='fans'?notesHtml(BANDS.flatMap(b=>clipNotes(b.k,H7.d,'m').map(n=>({...n,name:b.n+' (เมมรวม)'})))):''}
   <details class="tb6"><summary>ดูตารางรายชั่วโมง</summary><div class="tw"><table class="hrt"><thead><tr><th>เวลา</th>${BANDS.map(b=>`<th class="${b.k===US?'us':''}">${b.n}</th>`).join('')}</tr></thead><tbody>${hrs.slice().reverse().map(h=>{const vs=ser.map(s=>vOf(s,h)),m=Math.max(...vs.filter(v=>v!=null));return`<tr><td>${h}:00</td>${vs.map((v,i)=>`<td class="${BANDS[i].k===US?'us':''}${v!=null&&v===m?' top':''}">${v==null?'–':H7.k==='day'?sg(v):nf(v)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div></details>`;
  B.innerHTML=html;
  lineChart('h7L',hrs.map(h=>h+':00'),ser.map(s=>({n:s.b.n,c:s.b.c,us:s.b.k===US,v:hrs.map(h=>vOf(s,h)),lf:v=>(H7.k==='day'&&v>=0?'+':'')+kf(v)})),v=>v==null?'–':H7.k==='day'?sg(v):nf(v),200)}
