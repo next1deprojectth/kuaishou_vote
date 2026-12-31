@@ -1405,6 +1405,17 @@ body.v-don #vDon .dn-hero{padding:4px 16px 14px!important}
 #cmtFab.on{opacity:1;transform:scale(1);pointer-events:auto}#cmtFab.low{bottom:calc(20px + env(safe-area-inset-bottom))}
 #cmtToast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:#0F1E36;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:60;white-space:nowrap}#cmtToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .cmtH{display:block;max-width:340px;margin:0 auto;line-height:1.4}.cmtH b{display:block;font-size:15px}.cmtH small{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}
+.rdtag{display:inline-block;font-style:normal;background:#1F6FEB;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;margin-right:6px;vertical-align:1px}
+.rdw{margin:10px 0 4px;padding:12px;border-radius:14px;background:#F2F7FF;color:#4A5B78;font-size:13px;text-align:center}
+.rdp{margin-top:14px;border:1.5px dashed #C9D8F0;border-radius:16px;padding:10px 12px;background:#FAFCFF}
+.rdph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.rdph b{font-size:14px;color:#1B2D4F}.rdph small{color:#7A8AA6;font-size:11.5px}
+.rdpr{display:grid;grid-template-columns:22px minmax(0,1fr) 50px repeat(3,44px);gap:4px;align-items:center;padding:6px 0;border-top:1px solid #EDF2FA;font-size:12.5px}
+.rdpr.rdhd{border-top:0;padding:0 0 2px;color:#8A98B0;font-size:10.5px}.rdpr.rdhd b,.rdpr.rdhd i{font-weight:700;color:#8A98B0}
+.rdpr .md{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#E7EDF7;color:#56657F}
+.rdpr .md.r1{background:#FFE7A3;color:#8A5A00}.rdpr .md.r2{background:#E4E9F2}.rdpr .md.r3{background:#F6D9C4;color:#8A4B1E}
+.rdpr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.rdpr b{text-align:right;font-size:13px}.rdpr i{font-style:normal;text-align:right;color:#56657F}
+.rdpr.us{background:#EEF4FF;border-radius:10px}.rdpr.us .nm,.rdpr.us b{color:#1F4FD1}
+.row.noclip .nm{display:block}.row.noclip .ncl{display:block;color:#8A98B0;font-size:11.5px;margin-top:2px}.gopill.gray{background:#E9EEF6!important;color:#56657F!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1589,7 +1600,7 @@ const STAT_API = 'https://script.google.com/macros/s/AKfycbzut2D-5CaAtkQZQZtnppA
 const STATS_URL = STAT_API + '?action=v2&group=next1de';
 const OLD_B64='';
 const I18N={
-th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปที่โพสต์ตั้งแต่ 14 ธ.ค.',only14:'ดูคลิป · เพิ่มยอด <b>เฉพาะคลิปที่โพสต์ตั้งแต่ 14 ธ.ค.</b> เท่านั้น<small>คลิปก่อนหน้านั้นไม่นับคะแนน</small>',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ซัพพอร์ต <span>NexT1DE</span> บน Kuaishou',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อไปที่หัวข้อ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
+th:{fav:'เก็บ',noClipR:'ยังไม่มีคลิปในรอบนี้ · ไม่นับในค่าเฉลี่ย',goProf:'ดูโปรไฟล์',rdN:'รอบ {n}',rdNow:'รอบที่ {n}',rdWait:'รอผลประกาศรอบนี้ · ทางการประกาศทุกวัน 14:00 (เวลาจีน)',rdRes:'ผลรอบที่ {n}',rdPart:'ผลล่าสุดที่มี',rdSc:'คะแนน',rdV:'วิว',rdF:'ฟอล',rdE:'เอนเกจ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',engTotal:'ไลค์+คอมเมนต์+แชร์',rankLike:'ไลค์มากเป็นอันดับ {r} จาก {t}',openClip:'เปิดคลิปใน Kuaishou',openProfile:'ไปที่โปรไฟล์ใน Kuaishou',tapClip:'แตะคลิปเพื่อดูยอด',latest:'คลิปล่าสุด',byAcc:'แยกตามแอค · แตะเพื่อดูทุกคลิป',tapZoom:'แตะเพื่อดูภาพใหญ่',helpAlt:'ช่วยได้ 5 · รับได้ไม่จำกัด',noSync:'ยังไม่มีข้อมูลจาก Kuaishou',noClips:'ยังไม่มีข้อมูลคลิป',of15:'15 คะแนน',of20:'20 คะแนน',of25:'25 คะแนน',of40:'40 คะแนน',of:'{n}/100 คะแนน',useCopy:'ใช้หน้าคัดลอกโค้ด',allc:'ทำครบ 3 อย่าง ในทุกคลิปที่โพสต์ตั้งแต่ 14 ธ.ค.',only14:'ดูคลิป · เพิ่มยอด <b>เฉพาะคลิปที่โพสต์ตั้งแต่ {d}</b> เท่านั้น<small>รอบ {n} นับใหม่ · คลิปก่อนหน้านั้นไม่นับคะแนน</small>',ev:'小团大战 · ภารกิจแฟนคลับ',title:'ซัพพอร์ต <span>NexT1DE</span> บน Kuaishou',cap:'คะแนนเต็ม 100',tapHint:'แตะเพื่อไปที่หัวข้อ',pt:'คะแนน',ofHundred:'ส่วนนี้ = {n} จาก 100 คะแนน',
  s40:'ยอดรับชม',avgL:'ค่าเฉลี่ย',s15h:'ภารกิจ H5',avg7:'คิดจากค่าเฉลี่ย 7 คน',s15:'ภารกิจ H5',part1:'ส่วนที่ 1 จาก 4',part2:'ส่วนที่ 2 จาก 4',part3:'ส่วนที่ 3 จาก 4',part4:'ส่วนที่ 4 จาก 4',s25:'ผู้ติดตาม',s20:'ไลค์เม้นแชร์',zHow:'กติกา',
  lead40:'ดู<b>ให้ครบทุกคน</b>',grp:'แอควง',mem:'แอคเมมเบอร์',
  zcap:'ขยายส่วน <b>แอคเมมเบอร์ 40%</b>',zt:'คิดจาก <b>ค่าเฉลี่ย 7 คน</b> ไม่ใช่ยอดรวม',dont:'ไม่ควรทำ',do:'ควรทำ',one:'ดูคนเดียว',all:'ดูครบ',avg:'เฉลี่ย',
@@ -1610,7 +1621,7 @@ th:{fav:'เก็บ',close:'ปิด',clipN:'คลิปที่ {n}/{t}',e
  wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
  m:['เช็กชื่อวันนี้','ชวนเพื่อนมาช่วยสนับสนุน','ชวนผู้ใช้ใหม่','โพสต์วิดีโอ #ดันวงสู้ศึกใหญ่','คอมเมนต์ในไลฟ์','จองไลฟ์','แชร์วิดีโอ NexT1DE','คอมเมนต์วิดีโอ NexT1DE','กดถูกใจวิดีโอ NexT1DE','รับชมวิดีโอ NexT1DE'],
  msub:['1/วัน','','','5/วัน','รอ NexT1DE มาไลฟ์','ครั้งเดียว รอไลฟ์ใหม่','3/วัน','3/วัน','3/วัน','3/วัน']},
-en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use Copy code',allc:'Do all 3 on every clip posted from Dec 14',only14:'Watch &amp; engage <b>only clips posted from Dec 14</b><small>Older clips don\'t count</small>',ev:'小团大战 · Fan Missions',title:'Support <span>NexT1DE</span> on Kuaishou',cap:'Total 100 points',tapHint:'Tap to jump',pt:'pts',ofHundred:'This part = {n} of 100 pts',
+en:{fav:'Saves',noClipR:'No clip this round yet · not in the average',goProf:'Profile',rdN:'Round {n}',rdNow:'Round {n}',rdWait:'Waiting for this round\'s first results · updated daily 14:00 (China time)',rdRes:'Round {n} results',rdPart:'latest available',rdSc:'Score',rdV:'Views',rdF:'Fans',rdE:'Eng.',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shares',rankLike:'#{r} most liked of {t}',openClip:'Open clip in Kuaishou',openProfile:'Open profile in Kuaishou',tapClip:'Tap a clip for its stats',latest:'Latest clips',byAcc:'By account · tap to see every clip',tapZoom:'Tap to enlarge',helpAlt:'Help 5 · receive unlimited',noSync:'No Kuaishou data yet',noClips:'No clip data yet',of15:'15 pts',of20:'20 pts',of25:'25 pts',of40:'40 pts',of:'{n}/100 pts',useCopy:'Use Copy code',allc:'Do all 3 on every clip posted from Dec 14',only14:'Watch &amp; engage <b>only clips posted from {d}</b><small>Older clips don\'t count</small>',ev:'小团大战 · Fan Missions',title:'Support <span>NexT1DE</span> on Kuaishou',cap:'Total 100 points',tapHint:'Tap to jump',pt:'pts',ofHundred:'This part = {n} of 100 pts',
  s40:'Views',avgL:'average',s15h:'H5 missions',avg7:'average of 7',s15:'H5 missions',part1:'Part 1 of 4',part2:'Part 2 of 4',part3:'Part 3 of 4',part4:'Part 4 of 4',s25:'Followers',s20:'Engagement',zHow:'Rule',
  lead40:'Watch <b>everyone</b>',grp:'Group',mem:'Members',
  zcap:'Zoom into <b>Members 40%</b>',zt:'Uses the <b>average of 7</b>, not the total',dont:"Don't",do:'Do',one:'One only',all:'Everyone',avg:'avg',
@@ -1631,7 +1642,7 @@ en:{fav:'Saves',close:'Close',clipN:'Clip {n}/{t}',engTotal:'Likes+comments+shar
  wd:['S','M','T','W','T','F','S'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  m:['Daily check-in','Invite friends to support','Invite new users','Post a video #ดันวงสู้ศึกใหญ่','Comment in live','Reserve a live','Share a NexT1DE video','Comment on a NexT1DE video','Like a NexT1DE video','Watch a NexT1DE video'],
  msub:['1/day','','','5/day','Wait for NexT1DE live','Once · wait for new live','3/day','3/day','3/day','3/day']},
-zh:{fav:'收藏',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用复制口令页面',allc:'12月14日起发布的每个视频，三样都做',only14:'只看、只互动 <b>12月14日起发布的视频</b><small>之前的视频不计分</small>',ev:'小团大战 · 粉丝任务',title:'在快手支持 <span>NexT1DE</span>',cap:'满分 100 分',tapHint:'点击跳转',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
+zh:{fav:'收藏',noClipR:'本轮还没有作品 · 不计入平均',goProf:'看主页',rdN:'第{n}轮',rdNow:'第{n}轮',rdWait:'等待本轮首次公布 · 每日14:00更新',rdRes:'第{n}轮结果',rdPart:'最新数据',rdSc:'综合分',rdV:'播放',rdF:'涨粉',rdE:'互动',close:'关闭',clipN:'第 {n}/{t} 个视频',engTotal:'赞+评+转',rankLike:'点赞第 {r} 名（共 {t}）',openClip:'在快手打开视频',openProfile:'去快手主页',tapClip:'点视频看数据',latest:'最新视频',byAcc:'按账号 · 点开看全部视频',tapZoom:'点击查看大图',helpAlt:'帮5人 · 被帮不限',noSync:'暂无快手数据',noClips:'暂无视频数据',of15:'15分',of20:'20分',of25:'25分',of40:'40分',of:'{n}/100 分',useCopy:'用复制口令页面',allc:'12月14日起发布的每个视频，三样都做',only14:'只看、只互动 <b>{d}起发布的视频</b><small>第{n}轮重新计算 · 之前的视频不计分</small>',ev:'小团大战 · 粉丝任务',title:'在快手支持 <span>NexT1DE</span>',cap:'满分 100 分',tapHint:'点击跳转',pt:'分',ofHundred:'本部分 = 100分中的{n}分',
  s40:'播放量',avgL:'平均值',s15h:'H5 任务',avg7:'按 7 人平均',s15:'H5 任务',part1:'第 1 部分 / 共 4',part2:'第 2 部分 / 共 4',part3:'第 3 部分 / 共 4',part4:'第 4 部分 / 共 4',s25:'粉丝',s20:'赞评转',zHow:'规则',
  lead40:'<b>每个人</b>都要看',grp:'团体号',mem:'成员号',
  zcap:'放大 <b>成员号 40%</b>',zt:'按 <b>7人平均值</b> 计算，不是总和',dont:'不要',do:'要这样',one:'只看一人',all:'都看',avg:'平均',
@@ -1668,14 +1679,19 @@ let ACC=[],CLIPS=[],SYNC=0,G,M;const MLINE={};
 /* กราฟค่าเฉลี่ยต่อคลิปของแต่ละแอค (เฉพาะคลิปตั้งแต่ 14 ธ.ค. · ข้อมูลจาก API) · m='v' วิว / 'e' เอนเกจ = ไลก์+คอมเมนต์+แชร์
    เส้นค่าเฉลี่ยเมมเบอร์ = (ค่าเฉลี่ยต่อคลิปของ 7 คนรวมกัน) ÷ 7 · ต่ำกว่าเส้น = สีแดง · ไม่แสดงตัวเลข */
 /* วิว: ใช้เฉพาะคลิปที่อ่านยอดวิวได้ (คลิปที่ยังอ่านไม่ได้เลยสักรอบ ไม่เอามาหาร) */
-function vcOf(id){const l=CLIPS.filter(c=>c.acc===id&&(!c.date||c.date>=EVENT_DAY));if(!l.length)return null;const ok=l.filter(c=>c.v!=null);return{n:ok.length,v:ok.reduce((x,c)=>x+c.v,0)}}
-function pcOf(a,m){if(m==='v'){const q=vcOf(a.id);if(q)return q.n?q.v/q.n:0}
+function vcOf(id){const l=CLIPS.filter(c=>c.acc===id&&c.date&&c.date>=EVENT_DAY);if(!l.length)return null;const ok=l.filter(c=>c.v!=null);return{n:ok.length,v:ok.reduce((x,c)=>x+c.v,0),ne:l.length,e:l.reduce((x,c)=>x+c.like+c.cmt+c.share,0)}}
+/* มีคลิปในรอบนี้ไหม (ยังไม่มี = ไม่เอามาเฉลี่ย ตามกติกา) */
+const hasClip=a=>{const q=vcOf(a.id);return q?q.ne>0:(+(a.cur||{}).clips||0)>0};
+function pcOf(a,m){const q=vcOf(a.id);if(q){if(m==='v')return q.n?q.v/q.n:0;return q.ne?q.e/q.ne:0}
+ if(CLIPS.length)return 0;
  const c=a.cur||{},n=+c.clips||0;if(!n)return 0;return m==='v'?(+c.views||0)/n:((+c.likes||0)+(+c.comments||0)+(+c.shares||0))/n}
 function meanChart(m){
  const IC40='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
- const avg=M.length?M.reduce((x,a)=>x+pcOf(a,m),0)/M.length:0,mx=Math.max(1,avg,...M.map(a=>pcOf(a,m)))*1.08;
+ const MC=M.filter(hasClip),avg=MC.length?MC.reduce((x,a)=>x+pcOf(a,m),0)/MC.length:0,mx=Math.max(1,avg,...M.map(a=>pcOf(a,m)))*1.08;
  MLINE[m==='v'?'d40':'a20']=avg/mx;
- const rq=(a,isG)=>{if(!a.has)return `<div class="row go wait">${av(a)}<div class="nm"><b>${isG?'NexT1DE':nameOf(a)}</b><small>${tr('collecting')}…</small></div></div>`;const v=pcOf(a,m),low=!isG&&v<avg;
+ const rq=(a,isG)=>{if(!a.has)return `<div class="row go wait">${av(a)}<div class="nm"><b>${isG?'NexT1DE':nameOf(a)}</b><small>${tr('collecting')}…</small></div></div>`;
+  if(!isG&&!hasClip(a))return `<a class="row go nq noclip" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${nameOf(a)}</b></div><small class="ncl">${tr('noClipR')}</small></div><span class="gopill gray">${tr('goProf')} ›</span></a>`;
+  const v=pcOf(a,m),low=!isG&&v<avg;
   return `<a class="row go nq${isG?' grp':''}${low?' low':''}" ${href(a)}>${av(a)}<div class="nm"><div class="l40"><b>${isG?'NexT1DE':nameOf(a)}</b></div>${isG?'':`<div class="bar"><i style="width:${v/mx*100}%"></i></div>`}</div>${low?`<span class="gopill red">${tr(m==='v'?'addView':'addEng')} ›</span>`:`<span class="gopill">${tr('goClip')} ›</span>`}</a>`};
  const at=SYNC?new Date(SYNC).toLocaleString(LOC[LANG],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
  return `<div class="mch"><div class="estn">${at?`<span class="ea">${IC40}${tr('estAt',{d:at})}</span>`:''}<small>${tr('estNote')}</small></div>
@@ -1694,7 +1710,24 @@ function renum(){['p40','p25','p20','p15'].forEach(id=>{const pn=$(id);if(!pn)re
 const safeImg=u=>{u=String(u||'');return /^images\/[\w\/.-]+$/.test(u)||/^https:\/\/[^\s"'<>()]+$/.test(u)?u:''};
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
 /* ยอดจากแอดมิน (ชีต accounts / clips) · ไม่มีข้อมูลก็แสดง 0 */
-const EVENT_DAY='2026-12-14';
+/* รอบการแข่ง (วันที่ตามเวลาจีน) · raw = เวลาที่ตัวเก็บยอดเริ่มนับเฉพาะคลิปของรอบนี้ (ก่อนหน้านั้นยังเป็นยอดสะสมรอบก่อน → ไม่ใช้) */
+const RD=[{no:1,s:'2026-12-14',e:'2026-12-27'},{no:2,s:'2026-12-28',e:'2027-01-10',raw:'2026-12-29T17:30:00+07:00'},{no:3,s:'2027-01-11',e:'2027-01-17'}];
+const rdT0=r=>Date.parse(r.s+'T00:00:00+08:00'),rdT1=r=>Date.parse(r.e+'T00:00:00+08:00')+864e5;
+const cnDay=t=>new Date(t+8*36e5).toISOString().slice(0,10);
+const rdOfDay=d=>RD.find(r=>d>=r.s&&d<=r.e)||(d<RD[0].s?RD[0]:RD[RD.length-1]);
+const CUR_RD=rdOfDay(cnDay(Date.now()));
+/* บอร์ดวันที่ D = ยอดถึง 24:00 ของวันก่อน → อยู่รอบของวัน D-1 */
+const bdRd=date=>rdOfDay(cnDay(Date.parse(date+'T12:00:00+08:00')-864e5));
+const rdTxt=r=>{const f=d=>new Date(d+'T12:00:00+08:00'),a=f(r.s),b=f(r.e),dd=x=>x.getDate(),mo=x=>x.toLocaleDateString(LOC[LANG],{month:'short'}),same=a.getMonth()===b.getMonth();
+ return LANG==='zh'?`${a.getMonth()+1}月${dd(a)}日–${same?'':(b.getMonth()+1)+'月'}${dd(b)}日`:LANG==='en'?`${mo(a)} ${dd(a)}–${same?'':mo(b)+' '}${dd(b)}`:`${dd(a)}${same?'':' '+mo(a)}–${dd(b)} ${mo(b)}`};
+/* ตัดประวัติของแอคให้เหลือเฉพาะรอบ r: แถวแรก = ยอดก่อนเริ่มรอบ (ฟอลจริง · คลิป/วิว/เอนเกจ = 0) */
+function rdHist(h,r){const t0=rdT0(r),t1=rdT1(r),from=r.raw?Date.parse(r.raw):t0,base=h.filter(x=>x.at<t0).pop();
+ const k=h.filter(x=>x.at>=from&&x.at<t1);return base?[{...base,clips:0,posts:0,views:0,likes:0,comments:0,shares:0,collects:0,base:1},...k]:k}
+const EVENT_DAY=CUR_RD.s;
+/* ข้อความที่เขียนวันเริ่มไว้ (14 ธ.ค.) → เปลี่ยนเป็นวันเริ่มของรอบปัจจุบัน */
+(()=>{const a=new Date(CUR_RD.s+'T12:00:00+08:00'),M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const R={th:[/14 ธ\.ค\./g,a.getDate()+' '+M[a.getMonth()]],en:[/Dec 14/g,ME[a.getMonth()]+' '+a.getDate()],zh:[/12月14日/g,(a.getMonth()+1)+'月'+a.getDate()+'日']};
+ ['allc','lead20','m40NV','m40NE'].forEach(k=>Object.keys(R).forEach(l=>{const t=I18N[l]&&I18N[l][k];if(typeof t==='string')I18N[l][k]=t.replace(R[l][0],R[l][1])}))})();
 let ROUNDS=[];
 /* ล้างรอบผิดปกติของแต่ละแอค:
    • รอบที่ดึงคลิปได้ไม่ครบ (คลิปน้อยกว่ารอบดีล่าสุด แต่รอบหลังกลับมาครบ) → ใช้ยอดรอบดีล่าสุด
@@ -1717,12 +1750,17 @@ function setStats(d){d=d||{};
  ROUNDS=(d.rounds||[]).map(r=>({id:String(r.id),at:+r.at||0}));
  const by=d.accounts||{};
  /* รอบที่ดึงคลิปได้ไม่ครบ (จำนวนคลิปน้อยกว่ารอบก่อน) → ใช้ยอดคลิปจากรอบล่าสุดที่ดึงได้ ฟอลยังใช้ค่าจริงของรอบนั้น */
- ACC=META.map(m=>{const h=cleanHist((by[m.id]||{}).hist||[],['clips','posts','views','likes','comments','shares','collects']).map(x0=>{let x={...x0};
+ ACC=META.map(m=>{const h=cleanHist(rdHist((by[m.id]||{}).hist||[],CUR_RD),['clips','posts','views','likes','comments','shares','collects']).map(x0=>{let x={...x0};
    return {...x,eng:(+x.likes||0)+(+x.comments||0)+(+x.shares||0)}});
   const cur=h[h.length-1]||{},prev=h.length>1?h[h.length-2]:null;
-  return{id:m.id,name:m.name,emoji:m.emoji,url:m.url,has:h.length>0,cur,prev,hist:h,fol:+cur.followers||0,views:+cur.views||0,clips:+cur.clips||0}});
+  const b0=h[0]&&h[0].base?+h[0].followers||0:0;
+  return{id:m.id,name:m.name,emoji:m.emoji,url:m.url,has:h.length>0,cur,prev,hist:h,fol:Math.max(0,(+cur.followers||0)-b0),views:+cur.views||0,clips:+cur.clips||0}});
  CLIPS=(d.clips||[]).filter(c=>META.some(m=>m.id===c.acc)).map(c=>({acc:c.acc,at:String(c.at||''),date:String(c.at||'').slice(0,10),title:String(c.title||''),url:safeUrl(c.url),
   v:c.v==null?null:+c.v,like:+c.l||0,cmt:+c.c||0,share:+c.s||0,fav:+c.f||0,p:c.p||null,thumb:''}));
+ /* วันที่แบบ "2天前 / 3小时前" → วันที่จริง (นับจากเวลาเก็บ) · คลิปซ้ำ (ชื่อเดียวกันในแอคเดียวกัน) เหลืออันเดียว */
+ const sy=+d.sync||Date.now(),rel=t=>{let m=t.match(/(\d+)\s*天前/);if(m)return cnDay(sy-m[1]*864e5);if(/小时前|分钟前|刚刚/.test(t))return cnDay(sy);if(/昨天/.test(t))return cnDay(sy-864e5);if(/前天/.test(t))return cnDay(sy-2*864e5);return ''};
+ CLIPS.forEach(c=>{if(!/^\d{4}-\d{2}-\d{2}/.test(c.at)){c.date=rel(c.at);c.rel=1}});
+ const seen=new Set();CLIPS.sort((a,b)=>(a.rel||0)-(b.rel||0));CLIPS=CLIPS.filter(c=>{const k=c.acc+'|'+(c.title||c.url);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>String(b.date+b.at).localeCompare(String(a.date+a.at)));
  SYNC=+d.sync||0;G=ACC[0];M=ACC.slice(1);}
 /* ▲▼ แบบหุ้น */
 const dl=(c,p)=>{if(p==null||c==null)return'';const d=c-p;return d>0?`<span class="dl dlu">▲${kh(d)}</span>`:d<0?`<span class="dl dld">▼${kh(-d)}</span>`:`<span class="dl dle">0</span>`};
@@ -1738,7 +1776,7 @@ const wqList=id=>CLIPS.filter(c=>c.acc===id&&c.url).sort((a,b)=>String(b.at).loc
 const wqGet=id=>{try{return +localStorage.getItem('ks_wn_'+id)||0}catch(e){return 0}};
 let WQM=(()=>{try{return localStorage.getItem('ks_wqm')||'c'}catch(e){return 'c'}})();
 function wqMode(m){WQM=m;try{localStorage.setItem('ks_wqm',m)}catch(e){}const w=document.querySelector('.wq');if(w)w.outerHTML=wqHtml()}
-const only14=()=>`<div class="o14"><i>!</i><p>${tr('only14')}</p></div>`;
+const only14=()=>{const a=new Date(CUR_RD.s+'T12:00:00+08:00'),d=LANG==='zh'?`${a.getMonth()+1}月${a.getDate()}日`:LANG==='en'?a.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):a.toLocaleDateString('th-TH',{day:'numeric',month:'short'});return `<div class="o14"><i>!</i><p>${tr('only14',{d,n:CUR_RD.no})}</p></div>`};
 function wqHtml(){const P=WQM==='p';return `<div class="wq"><div class="wqh"><b>▶ ${tr('wqT')}</b><span class="wqs"><button class="${P?'':'on'}" onclick="wqMode('c')">${tr('wqM1')}</button><button class="${P?'on':''}" onclick="wqMode('p')">${tr('wqM2')}</button></span></div><p class="wqn">${tr(P?'wqH2':'wqH')}</p><div class="wqb">${META.map(m=>{const n=wqList(m.id).length;return `<button type="button" id="wq_${m.id}" onclick="wqGo('${m.id}')" ${n||m.url?'':'disabled'}><span>${m.emoji}</span><small>${P?'›':n?(wqGet(m.id)%n)+1+'/'+n:'–'}</small></button>`}).join('')}</div></div>`}
 function wqGo(id){const l=wqList(id),m=META.find(x=>x.id===id)||{};let u=m.url,i=0;
  if(WQM!=='p'&&l.length){i=wqGet(id)%l.length;u=l[i].url;try{localStorage.setItem('ks_wn_'+id,String(i+1))}catch(e){}
@@ -2006,16 +2044,25 @@ addEventListener('resize',()=>{if(CURV==='copy'||CURV==='friend')sizeOld();if(CU
 
 
 /* ---------- สนับสนุน (donate) ---------- */
-const DAPI='https://script.google.com/macros/s/AKfycbwON0qMf2Uly-6PQm2_IPMLRRfOiiATAT8IWe6nkQkoNa2K7Nubybbc1pFZfB3pFBoY1A/exec';
+const DAPI='https://script.google.com/macros/s/AKfycbz28NWtbsAryb0XcbOfShYh29KPCrreuLCgIvoUftJcdWbNv3vtH6yhVdnE6mWCOurgaw/exec';
 /* ---------- ผลประจำวัน (board · 战报看板) จาก API · แอดมินอัปโหลดที่ admin/board.html ---------- */
-let BD=[],BDI=0;try{BD=JSON.parse(localStorage.getItem('ks_board')||'[]')}catch(e){}
+let BDALL=[],BD=[],BDI=0;try{BDALL=JSON.parse(localStorage.getItem('ks_board')||'[]')}catch(e){}
+/* BD = บอร์ดของรอบปัจจุบันเท่านั้น · รอบที่จบแล้วแสดงเป็นการ์ดสรุปแยก */
+function bdSplit(){BDALL=(BDALL||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));BD=BDALL.filter(d=>bdRd(d.date).no===CUR_RD.no)}
+bdSplit();
 const bdUs=n=>/next1de/i.test(n||'');
-async function loadBoard(){try{const r=await fetch(DAPI+'?action=board&t='+Date.now());const j=await r.json();if(j.ok){BD=j.data.days||[];BDI=0;try{localStorage.setItem('ks_board',JSON.stringify(BD))}catch(e){}renderNews()}}catch(e){}}
+async function loadBoard(){try{const r=await fetch(DAPI+'?action=board&t='+Date.now());const j=await r.json();if(j.ok){BDALL=j.data.days||[];bdSplit();BDI=0;try{localStorage.setItem('ks_board',JSON.stringify(BDALL))}catch(e){}renderNews()}}catch(e){}}
 function bdImg(id,w){return 'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+(w||1400)}
 function bdImgB(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||1400)}
-function renderNews(){const z=$('newsZ');if(!z)return;z.hidden=!BD.length;
- document.querySelectorAll('#vTL .zn').forEach((e,i)=>e.textContent=i+1);const nn=$('noNews');if(nn)nn.hidden=!!BD.length;
- if(!BD.length)return;const d=BD[Math.min(BDI,BD.length-1)],gs=d.groups.slice().sort((a,b)=>a.rank-b.rank);
+/* การ์ดสรุปผลรอบที่จบแล้ว (ใช้บอร์ดสุดท้ายของรอบนั้น) */
+function rdPast(){return RD.filter(r=>r.no<CUR_RD.no).reverse().map(r=>{const d=BDALL.find(x=>bdRd(x.date).no===r.no);if(!d)return'';
+ const gs=d.groups.slice().sort((a,b)=>a.rank-b.rank),fin=d.date>cnDay(rdT1(r)-1);
+ return `<div class="rdp"><div class="rdph"><b>${tr('rdRes',{n:r.no})}</b><small>${rdTxt(r)}${fin?'':' · '+tr('rdPart')}</small></div>
+ <div class="rdpt"><div class="rdpr rdhd"><span></span><span></span><b>${tr('rdSc')}</b><i>${tr('rdV')}</i><i>${tr('rdF')}</i><i>${tr('rdE')}</i></div>${gs.map(g=>`<div class="rdpr${bdUs(g.name)?' us':''}"><span class="md r${g.rank}">${g.rank}</span><span class="nm">${esc(bdUs(g.name)?'NexT1DE':g.name)}</span><b>${Number(g.score).toFixed(2)}</b><i>${k(+g.views||0)}</i><i>${k(+g.fans||0)}</i><i>${k(+g.eng||0)}</i></div>`).join('')}</div></div>`}).join('')}
+function renderNews(){const z=$('newsZ');if(!z)return;z.hidden=!BDALL.length;
+ document.querySelectorAll('#vTL .zn').forEach((e,i)=>e.textContent=i+1);const nn=$('noNews');if(nn)nn.hidden=!!BDALL.length;
+ if(!BDALL.length)return;
+ if(!BD.length){$('bd').innerHTML=`<div class="bdh"><b>${tr('rdNow',{n:CUR_RD.no})}</b><small>${rdTxt(CUR_RD)}</small></div><p class="rdw">${tr('rdWait')}</p>`+rdPast();$('newsN').textContent=tr('bdUpd');renderOff();return}const d=BD[Math.min(BDI,BD.length-1)],gs=d.groups.slice().sort((a,b)=>a.rank-b.rank);
  const ds=x=>new Date(x+'T12:00:00+07:00').toLocaleDateString(LOC[LANG],{day:'numeric',month:'short'});
  const me=gs.find(g=>bdUs(g.name)),sc=v=>Number(v).toFixed(2);
  let gap='';if(me){const i=gs.indexOf(me);gap=i===0?(gs[1]?tr('bdLead',{d:sc(me.score-gs[1].score)}):''):tr('bdGap',{r:gs[i-1].rank,d:sc(gs[i-1].score-me.score)})}
@@ -2025,14 +2072,14 @@ function renderNews(){const z=$('newsZ');if(!z)return;z.hidden=!BD.length;
  const met=(k,f)=>{const mx=Math.max(1,...gs.map(g=>g[f]||0));return `<div class="bdm"><b>${tr(k)}</b>${gs.slice().sort((a,b)=>(b[f]||0)-(a[f]||0)).map(g=>`<div class="bmr${bdUs(g.name)?' us':''}"><span>${esc(bdUs(g.name)?'NexT1DE':g.name)}</span><div class="bmt"><i style="width:${Math.max(2,(g[f]||0)/mx*100)}%"></i></div><em>${nf(g[f]||0)}</em></div>`).join('')}</div>`};
  $('bd').innerHTML=`${BD.length>1?`<div class="bdd">${BD.slice(0,14).map((x,i)=>`<button class="${i===BDI?'on':''}" onclick="BDI=${i};renderNews()">${i===0?`<em>${tr('newsLatest')}</em>`:''}${ds(x.date)}</button>`).join('')}</div>`:''}
  ${gs.some(g=>g.img)?`<div class="bdi2">${gs.filter(g=>g.img).map(g=>`<button onclick="zoomImg('${bdImg(g.img)}')"><img src="${bdImg(g.img,900)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.b){this.dataset.b=1;this.src='${bdImgB(g.img,900)}'}"><span>${esc(bdUs(g.name)?'NexT1DE':g.name)}</span></button>`).join('')}</div><small class="bdzh">${tr('bdImgs')}</small>`:''}
- <div class="bdh"><b>${tr('bdHead',{d:ds(d.date)})}</b>${d.range?`<small>${esc(d.range)}</small>`:''}</div>
+ <div class="bdh"><b><em class="rdtag">${tr('rdN',{n:CUR_RD.no})}</em>${tr('bdHead',{d:ds(d.date)})}</b><small>${rdTxt(CUR_RD)}</small></div>
  <div class="bdr">${gs.map(g=>`<div class="brw r${g.rank}${bdUs(g.name)?' us':''}"><span class="md">${g.rank}</span><span class="nm">${esc(bdUs(g.name)?'NexT1DE':g.name)}${chg(cg(g))}</span><b>${sc(g.score)}</b></div>`).join('')}</div>
- ${gap&&ANA?`<p class="bdg">${gap}</p>`:''}`;
+ ${gap&&ANA?`<p class="bdg">${gap}</p>`:''}`+rdPast();
  $('newsN').textContent=tr('bdUpd');renderOff();}
 
 /* ผลทางการล่าสุด (จากประกาศผลรายวัน) แสดงในแท็บคะแนน 40/25/20 */
 /* ช่วงข้อมูลของผลทางการ: 14 ธ.ค. ถึงวันก่อนวันประกาศ (ทางการนับถึง 24:00 ของวันก่อนหน้า) */
-function ofRange(date){const e=new Date(Date.parse(date+'T12:00:00+07:00')-864e5),st=new Date('2026-12-14T12:00:00+07:00');
+function ofRange(date){const e=new Date(Date.parse(date+'T12:00:00+07:00')-864e5),st=new Date(bdRd(date).s+'T12:00:00+07:00');
  const dd=x=>x.getDate(),mo=x=>x.toLocaleDateString(LOC[LANG],{month:'short'}),same=st.getMonth()===e.getMonth();
  const r=LANG==='zh'?`${st.getMonth()+1}月${dd(st)}日–${same?'':(e.getMonth()+1)+'月'}${dd(e)}日`:LANG==='en'?`${mo(st)} ${dd(st)}–${same?'':mo(e)+' '}${dd(e)}`:`${dd(st)}${same?'':' '+mo(st)}–${dd(e)} ${mo(e)}`;
  return tr('ofRange',{r})}
