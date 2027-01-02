@@ -194,7 +194,7 @@ const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour
 
 /* ---------- กติกา ----------
    แต่ละหมวดแบ่ง บัญชีวง 60% + เมมเบอร์ 40% · คะแนน = (ยอดเรา ÷ ยอดที่ 1) × คะแนนเต็ม
-   วิว/เอนเกจ ส่วนเมม = เฉลี่ยต่อคลิปของแต่ละคนก่อน แล้วเฉลี่ยทุกคน (คนที่ไม่มีคลิปไม่นับ)
+   วิว/เอนเกจ ส่วนเมม = เฉลี่ยต่อคลิปของแต่ละคนก่อน แล้วเฉลี่ยทุกคน (คนที่ไม่มีคลิปนับเป็น 0)
    ฟอล ส่วนเมม = ฟอลเพิ่มเฉลี่ยต่อคน · H5 (15) ไม่มีข้อมูล */
 const BANDS=[{k:'next1de',n:'NexT1DE',re:/next1de/i,c:'var(--nt)'},{k:'add',n:'ADD',re:/ADD/i,c:'var(--add)'},{k:'ciiu',n:'CIIU',re:/CIIU/i,c:'var(--ciiu)'}];
 const CAT=[{k:'views',n:'วิว',full:40,g:24,m:16,mu:'เฉลี่ย/คลิป'},{k:'fans',n:'ฟอล',full:25,g:15,m:10,mu:'เฉลี่ย/คน'},{k:'eng',n:'เอนเกจ',full:20,g:12,m:8,mu:'เฉลี่ย/คลิป'}];
@@ -252,7 +252,7 @@ function firstCommon(){return Math.max(...BANDS.map(B=>ST[B.k]&&ST[B.k].rounds[0
 /* ค่าตามกติกาของวงหนึ่ง ณ เวลา t: ยอดวง และค่าเฉลี่ยเมม */
 function rawParts(k,t,base){const s=snapAt(k,t);if(!s)return null;const b=base?snapAt(k,base):null;
   const g=s.group||{},mem=Object.entries(s).filter(([id])=>id!=='group').map(([,x])=>x);
-  const per=f=>{const v=mem.filter(x=>+x.clips>0).map(x=>(+x[f]||0)/(+x.clips));return v.length?v.reduce((a,c)=>a+c,0)/v.length:0};
+  const per=f=>{const v=mem.map(x=>+x.clips>0?(+x[f]||0)/(+x.clips):0);return v.length?v.reduce((a,c)=>a+c,0)/v.length:0};
   const fanM=b?mem.map(x=>{const id=Object.keys(s).find(i=>s[i]===x),y=b[id];return y?(+x.followers||0)-(+y.followers||0):0}):[];
   return{views:{g:+g.views||0,m:per('views'),tot:(+g.views||0)+mem.reduce((a,x)=>a+(+x.views||0),0)},
     eng:{g:+g.eng||0,m:per('eng'),tot:(+g.eng||0)+mem.reduce((a,x)=>a+(+x.eng||0),0)},
@@ -469,7 +469,7 @@ function valAt(k,t,w,m){const s=snapAt(k,t);if(!s)return null;const f=MET.find(x
  if(w==='g')return s.group?+s.group[f]||0:null;
  if(w==='a')return Object.values(s).reduce((a,x)=>a+(+x[f]||0),0);
  if(w==='m'){if(m==='fans'){return mem.length?mem.reduce((a,x)=>a+(+x.followers||0),0)/mem.length:null}
-  const v=mem.filter(x=>+x.clips>0).map(x=>(+x[f]||0)/(+x.clips));return v.length?v.reduce((a,c)=>a+c,0)/v.length:null}
+  const v=mem.map(x=>+x.clips>0?(+x[f]||0)/(+x.clips):0);return v.length?v.reduce((a,c)=>a+c,0)/v.length:null}
  return s[w]?+s[w][f]||0:null}
 function daysOf(ks){const set=new Set();ks.forEach(k=>(ST[k]?ST[k].rounds:[]).forEach(t=>set.add(thDay(t))));return[...set].sort()}
 /* แถวรายชั่วโมงของวันหนึ่ง: ใช้รอบสุดท้ายของแต่ละชั่วโมง · base = รอบสุดท้ายก่อนเที่ยงคืน */
@@ -547,13 +547,13 @@ function accTable(){const B=$('s8B');if(!B)return;const G=S8.g,S=ST[G];
  const first=id=>(S.acc[id]||[])[0];
  const R=ids.map(id=>{const x=s[id],c=+x.clips||0,f0=first(id);return{id,c,v:+x.views||0,e:+x.eng||0,f:+x.followers||0,fg:f0?(+x.followers||0)-(+f0.followers||0):null,vc:c?(+x.views||0)/c:null,ec:c?(+x.eng||0)/c:null}});
  const key=S8.m==='views'?'vc':S8.m==='eng'?'ec':'fg',tot=S8.m==='views'?'v':S8.m==='eng'?'e':'f';
- const mem=R.filter(r=>r.id!=='group'),mv=mem.filter(r=>r[key]!=null),avg=mv.length?mv.reduce((a,r)=>a+r[key],0)/mv.length:0;
+ const mem=R.filter(r=>r.id!=='group'),mv=S8.m==='fans'?mem.filter(r=>r[key]!=null):mem,avg=mv.length?mv.reduce((a,r)=>a+(r[key]||0),0)/mv.length:0;
  const mx=Math.max(1,avg,...mem.map(r=>r[key]||0))*1.08;
  const nm=id=>id==='group'?'🌊 '+BANDS.find(b=>b.k===G).n:mLabel(G,id);
  const g=R.find(r=>r.id==='group');const f0at=first('group');
  const unitS=S8.m==='fans'?`ฟอลเพิ่มตั้งแต่ ${f0at?dt(f0at.at):'รอบแรก'}`:'เฉลี่ย/คลิป';
  let h=`<div class="s8g"><div><small>บัญชีวง · ${S8.m==='fans'?'ผู้ติดตาม':'ยอดรวม'}</small><b>${nf(g?g[tot]:null)}</b>${S8.m==='fans'?`<em>${g&&g.fg!=null?sg(g.fg)+' ตั้งแต่เริ่มเก็บ':''}</em>`:`<em>${g?g.c:0} คลิป · เฉลี่ย ${nf(g?g[key]:null)}/คลิป</em>`}</div>
-  <div><small>ค่าเฉลี่ยเมม · ${esc(unitS)}</small><b>${S8.m==='fans'?sg(avg):nf(avg)}</b><em>${mv.length} คน${S8.m==='fans'?'':' · ไม่นับคนที่ไม่มีคลิป'}</em></div></div>
+  <div><small>ค่าเฉลี่ยเมม · ${esc(unitS)}</small><b>${S8.m==='fans'?sg(avg):nf(avg)}</b><em>${mv.length} คน${S8.m==='fans'?'':' · คนที่ไม่มีคลิปนับเป็น 0'}</em></div></div>
   <div class="s8l"><div class="s8a" style="left:calc(var(--bx) + (100% - var(--bx) - var(--bw)) * ${(avg/mx).toFixed(4)})"><span>เฉลี่ย ${S8.m==='fans'?sg(avg):kf(avg)}</span></div>
   ${mem.map(r=>{const v=r[key],low=v!=null&&v<avg;return`<div class="s8r${low?' low':''}"><b>${esc(nm(r.id))}<small>${S8.m==='fans'?nf(r.f)+' คน':r.c+' คลิป'}</small></b><i><s style="width:${v==null?0:Math.max(0,v)/mx*100}%"></s></i><em>${v==null?'–':S8.m==='fans'?sg(v):nf(v)}${S8.m!=='fans'?`<small>รวม ${kf(r[tot])}</small>`:''}</em></div>`}).join('')}</div>
   <details class="tb6" open><summary>ตารางตัวเลขทั้งหมด</summary><div class="tw"><table class="hrt s8t"><thead><tr><th>แอค</th><th>คลิป</th><th>วิวรวม</th><th>วิว/คลิป</th><th>เอนเกจรวม</th><th>เอนเกจ/คลิป</th><th>ผู้ติดตาม</th><th>ฟอลเพิ่ม*</th></tr></thead><tbody>

@@ -57,7 +57,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);background:#fff}
 .brk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .brk h4{margin:0 0 6px;font-size:12.5px;color:var(--pd)}
 .hb{display:grid;grid-template-columns:84px 1fr auto;gap:6px;align-items:center;font-size:12px;margin:5px 0}
-.hb span{font-weight:700;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb span{font-weight:700;color:#334155;white-space:nowrap}
 .hb div{height:10px;background:#EEF3FB;border-radius:4px;overflow:hidden}
 .hb div i{display:block;height:100%;background:var(--p);border-radius:0 4px 4px 0}
 .hb b{font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -477,9 +477,14 @@ i.avs{font-size:11px}
 .lf7 .tyb{margin:0;font-size:11.5px;padding:2px 10px}
 .rt7{min-width:0;padding-left:14px}
 .rt7 .t7{padding-top:0}
-.rt7 .kp7{margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
-.rt7 .kp7 b{font-size:18px}
+.rt7 .kp7{margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.rt7 .kp7 b{font-size:clamp(14px,4.2vw,18px)}
 @media (min-width:760px){#list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}#list .c7{margin-top:0}#list>.empty{grid-column:1/-1}}
+.res8{overflow-x:auto;padding:10px 12px}.rs8 table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+.rs8 th{font-size:11px;color:var(--mut);text-align:right;padding:6px 7px;border-bottom:1px solid var(--line)}.rs8 td{padding:8px 7px;border-bottom:1px solid #F0F4FA;text-align:right;font-variant-numeric:tabular-nums}
+.rs8 th:first-child,.rs8 td:first-child{text-align:left;position:sticky;left:0;background:#fff}.rs8 td small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.rs8 .z{color:#CBD5E1}.rs8 tr.tot td{font-weight:800;background:#F6F9FF;border-top:1.5px solid var(--line)}.rs8 tr.tot td:first-child{background:#F6F9FF}
+.rs8n{font-size:10.5px;color:var(--mut);margin-top:8px}
 </style>
 </head>
 <body>
@@ -492,6 +497,9 @@ i.avs{font-size:11px}
     <div class="hdon" id="don"></div>
   </div>
   <div class="sts" id="tiles"></div>
+
+  <h2>ผลที่ดันได้ สะสมรายคน <small>รวมทุกรายการที่ไม่ถูกปฏิเสธ</small></h2>
+  <div class="card res8" id="res8"><div class="empty">ยังไม่มีข้อมูล</div></div>
 
   <h2>ใช้จ่ายรายวัน <small>ตามวันที่จ่าย · ไม่รวมไม่อนุมัติ</small></h2>
   <div class="card day" id="day"><div class="empty">ยังไม่มีข้อมูล</div></div>
@@ -777,6 +785,7 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
  const by={};ITEMS.forEach(x=>{const p=by[x.by]=by[x.by]||{t:0,p:0,d:0,r:0,n:0};if(x.status==='rejected'){p.r+=x.thb;return}p.t+=x.thb;p.n++;if(x.status==='paid')p.d+=x.thb;else p.p+=x.thb});
  const pp=Object.entries(by).sort((a,b)=>b[1].p-a[1].p||b[1].t-a[1].t);
  $('ppl').innerHTML=!pp.length?'<div class="empty">ยังไม่มีข้อมูล</div>':`<table><thead><tr><th>ผู้เบิก</th><th>รายการ</th><th>เบิกรวม</th><th>จ่ายแล้ว</th><th>ยังไม่จ่าย</th><th>ไม่เบิก</th></tr></thead><tbody>${pp.map(([n,p])=>`<tr><td><span class="byl" style="margin:0">${av(n,'avs')}${esc(n)}</span></td><td>${p.n}</td><td>${baht(p.t)}</td><td style="color:${p.d?'var(--ok)':'var(--mut)'};font-weight:800">${baht(p.d)}</td><td style="color:${p.p?'var(--wa)':'var(--mut)'};font-weight:800">${baht(p.p)}</td><td style="color:#94A3B8">${p.r?baht(p.r):'–'}</td></tr>`).join('')}</tbody></table>`;
+ renderRes(ok);
  renderDay(ok);
  // ตัวกรอง
  const sts=[['all','ทั้งหมด'],...Object.entries(STN)];
@@ -797,7 +806,7 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
   // stat: เป้าที่ดันขึ้นก่อน (มีกรอบเน้น) แล้วตามด้วยผลอื่นที่มี · สูงสุด 3 กล่อง
   const MET={views:['วิว',x.views],fans:['ฟอล',x.fans],eng:['ไลค์',x.like],home:['โปรไฟล์',x.profile],live:['คนดู Live',x.liveView],share:['แชร์',x.share]};
   const gk=gList(x.goal).filter(k=>MET[k]);const boxes=gk.map(k=>({l:MET[k][0],v:MET[k][1],g:1}));
-  [['views','วิว',x.views],['fans','ฟอล',x.fans],['eng','ไลค์',x.like],['cm','เม้น',x.comment],['share','แชร์',x.share],['home','โปรไฟล์',x.profile],['live','คนดู Live',x.liveView]].forEach(([k,l,v])=>{if(v!=null&&!gk.includes(k)&&boxes.length<4)boxes.push({l,v,g:0})});
+  [['views','วิว',x.views],['fans','ฟอล',x.fans],['eng','ไลค์',x.like],['cm','เม้น',x.comment],['share','แชร์',x.share],['home','โปรไฟล์',x.profile],['live','คนดู Live',x.liveView]].forEach(([k,l,v])=>{if(v!=null&&!gk.includes(k))boxes.push({l,v,g:0})});
   /* รูป 3 ช่อง: ซื้อ · ผลลัพธ์ · สลิปจ่าย · ช่องไหนมีหลายรูปปัดได้ */
   const col=(k2,ids,emp)=>`<div class="g7"><div class="gal">${ids.length?`<div class="gs">${ids.map((id,i)=>`<button class="gi ld" data-id="${esc(id)}" title="${BDN[k2]} ${i+1}/${ids.length}"></button>`).join('')}</div>`:`<div class="nopic">${ICP[k2]}<span>${emp}</span></div>`}<span class="gl gl-${k2}">${BDN[k2]}${ids.length>1?`<em class="gn"><span>1</span>/${ids.length}</em>`:''}</span></div></div>`;
   const pay0=x.status==='paid'?'ไม่มีรูป':x.status==='rejected'?'—':'รอจ่าย';
@@ -809,7 +818,7 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
    <div class="bd7"><div class="sp7">
     <div class="lf7"><div class="em7 n${Math.min(al.length,4)}">${al.length?al.map(a=>`<i title="${esc(acc1(a))}">${a==='group'?'🌊':(EMO[a]||'')}</i>`).join(''):'<i class="q">?</i>'}</div><span class="tyb ${x.type}">${TY}</span></div>
     <div class="rt7"><div class="t7">${x.clip?esc(x.clip):'<i>ไม่ได้ใส่รายละเอียด</i>'}</div>
-    ${boxes.length?`<div class="kp7">${boxes.slice(0,4).map(o=>`<div class="${o.g?'goal':''}${o.v==null?' na':''}"><small>${o.l}${o.g?'<em>เป้า</em>':''}</small><b>${o.v==null?'–':kfmt(o.v)}</b></div>`).join('')}</div>`:''}
+    ${boxes.length?`<div class="kp7">${boxes.map(o=>`<div class="${o.g?'goal':''}${o.v==null?' na':''}"><small>${o.l}${o.g?'<em>เป้า</em>':''}</small><b>${o.v==null?'–':nf(o.v,0)}</b></div>`).join('')}</div>`:''}
     ${x.status==='rejected'?`<div class="rj5"><b>ไม่เบิก:</b> ${x.rejReason?esc(x.rejReason):'<i>ไม่ได้ระบุเหตุผล</i>'}${x.rejBy?` · โดย ${esc(x.rejBy)}`:''}</div>`:''}
     ${x.note?`<div class="nt5">${esc(x.note)}</div>`:''}
     ${x.link||x.seller||x.order||x.credit?`<div class="ex5">${[x.credit&&`แถม ¥${nf(x.credit)}`,x.seller&&`ร้าน ${esc(x.seller)}`,x.order&&`ออเดอร์ ${esc(x.order)}`,x.link&&`<a href="${esc(x.link)}" target="_blank" rel="noopener">เปิดคลิป ›</a>`].filter(Boolean).join(' · ')}</div>`:''}
@@ -817,6 +826,20 @@ function render(){const ok=ITEMS.filter(x=>x.status!=='rejected');
     <div class="ib">${(NEXT[x.status]||[]).map(([s,t])=>`<button class="${x.status==='pending'&&s==='approved'?'gok':x.status==='pending'&&s==='rejected'?'gno':s==='paid'?'go':''}" onclick="setSt('${x.id}','${s}')">${t}</button>`).join('')}
     <span class="ic7"><button class="ie" onclick="edit('${x.id}')" title="แก้ไข" aria-label="แก้ไข"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="id" onclick="del('${x.id}',this)" title="ลบ" aria-label="ลบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div>
    </div></div>`}).join(''):`<div class="empty">ยังไม่มีรายการ</div>`;bindTh()}
+/* ผลที่ดันได้สะสมต่อคน · รายการที่ดันหลายคน = แบ่งผลและเงินเท่า ๆ กัน */
+function renderRes(ok){const el=$('res8');if(!ok.length){el.innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return}
+ const K=[['views','วิว'],['fans','ฟอล'],['like','ไลค์'],['comment','เม้น'],['share','แชร์'],['profile','โปรไฟล์'],['liveView','คนดู Live']];
+ const R={},Z=()=>({n:0,thb:0,...Object.fromEntries(K.map(k=>[k[0],0]))}),T=Z();
+ ok.forEach(x=>{const al=aList(x.acc),ks=al.length?al:['_'],f=1/ks.length;ks.forEach(a=>{const r=R[a]=R[a]||Z();r.n+=f;r.thb+=x.thb*f;K.forEach(([k])=>{if(x[k]!=null)r[k]+=(+x[k]||0)*f})});
+  T.n++;T.thb+=x.thb;K.forEach(([k])=>{if(x[k]!=null)T[k]+=+x[k]||0})});
+ const cols=K.filter(([k])=>T[k]>0),order=ACCS.map(a=>a[0]).concat('_').filter(a=>R[a]);
+ const nm=a=>a==='_'?'ไม่ระบุ':a==='group'?'🌊 NexT1DE':(EMO[a]||'')+' '+acc1(a).replace(/\s*\(.*\)/,'');
+ const cell=v=>v>0?nf(Math.round(v),0):'<span class="z">–</span>';
+ const cpf=r=>r.fans>0?`<small>฿${nf(r.thb/r.fans,1)}/ฟอล</small>`:'';
+ el.innerHTML=`<div class="rs8"><table><thead><tr><th>ดันให้</th><th>บูธ</th><th>ใช้เงิน</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>
+ ${order.map(a=>{const r=R[a];return `<tr><td><b>${esc(nm(a))}</b></td><td>${nf(r.n,r.n%1?1:0)}</td><td><b>${baht(Math.round(r.thb))}</b>${cpf(r)}</td>${cols.map(([k])=>`<td>${cell(r[k])}</td>`).join('')}</tr>`}).join('')}
+ <tr class="tot"><td>รวม</td><td>${T.n}</td><td>${baht(Math.round(T.thb))}${cpf(T)}</td>${cols.map(([k])=>`<td>${cell(T[k])}</td>`).join('')}</tr></tbody></table></div>
+ <div class="rs8n">ตัวเลข = ผลที่กรอกไว้ในแต่ละรายการ · บูธที่ดันหลายคนพร้อมกัน แบ่งผลกับเงินให้แต่ละคนเท่า ๆ กัน</div>`}
 /* วันที่นับยอดใช้จ่าย = วันที่จ่าย (Paid date) · ไม่มีค่อยใช้วันที่ดัน */
 const pday=x=>x.paidDate||x.date;
 const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
